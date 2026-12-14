@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سعي — رحلتك الحقيقية</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --bg:#12161d; --bg2:#181e28; --card:#1e2531; --card2:#252d3b; --line:#2f394b;
+  --text:#ecebe6; --mute:#9aa4b5; --gold:#e8b04a; --gold2:#f3cf84; --teal:#4fb3a5; --rose:#d99a8f; --ok:#6fcf97;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",system-ui,sans-serif;font-size:16px;line-height:1.55}
+body{min-height:100vh;background:radial-gradient(1200px 500px at 80% -10%,#1d2a3a 0%,transparent 60%),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select,textarea{font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea{resize:vertical;min-height:84px}
+label{display:block;font-size:.88rem;color:var(--mute);margin:12px 0 5px}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 90px}
+header.top{display:flex;align-items:center;gap:14px;padding:14px;background:linear-gradient(135deg,#202b3b,#1a212d);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
+.lvl{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.35rem;color:#1b1405;background:conic-gradient(var(--gold) var(--p),#3a4356 0);position:relative;flex:none}
+.lvl span{width:46px;height:46px;border-radius:50%;background:#1e2531;color:var(--gold2);display:grid;place-items:center}
+.top .who{flex:1;min-width:0}
+.top .who b{display:block;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .who small{color:var(--mute)}
+.coins{background:#2b2616;border:1px solid #5b4a1f;color:var(--gold2);padding:6px 12px;border-radius:99px;font-weight:700;white-space:nowrap}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;position:sticky;top:0;background:linear-gradient(var(--bg) 80%,transparent);z-index:5}
+nav.tabs button{padding:8px 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap;color:var(--mute)}
+nav.tabs button.on{background:var(--gold);color:#1b1405;border-color:var(--gold);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.card h3{font-size:1.02rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.muted{color:var(--mute);font-size:.9rem}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.hab{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--card2);margin-bottom:8px;border:1px solid transparent}
+.hab.done{border-color:#2f6b4f;background:#1f3029}
+.hab .nm{font-weight:600}
+.chip{display:inline-block;font-size:.76rem;padding:2px 9px;border-radius:99px;background:#2b3547;color:var(--mute);margin-inline-end:5px}
+.chip.fire{background:#3a2a17;color:#f0b872}
+.btn{padding:9px 16px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:#1b1405;border-color:var(--gold);font-weight:700}
+.btn.teal{background:#1f4a45;border-color:#2c6e66;color:#cdf3ec}
+.btn.soft{background:#3a2c2a;border-color:#59423e;color:#f0cfc8}
+.btn.sm{padding:5px 11px;font-size:.88rem}
+.btn:disabled{opacity:.45;cursor:default}
+.round{width:46px;height:46px;border-radius:50%;background:#2a4f43;border:2px solid #3f8a6c;font-size:1.3rem;flex:none}
+.round:disabled{background:#333c4c;border-color:#444f63}
+.pb{height:9px;border-radius:9px;background:#2b3547;overflow:hidden}
+.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.item{background:var(--card2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.item .ic{font-size:1.7rem}
+.bars{display:flex;gap:8px;align-items:flex-end;height:110px;margin-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.bars i{width:100%;background:linear-gradient(var(--gold),#a77a22);border-radius:6px 6px 0 0;min-height:3px}
+.bars small{font-size:.72rem;color:var(--mute)}
+.logd{font-weight:700;color:var(--gold2);margin:14px 0 6px}
+.ent{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--card2);border-radius:10px;margin-bottom:6px;font-size:.94rem}
+.plus{color:var(--ok);font-weight:700}.minus{color:var(--rose);font-weight:700}
+.overlay{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto;z-index:50}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;width:100%;max-width:520px;margin:auto}
+.modal h2{margin-bottom:6px}
+.acts{display:flex;gap:8px;margin-top:16px;justify-content:flex-start;flex-wrap:wrap}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#262e3d;border:1px solid var(--gold);padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:99;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.banner{background:#2b2616;border:1px solid #5b4a1f;color:var(--gold2);padding:10px 14px;border-radius:12px;margin-bottom:12px;font-size:.92rem}
+.avwrap{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.av{width:190px;flex:none;background:linear-gradient(#222c3c,#171d27);border-radius:16px;border:1px solid var(--line);padding:6px}
+.sw{display:inline-block;width:30px;height:30px;border-radius:50%;border:3px solid transparent;margin:3px}
+.sw.on{border-color:#fff}
+.locked{opacity:.5}
+.pill{display:inline-flex;gap:6px;align-items:center;background:var(--card2);border-radius:99px;padding:4px 12px;margin:3px;font-size:.88rem}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:8px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}.seg button.on{border-color:var(--gold);color:var(--gold2)}
+
+.langbtns{display:flex;gap:12px}.langbtn{flex:1;padding:22px 10px;font-size:1.25rem}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="toast"></div>
+<div id="modalRoot"></div>
+
+<script>
+"use strict";
+/* ====================== ثوابت ====================== */
+const KEY = "saai_v1", LANG_KEY = "saai_lang";
+const SUPA_URL = "https://xxxxuxjvnfrqhlhpojaa.supabase.co";
+const SUPA_KEY = "sb_publishable_qFtRZi59W5-Bm6C_kI7_Sw_-ofOH_Lf"; /* مفتاح عام مصمَّم يظهر في المتصفح؛ الأمان من قواعد RLS في القاعدة */
+const ATTRS = [
+  {id:"health", icon:"💪"}, {id:"learning", icon:"📚"}, {id:"relationships", icon:"🤝"},
+  {id:"spirit", icon:"🌙"}, {id:"work", icon:"🎯"}, {id:"service", icon:"🌿"}
+];
+const DIFF = {
+  routine:{xp:10, coins:5}, moderate:{xp:20, coins:10},
+  challenging:{xp:35, coins:18}, exceptional:{xp:60, coins:30}
+};
+const KEYWORDS = [
+  ["health", /رياض|مشي|نوم|ماء|مياه|جيم|تمرين|أكل|اكل|صحي|سكر|تدخين|سهر|walk|run|gym|sport|exercise|sleep|water|diet|sugar|smok|late night|workout/i],
+  ["learning", /قراءة|اقرأ|قرا|تعلم|تعلّم|دراس|كورس|لغة|كتاب|read|learn|study|course|language|book/i],
+  ["spirit", /صلا|قرآن|قران|ذكر|تأمل|دعاء|اذكار|أذكار|ورد|pray|quran|meditat|dhikr|reflect|gratitude/i],
+  ["relationships", /أهل|اهل|صديق|اتصال|زيارة|والد|ولاد|زوج|family|friend|call|visit|parent|spouse|kids/i],
+  ["service", /صدقة|مساعد|تطوع|معروف|خدمة|charity|help|volunteer|kind|donat/i]
+];
+const SKIN = ["#f1c9a0","#d9a577","#b07a52","#7d5238"];
+const ROBE = ["#3f6f8f","#5a7d4e","#8a4f6a","#6b5b95","#9a6b3a","#2f4858","#7a8794"];
+const DEFAULT_SHOP = [["coffee",25,"☕"],["game",40,"🎮"],["meal",80,"🍔"],["outing",150,"🌳"],["gift",500,"🎁"]];
+const LEGACY_SHOP = {"فنجان قهوة بره":"coffee","ساعة ألعاب أو مسلسل":"game","وجبتك المفضلة":"meal","خروجة / فسحة":"outing","هدية كبيرة (أداة تحبها)":"gift"};
+
+/* ====================== الترجمة ====================== */
+const I18N = {
+ar:{
+ appTitle:"سعي — رحلتك الحقيقية",
+ tab_home:"اليوم",tab_report:"التقرير",tab_shop:"المتجر",tab_char:"الشخصية",tab_log:"السجل",tab_settings:"الإعدادات",
+ a_health:"الصحة",a_learning:"العلم",a_relationships:"العلاقات",a_spirit:"الروح",a_work:"العمل والإنجاز",a_service:"الخدمة",
+ tip_health:"امشِ ١٠ دقائق اليوم",tip_learning:"اقرأ أو تعلّم شيئًا لمدة ١٠ دقائق",tip_relationships:"كلّم شخصًا عزيزًا عليك",
+ tip_spirit:"خمس دقائق هدوء وتأمّل أو ذكر",tip_work:"ابدأ أصغر مهمة مؤجَّلة لمدة ١٠ دقائق",tip_service:"اعمل معروفًا صغيرًا لأحدهم",
+ d_routine:"روتيني",d_moderate:"متوسط",d_challenging:"صعب",d_exceptional:"استثنائي",
+ lt_1:"مبتدئ",lt_3:"ساعٍ",lt_5:"مثابر",lt_10:"صاحب همّة",lt_20:"حكيم الطريق",
+ ti_first:"أول خطوة",ti_streak7:"أسبوع ثبات",ti_lvl5:"مثابر (مستوى ٥)",ti_lvl10:"صاحب همّة (مستوى ١٠)",ti_recover:"عائد أقوى",ti_reward:"أول مكافأة حقيقية",ti_balance:"متوازن",
+ g_3:"حزام ذهبي",g_5:"حقيبة سفر",g_10:"عباءة سفر خلفية",g_20:"نجمة على الصدر وهالة هادئة",
+ s_coffee:"فنجان قهوة بره",s_game:"ساعة ألعاب أو مسلسل",s_meal:"وجبتك المفضلة",s_outing:"خروجة / فسحة",s_gift:"هدية كبيرة (أداة تحبها)",
+ lg_return:"مكافأة العودة — أهلًا بعودتك 🌅",lg_recSfx:" — تعافٍ ✨",lg_slipSfx:" (زلّة)",lg_bought:"اشتريت: ",lg_used:"استمتعت بـ: ",
+ xp:"خبرة",xpShort:"{xp}خ",
+ tt_goalDone:"اكتمل هدف اليوم لهذه العادة ✅",tt_gain:"+{xp} خبرة  +{c} 🪙",tt_backBonus:"  + مكافأة العودة",
+ tt_alreadyResist:"سجّلت مقاومة اليوم بالفعل ✅",tt_recBonus:"  (بونص التعافي)",tt_slipAlready:"سُجّلت اليوم بالفعل — لا خصم إضافي",
+ tt_slip:"الزلّة جزء من الرحلة. المقاومة بعدها بتدّيك بونص تعافي 💪",tt_undoToday:"التراجع متاح لتسجيلات اليوم فقط",
+ tt_undoNeg:"مش هينفع: العملات هتبقى بالسالب (اشتريت حاجة بعدها)",tt_undone:"تم التراجع",tt_notEnough:"العملات مش كفاية لسه — كمّل 💪",
+ tt_bought:"مبروك! المكافأة في مخزونك 🎉",tt_used:"بالهنا والشفا 🌟",tt_title:"🏅 لقب جديد: {n}",tt_habitAdded:"أضفت العادة",tt_saved:"اتحفظ 📝",
+ b_persist:"⚠️ تعذّر الحفظ في حسابك. تأكد من الاتصال بالإنترنت، وهنحاول تاني مع التغيير الجاي.",
+ h_noHabits:"لسه مفيش عادات. ضيف أول عادة كويسة أو عادة عايز تتخلص منها.",h_build:"✨ عادات أبنيها",h_quit:"🛡 عادات أتخلص منها",h_add:"+ عادة",
+ h_done:"تم",h_resist:"قاومت اليوم",h_resisted:"قاومت ✓",h_slip:"زلّة",h_slipToday:"سُجّلت زلّة اليوم",
+ h_slipNote:"الزلّة بتخصم عملات قليلة بس، من غير ما تنقص خبرتك، والمقاومة بعدها بتدّيك بونص تعافي.",
+ h_growth:"🧭 فرصة نمو",h_growthTxt:"آخر أسبوعين، أقل جانب اشتغلت عليه هو {a}. اقتراح صغير: {tip}.",h_addTip:"أضفه كعادة",
+ rp_title:"📜 تقرير {d}",rp_gained:"اكتسبت اليوم {xp} و{c}.",rp_status:"حالة العادات",rp_none:"لسه مفيش عادات.",
+ rp_full:"✅ كامل",rp_part:"🟡 جزئي {n}/{m}",rp_unlogged:"⚪ لم يُسجَّل بعد",rp_won:"✅ قاومت",rp_slipS:"🟠 زلّة — والتعافي ممكن",
+ rp_honest:"اللي مش مسجَّل مش بنحسبه إنجاز ولا فشل. الأمانة أهم من الكمال.",rp_week:"📈 خبرة آخر ٧ أيام",
+ rp_refl:"📝 تأمّل اليوم",rp_reflPh:"إيه اللي نجح؟ إيه اللي صعب؟ إيه خطوتك الجاية؟",rp_save:"حفظ",rp_next:"خطوة مقترحة بكرة: {tip}.",
+ sh_title:"🛍 متجر المكافآت الحقيقية",sh_add:"+ مكافأة",sh_balance:"رصيدك: {c} — حدّد الأسعار بنفسك، واشترِ بس لما تستحق.",
+ sh_buy:"اشترِ",sh_inv:"🎒 مخزونك",sh_empty:"لسه فاضي. أول مكافأة بتشتريها هتظهر هنا.",sh_boughtOn:"اشتريت {d}",sh_usedS:"استُخدمت ✓",sh_use:"استمتعت بيها",
+ c_level:"المستوى {n}",c_age:"{n} سنة",c_goal:"الهدف:",c_gender:"الجنس (للأفاتار)",c_m:"ذكر",c_f:"أنثى",c_cover:"غطاء الرأس",c_yes:"نعم",c_no:"لا",
+ c_skin:"لون البشرة",c_robe:"لون الثوب",c_editProfile:"تعديل الاسم والهدف",c_note:"الأفاتار بوجه فاضي دايمًا، وبتظهر عليه أشياء بس لما تكسبها بمستواك.",
+ c_attrs:"📊 السمات",c_attrLv:"مستوى {n} · {x} خبرة",c_titles:"🏅 الألقاب (من الحياة الحقيقية)",c_gear:"🎽 معداتك",c_gearLock:"{n} — مستوى {l}",c_aria:"شخصيتك",
+ lo_empty:"السجل فاضي لسه.",lo_undo:"تراجع",
+ st_data:"☁️ بياناتك",st_dataTxt:"بياناتك محفوظة في حسابك على السحابة، وتقدر تكمل من أي جهاز.",
+ st_danger:"⚠️ منطقة حساسة",st_dangerTxt:"مسح كل بيانات حسابك (الشخصية والعادات والسجل).",st_reset:"مسح كل شيء",st_lang:"🌐 اللغة",
+ m_confirm:"تأكيد",m_yes:"نعم",m_cancel:"إلغاء",m_resetQ:"هتمسح كل بيانات حسابك نهائيًا. متأكد؟",
+ ob_title:"أهلًا بك في «سعي» 🌙",ob_sub:"حياتك الحقيقية هي اللي بتصنع البطل. جاوب بسرعة، وتقدر تعدّل بعدين.",
+ ob_name:"اسم الشخصية",ob_quest:"الهدف الأساسي (اختياري)",ob_good:"عادات تريد بناءها (كل عادة في سطر)",ob_goodPh:"مثال: مشي ٢٠ دقيقة",
+ ob_bad:"عادات تريد التخلص منها (كل عادة في سطر)",ob_age:"العمر (اختياري)",ob_gender:"الجنس (للأفاتار فقط)",ob_start:"ابدأ رحلتي ⚔️",
+ hf_new:"عادة جديدة",hf_edit:"تعديل عادة",hf_name:"الاسم",hf_type:"النوع",hf_typeGood:"عادة أبنيها",hf_typeBad:"عادة أتخلص منها",hf_attr:"الجانب",
+ hf_diff:"الصعوبة (تحدد الخبرة والعملات)",hf_times:"مرات في اليوم (للعادات الكويسة)",hf_save:"حفظ",hf_hide:"إخفاء العادة",
+ sf_new:"مكافأة جديدة",sf_edit:"تعديل مكافأة",sf_price:"السعر بالعملات",sf_icon:"أيقونة (إيموجي)",sf_del:"حذف",
+ pf_title:"الاسم والهدف",pf_goal:"الهدف الأساسي",
+ au_signin:"تسجيل الدخول",au_signup:"إنشاء حساب",au_email:"البريد الإلكتروني",au_pass:"كلمة المرور",au_passHint:"٦ أحرف على الأقل",
+ au_err_invalid:"الإيميل أو كلمة المرور غير صحيحة",au_err_exists:"الإيميل ده مسجّل قبل كده، جرّب تسجيل الدخول",au_err_weak:"كلمة المرور ضعيفة (٦ أحرف على الأقل)",
+ au_err_net:"تعذّر الاتصال. تأكد من الإنترنت وجرّب تاني",au_err_email:"اكتب إيميل صحيح",au_err_generic:"حصلت مشكلة، جرّب تاني بعد شوية",
+ au_confirm:"بعتنالك إيميل تأكيد. أكّد الإيميل وبعدها سجّل الدخول.",au_loading:"جاري التحميل…",au_noLib:"تعذّر تحميل مكتبة الدخول. التطبيق محتاج اتصال بالإنترنت، جرّب تحدّث الصفحة.",
+ au_retry:"إعادة المحاولة",au_migrated:"نقلنا بياناتك القديمة من هذا المتصفح لحسابك ✅",au_offline:"أنت أوفلاين أو الاتصال ضعيف — بنعرض آخر نسخة محفوظة على جهازك.",
+ st_account:"👤 حسابك",st_signedAs:"مسجّل الدخول بـ {e}",st_signout:"تسجيل الخروج"
+},
+en:{
+ appTitle:"Saai — Your Real Journey",
+ tab_home:"Today",tab_report:"Report",tab_shop:"Shop",tab_char:"Character",tab_log:"Log",tab_settings:"Settings",
+ a_health:"Health",a_learning:"Learning",a_relationships:"Relationships",a_spirit:"Spirit",a_work:"Work & Achievement",a_service:"Service",
+ tip_health:"Walk for 10 minutes today",tip_learning:"Read or learn something for 10 minutes",tip_relationships:"Reach out to someone dear to you",
+ tip_spirit:"Five quiet minutes of reflection or remembrance",tip_work:"Start your smallest postponed task for 10 minutes",tip_service:"Do a small kind act for someone",
+ d_routine:"Routine",d_moderate:"Moderate",d_challenging:"Challenging",d_exceptional:"Exceptional",
+ lt_1:"Beginner",lt_3:"Striver",lt_5:"Persistent",lt_10:"Determined",lt_20:"Sage of the Path",
+ ti_first:"First Step",ti_streak7:"Week of Consistency",ti_lvl5:"Persistent (Level 5)",ti_lvl10:"Determined (Level 10)",ti_recover:"Back Stronger",ti_reward:"First Real Reward",ti_balance:"Balanced",
+ g_3:"Golden sash",g_5:"Travel satchel",g_10:"Traveler's cloak",g_20:"Chest star and a calm glow",
+ s_coffee:"Coffee out",s_game:"An hour of games or a show",s_meal:"Your favorite meal",s_outing:"A day out",s_gift:"A big gift (a tool you love)",
+ lg_return:"Welcome-back bonus — good to see you again 🌅",lg_recSfx:" — recovery ✨",lg_slipSfx:" (slip)",lg_bought:"Bought: ",lg_used:"Enjoyed: ",
+ xp:"XP",xpShort:"{xp} XP",
+ tt_goalDone:"Today's goal for this habit is complete ✅",tt_gain:"+{xp} XP  +{c} 🪙",tt_backBonus:"  + welcome-back bonus",
+ tt_alreadyResist:"You already logged a win today ✅",tt_recBonus:"  (recovery bonus)",tt_slipAlready:"Already logged today — no extra deduction",
+ tt_slip:"A slip is part of the journey. Resisting next time earns you a recovery bonus 💪",tt_undoToday:"Undo is only available for today's entries",
+ tt_undoNeg:"Can't undo: your coins would go negative (you bought something after)",tt_undone:"Undone",tt_notEnough:"Not enough coins yet — keep going 💪",
+ tt_bought:"Congrats! The reward is in your inventory 🎉",tt_used:"Enjoy! 🌟",tt_title:"🏅 New title: {n}",tt_habitAdded:"Habit added",tt_saved:"Saved 📝",
+ b_persist:"⚠️ Couldn't save to your account. Check your connection — we'll retry on your next change.",
+ h_noHabits:"No habits yet. Add your first good habit, or one you want to quit.",h_build:"✨ Habits I'm building",h_quit:"🛡 Habits I'm quitting",h_add:"+ Habit",
+ h_done:"Done",h_resist:"I resisted today",h_resisted:"Resisted ✓",h_slip:"Slip",h_slipToday:"Slip logged today",
+ h_slipNote:"A slip costs a few coins only and never reduces your XP. Resisting afterwards earns a recovery bonus.",
+ h_growth:"🧭 Growth opportunity",h_growthTxt:"In the last two weeks, the area you worked on least is {a}. A small suggestion: {tip}.",h_addTip:"Add as a habit",
+ rp_title:"📜 Report — {d}",rp_gained:"Today you earned {xp} and {c}.",rp_status:"Habit status",rp_none:"No habits yet.",
+ rp_full:"✅ Complete",rp_part:"🟡 Partial {n}/{m}",rp_unlogged:"⚪ Not logged yet",rp_won:"✅ Resisted",rp_slipS:"🟠 Slip — recovery is possible",
+ rp_honest:"What isn't logged counts as neither success nor failure. Honesty matters more than perfection.",rp_week:"📈 XP — last 7 days",
+ rp_refl:"📝 Today's reflection",rp_reflPh:"What went well? What was hard? What's your next step?",rp_save:"Save",rp_next:"Suggested step for tomorrow: {tip}.",
+ sh_title:"🛍 Real-life rewards shop",sh_add:"+ Reward",sh_balance:"Balance: {c} — set the prices yourself, and buy only when you've earned it.",
+ sh_buy:"Buy",sh_inv:"🎒 Your inventory",sh_empty:"Empty for now. Your first reward will show up here.",sh_boughtOn:"bought {d}",sh_usedS:"Used ✓",sh_use:"I enjoyed it",
+ c_level:"Level {n}",c_age:"{n} years old",c_goal:"Goal:",c_gender:"Gender (for the avatar)",c_m:"Male",c_f:"Female",c_cover:"Head covering",c_yes:"Yes",c_no:"No",
+ c_skin:"Skin tone",c_robe:"Robe color",c_editProfile:"Edit name and goal",c_note:"The avatar always has a blank face, and items appear on it only as you earn them by leveling up.",
+ c_attrs:"📊 Attributes",c_attrLv:"Level {n} · {x} XP",c_titles:"🏅 Titles (earned in real life)",c_gear:"🎽 Your gear",c_gearLock:"{n} — level {l}",c_aria:"Your character",
+ lo_empty:"The log is empty for now.",lo_undo:"Undo",
+ st_data:"☁️ Your data",st_dataTxt:"Your data is saved to your account in the cloud, so you can continue from any device.",
+ st_danger:"⚠️ Danger zone",st_dangerTxt:"Erase all your account data (character, habits and log).",st_reset:"Erase everything",st_lang:"🌐 Language",
+ m_confirm:"Confirm",m_yes:"Yes",m_cancel:"Cancel",m_resetQ:"This permanently erases all your account data. Are you sure?",
+ ob_title:"Welcome to “Saai” 🌙",ob_sub:"Your real life is what builds the hero. Answer quickly — you can change everything later.",
+ ob_name:"Character name",ob_quest:"Main goal (optional)",ob_good:"Habits you want to build (one per line)",ob_goodPh:"e.g. Walk 20 minutes",
+ ob_bad:"Habits you want to quit (one per line)",ob_age:"Age (optional)",ob_gender:"Gender (for the avatar only)",ob_start:"Start my journey ⚔️",
+ hf_new:"New habit",hf_edit:"Edit habit",hf_name:"Name",hf_type:"Type",hf_typeGood:"A habit I'm building",hf_typeBad:"A habit I'm quitting",hf_attr:"Area",
+ hf_diff:"Difficulty (sets XP and coins)",hf_times:"Times per day (for good habits)",hf_save:"Save",hf_hide:"Hide habit",
+ sf_new:"New reward",sf_edit:"Edit reward",sf_price:"Price in coins",sf_icon:"Icon (emoji)",sf_del:"Delete",
+ pf_title:"Name and goal",pf_goal:"Main goal",
+ au_signin:"Sign in",au_signup:"Create account",au_email:"Email",au_pass:"Password",au_passHint:"At least 6 characters",
+ au_err_invalid:"Incorrect email or password",au_err_exists:"This email is already registered — try signing in",au_err_weak:"Password is too weak (at least 6 characters)",
+ au_err_net:"Couldn't connect. Check your internet and try again",au_err_email:"Enter a valid email",au_err_generic:"Something went wrong, please try again shortly",
+ au_confirm:"We sent you a confirmation email. Confirm it, then sign in.",au_loading:"Loading…",au_noLib:"Couldn't load the sign-in library. The app needs an internet connection — try refreshing.",
+ au_retry:"Try again",au_migrated:"We moved your earlier data from this browser into your account ✅",au_offline:"You're offline or the connection is weak — showing the last copy saved on this device.",
+ st_account:"👤 Your account",st_signedAs:"Signed in as {e}",st_signout:"Sign out"
+}};
+let lang = "ar";
+const t = (k,v)=>{ let s=(I18N[lang]&&I18N[lang][k]); if(s===undefined) s=I18N.ar[k]; if(s===undefined) s=k;
+  if(v) for(const x in v) s=s.split("{"+x+"}").join(v[x]); return s; };
+const locale = () => lang==="ar" ? "ar-EG" : "en-US";
+
+/* ====================== أدوات ====================== */
+const uid = () => Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const dstr = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today = () => dstr(new Date());
+const addDays = (s,n) => { const [y,m,d]=s.split("-").map(Number); const x=new Date(y,m-1,d+n); return dstr(x); };
+const daysBetween = (a,b) => { const p=s=>{const [y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)}; return Math.round((p(b)-p(a))/864e5); };
+const dateOf = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const nice = s => dateOf(s).toLocaleDateString(locale(),{weekday:"long",day:"numeric",month:"long"});
+
+/* ====================== طبقة البيانات ======================
+   كل قراءة/كتابة للبيانات بتعدّي من هنا فقط. الحالة كلها صف JSON واحد لكل لاعب
+   في جدول player_state، وقواعد RLS بتضمن إن اللاعب يوصل لصفّه هو بس. */
+let sb = null, user = null;
+try{ if(typeof supabase!=="undefined") sb = supabase.createClient(SUPA_URL, SUPA_KEY); }catch(e){ sb=null; }
+const cacheKey = () => "saai_cache_"+(user?user.id:"anon");
+const repo = {
+  async load(){
+    const {data,error} = await sb.from("player_state").select("data").eq("user_id",user.id).maybeSingle();
+    if(error) throw error;
+    return data ? data.data : null;
+  },
+  async save(s){
+    const {error} = await sb.from("player_state").upsert({user_id:user.id,data:s,updated_at:new Date().toISOString()});
+    if(error) throw error;
+  },
+  async clear(){
+    const {error} = await sb.from("player_state").delete().eq("user_id",user.id);
+    if(error) throw error;
+    try{ localStorage.removeItem(cacheKey()); }catch(e){}
+  },
+  cacheGet(){ try{ const r=localStorage.getItem(cacheKey()); return r?JSON.parse(r):null; }catch(e){ return null; } },
+  cachePut(s){ try{ localStorage.setItem(cacheKey(), JSON.stringify(s)); }catch(e){} },
+  getLang(){ try{ return localStorage.getItem(LANG_KEY); }catch(e){ return null; } },
+  setLang(l){ try{ localStorage.setItem(LANG_KEY,l); }catch(e){} }
+};
+
+/* ====================== الحالة ====================== */
+function freshState(){
+  return {
+    format:"saai-save", version:2, charId:uid(),
+    char:null, habits:[], log:[], shop:defaultShop(), inventory:[], titles:[], reflections:{}
+  };
+}
+function defaultShop(){ return DEFAULT_SHOP.map(([k,price,icon])=>({id:uid(),k,price,icon})); }
+const shopName = it => it.k ? t("s_"+it.k) : it.name;
+let state = freshState();
+let ui = {tab:"home"};
+let persistOK = true;
+
+let saveTimer=null;
+function save(){
+  if(!user) return;
+  repo.cachePut(state);
+  clearTimeout(saveTimer); saveTimer=setTimeout(flush,500);
+}
+async function flush(){
+  clearTimeout(saveTimer);
+  if(!user) return;
+  try{ await repo.save(state); if(!persistOK){ persistOK=true; render(); } }
+  catch(e){ if(persistOK){ persistOK=false; render(); } }
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") flush(); });
+window.addEventListener("pagehide",()=>{ flush(); });
+function normalize(s){
+  const f = freshState();
+  const o = Object.assign(f, s||{});
+  ["habits","log","shop","inventory","titles"].forEach(k=>{ if(!Array.isArray(o[k])) o[k]=f[k]; });
+  if(typeof o.reflections!=="object"||!o.reflections) o.reflections={};
+  /* ترحيل البيانات القديمة: تسميات السجل كانت نصوصًا عربية جاهزة */
+  o.log.forEach(e=>{
+    if(typeof e.label!=="string") return;
+    if(e.type==="buy") e.label=e.label.replace(/^اشتريت: /,"");
+    else if(e.type==="use") e.label=e.label.replace(/^استمتعت بـ: /,"");
+    else if(e.type==="slip") e.label=e.label.replace(/ \(زلّة\)$/,"");
+    else if(e.type==="resist" && / — تعافٍ ✨$/.test(e.label)){ e.label=e.label.replace(/ — تعافٍ ✨$/,""); e.rec=true; }
+  });
+  o.shop.forEach(it=>{ if(!it.k && LEGACY_SHOP[it.name]){ it.k=LEGACY_SHOP[it.name]; delete it.name; } });
+  o.version=2; delete o.saveId; delete o.priorSaveId; delete o.checkpoint; delete o.lastExport;
+  return o;
+}
+const entLabel = e => ({
+  recovery: ()=>t("lg_return"),
+  buy: ()=>t("lg_bought")+e.label,
+  use: ()=>t("lg_used")+e.label,
+  slip: ()=>e.label+t("lg_slipSfx"),
+  resist: ()=>e.label+(e.rec?t("lg_recSfx"):"")
+}[e.type]||(()=>e.label))();
+
+/* ====================== المشتقات ====================== */
+const xpTotal = () => state.log.reduce((a,e)=>a+(e.xp||0),0);
+const coins = () => state.log.reduce((a,e)=>a+(e.coins||0),0);
+const attrXp = id => state.log.filter(e=>e.attr===id).reduce((a,e)=>a+(e.xp||0),0);
+function levelInfo(xp){
+  let lvl=1, need=100, rem=xp;
+  while(rem>=need){ rem-=need; lvl++; need=100+(lvl-1)*30; }
+  return {lvl, rem, need};
+}
+function lifeTitle(l){ return t("lt_"+(l>=20?20:l>=10?10:l>=5?5:l>=3?3:1)); }
+const todayEntries = (hid,type) => state.log.filter(e=>e.date===today()&&e.habitId===hid&&(!type||e.type===type));
+function streakOf(h){
+  const types = h.type==="good"?"done":"resist";
+  const set = new Set(state.log.filter(e=>e.habitId===h.id&&e.type===types).map(e=>e.date));
+  let d = today(); if(!set.has(d)) d = addDays(d,-1);
+  let n=0, gap=0;
+  for(let i=0;i<400;i++){
+    if(set.has(d)){ n++; gap=0; } else { gap++; if(gap>=2) break; }
+    d = addDays(d,-1);
+  }
+  return n;
+}
+function lastEarnDate(){
+  let m=null; state.log.forEach(e=>{ if((e.xp||0)>0 && e.type!=="recovery" && (!m||e.date>m)) m=e.date; });
+  return m;
+}
+
+/* ====================== الإجراءات ====================== */
+function addEntry(e){ e.id=uid(); e.ts=Date.now(); e.date=today(); state.log.push(e); return e; }
+function toast(msg){
+  const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("show"),2600);
+}
+function maybeReturnBonus(){
+  const last = lastEarnDate();
+  if(last && daysBetween(last,today())>=3 && !state.log.some(e=>e.date===today()&&e.type==="recovery")){
+    addEntry({type:"recovery",label:"",xp:15,coins:8});
+    return true;
+  }
+  return false;
+}
+function doGood(id){
+  const h=state.habits.find(x=>x.id===id); if(!h) return;
+  if(todayEntries(id,"done").length>=h.target){ toast(t("tt_goalDone")); return; }
+  const back = maybeReturnBonus();
+  const dd = DIFF[h.diff]||DIFF.routine;
+  const st = streakOf(h);
+  const mult = 1+Math.min(Math.floor(st/7),4)*0.05;
+  const xp = Math.round(dd.xp*mult);
+  addEntry({type:"done",habitId:id,attr:h.attr,label:h.name,xp,coins:dd.coins});
+  toast(t("tt_gain",{xp,c:dd.coins})+(back?t("tt_backBonus"):""));
+  afterChange();
+}
+function doResist(id){
+  const h=state.habits.find(x=>x.id===id); if(!h) return;
+  if(todayEntries(id,"resist").length){ toast(t("tt_alreadyResist")); return; }
+  const back = maybeReturnBonus();
+  const dd = DIFF[h.diff]||DIFF.routine;
+  const recent = state.log.some(e=>e.habitId===id&&e.type==="slip"&&daysBetween(e.date,today())<=2);
+  const f = recent?1.5:1;
+  const xp=Math.round(dd.xp*f), c=Math.round(dd.coins*f);
+  addEntry({type:"resist",habitId:id,attr:h.attr,label:h.name,rec:recent,xp,coins:c});
+  toast(t("tt_gain",{xp,c})+(recent?t("tt_recBonus"):"")+(back?t("tt_backBonus"):""));
+  afterChange();
+}
+function doSlip(id){
+  const h=state.habits.find(x=>x.id===id); if(!h) return;
+  if(todayEntries(id,"slip").length){ toast(t("tt_slipAlready")); return; }
+  const dd = DIFF[h.diff]||DIFF.routine;
+  const cost = Math.min(dd.coins, coins());
+  addEntry({type:"slip",habitId:id,attr:null,label:h.name,xp:0,coins:-cost});
+  toast(t("tt_slip"));
+  afterChange();
+}
+function undo(entryId){
+  const e=state.log.find(x=>x.id===entryId); if(!e) return;
+  if(e.date!==today() || !["done","resist","slip"].includes(e.type)){ toast(t("tt_undoToday")); return; }
+  if(coins()-(e.coins||0)<0){ toast(t("tt_undoNeg")); return; }
+  state.log = state.log.filter(x=>x.id!==entryId);
+  afterChange(); toast(t("tt_undone"));
+}
+function buy(id){
+  const it=state.shop.find(x=>x.id===id); if(!it) return;
+  if(coins()<it.price){ toast(t("tt_notEnough")); return; }
+  addEntry({type:"buy",label:shopName(it),xp:0,coins:-it.price});
+  state.inventory.push({id:uid(),name:shopName(it),icon:it.icon,bought:today(),used:null});
+  toast(t("tt_bought"));
+  afterChange();
+}
+function useItem(id){
+  const it=state.inventory.find(x=>x.id===id); if(!it||it.used) return;
+  it.used=today(); addEntry({type:"use",label:it.name,xp:0,coins:0});
+  toast(t("tt_used")); afterChange();
+}
+
+/* ألقاب الحياة (دائمة) */
+const TITLES = [
+  {id:"first",test:()=>state.log.some(e=>e.xp>0)},
+  {id:"streak7",test:()=>state.habits.some(h=>streakOf(h)>=7)},
+  {id:"lvl5",test:()=>levelInfo(xpTotal()).lvl>=5},
+  {id:"lvl10",test:()=>levelInfo(xpTotal()).lvl>=10},
+  {id:"recover",test:()=>state.log.some(e=>e.type==="recovery"||e.rec)},
+  {id:"reward",test:()=>state.log.some(e=>e.type==="buy")},
+  {id:"balance",test:()=>ATTRS.every(a=>attrXp(a.id)>0)}
+];
+function checkTitles(){
+  TITLES.forEach(x=>{
+    if(!state.titles.some(y=>y.id===x.id) && x.test()){
+      state.titles.push({id:x.id,date:today()});
+      setTimeout(()=>toast(t("tt_title",{n:t("ti_"+x.id)})),900);
+    }
+  });
+}
+function afterChange(){ checkTitles(); save(); render(); }
+
+/* ====================== الأفاتار (وجه فاضي دائمًا) ====================== */
+function avatarSVG(){
+  const c=state.char||{}, lvl=levelInfo(xpTotal()).lvl;
+  const skin=SKIN[c.skin??0]||SKIN[0], robe=ROBE[c.robe??0]||ROBE[0];
+  const dark = "#00000030", gold="#e8b04a";
+  const f = c.gender==="f";
+  let s = `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${t('c_aria')}">`;
+  if(lvl>=20) s+=`<circle cx="100" cy="150" r="118" fill="#e8b04a" opacity=".07"/>`;
+  if(lvl>=10) s+=`<path d="M62 92 Q100 82 138 92 L150 262 Q100 276 50 262 Z" fill="${robe}" opacity=".55"/><path d="M62 92 Q100 82 138 92 L150 262 Q100 276 50 262 Z" fill="${dark}"/>`;
+  s+=`<ellipse cx="100" cy="284" rx="52" ry="8" fill="#0006"/>`;
+  if(f){
+    /* عباءة واسعة سابغة، أكمام طويلة، تغطي الجسم بالكامل */
+    s+=`<path d="M64 96 Q100 84 136 96 L156 276 Q100 288 44 276 Z" fill="${robe}"/>`;
+    s+=`<path d="M64 96 L44 200 L62 206 L74 130 Z" fill="${robe}"/><path d="M136 96 L156 200 L138 206 L126 130 Z" fill="${robe}"/>`;
+    s+=`<path d="M64 96 L44 200 L62 206 L74 130 Z" fill="${dark}"/><path d="M136 96 L156 200 L138 206 L126 130 Z" fill="${dark}"/>`;
+    s+=`<circle cx="53" cy="205" r="8" fill="${skin}"/><circle cx="147" cy="205" r="8" fill="${skin}"/>`;
+    s+=`<rect x="90" y="76" width="20" height="22" rx="8" fill="${skin}"/>`;
+    if(c.cover){
+      s+=`<path d="M100 28 C66 28 62 66 66 98 C80 110 120 110 134 98 C138 66 134 28 100 28Z" fill="${robe}"/>`;
+      s+=`<ellipse cx="100" cy="62" rx="21" ry="25" fill="${skin}"/>`;
+    } else {
+      s+=`<path d="M100 30 C70 30 68 60 72 78 L128 78 C132 60 130 30 100 30Z" fill="#3b2a22"/>`;
+      s+=`<ellipse cx="100" cy="62" rx="24" ry="27" fill="${skin}"/>`;
+      s+=`<path d="M76 58 C78 36 122 36 124 58 C112 46 88 46 76 58Z" fill="#3b2a22"/>`;
+    }
+  } else {
+    s+=`<path d="M68 96 Q100 86 132 96 L142 190 Q100 200 58 190 Z" fill="${robe}"/>`;
+    s+=`<path d="M68 96 L50 190 L66 196 L78 128 Z" fill="${robe}"/><path d="M132 96 L150 190 L134 196 L122 128 Z" fill="${robe}"/>`;
+    s+=`<path d="M68 96 L50 190 L66 196 L78 128 Z" fill="${dark}"/><path d="M132 96 L150 190 L134 196 L122 128 Z" fill="${dark}"/>`;
+    s+=`<circle cx="57" cy="196" r="8" fill="${skin}"/><circle cx="143" cy="196" r="8" fill="${skin}"/>`;
+    s+=`<rect x="76" y="188" width="21" height="82" rx="6" fill="#4b5563"/><rect x="103" y="188" width="21" height="82" rx="6" fill="#4b5563"/>`;
+    s+=`<rect x="72" y="266" width="28" height="12" rx="5" fill="#2b2b2b"/><rect x="100" y="266" width="28" height="12" rx="5" fill="#2b2b2b"/>`;
+    s+=`<rect x="90" y="78" width="20" height="22" rx="8" fill="${skin}"/>`;
+    s+=`<ellipse cx="100" cy="62" rx="24" ry="27" fill="${skin}"/>`;
+    s+=`<path d="M76 56 C78 34 122 34 124 56 C112 44 88 44 76 56Z" fill="#2d2420"/>`;
+  }
+  if(lvl>=3) s+=`<rect x="${f?62:66}" y="152" width="${f?76:68}" height="9" rx="4" fill="${gold}"/>`;
+  if(lvl>=5) s+=`<path d="M70 104 L128 170" stroke="#6b4a2a" stroke-width="4"/><rect x="${f?114:112}" y="162" width="26" height="30" rx="6" fill="#8a5d32"/>`;
+  if(lvl>=20) s+=`<path d="M100 112 l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="${gold}"/>`;
+  return s+`</svg>`;
+}
+
+/* ====================== العرض ====================== */
+const $ = id => document.getElementById(id);
+const TAB_KEYS = ["home","report","shop","char","log","settings"];
+function render(){
+  const app=$("app");
+  if(!lang||!user) return;
+  if(!state.char){ app.innerHTML = ""; openOnboarding(); return; }
+  const xp=xpTotal(), li=levelInfo(xp), p=Math.round(li.rem/li.need*100);
+  let h = `<header class="top">
+    <div class="lvl" style="--p:${p}%"><span>${li.lvl}</span></div>
+    <div class="who"><b>${esc(state.char.name)}</b><small>${lifeTitle(li.lvl)} · ${li.rem}/${li.need} ${t("xp")}</small></div>
+    <div class="coins">🪙 ${coins()}</div></header>`;
+  if(!persistOK) h+=`<div class="banner">${t("b_persist")}</div>`;
+  h += `<nav class="tabs">${TAB_KEYS.map(k=>`<button data-a="tab" data-v="${k}" class="${ui.tab===k?"on":""}">${t("tab_"+k)}</button>`).join("")}</nav>`;
+  h += ({home:vHome,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings}[ui.tab]||vHome)();
+  app.innerHTML=h;
+}
+const attrName = id => ATTRS.some(a=>a.id===id) ? t("a_"+id) : "—";
+const attrIcon = id => (ATTRS.find(a=>a.id===id)||{icon:""}).icon;
+
+function weakestAttr(){
+  const since = addDays(today(),-13);
+  let best=null;
+  ATTRS.forEach(a=>{
+    const v=state.log.filter(e=>e.attr===a.id&&e.date>=since).reduce((s,e)=>s+(e.xp||0),0);
+    if(!best||v<best.v) best={a,v};
+  });
+  return best&&best.a;
+}
+function vHome(){
+  const good=state.habits.filter(h=>h.type==="good"&&!h.archived), bad=state.habits.filter(h=>h.type==="bad"&&!h.archived);
+  let h=`<div class="card"><div class="row"><h3 class="grow">📅 ${nice(today())}</h3><button class="btn gold sm" data-a="habitForm">${t("h_add")}</button></div>`;
+  if(!state.habits.length) h+=`<p class="muted">${t("h_noHabits")}</p>`;
+  h+=`</div>`;
+  if(good.length){
+    h+=`<div class="card"><h3>${t("h_build")}</h3>`;
+    good.forEach(x=>{
+      const n=todayEntries(x.id,"done").length, full=n>=x.target, st=streakOf(x), dd=DIFF[x.diff]||DIFF.routine;
+      h+=`<div class="hab ${full?"done":""}">
+        <button class="round" data-a="good" data-id="${x.id}" ${full?"disabled":""} aria-label="${t("h_done")}">${full?"✓":"＋"}</button>
+        <div class="grow"><div class="nm">${esc(x.name)}</div>
+          <span class="chip">${attrIcon(x.attr)} ${attrName(x.attr)}</span><span class="chip">${t("d_"+(DIFF[x.diff]?x.diff:"routine"))} · ${t("xpShort",{xp:dd.xp})}</span>
+          ${x.target>1?`<span class="chip">${n}/${x.target}</span>`:""}${st>1?`<span class="chip fire">🔥 ${st}</span>`:""}</div>
+        <button class="btn sm" data-a="habitForm" data-id="${x.id}">⚙</button></div>`;
+    });
+    h+=`</div>`;
+  }
+  if(bad.length){
+    h+=`<div class="card"><h3>${t("h_quit")}</h3>`;
+    bad.forEach(x=>{
+      const r=todayEntries(x.id,"resist").length>0, sl=todayEntries(x.id,"slip").length>0, st=streakOf(x);
+      h+=`<div class="hab ${r?"done":""}">
+        <div class="grow"><div class="nm">${esc(x.name)}</div>
+          <span class="chip">${attrIcon(x.attr)} ${attrName(x.attr)}</span><span class="chip">${t("d_"+(DIFF[x.diff]?x.diff:"routine"))}</span>
+          ${st>1?`<span class="chip fire">🔥 ${st}</span>`:""}${sl?`<span class="chip">${t("h_slipToday")}</span>`:""}</div>
+        <button class="btn teal sm" data-a="resist" data-id="${x.id}" ${r?"disabled":""}>${r?t("h_resisted"):t("h_resist")}</button>
+        <button class="btn soft sm" data-a="slip" data-id="${x.id}" ${sl?"disabled":""}>${t("h_slip")}</button>
+        <button class="btn sm" data-a="habitForm" data-id="${x.id}">⚙</button></div>`;
+    });
+    h+=`<p class="muted">${t("h_slipNote")}</p></div>`;
+  }
+  const w=weakestAttr();
+  if(state.log.length>3&&w) h+=`<div class="card"><h3>${t("h_growth")}</h3><p class="muted">${t("h_growthTxt",{a:`<b style="color:var(--gold2)">${w.icon} ${attrName(w.id)}</b>`,tip:t("tip_"+w.id)})}</p>
+    <div class="acts"><button class="btn gold sm" data-a="addTip" data-id="${w.id}">${t("h_addTip")}</button></div></div>`;
+  return h;
+}
+function vReport(){
+  const d0=today();
+  const ents=state.log.filter(e=>e.date===d0), xpd=ents.reduce((a,e)=>a+(e.xp||0),0), cd=ents.reduce((a,e)=>a+Math.max(e.coins||0,0),0);
+  let h=`<div class="card"><h3>${t("rp_title",{d:nice(d0)})}</h3><p>${t("rp_gained",{xp:`<b class="plus">${xpd} ${t("xp")}</b>`,c:`<b class="plus">${cd} 🪙</b>`})}</p></div>`;
+  h+=`<div class="card"><h3>${t("rp_status")}</h3>`;
+  if(!state.habits.length) h+=`<p class="muted">${t("rp_none")}</p>`;
+  state.habits.filter(x=>!x.archived).forEach(x=>{
+    let st;
+    if(x.type==="good"){ const n=todayEntries(x.id,"done").length; st=n>=x.target?t("rp_full"):n>0?t("rp_part",{n,m:x.target}):t("rp_unlogged"); }
+    else { st=todayEntries(x.id,"resist").length?t("rp_won"):todayEntries(x.id,"slip").length?t("rp_slipS"):t("rp_unlogged"); }
+    h+=`<div class="ent"><span class="grow">${esc(x.name)}</span><span>${st}</span></div>`;
+  });
+  h+=`<p class="muted">${t("rp_honest")}</p></div>`;
+  const days=[...Array(7)].map((_,i)=>addDays(d0,i-6)), vals=days.map(d=>state.log.filter(e=>e.date===d).reduce((a,e)=>a+(e.xp||0),0)), mx=Math.max(1,...vals);
+  h+=`<div class="card"><h3>${t("rp_week")}</h3><div class="bars">${days.map((d,i)=>
+     `<div><small>${vals[i]}</small><i style="height:${Math.round(vals[i]/mx*80)}%"></i><small>${dateOf(d).toLocaleDateString(locale(),{weekday:"short"})}</small></div>`).join("")}</div></div>`;
+  const w=weakestAttr();
+  h+=`<div class="card"><h3>${t("rp_refl")}</h3><textarea id="refl" placeholder="${t("rp_reflPh")}">${esc(state.reflections[d0]||"")}</textarea>
+    <div class="acts"><button class="btn gold sm" data-a="saveRefl">${t("rp_save")}</button></div>
+    ${w?`<p class="muted" style="margin-top:8px">${t("rp_next",{tip:`${w.icon} ${t("tip_"+w.id)}`})}</p>`:""}</div>`;
+  return h;
+}
+function vShop(){
+  const c=coins();
+  let h=`<div class="card"><div class="row"><h3 class="grow">${t("sh_title")}</h3><button class="btn gold sm" data-a="shopForm">${t("sh_add")}</button></div>
+    <p class="muted">${t("sh_balance",{c:`<b style="color:var(--gold2)">🪙 ${c}</b>`})}</p><div class="grid" style="margin-top:10px">`;
+  state.shop.forEach(it=>{
+    const p=Math.min(100,Math.round(c/it.price*100));
+    h+=`<div class="item"><div class="row"><span class="ic">${esc(it.icon||"🎁")}</span><b class="grow">${esc(shopName(it))}</b><button class="btn sm" data-a="shopForm" data-id="${it.id}">⚙</button></div>
+      <div class="pb"><i style="width:${p}%"></i></div><div class="row"><span class="muted grow">${c}/${it.price} 🪙</span>
+      <button class="btn gold sm" data-a="buy" data-id="${it.id}" ${c<it.price?"disabled":""}>${t("sh_buy")}</button></div></div>`;
+  });
+  h+=`</div></div><div class="card"><h3>${t("sh_inv")}</h3>`;
+  if(!state.inventory.length) h+=`<p class="muted">${t("sh_empty")}</p>`;
+  state.inventory.slice().reverse().forEach(it=>{
+    h+=`<div class="ent ${it.used?"locked":""}"><span>${esc(it.icon||"🎁")}</span><span class="grow">${esc(it.name)} <span class="muted">· ${t("sh_boughtOn",{d:nice(it.bought)})}</span></span>
+      ${it.used?`<span class="muted">${t("sh_usedS")}</span>`:`<button class="btn teal sm" data-a="use" data-id="${it.id}">${t("sh_use")}</button>`}</div>`;
+  });
+  return h+`</div>`;
+}
+function seg(k,cur,opts){ return `<div class="seg">${opts.map(([v,label])=>`<button data-a="setc" data-k="${k}" data-v="${v}" class="${cur===v?"on":""}">${label}</button>`).join("")}</div>`; }
+function vChar(){
+  const c=state.char, xp=xpTotal(), li=levelInfo(xp);
+  let h=`<div class="card"><div class="avwrap"><div class="av">${avatarSVG()}</div><div class="grow" style="min-width:230px">
+    <h3 style="font-size:1.3rem">${esc(c.name)}</h3>
+    <p class="muted">${t("c_level",{n:li.lvl})} · ${lifeTitle(li.lvl)}${c.age?` · ${t("c_age",{n:esc(c.age)})}`:""}</p>
+    ${c.quest?`<p style="margin-top:8px">🎯 <b>${t("c_goal")}</b> ${esc(c.quest)}</p>`:""}
+    <label>${t("c_gender")}</label>${seg("gender",c.gender==="f"?"f":"m",[["m",t("c_m")],["f",t("c_f")]])}
+    ${c.gender==="f"?`<label>${t("c_cover")}</label>${seg("cover",c.cover?"1":"0",[["1",t("c_yes")],["0",t("c_no")]])}`:""}
+    <label>${t("c_skin")}</label><div>${SKIN.map((s,i)=>`<button class="sw ${(c.skin??0)===i?"on":""}" style="background:${s}" data-a="setc" data-k="skin" data-v="${i}" aria-label="${t("c_skin")} ${i+1}"></button>`).join("")}</div>
+    <label>${t("c_robe")}</label><div>${ROBE.map((s,i)=>`<button class="sw ${(c.robe??0)===i?"on":""}" style="background:${s}" data-a="setc" data-k="robe" data-v="${i}" aria-label="${t("c_robe")} ${i+1}"></button>`).join("")}</div>
+    <div class="acts"><button class="btn sm" data-a="profileForm">${t("c_editProfile")}</button></div>
+    <p class="muted" style="margin-top:6px">${t("c_note")}</p>
+    </div></div></div>`;
+  h+=`<div class="card"><h3>${t("c_attrs")}</h3>`;
+  ATTRS.forEach(a=>{ const v=attrXp(a.id), lv=1+Math.floor(v/100), r=v%100;
+    h+=`<div style="margin-bottom:10px"><div class="row"><span class="grow">${a.icon} ${attrName(a.id)}</span><span class="muted">${t("c_attrLv",{n:lv,x:v})}</span></div><div class="pb"><i style="width:${r}%"></i></div></div>`; });
+  h+=`</div><div class="card"><h3>${t("c_titles")}</h3>`;
+  h+=TITLES.map(x=>{const e=state.titles.find(y=>y.id===x.id);
+     return `<span class="pill ${e?"":"locked"}">${e?"🏅":"🔒"} ${t("ti_"+x.id)}</span>`}).join("")+`</div>`;
+  h+=`<div class="card"><h3>${t("c_gear")}</h3>`+[3,5,10,20].map(l=>{const n=t("g_"+l);
+     return `<span class="pill ${li.lvl>=l?"":"locked"}">${li.lvl>=l?"✅ "+n:"🔒 "+t("c_gearLock",{n,l})}</span>`}).join("")+`</div>`;
+  return h;
+}
+function vLog(){
+  if(!state.log.length) return `<div class="card"><p class="muted">${t("lo_empty")}</p></div>`;
+  const by={}; state.log.slice().reverse().forEach(e=>(by[e.date]=by[e.date]||[]).push(e));
+  let h="";
+  Object.keys(by).sort().reverse().slice(0,30).forEach(d=>{
+    h+=`<div class="logd">${nice(d)}</div>`;
+    by[d].forEach(e=>{
+      h+=`<div class="ent"><span class="grow">${esc(entLabel(e))}</span>${e.xp?`<span class="plus">+${t("xpShort",{xp:e.xp})}</span>`:""}${e.coins?`<span class="${e.coins>0?"plus":"minus"}">${e.coins>0?"+":""}${e.coins}🪙</span>`:""}
+        ${e.date===today()&&["done","resist","slip"].includes(e.type)?`<button class="btn sm" data-a="undo" data-id="${e.id}">${t("lo_undo")}</button>`:""}</div>`; });
+  });
+  return h;
+}
+function vSettings(){
+  return `<div class="card"><h3>${t("st_lang")}</h3>${seg("lang",lang,[["ar","العربية"],["en","English"]]).replace(/data-a="setc"/g,'data-a="setLang"')}</div>
+  <div class="card"><h3>${t("st_account")}</h3><p class="muted">${t("st_signedAs",{e:`<b dir="ltr">${esc(user.email||"")}</b>`})}</p>
+    <p class="muted">${t("st_dataTxt")}</p><div class="acts"><button class="btn" data-a="signout">${t("st_signout")}</button></div></div>
+  <div class="card"><h3>${t("st_danger")}</h3><p class="muted">${t("st_dangerTxt")}</p>
+    <div class="acts"><button class="btn soft" data-a="reset">${t("st_reset")}</button></div></div>`;
+}
+
+/* ====================== النوافذ ====================== */
+function openModal(html){ $("modalRoot").innerHTML=`<div class="overlay"><div class="modal">${html}</div></div>`; }
+function closeModal(){ $("modalRoot").innerHTML=""; }
+function confirmBox(msg,onYes){
+  openModal(`<h2>${t("m_confirm")}</h2><p>${esc(msg)}</p><div class="acts"><button class="btn gold" id="cy">${t("m_yes")}</button><button class="btn" data-a="close">${t("m_cancel")}</button></div>`);
+  $("cy").onclick=()=>{ closeModal(); onYes(); };
+}
+function guessAttr(s){ for(const [a,re] of KEYWORDS) if(re.test(s)) return a; return "work"; }
+function openLangScreen(){
+  document.documentElement.dir="rtl"; document.documentElement.lang="ar";
+  openModal(`<h2 style="text-align:center">🌙 سعي · Saai</h2>
+    <p class="muted" style="text-align:center;margin:6px 0 16px">اختر لغتك · Choose your language</p>
+    <div class="langbtns"><button class="btn gold langbtn" data-a="pickLang" data-v="ar">العربية</button>
+    <button class="btn langbtn" data-a="pickLang" data-v="en">English</button></div>`);
+}
+function openOnboarding(){
+  openModal(`<h2>${t("ob_title")}</h2><p class="muted">${t("ob_sub")}</p>
+  <form id="obf">
+    <label>${t("ob_name")}</label><input name="name" required maxlength="30">
+    <label>${t("ob_quest")}</label><input name="quest" maxlength="120">
+    <label>${t("ob_good")}</label><textarea name="good" placeholder="${t("ob_goodPh")}"></textarea>
+    <label>${t("ob_bad")}</label><textarea name="bad"></textarea>
+    <label>${t("ob_age")}</label><input name="age" type="number" min="5" max="120">
+    <label>${t("ob_gender")}</label><select name="gender"><option value="m">${t("c_m")}</option><option value="f">${t("c_f")}</option></select>
+    <div class="acts"><button class="btn gold" type="submit">${t("ob_start")}</button></div>
+  </form>`);
+  $("obf").onsubmit=ev=>{
+    ev.preventDefault(); const f=new FormData(ev.target);
+    state.char={name:String(f.get("name")).trim(),quest:String(f.get("quest")).trim(),age:String(f.get("age")||""),gender:f.get("gender"),skin:0,robe:0,cover:false};
+    const split=s=>String(s).split(/[\n,،]+/).map(x=>x.trim()).filter(Boolean).slice(0,12);
+    split(f.get("good")).forEach(n=>state.habits.push({id:uid(),name:n,type:"good",attr:guessAttr(n),diff:"routine",target:1}));
+    split(f.get("bad")).forEach(n=>state.habits.push({id:uid(),name:n,type:"bad",attr:guessAttr(n),diff:"routine",target:1}));
+    closeModal(); save(); render();
+  };
+}
+function habitForm(id){
+  const h=state.habits.find(x=>x.id===id)||{type:"good",attr:"work",diff:"routine",target:1,name:""};
+  openModal(`<h2>${id?t("hf_edit"):t("hf_new")}</h2><form id="hf">
+    <label>${t("hf_name")}</label><input name="name" required maxlength="60" value="${esc(h.name)}">
+    <label>${t("hf_type")}</label><select name="type"><option value="good" ${h.type==="good"?"selected":""}>${t("hf_typeGood")}</option><option value="bad" ${h.type==="bad"?"selected":""}>${t("hf_typeBad")}</option></select>
+    <label>${t("hf_attr")}</label><select name="attr">${ATTRS.map(a=>`<option value="${a.id}" ${h.attr===a.id?"selected":""}>${a.icon} ${attrName(a.id)}</option>`).join("")}</select>
+    <label>${t("hf_diff")}</label><select name="diff">${Object.entries(DIFF).map(([k,d])=>`<option value="${k}" ${h.diff===k?"selected":""}>${t("d_"+k)} — ${d.xp} ${t("xp")} / ${d.coins} 🪙</option>`).join("")}</select>
+    <label>${t("hf_times")}</label><input name="target" type="number" min="1" max="10" value="${h.target||1}">
+    <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button>
+    ${id?`<button class="btn soft" type="button" data-a="archiveHabit" data-id="${id}">${t("hf_hide")}</button>`:""}</div></form>`);
+  $("hf").onsubmit=ev=>{
+    ev.preventDefault(); const f=new FormData(ev.target);
+    const o={name:String(f.get("name")).trim(),type:f.get("type"),attr:f.get("attr"),diff:f.get("diff"),target:Math.max(1,Math.min(10,+f.get("target")||1))};
+    if(id) Object.assign(state.habits.find(x=>x.id===id),o); else state.habits.push(Object.assign({id:uid()},o));
+    closeModal(); save(); render();
+  };
+}
+function shopForm(id){
+  const it=state.shop.find(x=>x.id===id)||{name:"",price:50,icon:"🎁"};
+  openModal(`<h2>${id?t("sf_edit"):t("sf_new")}</h2><form id="sf">
+    <label>${t("hf_name")}</label><input name="name" required maxlength="60" value="${esc(id?shopName(it):"")}">
+    <label>${t("sf_price")}</label><input name="price" type="number" min="1" max="100000" value="${it.price}">
+    <label>${t("sf_icon")}</label><input name="icon" maxlength="4" value="${esc(it.icon)}">
+    <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button>
+    ${id?`<button class="btn soft" type="button" data-a="delShop" data-id="${id}">${t("sf_del")}</button>`:""}</div></form>`);
+  $("sf").onsubmit=ev=>{
+    ev.preventDefault(); const f=new FormData(ev.target);
+    const name=String(f.get("name")).trim();
+    const o={price:Math.max(1,+f.get("price")||1),icon:String(f.get("icon")||"🎁")};
+    if(id){
+      const cur=state.shop.find(x=>x.id===id);
+      if(!cur.k || name!==shopName(cur)){ delete cur.k; cur.name=name; }
+      Object.assign(cur,o);
+    } else state.shop.push(Object.assign({id:uid(),name},o));
+    closeModal(); save(); render();
+  };
+}
+function profileForm(){
+  const c=state.char;
+  openModal(`<h2>${t("pf_title")}</h2><form id="pf"><label>${t("hf_name")}</label><input name="name" required value="${esc(c.name)}"><label>${t("pf_goal")}</label><input name="quest" value="${esc(c.quest)}">
+    <label>${t("ob_age")}</label><input name="age" type="number" value="${esc(c.age)}"><div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div></form>`);
+  $("pf").onsubmit=ev=>{ ev.preventDefault(); const f=new FormData(ev.target);
+    Object.assign(state.char,{name:String(f.get("name")).trim(),quest:String(f.get("quest")).trim(),age:String(f.get("age")||"")}); closeModal(); save(); render(); };
+}
+
+/* ====================== الحساب ====================== */
+let authMode = "signin";
+function langSwitchHTML(){ return `<div class="acts" style="justify-content:center"><button class="btn sm" data-a="setLang" data-v="${lang==="ar"?"en":"ar"}">${lang==="ar"?"English":"العربية"}</button></div>`; }
+function showAuth(msg,isErr){
+  document.documentElement.dir = lang==="ar"?"rtl":"ltr"; $("app").innerHTML="";
+  const up = authMode==="signup";
+  openModal(`<h2 style="text-align:center">🌙 ${lang==="ar"?"سعي":"Saai"}</h2>
+    <div class="seg" style="margin:12px 0 4px"><button data-a="authTab" data-v="signin" class="${up?"":"on"}">${t("au_signin")}</button><button data-a="authTab" data-v="signup" class="${up?"on":""}">${t("au_signup")}</button></div>
+    <form id="authf" novalidate>
+      <label>${t("au_email")}</label><input name="email" type="email" autocomplete="email" dir="ltr" required>
+      <label>${t("au_pass")}${up?` <span class="muted">· ${t("au_passHint")}</span>`:""}</label><input name="password" type="password" autocomplete="${up?"new-password":"current-password"}" dir="ltr" required minlength="6">
+      <p id="authmsg" class="${isErr?"minus":"muted"}" style="margin-top:10px;min-height:1.4em">${msg?esc(msg):""}</p>
+      <div class="acts"><button class="btn gold" type="submit" style="flex:1">${up?t("au_signup"):t("au_signin")}</button></div>
+    </form><div style="margin-top:12px">${langSwitchHTML()}</div>`);
+  $("authf").onsubmit=submitAuth;
+}
+function authError(e){
+  const c=(e&&(e.code||"")).toString(), m=((e&&e.message)||"").toLowerCase();
+  if(c==="invalid_credentials"||m.includes("invalid login")) return t("au_err_invalid");
+  if(c==="user_already_exists"||m.includes("already registered")) return t("au_err_exists");
+  if(c==="weak_password"||m.includes("password should be")) return t("au_err_weak");
+  if(c==="email_address_invalid"||c==="validation_failed"||m.includes("valid email")||m.includes("invalid email")) return t("au_err_email");
+  if(m.includes("fetch")||m.includes("network")||(e&&e.name==="AuthRetryableFetchError")) return t("au_err_net");
+  return t("au_err_generic");
+}
+async function submitAuth(ev){
+  ev.preventDefault();
+  const f=new FormData(ev.target), email=String(f.get("email")).trim(), password=String(f.get("password"));
+  const msg=$("authmsg"), btn=ev.target.querySelector("button[type=submit]");
+  if(!/^\S+@\S+\.\S+$/.test(email)){ msg.className="minus"; msg.textContent=t("au_err_email"); return; }
+  if(password.length<6){ msg.className="minus"; msg.textContent=t("au_err_weak"); return; }
+  btn.disabled=true; msg.className="muted"; msg.textContent=t("au_loading");
+  try{
+    let res;
+    if(authMode==="signup"){
+      res=await sb.auth.signUp({email,password});
+      if(!res.error && res.data && res.data.user && res.data.user.identities && res.data.user.identities.length===0) res={error:{code:"user_already_exists"}};
+      if(!res.error && !(res.data&&res.data.session)){ btn.disabled=false; showAuth(t("au_confirm"),false); return; }
+    } else res=await sb.auth.signInWithPassword({email,password});
+    if(res.error){ btn.disabled=false; msg.className="minus"; msg.textContent=authError(res.error); return; }
+    closeModal(); await enterApp(res.data.session);
+  }catch(e){ btn.disabled=false; msg.className="minus"; msg.textContent=authError(e); }
+}
+async function enterApp(session){
+  user=session.user; persistOK=true;
+  $("app").innerHTML=`<p class="muted" style="text-align:center;margin-top:30vh">${t("au_loading")}</p>`;
+  let remote=null, offline=false;
+  try{ remote=await repo.load(); }
+  catch(e){ offline=true; remote=repo.cacheGet(); }
+  let migrated=false;
+  if(remote){ state=normalize(remote); }
+  else if(!offline){
+    let legacy=null; try{ const r=localStorage.getItem(KEY); legacy=r?JSON.parse(r):null; }catch(e){}
+    if(legacy && legacy.char){
+      state=normalize(legacy); migrated=true;
+      try{ await repo.save(state); localStorage.setItem(KEY+"_migrated",localStorage.getItem(KEY)); localStorage.removeItem(KEY); }catch(e){ persistOK=false; }
+    } else state=freshState();
+  } else state=freshState();
+  repo.cachePut(state);
+  ui.tab="home"; checkTitles(); render();
+  if(migrated) setTimeout(()=>toast(t("au_migrated")),400);
+  if(offline){ persistOK=false; render(); setTimeout(()=>toast(t("au_offline")),400); }
+}
+async function signOut(){
+  try{ await flush(); await sb.auth.signOut(); }catch(e){}
+  user=null; state=freshState(); authMode="signin"; showAuth();
+}
+async function start(){
+  if(!sb){
+    document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+    openModal(`<h2>🌙</h2><p>${t("au_noLib")}</p><div class="acts"><button class="btn gold" data-a="reload">${t("au_retry")}</button></div>`); return;
+  }
+  try{
+    const {data}=await sb.auth.getSession();
+    if(data&&data.session){ await enterApp(data.session); return; }
+  }catch(e){}
+  showAuth();
+}
+if(sb) sb.auth.onAuthStateChange(ev=>{ if(ev==="SIGNED_OUT" && user){ user=null; state=freshState(); showAuth(); } });
+
+/* ====================== اللغة ====================== */
+let started=false;
+function setLang(l){
+  lang = (l==="en")?"en":"ar";
+  repo.setLang(lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.title = t("appTitle");
+  closeModal();
+  if(!started){ started=true; start(); }
+  else if(!user) showAuth();
+  else render();
+}
+
+/* ====================== الأحداث ====================== */
+document.addEventListener("click",ev=>{
+  const el=ev.target.closest("[data-a]"); if(!el) return;
+  const a=el.dataset.a, id=el.dataset.id;
+  switch(a){
+    case "pickLang": case "setLang": setLang(el.dataset.v); break;
+    case "tab": ui.tab=el.dataset.v; render(); window.scrollTo(0,0); break;
+    case "good": doGood(id); break;
+    case "resist": doResist(id); break;
+    case "slip": doSlip(id); break;
+    case "undo": undo(id); break;
+    case "buy": buy(id); break;
+    case "use": useItem(id); break;
+    case "habitForm": habitForm(id); break;
+    case "shopForm": shopForm(id); break;
+    case "profileForm": profileForm(); break;
+    case "close": closeModal(); break;
+    case "archiveHabit": state.habits.find(x=>x.id===id).archived=true; closeModal(); save(); render(); break;
+    case "delShop": state.shop=state.shop.filter(x=>x.id!==id); closeModal(); save(); render(); break;
+    case "addTip": { state.habits.push({id:uid(),name:t("tip_"+id),type:"good",attr:id,diff:"routine",target:1}); save(); render(); toast(t("tt_habitAdded")); break; }
+    case "setc": { const k=el.dataset.k; let v=el.dataset.v; if(k==="cover") v=v==="1"; else if(k==="skin"||k==="robe") v=+v; state.char[k]=v; save(); render(); break; }
+    case "saveRefl": state.reflections[today()]=($("refl").value||"").slice(0,2000); save(); toast(t("tt_saved")); break;
+    case "authTab": authMode=el.dataset.v; showAuth(); break;
+    case "signout": signOut(); break;
+    case "reload": location.reload(); break;
+    case "reset": confirmBox(t("m_resetQ"),async()=>{ try{ await repo.clear(); }catch(e){ toast(t("au_err_net")); return; } state=freshState(); ui.tab="home"; render(); }); break;
+  }
+});
+
+/* ====================== التشغيل ====================== */
+function boot(){
+  const l=repo.getLang();
+  if(!l){ openLangScreen(); return; }
+  lang = l==="en"?"en":"ar";
+  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr"; document.title=t("appTitle");
+  started=true; start();
+}
+boot();
+
+</script>
+</body>
+</html>
