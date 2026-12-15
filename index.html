@@ -128,6 +128,37 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .hero{margin:-4px -4px 14px}
 .daysum{display:flex;align-items:baseline;gap:10px;margin:0 2px 14px}
 .daysum b{font-family:var(--display);font-size:1.5rem;color:var(--gold2)}
+
+/* forms v2 */
+.fhead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.fhead h2{margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r2);padding:4px}
+.opt{position:relative;display:block;margin:0;color:var(--text);font-size:.92rem;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span.o{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;border-radius:calc(var(--r2) - 4px);padding:10px 8px;min-height:44px;color:var(--mute);border:1px solid transparent;transition:background .15s,color .15s}
+.opt input:checked+span.o{background:var(--card2);color:var(--gold2);border-color:var(--gold)}
+.opt input:focus-visible+span.o{outline:2px solid var(--gold2);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chips .opt span.o{flex-direction:column;gap:4px;background:var(--card2);border-color:var(--line);padding:10px 4px;font-size:.82rem}
+.chips .opt svg{width:22px;height:22px}
+.dcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dcards .opt span.o{flex-direction:column;gap:2px;background:var(--card2);border-color:var(--line);padding:10px 6px}
+.dcards .opt b{font-weight:600;color:var(--text)}
+.dcards .opt small{color:var(--mute);font-size:.78rem}
+.dcards .opt input:checked+span.o b{color:var(--gold2)}
+.stepper{direction:ltr;justify-content:flex-start;display:flex;align-items:center;gap:10px}
+.stepper input{width:70px;text-align:center}
+.stepper button{width:44px;height:44px;border-radius:50%;background:var(--card2);border:1px solid var(--line);font-size:1.3rem;color:var(--gold2)}
+.fhint{color:var(--mute);font-size:.8rem;margin-top:4px}
+.fdanger{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:flex-start}
+.fprev{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px;margin-top:12px}
+.fprev .em{font-size:1.6rem;line-height:1}
+.fprev b{color:var(--gold2)}
+.emojis{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.emojis button{width:42px;height:42px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:1.25rem}
+.emojis button:hover,.emojis button:focus-visible{border-color:var(--gold)}
+.fsec{margin-top:16px}
+.fsec>.fl{display:block;font-size:.88rem;color:var(--mute);margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -232,8 +263,8 @@ ar:{
  ob_name:"اسم الشخصية",ob_quest:"الهدف الأساسي (اختياري)",ob_good:"عادات تريد بناءها (كل عادة في سطر)",ob_goodPh:"مثال: مشي ٢٠ دقيقة",
  ob_bad:"عادات تريد التخلص منها (كل عادة في سطر)",ob_age:"العمر (اختياري)",ob_gender:"الجنس (للأفاتار فقط)",ob_start:"ابدأ رحلتي",
  hf_new:"عادة جديدة",hf_edit:"تعديل عادة",hf_name:"الاسم",hf_type:"النوع",hf_typeGood:"عادة أبنيها",hf_typeBad:"عادة أتخلص منها",hf_attr:"الجانب",
- hf_diff:"الصعوبة (تحدد الخبرة والعملات)",hf_times:"مرات في اليوم (للعادات الكويسة)",hf_save:"حفظ",hf_hide:"إخفاء العادة",
- sf_new:"مكافأة جديدة",sf_edit:"تعديل مكافأة",sf_price:"السعر بالعملات",sf_icon:"أيقونة (إيموجي)",sf_del:"حذف",
+ hf_diff:"الصعوبة (تحدد الخبرة والعملات)",hf_times:"مرات في اليوم (للعادات الكويسة)",hf_save:"حفظ",hf_hide:"إخفاء العادة",hf_namePh:"مثلاً: مشي ٢٠ دقيقة",hf_tipGood:"بتتحسب لما تعملها. كل ما تثبت، المستوى يزيد.",hf_tipBad:"بتتحسب لما تقاوم. لو زلّيت، بتخسر شوية عملات بس، والخبرة تفضل زي ما هي.",
+ sf_new:"مكافأة جديدة",sf_edit:"تعديل مكافأة",sf_price:"السعر بالعملات",sf_icon:"أيقونة (إيموجي)",sf_namePh:"مثلاً: فنجان قهوة برّه",sf_priceTip:"حط السعر اللي يحسسك إنك استاهلتها.",sf_del:"حذف",
  pf_title:"الاسم والهدف",pf_goal:"الهدف الأساسي",
  au_signin:"تسجيل الدخول",au_forgot:"نسيت كلمة المرور؟",au_sendLink:"ابعتلي لينك",au_resetSent:"لو الإيميل ده عليه حساب، هتلاقي رسالة فيها لينك لتغيير كلمة المرور. بص في الـ Spam كمان.",au_back:"رجوع",au_newPass:"كلمة مرور جديدة",au_newPassSave:"حفظ وكمّل",au_passChanged:"اتغيّرت كلمة المرور ✅",au_google:"الدخول بحساب جوجل",au_or:"أو",au_signup:"إنشاء حساب",au_email:"البريد الإلكتروني",au_pass:"كلمة المرور",au_passHint:"٦ أحرف على الأقل",
  au_err_invalid:"الإيميل أو كلمة المرور غير صحيحة",au_err_exists:"الإيميل ده مسجّل قبل كده، جرّب تسجيل الدخول",au_err_weak:"كلمة المرور ضعيفة (٦ أحرف على الأقل)",
@@ -282,8 +313,8 @@ en:{
  ob_name:"Character name",ob_quest:"Main goal (optional)",ob_good:"Habits you want to build (one per line)",ob_goodPh:"e.g. Walk 20 minutes",
  ob_bad:"Habits you want to quit (one per line)",ob_age:"Age (optional)",ob_gender:"Gender (for the avatar only)",ob_start:"Start my journey",
  hf_new:"New habit",hf_edit:"Edit habit",hf_name:"Name",hf_type:"Type",hf_typeGood:"A habit I'm building",hf_typeBad:"A habit I'm quitting",hf_attr:"Area",
- hf_diff:"Difficulty (sets XP and coins)",hf_times:"Times per day (for good habits)",hf_save:"Save",hf_hide:"Hide habit",
- sf_new:"New reward",sf_edit:"Edit reward",sf_price:"Price in coins",sf_icon:"Icon (emoji)",sf_del:"Delete",
+ hf_diff:"Difficulty (sets XP and coins)",hf_times:"Times per day (for good habits)",hf_save:"Save",hf_hide:"Hide habit",hf_namePh:"e.g. Walk 20 minutes",hf_tipGood:"Counts when you do it. Staying steady raises your level.",hf_tipBad:"Counts when you resist. A slip costs a few coins only; your XP stays.",
+ sf_new:"New reward",sf_edit:"Edit reward",sf_price:"Price in coins",sf_icon:"Icon (emoji)",sf_namePh:"e.g. Coffee out",sf_priceTip:"Pick a price that makes it feel earned.",sf_del:"Delete",
  pf_title:"Name and goal",pf_goal:"Main goal",
  au_signin:"Sign in",au_forgot:"Forgot password?",au_sendLink:"Send me a link",au_resetSent:"If that email has an account, you'll get a message with a link to change the password. Check Spam too.",au_back:"Back",au_newPass:"New password",au_newPassSave:"Save and continue",au_passChanged:"Password changed ✅",au_google:"Continue with Google",au_or:"or",au_signup:"Create account",au_email:"Email",au_pass:"Password",au_passHint:"At least 6 characters",
  au_err_invalid:"Incorrect email or password",au_err_exists:"This email is already registered — try signing in",au_err_weak:"Password is too weak (at least 6 characters)",
@@ -1011,16 +1042,23 @@ function openOnboarding(){
     closeModal(); save(); render();
   };
 }
+function optRadio(name,val,checked,inner){ return `<label class="opt"><input type="radio" name="${name}" value="${val}" ${checked?"checked":""}><span class="o">${inner}</span></label>`; }
 function habitForm(id){
   const h=state.habits.find(x=>x.id===id)||{type:"good",attr:"work",diff:"routine",target:1,name:""};
   openModal(`<h2>${id?t("hf_edit"):t("hf_new")}</h2><form id="hf">
-    <label>${t("hf_name")}</label><input name="name" required maxlength="60" value="${esc(h.name)}">
-    <label>${t("hf_type")}</label><select name="type"><option value="good" ${h.type==="good"?"selected":""}>${t("hf_typeGood")}</option><option value="bad" ${h.type==="bad"?"selected":""}>${t("hf_typeBad")}</option></select>
-    <label>${t("hf_attr")}</label><select name="attr">${ATTRS.map(a=>`<option value="${a.id}" ${h.attr===a.id?"selected":""}>${a.icon} ${attrName(a.id)}</option>`).join("")}</select>
-    <label>${t("hf_diff")}</label><select name="diff">${Object.entries(DIFF).map(([k,d])=>`<option value="${k}" ${h.diff===k?"selected":""}>${t("d_"+k)} — ${d.xp} ${t("xp")} / ${d.coins} ${t("coinWord")}</option>`).join("")}</select>
-    <label>${t("hf_times")}</label><input name="target" type="number" min="1" max="10" value="${h.target||1}">
-    <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button>
-    ${id?`<button class="btn soft" type="button" data-a="archiveHabit" data-id="${id}">${t("hf_hide")}</button>`:""}</div></form>`);
+    <label for="hf_name">${t("hf_name")}</label><input id="hf_name" name="name" required maxlength="60" value="${esc(h.name)}" placeholder="${t("hf_namePh")}" autocomplete="off">
+    <div class="fsec"><span class="fl">${t("hf_type")}</span><div class="seg" role="radiogroup">${optRadio("type","good",h.type!=="bad",t("hf_typeGood"))}${optRadio("type","bad",h.type==="bad",t("hf_typeBad"))}</div>
+      <p class="fhint" id="hf_tip">${(h.type==="bad"?t("hf_tipBad"):t("hf_tipGood"))}</p></div>
+    <div class="fsec"><span class="fl">${t("hf_attr")}</span><div class="chips" role="radiogroup">${ATTRS.map(a=>optRadio("attr",a.id,h.attr===a.id,`${a.icon}<span>${attrName(a.id)}</span>`)).join("")}</div></div>
+    <div class="fsec"><span class="fl">${t("hf_diff")}</span><div class="dcards" role="radiogroup">${Object.entries(DIFF).map(([k,d])=>optRadio("diff",k,h.diff===k,`<b>${t("d_"+k)}</b><small>${d.xp} ${t("xp")} · ${d.coins} ${t("coinWord")}</small>`)).join("")}</div></div>
+    <div class="fsec" id="hf_times" ${h.type==="bad"?"hidden":""}><label for="hf_target" style="margin-top:0">${t("hf_times")}</label>
+      <div class="stepper"><button type="button" data-step="-1" aria-label="−">−</button><input id="hf_target" name="target" type="number" min="1" max="10" inputmode="numeric" value="${h.target||1}"><button type="button" data-step="1" aria-label="+">+</button></div></div>
+    <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div>
+    ${id?`<div class="fdanger"><button class="btn soft sm" type="button" data-a="archiveHabit" data-id="${id}">${t("hf_hide")}</button></div>`:""}</form>`);
+  const F=$("hf");
+  F.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{ const i=$("hf_target"); i.value=Math.min(10,Math.max(1,(+i.value||1)+(+b.dataset.step))); });
+  F.querySelectorAll("input[name=type]").forEach(r=>r.onchange=()=>{ const bad=F.elements.type.value==="bad"; $("hf_times").hidden=bad; $("hf_tip").textContent=(bad?t("hf_tipBad"):t("hf_tipGood")); });
+  if(!id) $("hf_name").focus();
   $("hf").onsubmit=ev=>{
     ev.preventDefault(); const f=new FormData(ev.target);
     const o={name:String(f.get("name")).trim(),type:f.get("type"),attr:f.get("attr"),diff:f.get("diff"),target:Math.max(1,Math.min(10,+f.get("target")||1))};
@@ -1030,12 +1068,22 @@ function habitForm(id){
 }
 function shopForm(id){
   const it=state.shop.find(x=>x.id===id)||{name:"",price:50,icon:"🎁"};
+  const EM=["🎁","☕","🍰","🍿","🎮","📚","🎬","🛍️","🍔","🧘","🎧","✈️"];
   openModal(`<h2>${id?t("sf_edit"):t("sf_new")}</h2><form id="sf">
-    <label>${t("hf_name")}</label><input name="name" required maxlength="60" value="${esc(id?shopName(it):"")}">
-    <label>${t("sf_price")}</label><input name="price" type="number" min="1" max="100000" value="${it.price}">
-    <label>${t("sf_icon")}</label><input name="icon" maxlength="4" value="${esc(it.icon)}">
-    <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button>
-    ${id?`<button class="btn soft" type="button" data-a="delShop" data-id="${id}">${t("sf_del")}</button>`:""}</div></form>`);
+    <label for="sf_name">${t("hf_name")}</label><input id="sf_name" name="name" required maxlength="60" value="${esc(id?shopName(it):"")}" placeholder="${t("sf_namePh")}" autocomplete="off">
+    <div class="fsec"><label for="sf_price" style="margin-top:0">${t("sf_price")}</label>
+      <div class="stepper"><button type="button" data-p="-10" aria-label="−10">−</button><input id="sf_price" name="price" type="number" min="1" max="100000" inputmode="numeric" value="${it.price}"><button type="button" data-p="10" aria-label="+10">+</button></div>
+      <p class="fhint">${t("sf_priceTip")}</p></div>
+    <div class="fsec"><label for="sf_icon" style="margin-top:0">${t("sf_icon")}</label><input id="sf_icon" name="icon" maxlength="4" value="${esc(it.icon)}" style="width:90px;text-align:center;font-size:1.3rem">
+      <div class="emojis">${EM.map(e=>`<button type="button" data-e="${e}" aria-label="${e}">${e}</button>`).join("")}</div></div>
+    <div class="fprev"><span class="em" id="sf_pe">${esc(it.icon)}</span><span id="sf_pn">${esc(id?shopName(it):"…")}</span><b style="margin-inline-start:auto" id="sf_pp">${it.price}</b></div>
+    <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div>
+    ${id?`<div class="fdanger"><button class="btn soft sm" type="button" data-a="delShop" data-id="${id}">${t("sf_del")}</button></div>`:""}</form>`);
+  const F=$("sf"), prev=()=>{ $("sf_pe").textContent=F.elements.icon.value||"🎁"; $("sf_pn").textContent=F.elements.name.value||"…"; $("sf_pp").textContent=F.elements.price.value||"0"; };
+  F.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ const i=$("sf_price"); i.value=Math.min(100000,Math.max(1,(+i.value||0)+(+b.dataset.p))); prev(); });
+  F.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{ F.elements.icon.value=b.dataset.e; prev(); });
+  F.addEventListener("input",prev);
+  if(!id) $("sf_name").focus();
   $("sf").onsubmit=ev=>{
     ev.preventDefault(); const f=new FormData(ev.target);
     const name=String(f.get("name")).trim();
@@ -1050,7 +1098,7 @@ function shopForm(id){
 }
 function profileForm(){
   const c=state.char;
-  openModal(`<h2>${t("pf_title")}</h2><form id="pf"><label>${t("hf_name")}</label><input name="name" required value="${esc(c.name)}"><label>${t("pf_goal")}</label><input name="quest" value="${esc(c.quest)}">
+  openModal(`<h2>${t("pf_title")}</h2><form id="pf"><label for="pf_name">${t("hf_name")}</label><input id="pf_name" name="name" required maxlength="30" value="${esc(c.name)}" autocomplete="off"><label>${t("pf_goal")}</label><input name="quest" value="${esc(c.quest)}">
     <label>${t("ob_age")}</label><input name="age" type="number" value="${esc(c.age)}"><div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div></form>`);
   $("pf").onsubmit=ev=>{ ev.preventDefault(); const f=new FormData(ev.target);
     Object.assign(state.char,{name:String(f.get("name")).trim(),quest:String(f.get("quest")).trim(),age:String(f.get("age")||"")}); closeModal(); save(); render(); };

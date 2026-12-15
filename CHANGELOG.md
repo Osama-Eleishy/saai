@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Forms polish (habit and reward):** type is a two-way switch, area is an icon grid, difficulty is four cards showing XP and coins, times-per-day is a stepper (hidden when quitting a habit), the hide/delete action sits apart at the bottom. Reward form has a price stepper, emoji quick-picks and a live preview. Field names unchanged, so saved data is unaffected. New test: `tests/forms.test.js`.
+- How to verify forms: Today → New habit → tap "A habit I'm quitting" and the times stepper disappears; pick an area and a difficulty, save, then edit it and see the same choices selected. Shop → New reward → tap ☕ and "+" and watch the preview change.
 - **Scene animation (3 s, calm in / calm out):** when you open Journey or move to a new place, the scene plays once (lantern glow, water ripple, forge flame, Siraj's lantern sway). Pure CSS inside the SVG (no GIF/video), still image for reduced-motion users.
 - Auth and onboarding screens now open with a valley scene; report statuses use lit/unlit dots instead of emoji.
 - **UI/UX + brand pass (v1):** black + gold identity ("gold is the only light": done habits are lit, pending are unlit), Amiri + IBM Plex Sans Arabic (loaded from CDN, system fallback), bottom navigation on phones / side rail on desktop (Today, Journey, Character, Shop, More; Report/Log/Settings under More), page titles, one inline-SVG icon set replacing emoji chrome, a single "ignite" animation when you complete a habit (respects reduced motion). See `docs/BRAND.md`.
