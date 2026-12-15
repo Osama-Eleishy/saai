@@ -18,12 +18,12 @@ let fails = 0; const check = (ok, m) => { console.log((ok ? '  PASS ' : '  FAIL 
   await page.locator('.round').nth(0).click(); await settle(2500);
   await page.reload(); await page.waitForSelector('.hab', { timeout: 15000 });
   check((await page.textContent('.who b')) === 'CI', 'sign-up + character + action survive a reload (cloud save)');
-  await page.click('[data-a=tab][data-v=settings]'); await page.click('[data-a=signout]'); await page.waitForSelector('#authf');
+  await lib.goTab(page, 'settings'); await page.click('[data-a=signout]'); await page.waitForSelector('#authf');
   check(await page.locator('[data-a=google]').count() === 1, 'Google button is present on the sign-in screen');
   await signIn(page, email); await page.waitForSelector('.hab', { timeout: 15000 });
   check(await page.evaluate(() => state.log.length >= 1), 'sign-in again restores the data');
   // delete the throw-away account through the real Edge Function, then make sure it can't sign in
-  await page.click('[data-a=tab][data-v=settings]'); await page.click('[data-a=delAcc]'); await page.click('#cy');
+  await lib.goTab(page, 'settings'); await page.click('[data-a=delAcc]'); await page.click('#cy');
   await page.waitForSelector('#authf', { timeout: 15000 });
   await page.click('[data-a=authTab][data-v=signin]'); await page.fill('input[name=email]', email); await page.fill('input[name=password]', 'secret1'); await page.click('#authf button[type=submit]'); await settle(2500);
   check(/Incorrect/i.test(await page.textContent('#authmsg')), 'deleted account (real Edge Function) can no longer sign in');
