@@ -169,6 +169,8 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .greveal{border-color:var(--gold)}.greveal .gcard{border-color:var(--gold2)}
 .card.gift{border-color:var(--gold)}
 .daybar{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}.daybar input{width:auto;min-width:150px;padding:8px 10px}.dyn{margin:-4px 2px 12px;color:var(--gold2)}
+.ms{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:.95rem}.ms input{position:static;opacity:1;width:20px;height:20px;accent-color:var(--gold);flex:none}.ms span{flex:1}
+.goal.gdone{opacity:.8}.pb{height:6px;background:var(--line);border-radius:3px;margin:8px 0;overflow:hidden}.pb i{display:block;height:100%;background:var(--gold)}
 </style>
 </head>
 <body>
@@ -273,6 +275,9 @@ ar:{
  ob_name:"اسم الشخصية",ob_quest:"الهدف الأساسي (اختياري)",ob_good:"عادات تريد بناءها (كل عادة في سطر)",ob_goodPh:"مثال: مشي ٢٠ دقيقة",
  ob_bad:"عادات تريد التخلص منها (كل عادة في سطر)",ob_age:"العمر (اختياري)",ob_gender:"الجنس (للأفاتار فقط)",ob_start:"ابدأ رحلتي",
  dy_prev:"اليوم اللي قبله",dy_next:"اليوم اللي بعده",dy_pick:"اختار يوم",dy_today:"ارجع لليوم",dy_progress:"{n} من {m} في اليوم ده",dy_banner:"بتسجّل ليوم {d}. المكافآت زي بعض، ومفيش أي ضغط.",
+ tab_goals:"الأهداف",gl_add:"هدف جديد",gl_new:"هدف جديد",gl_edit:"تعديل هدف",gl_title:"عايز توصل لإيه؟",gl_titlePh:"مثلاً: أخلّص كورس السباكة",gl_dueL:"موعد (اختياري)",gl_ms:"خطوات في الطريق (كل خطوة في سطر)",gl_msPh:"مثلاً: أسجّل في الكورس",gl_habits:"عادات بتخدم الهدف ده",
+ gl_due:"لحد {d}",gl_days:"أيام التزام بالعادات المرتبطة في آخر ١٤ يوم: {n}",gl_passed:"الموعد عدّى. تحب تأجله ولا تكمّل زي ما إنت؟ كله تمام.",gl_finish:"خلّصت الهدف",gl_finished:"اتحقق في {d}",gl_toastDone:"مبروك! هدف اتحقق.",gl_delQ:"تمسح الهدف ده؟",
+ gl_empty:"لسه مفيش أهداف. اكتب أول حاجة عايز توصلها، والعادات اللي تخدمها تتربط بيها.",gl_fromQuest:"خلّي «{q}» هدف",gl_overcome:"حاجات بتتغلّب عليها",gl_overcomeNote:"دي العادات اللي بتتخلص منها. تابعها من شاشة اليوم.",gl_doneT:"اللي اتحقق",gl_homeT:"وجهتك",gl_homeEmpty:"اكتب هدف تمشي ناحيته، وكل يوم يقرّبك منه.",
  tab_gear:"العتاد",gr_link:"العتاد والصناديق",gr_got:"طلع معاك",gr_gold:"ذهب المغامرة",gr_goldNote:"بيتجمع من عاداتك زي العملات بالظبط، بس ده حسابه لوحده. فتح الصناديق مش بيخصم من عملاتك الحقيقية.",
  gr_giftT:"هدية مننا",gr_giftNote:"هدية إضافية على صندوقك. ملهاش سعر ومش بتتشرى، وإحنا اللي بنختارها لك.",gr_giftBtn:"احصل على هديتك",
  gr_boxes:"الصناديق",gr_box:"صندوق {tier}",gr_guar:"فيه قطعة عتاد {tier} أكيد.",gr_open:"افتح",gr_need:"ناقصك {n} ذهب.",gr_advOnly:"العتاد للمغامرة بس. مش بيغيّر الخبرة ولا المستوى ولا العملات.",
@@ -330,6 +335,9 @@ en:{
  ob_name:"Character name",ob_quest:"Main goal (optional)",ob_good:"Habits you want to build (one per line)",ob_goodPh:"e.g. Walk 20 minutes",
  ob_bad:"Habits you want to quit (one per line)",ob_age:"Age (optional)",ob_gender:"Gender (for the avatar only)",ob_start:"Start my journey",
  dy_prev:"Previous day",dy_next:"Next day",dy_pick:"Pick a day",dy_today:"Back to today",dy_progress:"{n} of {m} on this day",dy_banner:"You are logging for {d}. Same rewards, no pressure.",
+ tab_goals:"Goals",gl_add:"New goal",gl_new:"New goal",gl_edit:"Edit goal",gl_title:"What do you want to reach?",gl_titlePh:"e.g. Finish the plumbing course",gl_dueL:"Date (optional)",gl_ms:"Steps on the way (one per line)",gl_msPh:"e.g. Sign up for the course",gl_habits:"Habits that serve this goal",
+ gl_due:"by {d}",gl_days:"Days you kept linked habits in the last 14: {n}",gl_passed:"The date has passed. Move it or keep going as you are. Either is fine.",gl_finish:"I reached it",gl_finished:"Reached on {d}",gl_toastDone:"Well done! Goal reached.",gl_delQ:"Delete this goal?",
+ gl_empty:"No goals yet. Write the first thing you want to reach and link the habits that serve it.",gl_fromQuest:"Make «{q}» a goal",gl_overcome:"Things you are overcoming",gl_overcomeNote:"These are the habits you are quitting. Track them from Today.",gl_doneT:"Reached",gl_homeT:"Your direction",gl_homeEmpty:"Write a goal to walk towards, and each day brings you closer.",
  tab_gear:"Gear",gr_link:"Gear and boxes",gr_got:"You got",gr_gold:"Adventure gold",gr_goldNote:"It grows from your habits like coins do, but it is kept separately. Opening boxes never takes from your real coins.",
  gr_giftT:"A gift from us",gr_giftNote:"An extra gift on your box. It has no price and can't be bought. We pick it for you.",gr_giftBtn:"Get your gift",
  gr_boxes:"Boxes",gr_box:"{tier} box",gr_guar:"Always holds one {tier} piece of gear.",gr_open:"Open",gr_need:"{n} more gold needed.",gr_advOnly:"Gear is for the adventure only. It never changes XP, level or coins.",
@@ -411,7 +419,7 @@ const repo = {
 function freshState(){
   return {
     format:"saai-save", version:2, charId:uid(),
-    char:null, habits:[], log:[], shop:defaultShop(), inventory:[], titles:[], reflections:{}, tomb:[], adventure:{pos:null,items:[],spent:[]}, gear:{owned:[],equipped:{},buys:[]}, abilities:{passive:[],active:[],ultimate:[],handled:{passive:0,active:0,ultimate:0}}, shadows:[]
+    char:null, habits:[], log:[], shop:defaultShop(), inventory:[], titles:[], reflections:{}, tomb:[], adventure:{pos:null,items:[],spent:[]}, gear:{owned:[],equipped:{},buys:[]}, goals:[], abilities:{passive:[],active:[],ultimate:[],handled:{passive:0,active:0,ultimate:0}}, shadows:[]
   };
 }
 function defaultShop(){ return DEFAULT_SHOP.map(([k,price,icon])=>({id:uid(),k,price,icon})); }
@@ -432,6 +440,8 @@ function mergeStates(L,R){
   const tomb=[...new Set([...(L.tomb||[]),...(R.tomb||[])])], dead=new Set(tomb);
   const uni=(a,b,fn)=>{ const m=new Map(); [...b,...a].forEach(x=>{ const p=m.get(x.id); m.set(x.id,p&&fn?fn(p,x):x); }); return [...m.values()].filter(x=>!dead.has(x.id)); };
   out.tomb=tomb;
+  out.goals=uni(normalize(L).goals,R.goals,(p,x)=>{ const dm=new Set([...(p.milestones||[]),...(x.milestones||[])].filter(m=>m.done).map(m=>m.id));
+    return Object.assign({},x,{done:p.done||x.done||null,milestones:[...new Map([...(p.milestones||[]),...(x.milestones||[])].map(m=>[m.id,Object.assign({},m,{done:dm.has(m.id)})])).values()]}); });
   out.log=uni(L.log||[],R.log||[]).sort((x,y)=>(x.ts||0)-(y.ts||0));
   out.habits=uni(L.habits||[],R.habits||[],(p,x)=>Object.assign({},x,{archived:!!(p.archived||x.archived)||undefined}));
   out.shop=uni(L.shop||[],R.shop||[]);
@@ -487,6 +497,7 @@ function normalize(s){
   if(typeof o.reflections!=="object"||!o.reflections) o.reflections={};
   if(!o.adventure||typeof o.adventure!=="object") o.adventure={pos:null,items:[],spent:[]};
   ["items","spent"].forEach(k=>{ if(!Array.isArray(o.adventure[k])) o.adventure[k]=[]; });
+  if(!Array.isArray(o.goals)) o.goals=[];
   if(!o.gear||typeof o.gear!=="object") o.gear={};
   if(!Array.isArray(o.gear.owned)) o.gear.owned=[]; if(!Array.isArray(o.gear.buys)) o.gear.buys=[];
   if(!o.gear.equipped||typeof o.gear.equipped!=="object") o.gear.equipped={};
@@ -882,9 +893,9 @@ function vShadows(){
 }
 
 const TAB_KEYS = ["home","adv","char","shop","more","report","log","settings"];
-const NAV_ITEMS = [["home","sun"],["adv","compass"],["char","person"],["shop","bag"],["more","dots"]], MORE_KEYS = ["more","gear","report","log","settings"];
+const NAV_ITEMS = [["home","sun"],["adv","compass"],["char","person"],["shop","bag"],["more","dots"]], MORE_KEYS = ["more","goals","gear","report","log","settings"];
 function vMore(){
-  return `<div class="morelist">`+[["gear","bag"],["report","report"],["log","log"],["settings","settings"]].map(([k,ic])=>`<button data-a="tab" data-v="${k}">${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</div>`;
+  return `<div class="morelist">`+[["goals","compass"],["gear","bag"],["report","report"],["log","log"],["settings","settings"]].map(([k,ic])=>`<button data-a="tab" data-v="${k}">${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</div>`;
 }
 function render(){
   const app=$("app");
@@ -899,7 +910,7 @@ function render(){
   const inMore = MORE_KEYS.includes(ui.tab);
   const nav = `<nav class="nav" aria-label="${t("appTitle")}"><div class="brand">${ico("lantern")}<span>${lang==="ar"?"سعي":"Saai"}</span></div>`+
     NAV_ITEMS.map(([k,ic])=>`<button data-a="tab" data-v="${k}" class="${(ui.tab===k||(k==="more"&&inMore))?"on":""}" ${(ui.tab===k)?'aria-current="page"':""}>${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</nav>`;
-  const view = ({home:vHome,adv:vAdventure,gear:vGear,more:vMore,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings}[ui.tab]||vHome)();
+  const view = ({home:vHome,adv:vAdventure,goals:vGoals,gear:vGear,more:vMore,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings}[ui.tab]||vHome)();
   h = `<div class="shell">${nav}<main class="main">${h}${ui.tab==="home"?"":`<h1 class="pagetitle">${t("tab_"+ui.tab)}</h1>`}${view}</main></div>`;
   app.innerHTML=h;
 }
@@ -928,6 +939,7 @@ function vHome(){
   const nDone=good.filter(x=>todayEntries(x.id,"done").length>=x.target).length+bad.filter(x=>todayEntries(x.id,"resist").length>0).length, nAll=good.length+bad.length;
   let h=`<div class="row" style="margin:6px 2px 12px"><div class="grow"><h1 class="pagetitle" style="margin:0">${nice(viewDay())}</h1>${nAll?`<div class="muted">${viewDay()===today()?t("h_progress",{n:nDone,m:nAll}):t("dy_progress",{n:nDone,m:nAll})}</div>`:""}</div><button class="btn gold" data-a="habitForm">${ico("plus")} ${t("h_add")}</button></div>`;
   h+=dayBar();
+  if(viewDay()===today()) h+=goalsCardHome();
   if(!state.habits.length) h+=`<div class="card"><p class="muted">${t("h_noHabits")}</p></div>`;
   if(good.length){
     h+=`<div class="card"><h3>${t("h_build")}</h3>`;
@@ -1073,6 +1085,62 @@ function vGear(){
   h+=`<div class="card"><h3>${t("gr_bag")}</h3>${bag.length?`<div class="gslots">${bag.map(o=>grCard(o,`<button class="btn sm" data-a="grEquip" data-id="${o.uid}">${t("gr_equip")}</button>`)).join("")}</div>`:`<p class="muted">${t("gr_bagEmpty")}</p>`}</div>`;
   return h;
 }
+
+/* ====================== الأهداف ======================
+   Goals are the player's own direction. Progress is explicit (ticked steps / "I reached it");
+   silence is never read as completion, and a passed date never shames. */
+const goalPct = g => { const m=g.milestones||[]; return g.done?100:(m.length?Math.round(m.filter(x=>x.done).length/m.length*100):0); };
+function goalHabitDays(g){
+  const since=addDays(today(),-13), ids=new Set(g.habitIds||[]);
+  return new Set(state.log.filter(e=>ids.has(e.habitId)&&["done","resist"].includes(e.type)&&e.date>=since).map(e=>e.date)).size;
+}
+function goalCard(g){
+  const m=g.milestones||[], pass=g.due&&!g.done&&g.due<today(), hd=(g.habitIds||[]).length?goalHabitDays(g):null;
+  return `<div class="card goal ${g.done?"gdone":""}"><div class="row"><div class="grow"><b>${esc(g.title)}</b><div class="muted">${attrIcon(g.attr)} ${attrName(g.attr)}${g.due?` · ${t("gl_due",{d:nice(g.due)})}`:""}</div></div>
+    <button class="btn icon" data-a="goalForm" data-id="${g.id}" aria-label="${t("h_edit")}">${ico("vdots")}</button></div>
+    ${m.length?`<div class="pb"><i style="width:${goalPct(g)}%"></i></div>`:""}
+    ${m.map(x=>`<label class="opt ms"><input type="checkbox" data-a="goalMs" data-id="${g.id}" data-m="${x.id}" ${x.done?"checked":""} ${g.done?"disabled":""}><span>${esc(x.text)}</span></label>`).join("")}
+    ${hd!==null?`<div class="muted">${t("gl_days",{n:hd})}</div>`:""}
+    ${pass?`<p class="muted">${t("gl_passed")}</p>`:""}
+    <div class="acts">${g.done?`<span class="chip">${ico("check")} ${t("gl_finished",{d:nice(g.done)})}</span>`:`<button class="btn gold sm" data-a="goalDone" data-id="${g.id}">${t("gl_finish")}</button>`}</div></div>`;
+}
+function vGoals(){
+  const gs=state.goals, open=gs.filter(g=>!g.done), done=gs.filter(g=>g.done);
+  let h=`<div class="acts" style="margin:0 0 12px"><button class="btn gold" data-a="goalForm">${ico("plus")} ${t("gl_add")}</button></div>`;
+  if(!gs.length){
+    h+=`<div class="card"><p class="muted">${t("gl_empty")}</p>${state.char&&state.char.quest?`<div class="acts"><button class="btn sm" data-a="goalFromQuest">${t("gl_fromQuest",{q:esc(state.char.quest)})}</button></div>`:""}</div>`;
+  }
+  h+=open.map(goalCard).join("");
+  const bad=state.habits.filter(x=>x.type==="bad"&&!x.archived);
+  if(bad.length) h+=`<div class="card"><h3>${t("gl_overcome")}</h3>${bad.map(x=>`<div class="muted">${attrIcon(x.attr)} ${esc(x.name)}</div>`).join("")}<p class="muted">${t("gl_overcomeNote")}</p></div>`;
+  if(done.length) h+=`<h3 style="margin:14px 2px 8px">${t("gl_doneT")}</h3>`+done.map(goalCard).join("");
+  return h;
+}
+function goalForm(id){
+  const g=state.goals.find(x=>x.id===id)||{title:"",attr:"work",due:"",milestones:[],habitIds:[]};
+  const habs=state.habits.filter(x=>!x.archived);
+  openModal(`<h2>${id?t("gl_edit"):t("gl_new")}</h2><form id="gf">
+    <label for="gf_t">${t("gl_title")}</label><input id="gf_t" name="title" required maxlength="80" value="${esc(g.title)}" placeholder="${t("gl_titlePh")}" autocomplete="off">
+    <div class="fsec"><span class="fl">${t("hf_attr")}</span><div class="achips" role="radiogroup">${ATTRS.map(a=>optRadio("attr",a.id,g.attr===a.id,`${a.icon}<span>${attrName(a.id)}</span>`)).join("")}</div></div>
+    <label for="gf_d">${t("gl_dueL")}</label><input id="gf_d" name="due" type="date" value="${esc(g.due||"")}">
+    <label for="gf_m">${t("gl_ms")}</label><textarea id="gf_m" name="ms" rows="4" placeholder="${t("gl_msPh")}">${esc((g.milestones||[]).map(x=>x.text).join("\n"))}</textarea>
+    ${habs.length?`<div class="fsec"><span class="fl">${t("gl_habits")}</span>${habs.map(x=>`<label class="opt ms"><input type="checkbox" name="hab" value="${x.id}" ${(g.habitIds||[]).includes(x.id)?"checked":""}><span>${esc(x.name)}</span></label>`).join("")}</div>`:""}
+    <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div>
+    ${id?`<div class="fdanger"><button class="btn soft sm" type="button" data-a="goalDel" data-id="${id}">${t("sf_del")}</button></div>`:""}</form>`);
+  if(!id) $("gf_t").focus();
+  $("gf").onsubmit=ev=>{
+    ev.preventDefault(); const f=new FormData(ev.target), old=new Map((g.milestones||[]).map(m=>[m.text,m]));
+    const ms=String(f.get("ms")||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,8).map(x=>old.get(x)||{id:uid(),text:x,done:false});
+    const o={title:String(f.get("title")).trim(),attr:f.get("attr")||"work",due:f.get("due")||"",milestones:ms,habitIds:f.getAll("hab")};
+    if(id) Object.assign(state.goals.find(x=>x.id===id),o); else state.goals.push(Object.assign({id:uid(),done:null,ts:Date.now()},o));
+    closeModal(); save(); render();
+  };
+}
+function goalsCardHome(){
+  const open=state.goals.filter(g=>!g.done).slice(0,3);
+  if(!open.length) return state.goals.length?"":`<div class="card"><h3>${t("gl_homeT")}</h3><p class="muted">${t("gl_homeEmpty")}</p><div class="acts"><button class="btn sm" data-a="tab" data-v="goals">${t("gl_add")}</button></div></div>`;
+  return `<div class="card"><div class="row"><h3 class="grow">${t("gl_homeT")}</h3><button class="btn sm" data-a="tab" data-v="goals">${t("tab_goals")}</button></div>`+open.map(g=>`<div class="item"><div class="row"><span>${attrIcon(g.attr)}</span><b class="grow">${esc(g.title)}</b><span class="muted">${goalPct(g)}%</span></div>${(g.milestones||[]).length?`<div class="pb"><i style="width:${goalPct(g)}%"></i></div>`:""}</div>`).join("")+`</div>`;
+}
 function vChar(){ return vCharCard()+vAbilities()+vShadows(); }
 function vCharCard(){
   const c=state.char, xp=xpTotal(), li=levelInfo(xp);
@@ -1151,6 +1219,7 @@ function openOnboarding(){
     const split=s=>String(s).split(/[\n,،]+/).map(x=>x.trim()).filter(Boolean).slice(0,12);
     split(f.get("good")).forEach(n=>state.habits.push({id:uid(),name:n,type:"good",attr:guessAttr(n),diff:"routine",target:1}));
     split(f.get("bad")).forEach(n=>state.habits.push({id:uid(),name:n,type:"bad",attr:guessAttr(n),diff:"routine",target:1}));
+    if(state.char.quest) state.goals.push({id:uid(),title:state.char.quest,attr:guessAttr(state.char.quest),due:"",milestones:[],habitIds:[],done:null,ts:Date.now()});
     closeModal(); save(); render();
   };
 }
@@ -1344,6 +1413,8 @@ function setLang(l){
 
 /* ====================== الأحداث ====================== */
 document.addEventListener("change",ev=>{
+  const gm=ev.target&&ev.target.dataset&&ev.target.dataset.a==="goalMs"?ev.target:null;
+  if(gm){ const g=state.goals.find(x=>x.id===gm.dataset.id), m=g&&g.milestones.find(x=>x.id===gm.dataset.m); if(m){ m.done=gm.checked; save(); render(); } return; }
   if(ev.target&&ev.target.id==="dayPick"){ const v=ev.target.value; ui.day=(/^\d{4}-\d\d-\d\d$/.test(v)&&v<today())?v:null; render(); }
 });
 document.addEventListener("click",ev=>{
@@ -1355,6 +1426,10 @@ document.addEventListener("click",ev=>{
     case "dayNext": { const n=addDays(viewDay(),1); ui.day=n>=today()?null:n; render(); break; }
     case "dayToday": ui.day=null; render(); break;
     case "tab": ui.grReveal=null; ui.day=null; ui.tab=el.dataset.v; if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
+    case "goalForm": goalForm(id); break;
+    case "goalDone": { const g=state.goals.find(x=>x.id===id); if(g&&!g.done){ g.done=today(); save(); render(); toast(t("gl_toastDone")); } break; }
+    case "goalDel": confirmBox(t("gl_delQ"),()=>{ state.goals=state.goals.filter(x=>x.id!==id); state.tomb.push(id); closeModal(); save(); render(); }); break;
+    case "goalFromQuest": state.goals.push({id:uid(),title:state.char.quest,attr:guessAttr(state.char.quest),due:"",milestones:[],habitIds:[],done:null,ts:Date.now()}); save(); render(); break;
     case "grBuy": grBuy(id); break;
     case "grGift": grGift(id); break;
     case "grEquip": grEquip(id); break;

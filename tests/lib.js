@@ -128,9 +128,9 @@ async function signUp(page, email, pw = 'secret1'){
   await page.click('[data-a=authTab][data-v=signup]'); await fillAuth(page, email, pw);
 }
 async function signIn(page, email, pw = 'secret1'){ await page.waitForSelector('#authf'); await fillAuth(page, email, pw); }
-async function createChar(page, { name = 'Tester', good = [], bad = [], gender = 'm' } = {}){
+async function createChar(page, { name = 'Tester', good = [], bad = [], gender = 'm', quest = '' } = {}){
   await page.waitForSelector('#obf');
-  await page.fill('input[name=name]', name);
+  await page.fill('input[name=name]', name); if(quest) await page.fill('input[name=quest]', quest);
   await page.fill('textarea[name=good]', good.join('\n')); await page.fill('textarea[name=bad]', bad.join('\n'));
   await page.selectOption('select[name=gender]', gender);
   await page.click('#obf button[type=submit]'); await page.waitForSelector('.top');
