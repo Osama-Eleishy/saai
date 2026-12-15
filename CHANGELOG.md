@@ -5,6 +5,7 @@
 - Automated tests (`tests/run-all.sh`): auth, sync, i18n parity, avatar face/modesty, economy rules.
 - **Multi-device safety**: cloud row has a `rev`; saves are conditional and conflicts are merged (log/habits/shop/inventory by id, deletions tracked in `tomb`). Tab refreshes from the cloud when it becomes visible.
 - Removed an unused translation key.
+- Dev environment: second Supabase project `saai-dev`, selected with `?env=dev`.
 
 ## 0.3 — Accounts
 - Email + password sign-up / sign-in (Supabase), cloud save per player with row-level security.

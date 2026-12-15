@@ -87,8 +87,14 @@ nav.tabs button.on{background:var(--gold);color:#1b1405;border-color:var(--gold)
 "use strict";
 /* ====================== ثوابت ====================== */
 const KEY = "saai_v1", LANG_KEY = "saai_lang";
-const SUPA_URL = "https://xxxxuxjvnfrqhlhpojaa.supabase.co";
-const SUPA_KEY = "sb_publishable_qFtRZi59W5-Bm6C_kI7_Sw_-ofOH_Lf"; /* مفتاح عام مصمَّم يظهر في المتصفح؛ الأمان من قواعد RLS في القاعدة */
+/* بيئتين: الإنتاج (افتراضي) والتجريب. افتح الموقع بـ ?env=dev للتجريب على مشروع saai-dev، و ?env=prod للرجوع. المفاتيح عامة بالتصميم؛ الأمان من RLS. */
+const ENVS = {
+  prod:{url:"https://xxxxuxjvnfrqhlhpojaa.supabase.co", key:"sb_publishable_qFtRZi59W5-Bm6C_kI7_Sw_-ofOH_Lf"},
+  dev:{url:"https://qkfxbgyjujpzadohljhq.supabase.co", key:"sb_publishable_ZVPOVioTgTGxpqBVJfd-aA_lVktFmKa"}
+};
+const ENV = (()=>{ try{ const q=new URLSearchParams(location.search).get("env"); if(q==="dev"||q==="prod") sessionStorage.setItem("saai_env",q); return sessionStorage.getItem("saai_env")==="dev"?"dev":"prod"; }catch(e){ return "prod"; } })();
+const SUPA_URL = ENVS[ENV].url, SUPA_KEY = ENVS[ENV].key;
+if(ENV==="dev") document.addEventListener("DOMContentLoaded",()=>{ document.title="[DEV] "+document.title; const d=document.createElement("div"); d.textContent="DEV"; d.style.cssText="position:fixed;bottom:6px;left:6px;z-index:99;background:#b45309;color:#fff;font:700 11px sans-serif;padding:2px 7px;border-radius:8px;opacity:.85;pointer-events:none"; document.body.appendChild(d); });
 const ATTRS = [
   {id:"health", icon:"💪"}, {id:"learning", icon:"📚"}, {id:"relationships", icon:"🤝"},
   {id:"spirit", icon:"🌙"}, {id:"work", icon:"🎯"}, {id:"service", icon:"🌿"}
@@ -232,7 +238,7 @@ const nice = s => dateOf(s).toLocaleDateString(locale(),{weekday:"long",day:"num
    في جدول player_state، وقواعد RLS بتضمن إن اللاعب يوصل لصفّه هو بس. */
 let sb = null, user = null;
 try{ if(typeof supabase!=="undefined") sb = supabase.createClient(SUPA_URL, SUPA_KEY); }catch(e){ sb=null; }
-const cacheKey = () => "saai_cache_"+(user?user.id:"anon");
+const cacheKey = () => "saai_cache_"+(ENV==="dev"?"dev_":"")+(user?user.id:"anon");
 let remoteRev = null; // revision of the cloud row we last saw (null = no row yet)
 const repo = {
   async load(){

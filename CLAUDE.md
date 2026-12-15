@@ -7,6 +7,7 @@ Owner: Osama (Arabic/Egyptian speaker; the UI is bilingual ar/en). Live site: Gi
 - **One file**: `index.html` (HTML + CSS + JS, no build step, no npm dependencies in the app). `@supabase/supabase-js@2` is loaded from jsdelivr.
 - **Backend**: Supabase project `saai` (ref `xxxxuxjvnfrqhlhpojaa`, region eu-central-1).
   Table `public.player_state(user_id pk -> auth.users, data jsonb, updated_at, rev int)`; RLS = each user touches only his own row.
+  Dev project `saai-dev` (ref `qkfxbgyjujpzadohljhq`), used via `?env=dev`; apply migrations to dev first.
   Auth: email + password (Confirm email is OFF). Google sign-in is planned, not built.
 - **Data layer**: everything goes through the `repo` object in `index.html`. Never call Supabase from views/actions directly.
 - **State** is one JSON object per player. XP and coins are **derived** by summing `state.log`; never store them as fields.
