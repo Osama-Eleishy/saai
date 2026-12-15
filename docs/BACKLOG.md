@@ -36,3 +36,8 @@
 - Free-tier project pauses after ~1 week of inactivity — decide on upgrade/keep-alive before public launch.
 - Privacy page / data export (sensitive habits and spiritual practices).
 - Desktop-app packaging (PWA or wrapper) if wanted.
+
+## MP4 scene clips (prototype done)
+- `node tools/render-scenes.js [outDir] [nodeId...]` seeks the CSS animations frame by frame and encodes 640x280, 24 fps, 3 s, H.264, no audio.
+- Measured: 15 scenes = 137 KB total (6-18 KB each). Size is not a problem; even 10x richer clips stay small.
+- Not wired into the app yet: today the clip is just a raster copy of the SVG animation, so it adds nothing. Wire it in (muted, playsinline, once, poster = SVG, reduced-motion = still) when painterly/richer clips exist. Real-device autoplay behaviour must be checked first.
