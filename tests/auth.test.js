@@ -87,6 +87,11 @@ module.exports = async (t) => {
   t.check(await p.evaluate(() => window.__upd && window.__upd.password) === 'newsecret1', 'new password sent to Supabase');
   t.noErrors(app); await app.ctx.close();
 
+  // reset link that comes back in another shape (?code=...) after we requested a reset still shows the new-password screen
+  app = await t.openApp(t.browser, be, { lang: 'en', pre: () => { if(!sessionStorage.getItem('rp')){ sessionStorage.setItem('rp','1'); localStorage.setItem('saai_reset_pending', String(Date.now())); localStorage.setItem('mock_session', JSON.stringify({ user: { id: 'u1', email: 'a@b.co' } })); } }, query: '?code=abc' });
+  await app.page.waitForSelector('#newpf'); t.check(true, 'reset link without #type=recovery still shows the new-password screen');
+  await app.ctx.close();
+
   // --- supabase library missing ---
   app = await t.openApp(t.browser, be, { lang: 'ar', noLib: true }); p = app.page; await p.waitForSelector('.modal');
   t.check(/تعذّر تحميل/.test(await p.innerText('.modal')), 'library missing -> clear message'); await app.ctx.close();

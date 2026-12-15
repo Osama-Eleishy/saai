@@ -237,7 +237,12 @@ const nice = s => dateOf(s).toLocaleDateString(locale(),{weekday:"long",day:"num
    كل قراءة/كتابة للبيانات بتعدّي من هنا فقط. الحالة كلها صف JSON واحد لكل لاعب
    في جدول player_state، وقواعد RLS بتضمن إن اللاعب يوصل لصفّه هو بس. */
 let sb = null, user = null;
-let recovering = /type=recovery/.test(location.hash); // came from a password-reset email
+/* جاي من لينك إعادة تعيين الباسورد؟ بنعرف من type=recovery، أو من علامة اتحطت لما طلب اللينك (احتياط لو الرابط رجع بصيغة تانية). */
+const RESET_KEY="saai_reset_pending";
+const resetPending=()=>{ try{ return Date.now()-Number(localStorage.getItem(RESET_KEY)||0)<36e5; }catch(e){ return false; } };
+const clearReset=()=>{ try{ localStorage.removeItem(RESET_KEY); }catch(e){} };
+const landedWithAuth=/access_token=|[?&]code=/.test(location.search+location.hash);
+let recovering = /type=recovery/.test(location.hash) || (landedWithAuth && resetPending());
 try{ if(typeof supabase!=="undefined") sb = supabase.createClient(SUPA_URL, SUPA_KEY); }catch(e){ sb=null; }
 const cacheKey = () => "saai_cache_"+(ENV==="dev"?"dev_":"")+(user?user.id:"anon");
 let remoteRev = null; // revision of the cloud row we last saw (null = no row yet)
@@ -781,7 +786,7 @@ function showNewPass(msg,isErr){
     btn.disabled=true;
     try{
       const {error}=await sb.auth.updateUser({password:pw}); if(error) throw error;
-      recovering=false; const {data}=await sb.auth.getSession(); closeModal();
+      recovering=false; clearReset(); const {data}=await sb.auth.getSession(); closeModal();
       if(data&&data.session){ await enterApp(data.session); setTimeout(()=>toast(t("au_passChanged")),400); } else showAuth();
     }catch(e){ btn.disabled=false; m.className="minus"; m.textContent=authError(e); }
   };
@@ -802,7 +807,8 @@ async function submitAuth(ev){
   if(!/^\S+@\S+\.\S+$/.test(email)){ msg.className="minus"; msg.textContent=t("au_err_email"); return; }
   if(authMode==="forgot"){
     btn.disabled=true; msg.className="muted"; msg.textContent=t("au_loading");
-    try{ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+(ENV==="dev"?"?env=dev":"")});
+    try{ try{ localStorage.setItem(RESET_KEY,String(Date.now())); }catch(e){}
+      const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+(ENV==="dev"?"?env=dev":"")});
       if(error && !/not found/i.test(error.message||"")) throw error;
       btn.disabled=false; msg.className="muted"; msg.textContent=t("au_resetSent"); }
     catch(e){ btn.disabled=false; msg.className="minus"; msg.textContent=authError(e); }
@@ -818,7 +824,7 @@ async function submitAuth(ev){
       if(!res.error && !(res.data&&res.data.session)){ btn.disabled=false; showAuth(t("au_confirm"),false); return; }
     } else res=await sb.auth.signInWithPassword({email,password});
     if(res.error){ btn.disabled=false; msg.className="minus"; msg.textContent=authError(res.error); return; }
-    closeModal(); await enterApp(res.data.session);
+    clearReset(); closeModal(); await enterApp(res.data.session);
   }catch(e){ btn.disabled=false; msg.className="minus"; msg.textContent=authError(e); }
 }
 async function enterApp(session){
@@ -856,7 +862,7 @@ async function start(){
   }catch(e){}
   showAuth();
 }
-if(sb) sb.auth.onAuthStateChange(ev=>{ if(ev==="PASSWORD_RECOVERY"){ recovering=true; if(started) showNewPass(); } if(ev==="SIGNED_OUT" && user){ user=null; state=freshState(); showAuth(); } });
+if(sb) sb.auth.onAuthStateChange(ev=>{ if(ev==="PASSWORD_RECOVERY"||(ev==="SIGNED_IN"&&recovering&&!user)){ recovering=true; if(started) showNewPass(); } if(ev==="SIGNED_OUT" && user){ user=null; state=freshState(); showAuth(); } });
 
 /* ====================== اللغة ====================== */
 let started=false;
@@ -883,7 +889,7 @@ document.addEventListener("click",ev=>{
     case "resist": doResist(id); break;
     case "slip": doSlip(id); break;
     case "forgot": ev.preventDefault(); authMode="forgot"; showAuth(); break;
-    case "google": (async()=>{ try{ const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname+(ENV==="dev"?"?env=dev":"")}}); if(error) throw error; }catch(e){ const m=$("authmsg"); if(m){ m.className="minus"; m.textContent=authError(e); } } })(); break;
+    case "google": clearReset(); (async()=>{ try{ const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname+(ENV==="dev"?"?env=dev":"")}}); if(error) throw error; }catch(e){ const m=$("authmsg"); if(m){ m.className="minus"; m.textContent=authError(e); } } })(); break;
     case "undo": undo(id); break;
     case "buy": buy(id); break;
     case "use": useItem(id); break;

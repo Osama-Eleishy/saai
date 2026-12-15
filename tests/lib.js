@@ -99,7 +99,7 @@ async function openApp(browser, backend, opts = {}){
   page.on('pageerror', e => errors.push('PAGEERR ' + e.message));
   page.on('console', m => { if(m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push('CONSOLE ' + m.text()); });
   await page.route('**/supabase-js@2**', r => r.fulfill({ contentType: 'application/javascript', body: '/* stubbed: tests use an in-page fake */' }));
-  await page.goto(APP);
+  await page.goto(APP + (opts.query || ""));
   return { ctx, page, errors };
 }
 
