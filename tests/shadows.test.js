@@ -4,7 +4,7 @@ module.exports = async (t) => {
   const app = await t.freshPlayer(t.browser, be, 'sh@b.co', { name: 'Sh', good: ['Walk'], bad: ['Sugar', 'Late nights', 'Scrolling', 'Snacks'] });
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
-  await p.click('[data-a=tab][data-v=char]');
+  await t.goTab(p, 'char');
   t.check(await p.locator('[data-a=shPick]').count() === 4, 'every habit you are quitting can be turned into a shadow (your choice)');
   await p.locator('[data-a=shPick]').first().click();
   t.check(await ev(() => state.shadows.length) === 1 && (await p.locator('.pb').count()) >= 1, 'picking a shadow shows it with a strength bar');
@@ -27,7 +27,7 @@ module.exports = async (t) => {
   // silence is not completion: no entries => full strength
   t.check(await ev(() => { state.log = []; return shInfo(shActiveHabits()[1]).strength; }) === 100, 'no entries (silence) is never treated as resisting');
   // remove
-  await p.click('[data-a=tab][data-v=home]'); await p.click('[data-a=tab][data-v=char]');
+  await t.goTab(p, 'home'); await t.goTab(p, 'char');
   await p.locator('[data-a=shDrop]').first().click(); t.check(await ev(() => state.shadows.length) === 2, 'a shadow can be removed at any time');
   // archived habit disappears from shadows
   t.check(await ev(() => { state.habits.find(h => h.id === state.shadows[0]).archived = true; return shActiveHabits().length; }) === 1, 'archiving the habit removes its shadow from view');

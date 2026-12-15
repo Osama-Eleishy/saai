@@ -41,8 +41,8 @@ module.exports = async (t) => {
   // Walk every tab in English: no Arabic may be visible (except the language toggle label and user text).
   await p.evaluate(() => { for(let i = 0; i < 6; i++) state.log.push({ id: 'x' + i, ts: 1, date: addDays(today(), -i - 1), type: 'done', habitId: state.habits[0].id, attr: ATTRS[i % 6].id, label: 'Walk 20 minutes', xp: 40, coins: 20 }); state.log.push({ id: 'rc', ts: 1, date: today(), type: 'recovery', label: '', xp: 15, coins: 8 }); checkTitles(); render(); });
   await p.locator('.round').nth(0).click().catch(() => {});
-  for(const tab of ['home', 'report', 'shop', 'char', 'log', 'settings']){
-    await p.click(`[data-a=tab][data-v=${tab}]`);
+  for(const tab of ['home', 'adv', 'report', 'shop', 'char', 'log', 'settings', 'more']){
+    await t.goTab(p, tab);
     let txt = await p.innerText('#app'); txt = txt.replace('العربية', '');
     t.check(!AR.test(txt), `English '${tab}' tab shows no Arabic`);
   }

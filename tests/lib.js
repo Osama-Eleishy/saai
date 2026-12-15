@@ -141,5 +141,12 @@ async function freshPlayer(browser, backend, email, charOpts = {}, appOpts = {})
   await signUp(app.page, email); await createChar(app.page, charOpts);
   return app;
 }
+/* go to a tab; report/log/settings live under "More" */
+async function goTab(page, name){
+  if(!['home', 'adv', 'char', 'shop', 'more'].includes(name)){
+    if(!(await page.locator(`[data-a=tab][data-v=${name}]`).count())) await page.click('nav [data-a=tab][data-v=more]');
+  }
+  await page.click(`${['home', 'adv', 'char', 'shop', 'more'].includes(name) ? 'nav ' : ''}[data-a=tab][data-v=${name}]`);
+}
 const settle = ms => new Promise(r => setTimeout(r, ms));
-module.exports = { serve, stopServe, appUrl: () => APP, Backend, launch, openApp, signUp, signIn, fillAuth, createChar, freshPlayer, settle };
+module.exports = { goTab, serve, stopServe, appUrl: () => APP, Backend, launch, openApp, signUp, signIn, fillAuth, createChar, freshPlayer, settle };

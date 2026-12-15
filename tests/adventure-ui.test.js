@@ -4,7 +4,7 @@ module.exports = async (t) => {
   const app = await t.freshPlayer(t.browser, be, 'adv@b.co', { name: 'Adv', good: ['Walk 20 minutes', 'Read two pages', 'Call a friend'], bad: ['Sugar'] });
   const p = app.page; const ev = f => p.evaluate(f);
   await ev(() => { window.toast = () => {}; });
-  await p.click('[data-a=tab][data-v=adv]'); await p.waitForSelector('.adv-story');
+  await t.goTab(p, 'adv'); await p.waitForSelector('.adv-story');
   t.check((await p.locator('.adv-story').textContent()).length > 20, 'Journey tab shows the first story node (content loaded over fetch)');
   // free first step, no step needed
   await p.click('[data-a=advGo]'); await p.waitForSelector('[data-c=c_health]');
@@ -14,7 +14,7 @@ module.exports = async (t) => {
   // earn a step by a real action
   const before = await ev(() => ({ xp: xpTotal(), coins: coins(), lvl: levelInfo(xpTotal()).lvl }));
   await ev(() => { const h = state.habits.find(x => x.attr === 'health') || state.habits[0]; state.habits.forEach(x => x.attr = 'health'); doGood(state.habits[0].id); });
-  await p.click('[data-a=tab][data-v=adv]');
+  await t.goTab(p, 'adv');
   t.check(!(await p.locator('[data-c=c_health]').isDisabled()), 'a Health action opens a Health step');
   await p.click('[data-c=c_health]'); await p.waitForSelector('[data-c=a]');
   const gotLore = await ev(() => { advGo('n03', 'a'); return state.adventure.items.map(i => i.type + ':' + i.id); });
@@ -34,7 +34,7 @@ module.exports = async (t) => {
   t.check(slip === 0, 'a slip earns no step and takes none away');
   // all six lanterns open the Great Lantern; ending shows
   await ev(() => { state.adventure.items = ATTRS.map(a => ({ type: 'lantern', id: a.id })); state.adventure.pos = 'n02'; state.log = []; for(let i = 0; i < 5; i++) state.log.push({ id: 'g' + i, ts: i, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 1, coins: 1 }); render(); });
-  await p.click('[data-a=tab][data-v=adv]'); t.check(!(await p.locator('[data-c=c_great]').isDisabled()), 'with 6 lanterns the Great Lantern opens');
+  await t.goTab(p, 'adv'); t.check(!(await p.locator('[data-c=c_great]').isDisabled()), 'with 6 lanterns the Great Lantern opens');
   await p.click('[data-c=c_great]'); await p.waitForSelector('.plus');
   t.check(await ev(() => advHas('lore', 'l_end')), 'the ending gives its journal page');
   // journal

@@ -18,7 +18,7 @@ module.exports = async (t) => {
   t.check(row && row.data.char && row.data.char.name === 'سالم' && row.data.habits.length === 3 && row.data.log.length === 1, 'state saved to the backend (debounced)');
   t.check(row && row.rev >= 1, 'row has a revision number');
   await p.reload(); await p.waitForSelector('.hab'); t.check((await p.textContent('.who b')) === 'سالم', 'session persists after reload');
-  await p.click('[data-a=tab][data-v=settings]'); t.check(/a@b\.co/.test(await p.innerText('#app')), 'settings shows the account email');
+  await t.goTab(p, 'settings'); t.check(/a@b\.co/.test(await p.innerText('#app')), 'settings shows the account email');
   await p.click('[data-a=signout]'); await p.waitForSelector('#authf'); t.check(true, 'sign out -> auth screen');
   await t.fillAuth(p, 'a@b.co', 'wrongpass'); await t.settle(250); t.check(/غير صحيحة/.test(await p.textContent('#authmsg')), 'wrong password message');
   await p.click('[data-a=authTab][data-v=signup]'); await t.fillAuth(p, 'a@b.co', 'secret1'); await t.settle(250);
@@ -43,7 +43,7 @@ module.exports = async (t) => {
 
   // --- reset deletes the backend row ---
   await p.reload(); await p.waitForSelector('.hab');
-  await p.click('[data-a=tab][data-v=settings]'); await p.click('[data-a=reset]'); await p.click('#cy');
+  await t.goTab(p, 'settings'); await p.click('[data-a=reset]'); await p.click('#cy');
   await p.waitForSelector('#obf'); t.check(!be.rows['u1'], 'reset deletes the backend row');
   await app.ctx.close();
 
@@ -76,7 +76,7 @@ module.exports = async (t) => {
   app = await t.freshPlayer(t.browser, be, 'del@b.co', { name: 'Gone', good: ['Walk'] }); p = app.page; await t.settle(900);
   const delId = Object.keys(be.users).map(k => be.users[k]).find(u => u.email === 'del@b.co').id;
   t.check(!!be.rows[delId], 'account to delete has cloud data');
-  await p.click('[data-a=tab][data-v=settings]'); await p.click('[data-a=delAcc]'); await p.click('#cy'); await p.waitForSelector('#authf'); await t.settle(200);
+  await t.goTab(p, 'settings'); await p.click('[data-a=delAcc]'); await p.click('#cy'); await p.waitForSelector('#authf'); await t.settle(200);
   t.check(!be.users['del@b.co'] && !be.rows[delId], 'delete account: sign-in account and data are gone');
   t.check(/تم|اتحذف|deleted/i.test(await p.textContent('#authmsg')), 'delete account: friendly confirmation shown');
   await p.click('[data-a=authTab][data-v=signin]'); await t.fillAuth(p, 'del@b.co', 'secret1'); await t.settle(250);
