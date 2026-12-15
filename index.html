@@ -177,6 +177,8 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .hstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hs{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:8px 10px}.hs .ic svg{width:20px;height:20px}.hs small{display:block}.gold-t{color:var(--gold2)}
 .fx{font-size:.8rem;color:var(--gold2);margin-top:2px}
 .cardprev{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:14px;margin:8px 0}
+.fight .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.fight .facts .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;min-height:56px}.fight small{font-weight:400;opacity:.85}
+.ffoes{display:grid;gap:8px;margin:10px 0}.ffoe{background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:8px 10px}.ffoe.calm{opacity:.5}.pb.foe i{background:var(--clay)}.pb.sta i{background:var(--sage)}.flog{margin-top:10px;color:var(--mute);font-size:.88rem;line-height:1.7}
 </style>
 </head>
 <body>
@@ -290,6 +292,9 @@ ar:{
  fx_pct:"+{n}٪ {s}",fx_damage:"ضرر {n}",fx_heal:"علاج {n}",fx_shield:"درع {n}",fx_restore:"تحمّل +{n}",fx_haste:"سرعة +{n} لدورين",fx_all:"كل الأعداء/الفريق",fx_one:"هدف واحد",fx_cd:"تهدئة {n}",
  cd_title:"بطاقاتي",cd_note:"صورة تقدر تنزّلها وتحتفظ بيها. بطاقة لحياتك الحقيقية، وبطاقة للبطل في الوادي.",cd_lifeT:"بطاقة حياتي",cd_heroT:"بطاقة البطل",cd_download:"نزّل الصورة",cd_wait:"بجهّز البطاقة…",cd_err:"معرفتش أجهّز البطاقة. جرّب تاني.",cd_privacy:"من غير أسماء عاداتك ولا أهدافك، وخصوصيتك محفوظة. وشّ الشخصية فاضي دايمًا.",
  cd_days:"أيام إنجاز",cd_streak:"أطول ثبات",cd_goals:"أهداف اتحققت",cd_titles:"ألقاب",cd_buff:"تعزيز",cd_stats:"قوة البطل",cd_shadowRow:"ظل في {a}: قوته {n}",cd_ally:"بقى سند",cd_advOnly:"القوة دي للمغامرة بس. حياتك الحقيقية هي اللي بتصنعها.",
+ tr_title:"التجربة",tr_face:"أواجه التجربة",tr_strike:"ضربة",tr_rest:"أرتاح",tr_retreat:"أرجع",tr_continue:"كمّل",tr_again:"جرّب تاني",tr_win:"الوادي هدي. خلّصت التجربة.",tr_lose:"ارتحت عند الفانوس. مفيش حاجة ضاعت منك، وتقدر تجرّب تاني بكامل صحتك.",
+ tr_cd:"بعد {n} دور",tr_noSta:"التحمّل مش كفاية",tr_cost:"تحمّل {n}",tr_shield:"درع {n}",
+ tr_log_hit:"ضربت {foe} بقوة {n}",tr_log_crit:"ضربة قوية! {n} على {foe}",tr_log_down:"{foe} هدي",tr_log_foe:"{foe} لمسك: {n}",tr_log_absorb:"الدرع امتص {n}",tr_log_heal:"اتعالجت {n}",tr_log_shield:"درع جديد {n}",tr_log_sta:"تحمّل +{n}",tr_log_haste:"بقيت أسرع لدورين",tr_log_rest:"ارتحت: تحمّل +{n}",
  tab_gear:"العتاد",gr_link:"العتاد والصناديق",gr_got:"طلع معاك",gr_gold:"ذهب المغامرة",gr_goldNote:"بيتجمع من عاداتك زي العملات بالظبط، بس ده حسابه لوحده. فتح الصناديق مش بيخصم من عملاتك الحقيقية.",
  gr_giftT:"هدية مننا",gr_giftNote:"هدية إضافية على صندوقك. ملهاش سعر ومش بتتشرى، وإحنا اللي بنختارها لك.",gr_giftBtn:"احصل على هديتك",
  gr_boxes:"الصناديق",gr_box:"صندوق {tier}",gr_guar:"فيه قطعة عتاد {tier} أكيد.",gr_open:"افتح",gr_need:"ناقصك {n} ذهب.",gr_advOnly:"العتاد للمغامرة بس. مش بيغيّر الخبرة ولا المستوى ولا العملات.",
@@ -356,6 +361,9 @@ en:{
  fx_pct:"+{n}% {s}",fx_damage:"Damage {n}",fx_heal:"Heal {n}",fx_shield:"Shield {n}",fx_restore:"Stamina +{n}",fx_haste:"Speed +{n} for 2 turns",fx_all:"All foes/allies",fx_one:"One target",fx_cd:"Cooldown {n}",
  cd_title:"My cards",cd_note:"An image you can download and keep: one card for your real life, one for the hero in the valley.",cd_lifeT:"Life card",cd_heroT:"Hero card",cd_download:"Download image",cd_wait:"Preparing your card…",cd_err:"Could not prepare the card. Try again.",cd_privacy:"No habit or goal names on it, so your privacy is kept. The hero's face stays blank.",
  cd_days:"Active days",cd_streak:"Best streak",cd_goals:"Goals reached",cd_titles:"Titles",cd_buff:"Buff",cd_stats:"Hero strength",cd_shadowRow:"Shadow in {a}: strength {n}",cd_ally:"now an ally",cd_advOnly:"This strength is for the adventure only. Your real life creates it.",
+ tr_title:"Trial",tr_face:"Face the trial",tr_strike:"Strike",tr_rest:"Rest",tr_retreat:"Step back",tr_continue:"Continue",tr_again:"Try again",tr_win:"The valley is calm. Trial complete.",tr_lose:"You rest by the lantern. Nothing is lost, and you can try again at full health.",
+ tr_cd:"in {n} turns",tr_noSta:"Not enough stamina",tr_cost:"Stamina {n}",tr_shield:"Shield {n}",
+ tr_log_hit:"You hit {foe} for {n}",tr_log_crit:"A strong blow! {n} on {foe}",tr_log_down:"{foe} calms down",tr_log_foe:"{foe} touches you: {n}",tr_log_absorb:"Your shield absorbed {n}",tr_log_heal:"You healed {n}",tr_log_shield:"New shield {n}",tr_log_sta:"Stamina +{n}",tr_log_haste:"You are faster for 2 turns",tr_log_rest:"You rested: stamina +{n}",
  tab_gear:"Gear",gr_link:"Gear and boxes",gr_got:"You got",gr_gold:"Adventure gold",gr_goldNote:"It grows from your habits like coins do, but it is kept separately. Opening boxes never takes from your real coins.",
  gr_giftT:"A gift from us",gr_giftNote:"An extra gift on your box. It has no price and can't be bought. We pick it for you.",gr_giftBtn:"Get your gift",
  gr_boxes:"Boxes",gr_box:"{tier} box",gr_guar:"Always holds one {tier} piece of gear.",gr_open:"Open",gr_need:"{n} more gold needed.",gr_advOnly:"Gear is for the adventure only. It never changes XP, level or coins.",
@@ -712,6 +720,7 @@ const $ = id => document.getElementById(id);
 const ADV_MAX_PER_DAY = 5, ADV_FILE = "content/lantern-valley.json";
 let ADV = null, ADV_ERR = false, advLoading = false;
 async function loadAdv(){
+  if(!ABIL&&!ABIL_ERR&&!abLoading){ abLoading=true; await loadAbil(); }   // trials and gates use ability effects
   if(!GEAR&&!GEAR_ERR&&!grLoading){ grLoading=true; await loadGear(); }   // trials may check gear power
   try{ const r=await fetch(ADV_FILE); if(!r.ok) throw new Error("http"); const d=await r.json(); d.byId=Object.fromEntries(d.nodes.map(n=>[n.id,n])); ADV=d; ui.playNode=state.adventure.pos||d.start; }
   catch(e){ ADV_ERR=true; }
@@ -812,7 +821,8 @@ function vAdventure(){
   if(!state.adventure.pos){ state.adventure.pos=ADV.start; }
   h+=`<div class="card adv-story">${advScene(node)}<p style="font-size:1.05em;line-height:1.9">${esc(advTxt(node.text))}</p>`;
   if(node.end) h+=`<p class="plus" style="margin-top:10px">${t("adv_end")}</p>`;
-  h+=`<div class="adv-choices">`+node.choices.map(c=>{
+  const trialPending=node.trial&&!advHas("trial",node.id);
+  h+=`<div class="adv-choices">`+(trialPending?(ui.fight&&ui.fight.node===node.id?"":`<button class="btn gold" data-a="trialStart" data-id="${node.id}" style="width:100%">${t("tr_face")}</button>`):node.choices.map(c=>{
     const ok=advCan(c), cost=c.cost;
     const badge=cost?` <small class="muted">· ${cost.attr?t("adv_cost",{a:attrName(cost.attr)}):t("adv_costAny")}</small>`:"";
     let hint="";
@@ -823,7 +833,8 @@ function vAdventure(){
       else hint=cost&&cost.attr?t("adv_need",{a:attrName(cost.attr)}):t("adv_needAny");
     }
     return `<div class="adv-choice"><button class="btn ${ok?"gold":""}" ${ok?"":"disabled"} data-a="advGo" data-n="${node.id}" data-c="${c.id}" style="width:100%;text-align:start">${esc(advTxt(c.label))}${badge}</button>${hint?`<small class="muted">${hint}</small>`:""}</div>`;
-  }).join("")+`</div></div>`;
+  }).join(""))+`</div></div>`;
+  if(ui.fight&&ui.fight.node===node.id) h+=vFight(ui.fight);
   ui.playNode=null;
   h+=`<div class="card"><div class="row"><span class="grow">${ico("lantern")} ${t("adv_lanterns",{n:advLanterns(),total:lanternTotal})}${ADV.companion&&advHas("companion",ADV.companion.id)?` · ${t("adv_walkWith",{n:esc(advTxt(ADV.companion.name))})}`:""}</span>
     <button class="btn sm" data-a="advJournal">${ico("log")} ${t("adv_journal")}</button></div></div>`;
@@ -1341,6 +1352,75 @@ async function showCard(kind){
   }catch(e){ openModal(`<h2>${t("cd_err")}</h2><div class="acts"><button class="btn" data-a="close">${t("m_cancel")}</button></div>`); }
 }
 const vCards = () => `<div class="card"><h3>${t("cd_title")}</h3><p class="muted">${t("cd_note")}</p><div class="acts"><button class="btn gold" data-a="card" data-id="life">${t("cd_lifeT")}</button><button class="btn gold" data-a="card" data-id="hero">${t("cd_heroT")}</button></div></div>`;
+
+/* ====================== التجارب (قتال هادي، للمغامرة فقط) ======================
+   Turn-based and deterministic (seeded crits). Uses the hero stats snapshot, chosen actives and the ultimate.
+   Defeat is never a punishment: you rest at the lantern, nothing is lost, and you can try again at full health.
+   Rewards are campaign-only. Nothing here touches XP, coins or level. */
+const FIGHT = { ACT_COST:4, ULT_COST:8, REST:0.4, CRIT_CAP:40, ULT_CD:6 };
+function fightInit(node){
+  ui.fightN=(ui.fightN||0)+1; const st=heroStats();
+  return {node:node.id, seed:(state.charId||"c")+":fight:"+node.id+":"+ui.fightN, turn:0, st,
+    hero:{hp:st.hp.total,max:st.hp.total,sta:st.sta.total,maxSta:st.sta.total,shield:0,dodge:0},
+    foes:node.trial.foes.map(f=>Object.assign({},f,{max:f.hp})), cd:{}, log:[], done:null};
+}
+function fightActions(f){
+  const out=[{id:"strike",kind:"damage",stat:"atk",mult:1,cost:0,cd:0,targets:1,name:t("tr_strike")}];
+  if(ABIL){
+    state.abilities.active.forEach(id=>{ const x=abItem("active",id); if(x&&x.fx) out.push(Object.assign({id,cost:x.fx.kind==="restore"?0:FIGHT.ACT_COST,name:advTxt(x.name)},x.fx)); });
+    state.abilities.ultimate.forEach(id=>{ const x=abItem("ultimate",id); if(x&&x.fx) out.push(Object.assign({id,ult:true,cost:FIGHT.ULT_COST,name:advTxt(x.name)},x.fx,{cd:Math.max(x.fx.cd,FIGHT.ULT_CD)})); });
+  }
+  out.push({id:"rest",kind:"rest",stat:"sta",mult:FIGHT.REST,cost:0,cd:0,targets:1,name:t("tr_rest")});
+  return out;
+}
+const fightValue = (f,a) => Math.max(1,Math.round(f.st[a.stat].total*a.mult));
+const fightFoeName = x => advTxt(x.name);
+function fightCan(f,a){ return !f.done && !(f.cd[a.id]>0) && f.hero.sta>=a.cost; }
+function fightAct(f,id){
+  const a=fightActions(f).find(x=>x.id===id); if(!a||!fightCan(f,a)) return false;
+  const h=f.hero, alive=()=>f.foes.filter(x=>x.hp>0), rng=seedRng(f.seed+":"+f.turn), crit=Math.min(FIGHT.CRIT_CAP,f.st.crit.total/2)/100;
+  h.sta-=a.cost;
+  if(a.kind==="damage"){
+    const targets=a.targets==="all"?alive():alive().slice(0,1);
+    targets.forEach(x=>{ let n=Math.max(1,fightValue(f,a)-Math.round(x.def*0.3)); const c=rng()<crit; if(c) n=Math.round(n*1.5); x.hp=Math.max(0,x.hp-n);
+      f.log.push({k:c?"crit":"hit",n,foe:fightFoeName(x)}); if(x.hp===0) f.log.push({k:"down",foe:fightFoeName(x)}); });
+  } else if(a.kind==="heal"){ const n=Math.min(fightValue(f,a),h.max-h.hp); h.hp+=n; f.log.push({k:"heal",n}); }
+  else if(a.kind==="shield"){ const n=fightValue(f,a); h.shield+=n; f.log.push({k:"shield",n}); }
+  else if(a.kind==="restore"){ const n=Math.min(fightValue(f,a),h.maxSta-h.sta); h.sta+=n; f.log.push({k:"sta",n}); }
+  else if(a.kind==="haste"){ h.dodge=2; f.log.push({k:"haste"}); }
+  else if(a.kind==="rest"){ const n=Math.min(Math.ceil(h.maxSta*a.mult),h.maxSta-h.sta); h.sta+=n; f.log.push({k:"rest",n}); }
+  if(!alive().length){ f.done="win"; f.turn++; return true; }
+  alive().forEach(x=>{
+    let n=Math.max(1,Math.round(x.atk*10/(10+f.st.def.total))); if(h.dodge>0) n=Math.ceil(n/2);
+    const ab=Math.min(h.shield,n); if(ab){ h.shield-=ab; n-=ab; f.log.push({k:"absorb",n:ab}); }
+    if(n>0){ h.hp=Math.max(0,h.hp-n); f.log.push({k:"foe",n,foe:fightFoeName(x)}); }
+  });
+  if(h.dodge>0) h.dodge--;
+  Object.keys(f.cd).forEach(k=>{ if(f.cd[k]>0) f.cd[k]--; });
+  if(a.cd>0) f.cd[a.id]=a.cd;
+  if(h.hp<=0) f.done="lose";
+  f.turn++; return true;
+}
+const fightLine = e => t("tr_log_"+e.k,{n:e.n,foe:esc(e.foe||"")});
+function fightEffectLabel(f,a){
+  if(a.kind==="haste") return t("fx_haste",{n:Math.round(a.mult*100)});
+  if(a.kind==="rest") return t("fx_restore",{n:Math.ceil(f.hero.maxSta*a.mult)});
+  return t("fx_"+a.kind,{n:fightValue(f,a)})+(a.targets==="all"?" · "+t("fx_all"):"");
+}
+function vFight(f){
+  const h=f.hero, bar=(v,m,cls="")=>`<div class="pb ${cls}"><i style="width:${Math.round(Math.max(0,v)/Math.max(1,m)*100)}%"></i></div>`;
+  let s=`<div class="card fight"><h3>${t("tr_title")}</h3>
+    <div class="fhero"><div class="row"><b class="grow">${esc(state.char.name)}</b><span class="muted">${t("hs_hp")} ${h.hp}/${h.max}${h.shield?` · ${t("tr_shield",{n:h.shield})}`:""}</span></div>${bar(h.hp,h.max)}
+      <div class="row"><span class="grow muted">${t("hs_sta")} ${h.sta}/${h.maxSta}</span></div>${bar(h.sta,h.maxSta,"sta")}</div>
+    <div class="ffoes">${f.foes.map(x=>`<div class="ffoe ${x.hp<=0?"calm":""}"><div class="row"><b class="grow">${esc(fightFoeName(x))}</b><span class="muted">${x.hp}/${x.max}</span></div>${bar(x.hp,x.max,"foe")}</div>`).join("")}</div>`;
+  if(f.done==="win") s+=`<p class="plus">${t("tr_win")}</p><div class="acts"><button class="btn gold" data-a="trialEnd">${t("tr_continue")}</button></div>`;
+  else if(f.done==="lose") s+=`<p>${t("tr_lose")}</p><div class="acts"><button class="btn gold" data-a="trialStart" data-id="${f.node}">${t("tr_again")}</button><button class="btn" data-a="trialLeave">${t("tr_retreat")}</button></div>`;
+  else s+=`<div class="facts">${fightActions(f).map(a=>{ const ok=fightCan(f,a), why=f.cd[a.id]>0?t("tr_cd",{n:f.cd[a.id]}):(h.sta<a.cost?t("tr_noSta"):"");
+      return `<button class="btn ${a.ult?"gold":""}" ${ok?"":"disabled"} data-a="fightAct" data-id="${a.id}"><b>${esc(a.name)}</b><small>${esc(fightEffectLabel(f,a))}${a.cost?` · ${t("tr_cost",{n:a.cost})}`:""}</small>${why?`<small>${why}</small>`:""}</button>`; }).join("")}</div>
+    <div class="acts"><button class="btn sm" data-a="trialLeave">${t("tr_retreat")}</button></div>`;
+  s+=`<div class="flog">${f.log.slice(-4).reverse().map(e=>`<div>${fightLine(e)}</div>`).join("")}</div></div>`;
+  return s;
+}
 function vChar(){ return vCharCard()+vCards()+vHeroStats()+vAbilities()+vShadows(); }
 function vCharCard(){
   const c=state.char, xp=xpTotal(), li=levelInfo(xp);
@@ -1625,11 +1705,15 @@ document.addEventListener("click",ev=>{
     case "dayPrev": ui.day=addDays(viewDay(),-1); render(); break;
     case "dayNext": { const n=addDays(viewDay(),1); ui.day=n>=today()?null:n; render(); break; }
     case "dayToday": ui.day=null; render(); break;
-    case "tab": ui.grReveal=null; ui.day=null; ui.tab=el.dataset.v; if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
+    case "tab": ui.grReveal=null; ui.day=null; ui.fight=null; ui.tab=el.dataset.v; if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
     case "goalForm": goalForm(id); break;
     case "goalDone": { const g=state.goals.find(x=>x.id===id); if(g&&!g.done){ g.done=today(); toast(t("gl_toastDone")); relicForGoal(g); save(); render(); } break; }
     case "goalDel": confirmBox(t("gl_delQ"),()=>{ state.goals=state.goals.filter(x=>x.id!==id); state.tomb.push(id); closeModal(); save(); render(); }); break;
     case "goalFromQuest": state.goals.push({id:uid(),title:state.char.quest,attr:guessAttr(state.char.quest),due:"",milestones:[],habitIds:[],done:null,ts:Date.now()}); save(); render(); break;
+    case "trialStart": { const n=ADV&&ADV.byId[id]; if(n&&n.trial){ ui.fight=fightInit(n); render(); } break; }
+    case "fightAct": if(ui.fight){ fightAct(ui.fight,id); render(); } break;
+    case "trialEnd": if(ui.fight&&ui.fight.done==="win"){ advCollect({type:"trial",id:ui.fight.node}); save(); } ui.fight=null; render(); break;
+    case "trialLeave": ui.fight=null; render(); break;
     case "card": showCard(id); break;
     case "grBuy": grBuy(id); break;
     case "grGift": grGift(id); break;

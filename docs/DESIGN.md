@@ -73,3 +73,7 @@ Tokens/type/shape/nav/icon/imagery rules live in `docs/BRAND.md`. Implementation
 ## Effects and cards (2026-12-15)
 - `fx` in content/abilities.json: passives/buffs `{stat,pct}`, actives/ultimates `{kind,stat,mult,cd,targets}`. Gear + passives + buffs + allies share one cap of 25% of the life part per stat.
 - Cards are drawn on a canvas (page fonts), never include habit/goal names or reflections (tested by spying fillText).
+
+## Trials (2026-12-15)
+- `node.trial.foes[{id,name,hp,atk,def,spd}]` only on side quests (tested). Engine: `fightInit/fightAct` (pure, seeded by charId+node+attempt). Hero stats are snapshotted at start. Win records item `{type:"trial",id}`; defeat changes nothing.
+- Formulas: hero damage = stat*mult - 0.3*foe.def (min 1), crit chance = min(40, Insight/2)%, x1.5; foe damage = atk*10/(10+Defense); actives cost 4 stamina (restore kinds 0), ultimate 8 and a 6-turn cooldown; Rest +40% stamina.

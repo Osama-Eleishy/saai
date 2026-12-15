@@ -5,7 +5,7 @@ module.exports = async (t) => {
   const files = fs.readdirSync(dir).filter(f => f.endsWith('.json') && Array.isArray(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).nodes));
   t.check(files.length > 0, 'adventure content files exist');
   const ATTRS = ['health', 'learning', 'relationships', 'spirit', 'work', 'service'];
-  const REWARD_OK = new Set(['lore', 'lantern', 'companion', 'item', 'map', 'gold']);
+  const REWARD_OK = new Set(['lore', 'lantern', 'companion', 'item', 'map', 'gold', 'trial']);
   const BAD = /فشل|فاشل|عيب|عقاب|ذنب|failure|failed|shame|punish|guilt|sinful|you lost/i;
   for(const f of files){
     const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), nodes = new Map(d.nodes.map(n => [n.id, n]));
@@ -37,6 +37,7 @@ module.exports = async (t) => {
       while(q2.length){ const n = nodes.get(q2.pop()); for(const c of n.choices){ if(c.requires && c.requires.stat) continue; if(!seen2.has(c.next)){ seen2.add(c.next); q2.push(c.next); } } }
       const end = d.nodes.find(n => n.end); t.check(seen2.has(end.id), f + ': the ending is reachable without any stat requirement'); }
     t.check(rewards.filter(r => r.type === 'gold').every(r => r.amt > 0 && r.amt <= 100), f + ': gold rewards are small and capped');
+    t.check(d.nodes.filter(n => n.trial).every(n => n.side && n.trial.foes.length > 0 && n.trial.foes.every(x => x.hp > 0 && x.atk > 0 && tr(x.name))), f + ': trials exist only in side quests and have well-formed, named foes');
     t.check(d.nodes.filter(n => n.side).every(n => !n.end), f + ': side quests never end the story');
     // each attribute has a place
     t.check(ATTRS.every(a => d.nodes.some(n => n.attr === a)), f + ': every life attribute has a place in the story');

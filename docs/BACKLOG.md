@@ -1,8 +1,11 @@
 # Backlog & ideas (single place to park things — review at each milestone)
 
-## Next, in order (agreed with the owner)
-1. Remaining game steps: gear + boxes (last, only if tests show players want them), optional AI, then UI/UX + brand pass. (Shadows done, abilities done, Journey done.)
-1b. The game itself: AI Game Master (Edge Function, API key as server secret) and adventure layer (campaign rewards only, never permanent progression).
+## Next, in order (refreshed 2026-12-15 after the integration build)
+1. Owner review on real devices (fonts, date picker, cards, trials) and his list of edge cases.
+2. Tune trial balance with real play (trials are intentionally easy at the unlock threshold), add more side quests and a second region.
+3. Optional AI Game Master (Edge Function, key as server secret, per-user quota; never decides outcomes or progression).
+4. Before public launch: custom SMTP, privacy page and data export, preview environment, free-tier keep-alive decision.
+Done so far: accounts, sync, password reset, account deletion, Journey, abilities (with real effects), shadows, goals, backdating, gear + boxes + milestone relics, hero stats, trials, cards, brand/UI pass, forms.
 
 ## Adventure / AI Game Master — direction under discussion (owner's idea, 2026-12-15)
 - Authored spine in the database: regions, events as decision trees (branches). AI is an OPTIONAL layer that writes flavour text from the player's real achievements; AI never decides outcomes, economy or permanent progression.
@@ -57,3 +60,7 @@
 - Combat/trials engine that actually uses actives and ultimates (cooldowns, targets); today only the numbers exist.
 - Check card fonts (Amiri / IBM Plex) on a real device; canvas uses the page fonts, the sandbox only had fallbacks.
 - Optional: share-sheet button (Web Share API) for the PNG; extra card themes.
+
+## Trials follow-ups
+- Foe variety, multi-wave trials, companion (Siraj) helping in fights, gear/passive synergies; consider a short "practice" mode.
+- Trial balance numbers live in `content/lantern-valley.json` (`trial.foes`) and `FIGHT` in index.html.

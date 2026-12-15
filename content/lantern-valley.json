@@ -750,6 +750,21 @@
    "reward": {
     "type": "lore",
     "id": "l_s1"
+   },
+   "trial": {
+    "foes": [
+     {
+      "id": "fog",
+      "name": {
+       "ar": "ضباب البئر",
+       "en": "Well fog"
+      },
+      "hp": 40,
+      "atk": 6,
+      "def": 2,
+      "spd": 6
+     }
+    ]
    }
   },
   {
@@ -778,6 +793,32 @@
    "reward": {
     "type": "lore",
     "id": "l_s2"
+   },
+   "trial": {
+    "foes": [
+     {
+      "id": "e1",
+      "name": {
+       "ar": "صدى متردد",
+       "en": "Hesitant echo"
+      },
+      "hp": 30,
+      "atk": 5,
+      "def": 1,
+      "spd": 8
+     },
+     {
+      "id": "e2",
+      "name": {
+       "ar": "صدى بعيد",
+       "en": "Far echo"
+      },
+      "hp": 30,
+      "atk": 5,
+      "def": 1,
+      "spd": 7
+     }
+    ]
    }
   },
   {
@@ -806,6 +847,21 @@
    "reward": {
     "type": "lore",
     "id": "l_s3"
+   },
+   "trial": {
+    "foes": [
+     {
+      "id": "iron",
+      "name": {
+       "ar": "حديد بارد",
+       "en": "Cold iron"
+      },
+      "hp": 80,
+      "atk": 9,
+      "def": 8,
+      "spd": 5
+     }
+    ]
    }
   }
  ]
