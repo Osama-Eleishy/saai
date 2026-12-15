@@ -77,3 +77,7 @@ Tokens/type/shape/nav/icon/imagery rules live in `docs/BRAND.md`. Implementation
 ## Trials (2026-12-15)
 - `node.trial.foes[{id,name,hp,atk,def,spd}]` only on side quests (tested). Engine: `fightInit/fightAct` (pure, seeded by charId+node+attempt). Hero stats are snapshotted at start. Win records item `{type:"trial",id}`; defeat changes nothing.
 - Formulas: hero damage = stat*mult - 0.3*foe.def (min 1), crit chance = min(40, Insight/2)%, x1.5; foe damage = atk*10/(10+Defense); actives cost 4 stamina (restore kinds 0), ultimate 8 and a 6-turn cooldown; Rest +40% stamina.
+
+## Region 2 and trial traits (2026-12-15)
+- Regions are separate JSON files; `ADV_MORE` lists optional extra files. A region file may carry `entry:{from,choice}` which the loader appends to the previous region's final node (`endRegion`). Reward type `ember` + `requires.embers` mirrors lanterns.
+- Trial foe traits: `ward` (damage soaked first), `regen` (heal per turn), `count` (expanded to several foes), `trial.waves` (list of waves). Defeat of the hero never costs anything.

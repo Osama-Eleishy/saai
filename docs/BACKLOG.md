@@ -64,3 +64,8 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 ## Trials follow-ups
 - Foe variety, multi-wave trials, companion (Siraj) helping in fights, gear/passive synergies; consider a short "practice" mode.
 - Trial balance numbers live in `content/lantern-valley.json` (`trial.foes`) and `FIGHT` in index.html.
+
+## Region 2 follow-ups
+- Region 2 reuses region-1 scene art; give the Ember Hills its own illustrations.
+- More foes/traits (thorns, stun-free effects only), companion help in fights, region 3.
+- Owner tests with friends: collect feedback on balance, wording and edge cases here.
