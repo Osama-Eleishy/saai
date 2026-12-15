@@ -1,5 +1,5 @@
 # Game systems — owner's spec + recommendations (DRAFT, 2026-12-15)
-Status: not built. Needs owner decisions marked **[DECIDE]**. Builds on `docs/ADVENTURE_PLAN.md`.
+Status: not built. **Owner decisions (2026-12-15): gear shown as cards (not on avatar); separate adventure-gold currency; Shadows replace debuffs; recommendations 5–10 accepted; region name "Lantern Valley" accepted.** Builds on `docs/ADVENTURE_PLAN.md`.
 
 ## 1. Owner's spec (as given)
 - Two reward kinds: (a) **real-life rewards** — editable defaults the player can delete/change/add (already built: the Shop); (b) **in-game items**, fixed, not editable by the player.

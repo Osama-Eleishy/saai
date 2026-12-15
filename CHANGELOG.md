@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Adventure content: Region 1 "Lantern Valley" (15 nodes, `content/lantern-valley.json`) + validation tests. No UI yet. Readable draft: `docs/lantern-valley-preview-ar.md`.
 - Account deletion: Settings → "Delete my account permanently" removes the sign-in account and all data (Edge Function `delete-account`, source in `supabase/functions/`; deployed to both Supabase projects).
 - How to verify account deletion: create a throw-away account, delete it from Settings, then try to sign in with it → "Incorrect email or password".
 - CI (GitHub Actions): mocked tests + real-library smoke test against `saai-dev`. `docs/BACKLOG.md` added.

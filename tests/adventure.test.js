@@ -1,0 +1,41 @@
+/* Content checks for the adventure: structure, translations, reachability, and the "campaign rewards only" rule. */
+const fs = require('fs'), path = require('path');
+module.exports = async (t) => {
+  const dir = path.resolve(__dirname, '..', 'content');
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.json'));
+  t.check(files.length > 0, 'adventure content files exist');
+  const ATTRS = ['health', 'learning', 'relationships', 'spirit', 'work', 'service'];
+  const REWARD_OK = new Set(['lore', 'lantern', 'companion', 'item', 'map']);
+  const BAD = /فشل|فاشل|عيب|عقاب|ذنب|failure|failed|shame|punish|guilt|sinful|you lost/i;
+  for(const f of files){
+    const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), nodes = new Map(d.nodes.map(n => [n.id, n]));
+    const tr = o => o && typeof o.ar === 'string' && o.ar.trim() && typeof o.en === 'string' && o.en.trim();
+    t.check(nodes.size === d.nodes.length, f + ': node ids are unique');
+    t.check(nodes.has(d.start), f + ': start node exists');
+    t.check(d.nodes.every(n => tr(n.text)), f + ': every node has Arabic and English text');
+    const choices = d.nodes.flatMap(n => n.choices.map(c => ({ n, c })));
+    t.check(choices.every(({ c }) => tr(c.label)), f + ': every choice has Arabic and English label');
+    t.check(choices.every(({ c }) => nodes.has(c.next)), f + ': every choice leads to an existing node');
+    t.check(choices.every(({ c }) => !c.cost || (c.cost.steps >= 1 && (!c.cost.attr || ATTRS.includes(c.cost.attr)))), f + ': step costs are valid');
+    t.check(d.nodes.every(n => !n.attr || ATTRS.includes(n.attr)), f + ': attributes are valid');
+    // reachability
+    const seen = new Set([d.start]), q = [d.start];
+    while(q.length){ const n = nodes.get(q.pop()); for(const c of n.choices) if(!seen.has(c.next)){ seen.add(c.next); q.push(c.next); } }
+    const unreachable = d.nodes.filter(n => !seen.has(n.id)).map(n => n.id);
+    t.check(unreachable.length === 0, f + ': every node is reachable' + (unreachable.length ? ': ' + unreachable : ''));
+    t.check(d.nodes.filter(n => n.end).every(n => n.choices.length === 0) && d.nodes.some(n => n.end), f + ': there is an ending and it has no exits');
+    // rewards: campaign-only
+    const rewards = [...d.nodes.map(n => n.reward), ...choices.map(({ c }) => c.reward)].filter(Boolean);
+    t.check(rewards.every(r => REWARD_OK.has(r.type)), f + ': rewards are campaign types only (never xp/coins/level)');
+    t.check(rewards.filter(r => r.type === 'lore').every(r => d.lore[r.id] && tr(d.lore[r.id].title) && tr(d.lore[r.id].text)), f + ': every lore page exists in both languages');
+    // gate must be satisfiable: required lanterns <= lanterns obtainable
+    const lanterns = new Set(rewards.filter(r => r.type === 'lantern').map(r => r.id));
+    const need = Math.max(0, ...choices.map(({ c }) => (c.requires && c.requires.lanterns) || 0));
+    t.check(lanterns.size >= need, f + ': the lantern gate can be opened (' + lanterns.size + ' obtainable, ' + need + ' needed)');
+    // each attribute has a place
+    t.check(ATTRS.every(a => d.nodes.some(n => n.attr === a)), f + ': every life attribute has a place in the story');
+    // tone
+    const all = JSON.stringify([d.nodes.map(n => [n.text, n.choices.map(c => c.label)]), Object.values(d.lore)]);
+    t.check(!BAD.test(all), f + ': no shaming / punishing wording');
+  }
+};

@@ -1,0 +1,644 @@
+{
+ "id": "lantern-valley",
+ "version": 1,
+ "companion": {
+  "id": "siraj",
+  "name": {
+   "ar": "سِراج",
+   "en": "Siraj"
+  }
+ },
+ "start": "n01",
+ "lore": {
+  "l_health_a": {
+   "title": {
+    "ar": "حجر نضيف",
+    "en": "A clean stone"
+   },
+   "text": {
+    "ar": "الحجارة كانت سادّة المجرى. لما اتشالت، المية رجعت تمشي من نفسها.",
+    "en": "The stones had blocked the stream. Once moved, the water found its own way again."
+   }
+  },
+  "l_health_b": {
+   "title": {
+    "ar": "نَفَس عميق",
+    "en": "A deep breath"
+   },
+   "text": {
+    "ar": "قعدت جنب المية ونفّست ببطء. الجسم عارف يرتاح لو إدّيناله فرصة.",
+    "en": "You sat by the water and breathed slowly. The body knows how to rest when we let it."
+   }
+  },
+  "l_learning_a": {
+   "title": {
+    "ar": "صفحة واحدة",
+    "en": "One page"
+   },
+   "text": {
+    "ar": "قريت صفحة واحدة بتركيز كامل. حتة صغيرة، بس بتفتح باب كبير.",
+    "en": "You read a single page with full attention. A small piece, but it opens a wide door."
+   }
+  },
+  "l_learning_b": {
+   "title": {
+    "ar": "رفّ مرتّب",
+    "en": "A tidy shelf"
+   },
+   "text": {
+    "ar": "رتّبت الرفوف قبل ما تبدأ. المكان المرتّب بيخلّي الفكر أخف.",
+    "en": "You tidied the shelves first. A tidy place makes the mind lighter."
+   }
+  },
+  "l_rel_a": {
+   "title": {
+    "ar": "حِمل مشترك",
+    "en": "A shared load"
+   },
+   "text": {
+    "ar": "شيلت مع التاجر نص الحِمل. التقيل بيخف لما يتقسم.",
+    "en": "You carried half the load with the trader. Heavy things get lighter when shared."
+   }
+  },
+  "l_rel_b": {
+   "title": {
+    "ar": "حكاية تتسمع",
+    "en": "A story heard"
+   },
+   "text": {
+    "ar": "قعدت تسمع راجل قاعد لوحده من غير ما تقاطعه. أحيانًا الانتباه هو أحلى هدية.",
+    "en": "You listened to a man sitting alone without interrupting. Sometimes attention is the best gift."
+   }
+  },
+  "l_spirit_a": {
+   "title": {
+    "ar": "سكوت",
+    "en": "Stillness"
+   },
+   "text": {
+    "ar": "قعدت من غير ما تطلب حاجة. السكوت مساحة، مش فراغ.",
+    "en": "You sat without asking for anything. Silence is room, not emptiness."
+   }
+  },
+  "l_spirit_b": {
+   "title": {
+    "ar": "نظرة امتنان",
+    "en": "A grateful look"
+   },
+   "text": {
+    "ar": "بصّيت على الوادي وفتكرت اللي إنت شاكر عليه. القلب بيهدى لما يشوف النعم.",
+    "en": "You looked over the valley and recalled what you are grateful for. The heart calms when it sees its blessings."
+   }
+  },
+  "l_work_a": {
+   "title": {
+    "ar": "حتة حتة",
+    "en": "Piece by piece"
+   },
+   "text": {
+    "ar": "صلّحت الإطار حتة بحتة. الشغل الكبير بيتخلّص بخطوات صغيرة.",
+    "en": "You mended the frame piece by piece. Big work is finished in small steps."
+   }
+  },
+  "l_work_b": {
+   "title": {
+    "ar": "البداية الصغيرة",
+    "en": "The small start"
+   },
+   "text": {
+    "ar": "بدأت بأصغر حتة عشان تكسر التردد. أول خطوة بتجرّ اللي بعدها.",
+    "en": "You began with the smallest part to break hesitation. The first step pulls the next one."
+   }
+  },
+  "l_service_a": {
+   "title": {
+    "ar": "شجر بيشرب",
+    "en": "Trees drinking"
+   },
+   "text": {
+    "ar": "سقيت الشجر واحدة واحدة. اللي بتزرعه النهاردة حد هيقعد في ضلّه.",
+    "en": "You watered the trees one by one. Someone will sit in the shade of what you plant today."
+   }
+  },
+  "l_service_b": {
+   "title": {
+    "ar": "فاكهة اتوزّعت",
+    "en": "Shared fruit"
+   },
+   "text": {
+    "ar": "جمّعت الفاكهة ووزّعتها على اللي عدّوا. الكرم بيرجع بطرق مش متوقعة.",
+    "en": "You gathered the fruit and shared it with passers-by. Generosity returns in unexpected ways."
+   }
+  },
+  "l_end": {
+   "title": {
+    "ar": "الفانوس الكبير",
+    "en": "The Great Lantern"
+   },
+   "text": {
+    "ar": "كل فانوس بدأ بفعل حقيقي صغير. الوادي مش نوّر لوحده، إنت اللي نوّرته بحياتك.",
+    "en": "Every lantern began with a small real act. The valley did not light itself — your own life lit it."
+   }
+  }
+ },
+ "nodes": [
+  {
+   "id": "n01",
+   "text": {
+    "ar": "وصلت أول الوادي. الدنيا هادية، والفوانيس اللي على الطريق مطفية. شخص صغير شايل فانوس بيقرّب منك بهدوء.",
+    "en": "You reach the mouth of the valley. It is quiet, and the lanterns along the road are dark. A small figure carrying a lamp walks toward you."
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": {
+      "ar": "أسلّم عليه",
+      "en": "Greet them"
+     },
+     "next": "n02"
+    }
+   ]
+  },
+  {
+   "id": "n02",
+   "text": {
+    "ar": "أنا سِراج، حارس الفوانيس. الفوانيس هنا بتنوّر لما حد يعمل خير بجد في حياته. مفيش استعجال، اختار تروح فين النهاردة.",
+    "en": "I am Siraj, keeper of the lanterns. They light up when someone does real good in their life. No rush — choose where to go today."
+   },
+   "choices": [
+    {
+     "id": "c_health",
+     "label": {
+      "ar": "عين الماء",
+      "en": "The Spring"
+     },
+     "next": "n03",
+     "cost": {
+      "steps": 1,
+      "attr": "health"
+     }
+    },
+    {
+     "id": "c_learning",
+     "label": {
+      "ar": "مكتبة الرمل",
+      "en": "The Sand Library"
+     },
+     "next": "n05",
+     "cost": {
+      "steps": 1,
+      "attr": "learning"
+     }
+    },
+    {
+     "id": "c_rel",
+     "label": {
+      "ar": "سوق القافلة",
+      "en": "The Caravan Market"
+     },
+     "next": "n07",
+     "cost": {
+      "steps": 1,
+      "attr": "relationships"
+     }
+    },
+    {
+     "id": "c_spirit",
+     "label": {
+      "ar": "تلّة الهدوء",
+      "en": "The Quiet Hill"
+     },
+     "next": "n09",
+     "cost": {
+      "steps": 1,
+      "attr": "spirit"
+     }
+    },
+    {
+     "id": "c_work",
+     "label": {
+      "ar": "ورشة الحدّاد",
+      "en": "The Smith's Workshop"
+     },
+     "next": "n11",
+     "cost": {
+      "steps": 1,
+      "attr": "work"
+     }
+    },
+    {
+     "id": "c_service",
+     "label": {
+      "ar": "بستان الضيافة",
+      "en": "The Orchard of Hospitality"
+     },
+     "next": "n13",
+     "cost": {
+      "steps": 1,
+      "attr": "service"
+     }
+    },
+    {
+     "id": "c_great",
+     "label": {
+      "ar": "الفانوس الكبير",
+      "en": "The Great Lantern"
+     },
+     "next": "n15",
+     "requires": {
+      "lanterns": 6
+     }
+    }
+   ],
+   "reward": {
+    "type": "companion",
+    "id": "siraj"
+   }
+  },
+  {
+   "id": "n03",
+   "text": {
+    "ar": "عين الماء ضعيفة النهاردة، والمية بالكاد بتمشي بين الحجارة. فيه حجارة سادّة المجرى، وفيه مكان هادي جنب العين.",
+    "en": "The Spring runs low today; water barely slips between the stones. Some stones block the stream, and there is a calm spot beside the water."
+   },
+   "choices": [
+    {
+     "id": "a",
+     "label": {
+      "ar": "أشيل الحجارة من المجرى",
+      "en": "Clear the stones from the stream"
+     },
+     "next": "n04",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_health_a"
+     }
+    },
+    {
+     "id": "b",
+     "label": {
+      "ar": "أقعد جنب المية وآخد نفس",
+      "en": "Sit by the water and breathe"
+     },
+     "next": "n04",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_health_b"
+     }
+    }
+   ],
+   "attr": "health"
+  },
+  {
+   "id": "n04",
+   "text": {
+    "ar": "المية رجعت تجري، وأول فانوس عند العين ولّع بنور دافي. سِراج ابتسم: \"جسمك بيشكرك.\"",
+    "en": "The water flows again, and the first lantern by the Spring glows warmly. Siraj smiles: \"Your body thanks you.\""
+   },
+   "choices": [
+    {
+     "id": "back",
+     "label": {
+      "ar": "أرجع للطريق",
+      "en": "Back to the road"
+     },
+     "next": "n02"
+    }
+   ],
+   "attr": "health",
+   "reward": {
+    "type": "lantern",
+    "id": "health"
+   }
+  },
+  {
+   "id": "n05",
+   "text": {
+    "ar": "مكتبة الرمل نصّها مدفون، والكتب متكوّمة. فيه كتاب مفتوح على صفحة لسه ما اتقرتش، وفيه رفوف محتاجة ترتيب.",
+    "en": "The Sand Library is half buried, its books piled up. One book lies open at an unread page, and some shelves need tidying."
+   },
+   "choices": [
+    {
+     "id": "a",
+     "label": {
+      "ar": "أقرا الصفحة بتركيز",
+      "en": "Read the page with focus"
+     },
+     "next": "n06",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_learning_a"
+     }
+    },
+    {
+     "id": "b",
+     "label": {
+      "ar": "أرتّب الرفوف الأول",
+      "en": "Tidy the shelves first"
+     },
+     "next": "n06",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_learning_b"
+     }
+    }
+   ],
+   "attr": "learning"
+  },
+  {
+   "id": "n06",
+   "text": {
+    "ar": "الرمل اتزاح، وفانوس المكتبة نوّر على الحروف. سِراج قال: \"العلم بيتبني صفحة صفحة.\"",
+    "en": "The sand cleared, and the Library lantern lit the letters. Siraj said: \"Knowledge is built page by page.\""
+   },
+   "choices": [
+    {
+     "id": "back",
+     "label": {
+      "ar": "أرجع للطريق",
+      "en": "Back to the road"
+     },
+     "next": "n02"
+    }
+   ],
+   "attr": "learning",
+   "reward": {
+    "type": "lantern",
+    "id": "learning"
+   }
+  },
+  {
+   "id": "n07",
+   "text": {
+    "ar": "سوق القافلة زحمة وصوته عالي، بس في ركن تاجر شايل حِمل تقيل لوحده، وفي ركن تاني راجل ساكت قاعد على جنب.",
+    "en": "The Caravan Market is loud and crowded, yet in one corner a trader struggles with a heavy load, and in another a quiet man sits alone."
+   },
+   "choices": [
+    {
+     "id": "a",
+     "label": {
+      "ar": "أساعد التاجر في الحِمل",
+      "en": "Help the trader with the load"
+     },
+     "next": "n08",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_rel_a"
+     }
+    },
+    {
+     "id": "b",
+     "label": {
+      "ar": "أقعد أسمع الراجل",
+      "en": "Sit and listen to the man"
+     },
+     "next": "n08",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_rel_b"
+     }
+    }
+   ],
+   "attr": "relationships"
+  },
+  {
+   "id": "n08",
+   "text": {
+    "ar": "ناس كتير ابتسمت، وفانوس السوق ولّع بنور مرح. سِراج همس: \"القرب من الناس بيدفّي الطريق.\"",
+    "en": "Many people smiled, and the Market lantern lit with a cheerful glow. Siraj whispered: \"Closeness to people warms the road.\""
+   },
+   "choices": [
+    {
+     "id": "back",
+     "label": {
+      "ar": "أرجع للطريق",
+      "en": "Back to the road"
+     },
+     "next": "n02"
+    }
+   ],
+   "attr": "relationships",
+   "reward": {
+    "type": "lantern",
+    "id": "relationships"
+   }
+  },
+  {
+   "id": "n09",
+   "text": {
+    "ar": "تلّة الهدوء عالية والهوا عليها خفيف. من فوق الوادي كله باين، وفيه صخرة مسطّحة تصلح لقعدة هادية.",
+    "en": "The Quiet Hill is high and the air is light. The whole valley is visible from above, and a flat rock invites a calm sit."
+   },
+   "choices": [
+    {
+     "id": "a",
+     "label": {
+      "ar": "أقعد في السكوت",
+      "en": "Sit in the stillness"
+     },
+     "next": "n10",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_spirit_a"
+     }
+    },
+    {
+     "id": "b",
+     "label": {
+      "ar": "أبصّ على الوادي وأشكر",
+      "en": "Look over the valley with gratitude"
+     },
+     "next": "n10",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_spirit_b"
+     }
+    }
+   ],
+   "attr": "spirit"
+  },
+  {
+   "id": "n10",
+   "text": {
+    "ar": "الهدوء نزل على التلّة، وفانوسها نوّر بنور رايق. سِراج قال بصوت واطي: \"خد وقتك، الوادي مش هيهرب.\"",
+    "en": "Calm settled on the hill, and its lantern lit with a clear glow. Siraj said softly: \"Take your time; the valley is not going anywhere.\""
+   },
+   "choices": [
+    {
+     "id": "back",
+     "label": {
+      "ar": "أرجع للطريق",
+      "en": "Back to the road"
+     },
+     "next": "n02"
+    }
+   ],
+   "attr": "spirit",
+   "reward": {
+    "type": "lantern",
+    "id": "spirit"
+   }
+  },
+  {
+   "id": "n11",
+   "text": {
+    "ar": "ورشة الحدّاد ساكتة، وفيها إطار فانوس مكسور على الطاولة. الشغل شكله كتير، وفيه أدوات مرتّبة مستنية.",
+    "en": "The Smith's Workshop is silent, with a broken lantern frame on the bench. The job looks big, and neat tools wait nearby."
+   },
+   "choices": [
+    {
+     "id": "a",
+     "label": {
+      "ar": "أصلّح الإطار حتة حتة",
+      "en": "Mend the frame piece by piece"
+     },
+     "next": "n12",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_work_a"
+     }
+    },
+    {
+     "id": "b",
+     "label": {
+      "ar": "أبدأ بأصغر حتة",
+      "en": "Start with the smallest part"
+     },
+     "next": "n12",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_work_b"
+     }
+    }
+   ],
+   "attr": "work"
+  },
+  {
+   "id": "n12",
+   "text": {
+    "ar": "الإطار اتصلّح، والفانوس رجع يلمع. سِراج هزّ راسه برضا: \"اللي بيبدأ بيوصل.\"",
+    "en": "The frame is mended and the lantern gleams again. Siraj nodded with satisfaction: \"Those who begin, arrive.\""
+   },
+   "choices": [
+    {
+     "id": "back",
+     "label": {
+      "ar": "أرجع للطريق",
+      "en": "Back to the road"
+     },
+     "next": "n02"
+    }
+   ],
+   "attr": "work",
+   "reward": {
+    "type": "lantern",
+    "id": "work"
+   }
+  },
+  {
+   "id": "n13",
+   "text": {
+    "ar": "بستان الضيافة جاف شوية، والشجر محتاج مية. ولسه فيه فاكهة ناضجة محدّش لمّها.",
+    "en": "The Orchard of Hospitality is a little dry and the trees need water. Ripe fruit still waits to be gathered."
+   },
+   "choices": [
+    {
+     "id": "a",
+     "label": {
+      "ar": "أسقي الشجر",
+      "en": "Water the trees"
+     },
+     "next": "n14",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_service_a"
+     }
+    },
+    {
+     "id": "b",
+     "label": {
+      "ar": "أجمّع الفاكهة وأوزّعها",
+      "en": "Gather the fruit and share it"
+     },
+     "next": "n14",
+     "cost": {
+      "steps": 1
+     },
+     "reward": {
+      "type": "lore",
+      "id": "l_service_b"
+     }
+    }
+   ],
+   "attr": "service"
+  },
+  {
+   "id": "n14",
+   "text": {
+    "ar": "البستان اخضرّ، وفانوسه ولّع بنور كريم. سِراج ابتسم: \"الخير اللي بتعمله بيكبر.\"",
+    "en": "The Orchard turned green and its lantern lit with a generous glow. Siraj smiled: \"The good you do grows.\""
+   },
+   "choices": [
+    {
+     "id": "back",
+     "label": {
+      "ar": "أرجع للطريق",
+      "en": "Back to the road"
+     },
+     "next": "n02"
+    }
+   ],
+   "attr": "service",
+   "reward": {
+    "type": "lantern",
+    "id": "service"
+   }
+  },
+  {
+   "id": "n15",
+   "text": {
+    "ar": "الفوانيس الست كلها منوّرة، والفانوس الكبير في قلب الوادي ولّع. سِراج قال: \"الرحلة الأولى خلصت. اللي نوّر الوادي هو اللي عملته في حياتك الحقيقية. المنطقة الجاية هتتفتح قريب.\"",
+    "en": "All six lanterns are lit, and the Great Lantern in the heart of the valley glows. Siraj said: \"The first journey is complete. What lit the valley is what you did in your real life. The next region opens soon.\""
+   },
+   "choices": [],
+   "reward": {
+    "type": "lore",
+    "id": "l_end"
+   },
+   "end": true
+  }
+ ]
+}
