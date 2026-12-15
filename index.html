@@ -168,6 +168,7 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .gcard.t-uncommon{border-color:#5d7f6b}.gcard.t-rare{border-color:#6f8fb0}.gcard.t-epic{border-color:#a07fc0}.gcard.t-legendary{border-color:var(--gold);box-shadow:0 0 14px rgba(219,168,74,.25)}
 .greveal{border-color:var(--gold)}.greveal .gcard{border-color:var(--gold2)}
 .card.gift{border-color:var(--gold)}
+.daybar{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}.daybar input{width:auto;min-width:150px;padding:8px 10px}.dyn{margin:-4px 2px 12px;color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -271,6 +272,7 @@ ar:{
  ob_title:"أهلًا بك في «سعي»",ob_sub:"حياتك الحقيقية هي اللي بتصنع البطل. جاوب بسرعة، وتقدر تعدّل بعدين.",
  ob_name:"اسم الشخصية",ob_quest:"الهدف الأساسي (اختياري)",ob_good:"عادات تريد بناءها (كل عادة في سطر)",ob_goodPh:"مثال: مشي ٢٠ دقيقة",
  ob_bad:"عادات تريد التخلص منها (كل عادة في سطر)",ob_age:"العمر (اختياري)",ob_gender:"الجنس (للأفاتار فقط)",ob_start:"ابدأ رحلتي",
+ dy_prev:"اليوم اللي قبله",dy_next:"اليوم اللي بعده",dy_pick:"اختار يوم",dy_today:"ارجع لليوم",dy_progress:"{n} من {m} في اليوم ده",dy_banner:"بتسجّل ليوم {d}. المكافآت زي بعض، ومفيش أي ضغط.",
  tab_gear:"العتاد",gr_link:"العتاد والصناديق",gr_got:"طلع معاك",gr_gold:"ذهب المغامرة",gr_goldNote:"بيتجمع من عاداتك زي العملات بالظبط، بس ده حسابه لوحده. فتح الصناديق مش بيخصم من عملاتك الحقيقية.",
  gr_giftT:"هدية مننا",gr_giftNote:"هدية إضافية على صندوقك. ملهاش سعر ومش بتتشرى، وإحنا اللي بنختارها لك.",gr_giftBtn:"احصل على هديتك",
  gr_boxes:"الصناديق",gr_box:"صندوق {tier}",gr_guar:"فيه قطعة عتاد {tier} أكيد.",gr_open:"افتح",gr_need:"ناقصك {n} ذهب.",gr_advOnly:"العتاد للمغامرة بس. مش بيغيّر الخبرة ولا المستوى ولا العملات.",
@@ -327,6 +329,7 @@ en:{
  ob_title:"Welcome to “Saai”",ob_sub:"Your real life is what builds the hero. Answer quickly — you can change everything later.",
  ob_name:"Character name",ob_quest:"Main goal (optional)",ob_good:"Habits you want to build (one per line)",ob_goodPh:"e.g. Walk 20 minutes",
  ob_bad:"Habits you want to quit (one per line)",ob_age:"Age (optional)",ob_gender:"Gender (for the avatar only)",ob_start:"Start my journey",
+ dy_prev:"Previous day",dy_next:"Next day",dy_pick:"Pick a day",dy_today:"Back to today",dy_progress:"{n} of {m} on this day",dy_banner:"You are logging for {d}. Same rewards, no pressure.",
  tab_gear:"Gear",gr_link:"Gear and boxes",gr_got:"You got",gr_gold:"Adventure gold",gr_goldNote:"It grows from your habits like coins do, but it is kept separately. Opening boxes never takes from your real coins.",
  gr_giftT:"A gift from us",gr_giftNote:"An extra gift on your box. It has no price and can't be bought. We pick it for you.",gr_giftBtn:"Get your gift",
  gr_boxes:"Boxes",gr_box:"{tier} box",gr_guar:"Always holds one {tier} piece of gear.",gr_open:"Open",gr_need:"{n} more gold needed.",gr_advOnly:"Gear is for the adventure only. It never changes XP, level or coins.",
@@ -522,11 +525,13 @@ function levelInfo(xp){
   return {lvl, rem, need};
 }
 function lifeTitle(l){ return t("lt_"+(l>=20?20:l>=10?10:l>=5?5:l>=3?3:1)); }
-const todayEntries = (hid,type) => state.log.filter(e=>e.date===today()&&e.habitId===hid&&(!type||e.type===type));
-function streakOf(h){
+/* The day being logged: today by default, or an earlier day the player picked (late entries). */
+const viewDay = () => (ui.day && ui.day<today()) ? ui.day : today();
+const todayEntries = (hid,type) => state.log.filter(e=>e.date===viewDay()&&e.habitId===hid&&(!type||e.type===type));
+function streakOf(h,asOf){
   const types = h.type==="good"?"done":"resist";
   const set = new Set(state.log.filter(e=>e.habitId===h.id&&e.type===types).map(e=>e.date));
-  let d = today(); if(!set.has(d)) d = addDays(d,-1);
+  let d = asOf||today(); if(!set.has(d)) d = addDays(d,-1);
   let n=0, gap=0;
   for(let i=0;i<400;i++){
     if(set.has(d)){ n++; gap=0; } else { gap++; if(gap>=2) break; }
@@ -540,12 +545,13 @@ function lastEarnDate(){
 }
 
 /* ====================== الإجراءات ====================== */
-function addEntry(e){ e.id=uid(); e.ts=Date.now(); e.date=today(); state.log.push(e); return e; }
+function addEntry(e){ e.id=uid(); e.ts=Date.now(); e.date=viewDay(); if(e.date!==today()) e.late=true; state.log.push(e); return e; }
 function toast(msg){
   const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show");
   clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("show"),2600);
 }
 function maybeReturnBonus(){
+  if(viewDay()!==today()) return false;
   const last = lastEarnDate();
   if(last && daysBetween(last,today())>=3 && !state.log.some(e=>e.date===today()&&e.type==="recovery")){
     addEntry({type:"recovery",label:"",xp:15,coins:8});
@@ -558,7 +564,7 @@ function doGood(id){
   if(todayEntries(id,"done").length>=h.target){ toast(t("tt_goalDone")); return; }
   const back = maybeReturnBonus();
   const dd = DIFF[h.diff]||DIFF.routine;
-  const st = streakOf(h);
+  const st = streakOf(h,viewDay());
   const mult = 1+Math.min(Math.floor(st/7),4)*0.05;
   const xp = Math.round(dd.xp*mult);
   addEntry({type:"done",habitId:id,attr:h.attr,label:h.name,xp,coins:dd.coins});
@@ -570,7 +576,7 @@ function doResist(id){
   if(todayEntries(id,"resist").length){ toast(t("tt_alreadyResist")); return; }
   const back = maybeReturnBonus();
   const dd = DIFF[h.diff]||DIFF.routine;
-  const recent = state.log.some(e=>e.habitId===id&&e.type==="slip"&&daysBetween(e.date,today())<=2);
+  const recent = state.log.some(e=>e.habitId===id&&e.type==="slip"&&daysBetween(e.date,viewDay())>=0&&daysBetween(e.date,viewDay())<=2);
   const f = recent?1.5:1;
   const xp=Math.round(dd.xp*f), c=Math.round(dd.coins*f);
   addEntry({type:"resist",habitId:id,attr:h.attr,label:h.name,rec:recent,xp,coins:c});
@@ -588,7 +594,7 @@ function doSlip(id){
 }
 function undo(entryId){
   const e=state.log.find(x=>x.id===entryId); if(!e) return;
-  if(e.date!==today() || !["done","resist","slip"].includes(e.type)){ toast(t("tt_undoToday")); return; }
+  if((e.date!==today()&&!e.late) || !["done","resist","slip"].includes(e.type)){ toast(t("tt_undoToday")); return; }
   if(coins()-(e.coins||0)<0){ toast(t("tt_undoNeg")); return; }
   state.log = state.log.filter(x=>x.id!==entryId); state.tomb.push(entryId);
   afterChange(); toast(t("tt_undone"));
@@ -909,10 +915,19 @@ function weakestAttr(){
   });
   return best&&best.a;
 }
+function dayBar(){
+  const d=viewDay(), late=d!==today();
+  return `<div class="daybar"><button class="btn icon" data-a="dayPrev" aria-label="${t("dy_prev")}">${lang==="ar"?"›":"‹"}</button>
+    <input type="date" id="dayPick" max="${today()}" value="${d}" aria-label="${t("dy_pick")}">
+    <button class="btn icon" data-a="dayNext" aria-label="${t("dy_next")}" ${late?"":"disabled"}>${lang==="ar"?"‹":"›"}</button>
+    ${late?`<button class="btn sm" data-a="dayToday">${t("dy_today")}</button>`:""}</div>
+    ${late?`<p class="muted dyn">${t("dy_banner",{d:nice(d)})}</p>`:""}`;
+}
 function vHome(){
   const good=state.habits.filter(h=>h.type==="good"&&!h.archived), bad=state.habits.filter(h=>h.type==="bad"&&!h.archived);
   const nDone=good.filter(x=>todayEntries(x.id,"done").length>=x.target).length+bad.filter(x=>todayEntries(x.id,"resist").length>0).length, nAll=good.length+bad.length;
-  let h=`<div class="row" style="margin:6px 2px 12px"><div class="grow"><h1 class="pagetitle" style="margin:0">${nice(today())}</h1>${nAll?`<div class="muted">${t("h_progress",{n:nDone,m:nAll})}</div>`:""}</div><button class="btn gold" data-a="habitForm">${ico("plus")} ${t("h_add")}</button></div>`;
+  let h=`<div class="row" style="margin:6px 2px 12px"><div class="grow"><h1 class="pagetitle" style="margin:0">${nice(viewDay())}</h1>${nAll?`<div class="muted">${viewDay()===today()?t("h_progress",{n:nDone,m:nAll}):t("dy_progress",{n:nDone,m:nAll})}</div>`:""}</div><button class="btn gold" data-a="habitForm">${ico("plus")} ${t("h_add")}</button></div>`;
+  h+=dayBar();
   if(!state.habits.length) h+=`<div class="card"><p class="muted">${t("h_noHabits")}</p></div>`;
   if(good.length){
     h+=`<div class="card"><h3>${t("h_build")}</h3>`;
@@ -1090,7 +1105,7 @@ function vLog(){
     h+=`<div class="logd">${nice(d)}</div>`;
     by[d].forEach(e=>{
       h+=`<div class="ent"><span class="grow">${esc(entLabel(e))}</span>${e.xp?`<span class="plus">+${t("xpShort",{xp:e.xp})}</span>`:""}${e.coins?`<span class="${e.coins>0?"plus":"minus"}">${e.coins>0?"+":""}${e.coins} ${ico("coin")}</span>`:""}
-        ${e.date===today()&&["done","resist","slip"].includes(e.type)?`<button class="btn sm" data-a="undo" data-id="${e.id}">${t("lo_undo")}</button>`:""}</div>`; });
+        ${(e.date===today()||e.late)&&["done","resist","slip"].includes(e.type)?`<button class="btn sm" data-a="undo" data-id="${e.id}">${t("lo_undo")}</button>`:""}</div>`; });
   });
   return h;
 }
@@ -1328,12 +1343,18 @@ function setLang(l){
 }
 
 /* ====================== الأحداث ====================== */
+document.addEventListener("change",ev=>{
+  if(ev.target&&ev.target.id==="dayPick"){ const v=ev.target.value; ui.day=(/^\d{4}-\d\d-\d\d$/.test(v)&&v<today())?v:null; render(); }
+});
 document.addEventListener("click",ev=>{
   const el=ev.target.closest("[data-a]"); if(!el) return;
   const a=el.dataset.a, id=el.dataset.id;
   switch(a){
     case "pickLang": case "setLang": setLang(el.dataset.v); break;
-    case "tab": ui.grReveal=null; ui.tab=el.dataset.v; if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
+    case "dayPrev": ui.day=addDays(viewDay(),-1); render(); break;
+    case "dayNext": { const n=addDays(viewDay(),1); ui.day=n>=today()?null:n; render(); break; }
+    case "dayToday": ui.day=null; render(); break;
+    case "tab": ui.grReveal=null; ui.day=null; ui.tab=el.dataset.v; if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
     case "grBuy": grBuy(id); break;
     case "grGift": grGift(id); break;
     case "grEquip": grEquip(id); break;

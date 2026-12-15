@@ -1,5 +1,5 @@
 # Saai: how everything feeds everything (integration plan)
-Status: proposal 2026-12-15, waiting for owner decisions marked [DECIDE]. Principle from the owner: **real life drives ~80%, the game ~20%.**
+Status: approved 2026-12-15 with all recommended options (one adventure gold; backdate any past day; stat mapping as listed). Principle from the owner: **real life drives ~80%, the game ~20%.**
 
 ## The loop (nothing orphaned)
 1. **Compass (goals)**: what I want to reach, what I want to overcome, what I repeat daily. Goals are tagged to one of the 6 areas and linked to habits.

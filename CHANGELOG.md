@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Log an earlier day:** on Today, a day bar (previous/next arrows + date picker) lets you record habits for any past day (never the future). Same rewards as today, entries are marked `late`, can be undone, no welcome-back bonus is triggered, and the story still caps at 5 steps per day so it can't be farmed. Plan: `docs/INTEGRATION_PLAN.md`. Tests: `tests/backdate.test.js`.
+- How to verify: Today -> tap the back arrow -> banner says you are logging for that day -> complete a habit -> it appears in the Log under that date and today stays empty; "Back to today" returns.
 - **Gear and boxes (adventure-only):** More → Gear (also linked from Journey). Adventure gold grows from the same habit rewards as coins but is tracked separately, so opening boxes never touches your real treat coins. Five boxes by rarity (15 / 50 / 100 / 175 / 700 gold); each always holds one piece of gear of its rarity. After opening, "Get your gift" gives one extra piece as a free surprise: it has no price, can't be bought, and no odds or percentages are shown (owner decision). 7 slots (2 rings), wear/take off, 70 authored items (ar/en). Gear never changes XP, level or coins.
 - Safeguards kept: gift is seeded by the purchase (refresh/other device never rerolls), one gift per box, pity (9 low gifts in a row -> next is at least rare), prefers items you don't own yet, no real money, no scarcity or timers. Tests: `tests/gear.test.js`.
 - How to verify gear: earn some coins, open More → Gear, open the cheapest box → the item shown matches the box rarity and the gold drops by its price while your coins stay the same; tap "Get your gift" once → one more item, button gone; look for any % or "chance" text (there should be none).
