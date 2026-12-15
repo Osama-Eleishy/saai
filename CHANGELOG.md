@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Shadows (replace debuffs):** in the Character tab, up to 3 habits you are quitting can become a Shadow. Strength comes only from logged resist days in the last 14 days (silence is never counted, a slip never strengthens it). A weak shadow becomes an ally in your buffs. No effect on XP/coins.
+- Test added: duplicate keys in the i18n dictionaries (found and fixed a real collision with the shop title).
+- How to verify shadows: Character tab → "Make it a shadow" on a quit-habit → resist it a few days → its bar shrinks; log a slip → nothing gets worse.
 - **Abilities (no classes, no AI):** Character tab shows passives (max 3), actives (max 3), one ultimate and current buffs. New offers (3 options, weighted toward the attributes you actually worked on, stable across devices) appear by level; pick, replace or skip. Pool: 12 passives, 14 actives, 6 ultimates, 6 buffs in `content/abilities.json`. Abilities never change XP/coins.
 - How to verify abilities: reach level 1 → Character tab shows "New offer — Passive/Active" with 3 options → pick one; it appears under your abilities and the offer disappears.
 - **Journey tab (adventure MVP, no AI):** Lantern Valley story with choices. Steps are derived from the log (first 5 real actions per day, by attribute); a step is spent to move to a place. Rewards are journal pages and lanterns only — never XP, coins or level. Slips cost nothing. Progress is stored in `state.adventure` and merged across devices.

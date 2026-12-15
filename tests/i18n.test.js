@@ -21,9 +21,18 @@ module.exports = async (t) => {
   const used = new Set(); for(const m of src.matchAll(/\bt\(\s*["']([A-Za-z0-9_]+)["']\s*[,)]/g)) used.add(m[1]);
   const missing = [...used].filter(k => !(k in d.ar));
   t.check(missing.length === 0, `all ${used.size} statically used keys exist` + (missing.length ? ': ' + missing.join(',') : ''));
-  const unused = ak.filter(k => !used.has(k) && !/^(a_|tip_|d_|lt_|ti_|g_|s_|tab_|ab_(passive|active|ultimate)$)/.test(k));
+  const unused = ak.filter(k => !used.has(k) && !/^(a_|tip_|d_|lt_|ti_|g_|s_|tab_|ab_(passive|active|ultimate)$|shd_(strong|fading|weak)$)/.test(k));
   t.check(unused.length === 0, 'no dead translation keys' + (unused.length ? ': ' + unused.join(',') : ''));
 
+  // a key defined twice in the same language silently overrides the first one — catch it
+  const srcAll = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
+  for(const lg of ['ar', 'en']){
+    const i = srcAll.indexOf('\n' + lg + ':{'), j = lg === 'ar' ? srcAll.indexOf('\nen:{') : srcAll.indexOf('\n};', i), body = srcAll.slice(i, j);
+    t.check(i > 0 && j > i && body.length > 5000, `found the ${lg} dictionary source to scan`);
+    const keys = [...body.matchAll(/(?:^|[,{\s])([A-Za-z][A-Za-z0-9_]*):\s*["'`]/g)].map(m => m[1]), seen = new Set(), dup = [];
+    keys.forEach(k => { if(seen.has(k)) dup.push(k); seen.add(k); });
+    t.check(dup.length === 0, `no duplicate keys in the ${lg} dictionary` + (dup.length ? ': ' + dup.join(',') : ''));
+  }
   const fam = (prefix, ids) => ids.filter(i => !((prefix + i) in d.ar && (prefix + i) in d.en));
   const gaps = [['a_', d.attrs], ['tip_', d.attrs], ['d_', d.diff], ['ti_', d.titles], ['s_', d.shop], ['tab_', d.tabs], ['ab_', ['passive', 'active', 'ultimate']], ['lt_', [1, 3, 5, 10, 20]], ['g_', [3, 5, 10, 20]]]
     .flatMap(([pre, ids]) => fam(pre, ids).map(i => pre + i));

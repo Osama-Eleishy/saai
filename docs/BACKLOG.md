@@ -1,7 +1,8 @@
 # Backlog & ideas (single place to park things — review at each milestone)
 
 ## Next, in order (agreed with the owner)
-1. The game itself: AI Game Master (Edge Function, API key as server secret) and adventure layer (campaign rewards only, never permanent progression).
+1. Remaining game steps: gear + boxes (last, only if tests show players want them), optional AI, then UI/UX + brand pass. (Shadows done, abilities done, Journey done.)
+1b. The game itself: AI Game Master (Edge Function, API key as server secret) and adventure layer (campaign rewards only, never permanent progression).
 
 ## Adventure / AI Game Master — direction under discussion (owner's idea, 2026-12-15)
 - Authored spine in the database: regions, events as decision trees (branches). AI is an OPTIONAL layer that writes flavour text from the player's real achievements; AI never decides outcomes, economy or permanent progression.
