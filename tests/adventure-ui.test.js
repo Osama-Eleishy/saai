@@ -8,6 +8,10 @@ module.exports = async (t) => {
   t.check((await p.locator('.adv-story').textContent()).length > 20, 'Journey tab shows the first story node (content loaded over fetch)');
   t.check(await p.locator('.adv-story .scene svg').count() === 1 && await ev(() => ADV.nodes.every(n => typeof ART[n.art] === 'function')), 'every story node has an illustration (inline SVG)');
   t.check(await ev(() => ADV.nodes.every(n => !/<(text|image|use|line|polyline)\b/i.test(advScene(n)))), 'illustrations are plain shapes only (no text/images/face-drawing elements)');
+  t.check(await p.locator('.adv-story .scene.play').count() === 1, 'opening the Journey plays the 3-second scene animation once');
+  await p.emulateMedia({ reducedMotion: 'reduce' }); await ev(() => { ui.playNode = state.adventure.pos || ADV.start; render(); });
+  t.check(await p.evaluate(() => { const e = document.querySelector('.scene.play .gl, .scene.play .sway'); return !e || getComputedStyle(e).animationName === 'none'; }), 'reduced-motion users get a still image');
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
   // free first step, no step needed
   await p.click('[data-a=advGo]'); await p.waitForSelector('[data-c=c_health]');
   t.check(await p.locator('[data-c=c_health]').isDisabled(), 'a place that needs a Health step is locked until a Health action is logged');

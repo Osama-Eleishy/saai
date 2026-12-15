@@ -16,7 +16,8 @@
 
 ## UI follow-ups (after pass 1)
 - Real-device check of fonts (Amiri / IBM Plex Sans Arabic load from CDN; my screenshots used fallbacks).
-- Onboarding, auth and forms still use the old layout inside the new palette — redesign them (spacing, illustration of Siraj).
+- Done: hero scene on auth/onboarding. Still to polish: forms (habit/shop/character) spacing and field grouping.
+- Richer animated art (optional, later): if painterly motion is wanted, use short WebM/MP4 loops (a few tens of KB each) instead of GIF; keep SVG for everything that can be vector.
 - Shop item icons are emoji chosen by the player (kept on purpose). Toasts/log keep warm emoji.
 - Add illustrations to the journal pages and the character screen; add a lantern-lighting micro-moment when a lantern is earned.
 - Accessibility pass: contrast audit with a tool, focus order, screen-reader labels for the scenes.

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Scene animation (3 s, calm in / calm out):** when you open Journey or move to a new place, the scene plays once (lantern glow, water ripple, forge flame, Siraj's lantern sway). Pure CSS inside the SVG (no GIF/video), still image for reduced-motion users.
+- Auth and onboarding screens now open with a valley scene; report statuses use lit/unlit dots instead of emoji.
 - **UI/UX + brand pass (v1):** black + gold identity ("gold is the only light": done habits are lit, pending are unlit), Amiri + IBM Plex Sans Arabic (loaded from CDN, system fallback), bottom navigation on phones / side rail on desktop (Today, Journey, Character, Shop, More; Report/Log/Settings under More), page titles, one inline-SVG icon set replacing emoji chrome, a single "ignite" animation when you complete a habit (respects reduced motion). See `docs/BRAND.md`.
 - **Illustrations:** 15 small inline-SVG scenes for the Lantern Valley (hooded faceless companion Siraj, lanterns that light as you progress). Tests check every node has art and that art uses plain shapes only.
 - How to verify: open the app on a phone-width window → bottom bar with 5 items; complete a habit → its circle lights gold; open Journey → scene above the story; More → Report/Log/Settings.

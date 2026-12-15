@@ -117,6 +117,15 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .morelist button{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-align:start;font-size:1.05rem;width:100%}
 .morelist .ic{width:24px;height:24px;color:var(--gold)}
 .scene{border-radius:var(--r2);overflow:hidden;margin:0 0 14px;border:1px solid var(--line)}.scene svg{display:block;width:100%;height:auto;max-height:230px}
+.gl,.rip,.flame,.sway{transform-box:fill-box;transform-origin:center}.flame{transform-origin:50% 100%}.sway{transform-origin:50% 0}
+.scene.play .gl{animation:glp 3s ease-in-out 1}.scene.play .rip{animation:rip 3s ease-in-out 1}.scene.play .flame{animation:fl 3s ease-in-out 1}.scene.play .sway{animation:sw 3s ease-in-out 1}
+@keyframes glp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.18)}}
+@keyframes rip{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.4}}
+@keyframes fl{0%,100%{transform:scaleY(1)}25%{transform:scaleY(1.2)}50%{transform:scaleY(.9)}75%{transform:scaleY(1.12)}}
+@keyframes sw{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.scene.play *{animation:none!important}}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px;border:1.5px solid #5b4a30}.dot.lit{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px #dba84a88}.dot.part{background:linear-gradient(90deg,var(--gold) 50%,transparent 50%);border-color:var(--gold)}.dot.rest{border-color:var(--clay)}.stat{display:inline-flex;align-items:center;color:var(--mute);font-size:.9rem}
+.hero{margin:-4px -4px 14px}
 .daysum{display:flex;align-items:baseline;gap:10px;margin:0 2px 14px}
 .daysum b{font-family:var(--display);font-size:1.5rem;color:var(--gold2)}
 </style>
@@ -185,7 +194,7 @@ const LEGACY_SHOP = {"فنجان قهوة بره":"coffee","ساعة ألعاب 
 const I18N = {
 ar:{
  appTitle:"سعي — رحلتك الحقيقية",
- tab_home:"اليوم",tab_more:"المزيد",shd_title:"ظلالك",shd_note:"الظل مش حكم عليك ولا عقاب. هو عادة اخترت تشتغل على تخفيفها. كل يوم بتقاوم فيه بيضعف، والزلّة ما بتقوّيهوش. وكل ما يضعف بيبقى سند ليك. اختيارك ده خاص بيك.",shd_pick:"خلّيها ظل",shd_drop:"شيل الظل",shd_none:"لسه مفيش ظلال. اختار لحد 3 من عاداتك اللي بتشتغل عليها.",shd_noBad:"أضف عادة بتحب تبطلها وهتقدر تحوّلها لظل.",shd_strong:"لسه قوي",shd_fading:"بيضعف",shd_weak:"ضعيف وبيساعدك",shd_str:"القوة {n}٪ · قاومت {d} يوم من آخر 14",shd_ally:"ظل مروّض: {n}",ab_title:"قدراتك",ab_passive:"دائمة",ab_active:"نشطة",ab_ultimate:"نهائية",ab_buffs:"التعزيزات الحالية (من أكتر سماتك شغلًا الأسبوع ده)",ab_none:"لسه مفيش — بتظهر مع التقدّم.",ab_offer:"عرض جديد — قدرة {k}",ab_offerHint:"اختار واحدة، أو سيبهم لو مش محتاج دلوقتي.",ab_skip:"مش دلوقتي",ab_replaceQ:"السلوتات مليانة. تبدّل أنهي واحدة؟",ab_cancel:"رجوع",ab_slots:"{n} من {m}",ab_buffsNone:"اشتغل على أي سمة الأسبوع ده وهتظهر.",ab_note:"القدرات هوية لشخصيتك في المغامرة، وبتتعرض عليك حسب السمات اللي اشتغلت عليها فعلًا.",tab_adv:"المغامرة",adv_stepsT:"خطوات الرحلة",adv_todayN:"اتكسب النهاردة {n} من {max} خطوات. كل إنجاز حقيقي بيفتحلك خطوة.",adv_cost:"خطوة {a}",adv_costAny:"خطوة",adv_need:"محتاج خطوة {a} — سجّل إنجاز في {a} وتعالى 🌿",adv_needAny:"محتاج خطوة — سجّل أي إنجاز وتعالى 🌿",adv_gate:"محتاج {n} فوانيس منوّرة",adv_lanterns:"الفوانيس: {n} من {total}",adv_journal:"اليوميات",adv_map:"الرحلة",adv_jEmpty:"لسه مفيش صفحات. كل مكان بتزوره بيدّيك صفحة.",adv_loadErr:"مقدرناش نحمّل الرحلة دلوقتي. جرّب تحدّث الصفحة.",adv_loading:"جاري تحميل الرحلة…",adv_end:"خلصت رحلة وادي الفوانيس 🏮 المنطقة الجاية قريب بإذن الله.",adv_got:"اتضافت لليوميات: {x}",adv_lit:"فانوس جديد ولّع 🏮",adv_pagesT:"الصفحات",adv_walkWith:"رفيقك: {n}",tab_report:"التقرير",tab_shop:"المتجر",tab_char:"الشخصية",tab_log:"السجل",tab_settings:"الإعدادات",
+ tab_home:"اليوم",coinWord:"عملة",au_tag:"حياتك الحقيقية هي اللي بتصنع البطل.",tab_more:"المزيد",shd_title:"ظلالك",shd_note:"الظل مش حكم عليك ولا عقاب. هو عادة اخترت تشتغل على تخفيفها. كل يوم بتقاوم فيه بيضعف، والزلّة ما بتقوّيهوش. وكل ما يضعف بيبقى سند ليك. اختيارك ده خاص بيك.",shd_pick:"خلّيها ظل",shd_drop:"شيل الظل",shd_none:"لسه مفيش ظلال. اختار لحد 3 من عاداتك اللي بتشتغل عليها.",shd_noBad:"أضف عادة بتحب تبطلها وهتقدر تحوّلها لظل.",shd_strong:"لسه قوي",shd_fading:"بيضعف",shd_weak:"ضعيف وبيساعدك",shd_str:"القوة {n}٪ · قاومت {d} يوم من آخر 14",shd_ally:"ظل مروّض: {n}",ab_title:"قدراتك",ab_passive:"دائمة",ab_active:"نشطة",ab_ultimate:"نهائية",ab_buffs:"التعزيزات الحالية (من أكتر سماتك شغلًا الأسبوع ده)",ab_none:"لسه مفيش — بتظهر مع التقدّم.",ab_offer:"عرض جديد — قدرة {k}",ab_offerHint:"اختار واحدة، أو سيبهم لو مش محتاج دلوقتي.",ab_skip:"مش دلوقتي",ab_replaceQ:"السلوتات مليانة. تبدّل أنهي واحدة؟",ab_cancel:"رجوع",ab_slots:"{n} من {m}",ab_buffsNone:"اشتغل على أي سمة الأسبوع ده وهتظهر.",ab_note:"القدرات هوية لشخصيتك في المغامرة، وبتتعرض عليك حسب السمات اللي اشتغلت عليها فعلًا.",tab_adv:"المغامرة",adv_stepsT:"خطوات الرحلة",adv_todayN:"اتكسب النهاردة {n} من {max} خطوات. كل إنجاز حقيقي بيفتحلك خطوة.",adv_cost:"خطوة {a}",adv_costAny:"خطوة",adv_need:"محتاج خطوة {a} — سجّل إنجاز في {a} وتعالى 🌿",adv_needAny:"محتاج خطوة — سجّل أي إنجاز وتعالى 🌿",adv_gate:"محتاج {n} فوانيس منوّرة",adv_lanterns:"الفوانيس: {n} من {total}",adv_journal:"اليوميات",adv_map:"الرحلة",adv_jEmpty:"لسه مفيش صفحات. كل مكان بتزوره بيدّيك صفحة.",adv_loadErr:"مقدرناش نحمّل الرحلة دلوقتي. جرّب تحدّث الصفحة.",adv_loading:"جاري تحميل الرحلة…",adv_end:"خلصت رحلة وادي الفوانيس 🏮 المنطقة الجاية قريب بإذن الله.",adv_got:"اتضافت لليوميات: {x}",adv_lit:"فانوس جديد ولّع 🏮",adv_pagesT:"الصفحات",adv_walkWith:"رفيقك: {n}",tab_report:"التقرير",tab_shop:"المتجر",tab_char:"الشخصية",tab_log:"السجل",tab_settings:"الإعدادات",
  a_health:"الصحة",a_learning:"العلم",a_relationships:"العلاقات",a_spirit:"الروح",a_work:"العمل والإنجاز",a_service:"الخدمة",
  tip_health:"امشِ ١٠ دقائق اليوم",tip_learning:"اقرأ أو تعلّم شيئًا لمدة ١٠ دقائق",tip_relationships:"كلّم شخصًا عزيزًا عليك",
  tip_spirit:"خمس دقائق هدوء وتأمّل أو ذكر",tip_work:"ابدأ أصغر مهمة مؤجَّلة لمدة ١٠ دقائق",tip_service:"اعمل معروفًا صغيرًا لأحدهم",
@@ -207,7 +216,7 @@ ar:{
  h_slipNote:"الزلّة بتخصم عملات قليلة بس، من غير ما تنقص خبرتك، والمقاومة بعدها بتدّيك بونص تعافي.",
  h_growth:"فرصة نمو",h_growthTxt:"آخر أسبوعين، أقل جانب اشتغلت عليه هو {a}. اقتراح صغير: {tip}.",h_addTip:"أضفه كعادة",
  rp_title:"تقرير {d}",rp_gained:"اكتسبت اليوم {xp} و{c}.",rp_status:"حالة العادات",rp_none:"لسه مفيش عادات.",
- rp_full:"✅ كامل",rp_part:"🟡 جزئي {n}/{m}",rp_unlogged:"⚪ لم يُسجَّل بعد",rp_won:"✅ قاومت",rp_slipS:"🟠 زلّة — والتعافي ممكن",
+ rp_full:"كامل",rp_part:"جزئي {n}/{m}",rp_unlogged:"لم يُسجَّل بعد",rp_won:"قاومت",rp_slipS:"زلّة — والتعافي ممكن",
  rp_honest:"اللي مش مسجَّل مش بنحسبه إنجاز ولا فشل. الأمانة أهم من الكمال.",rp_week:"خبرة آخر ٧ أيام",
  rp_refl:"تأمّل اليوم",rp_reflPh:"إيه اللي نجح؟ إيه اللي صعب؟ إيه خطوتك الجاية؟",rp_save:"حفظ",rp_next:"خطوة مقترحة بكرة: {tip}.",
  sh_title:"متجر المكافآت الحقيقية",sh_add:"+ مكافأة",sh_balance:"رصيدك: {c} — حدّد الأسعار بنفسك، واشترِ بس لما تستحق.",
@@ -235,7 +244,7 @@ ar:{
 },
 en:{
  appTitle:"Saai — Your Real Journey",
- tab_home:"Today",tab_more:"More",shd_title:"Your shadows",shd_note:"A shadow is not a verdict or a punishment. It is a habit you chose to ease. Each day you resist, it fades, and a slip never strengthens it. As it fades it becomes an ally. This choice is private to you.",shd_pick:"Make it a shadow",shd_drop:"Remove shadow",shd_none:"No shadows yet. Pick up to 3 of the habits you are working on.",shd_noBad:"Add a habit you want to quit and you can turn it into a shadow.",shd_strong:"Still strong",shd_fading:"Fading",shd_weak:"Weak and helping you",shd_str:"Strength {n}% · resisted {d} of the last 14 days",shd_ally:"Tamed shadow: {n}",ab_title:"Your abilities",ab_passive:"Passives",ab_active:"Actives",ab_ultimate:"Ultimate",ab_buffs:"Current buffs (from the attributes you worked on most this week)",ab_none:"None yet — they appear as you progress.",ab_offer:"New offer — {k}",ab_offerHint:"Pick one, or leave them if you don't need one now.",ab_skip:"Not now",ab_replaceQ:"Your slots are full. Replace which one?",ab_cancel:"Back",ab_slots:"{n} of {m}",ab_buffsNone:"Work on any attribute this week and they will show up.",ab_note:"Abilities are your character's identity in the journey, offered according to the attributes you really worked on.",tab_adv:"Journey",adv_stepsT:"Journey steps",adv_todayN:"Earned {n} of {max} steps today. Every real action opens a step.",adv_cost:"{a} step",adv_costAny:"Any step",adv_need:"Needs a {a} step — log a {a} action and come back 🌿",adv_needAny:"Needs a step — log any action and come back 🌿",adv_gate:"Needs {n} lit lanterns",adv_lanterns:"Lanterns: {n} of {total}",adv_journal:"Journal",adv_map:"Journey",adv_jEmpty:"No pages yet. Every place you visit gives you one.",adv_loadErr:"Couldn't load the journey right now. Try refreshing.",adv_loading:"Loading the journey…",adv_end:"You finished the Lantern Valley journey 🏮 The next region opens soon, God willing.",adv_got:"Added to your journal: {x}",adv_lit:"A new lantern is lit 🏮",adv_pagesT:"Pages",adv_walkWith:"Companion: {n}",tab_report:"Report",tab_shop:"Shop",tab_char:"Character",tab_log:"Log",tab_settings:"Settings",
+ tab_home:"Today",coinWord:"coins",au_tag:"Your real life builds the hero.",tab_more:"More",shd_title:"Your shadows",shd_note:"A shadow is not a verdict or a punishment. It is a habit you chose to ease. Each day you resist, it fades, and a slip never strengthens it. As it fades it becomes an ally. This choice is private to you.",shd_pick:"Make it a shadow",shd_drop:"Remove shadow",shd_none:"No shadows yet. Pick up to 3 of the habits you are working on.",shd_noBad:"Add a habit you want to quit and you can turn it into a shadow.",shd_strong:"Still strong",shd_fading:"Fading",shd_weak:"Weak and helping you",shd_str:"Strength {n}% · resisted {d} of the last 14 days",shd_ally:"Tamed shadow: {n}",ab_title:"Your abilities",ab_passive:"Passives",ab_active:"Actives",ab_ultimate:"Ultimate",ab_buffs:"Current buffs (from the attributes you worked on most this week)",ab_none:"None yet — they appear as you progress.",ab_offer:"New offer — {k}",ab_offerHint:"Pick one, or leave them if you don't need one now.",ab_skip:"Not now",ab_replaceQ:"Your slots are full. Replace which one?",ab_cancel:"Back",ab_slots:"{n} of {m}",ab_buffsNone:"Work on any attribute this week and they will show up.",ab_note:"Abilities are your character's identity in the journey, offered according to the attributes you really worked on.",tab_adv:"Journey",adv_stepsT:"Journey steps",adv_todayN:"Earned {n} of {max} steps today. Every real action opens a step.",adv_cost:"{a} step",adv_costAny:"Any step",adv_need:"Needs a {a} step — log a {a} action and come back 🌿",adv_needAny:"Needs a step — log any action and come back 🌿",adv_gate:"Needs {n} lit lanterns",adv_lanterns:"Lanterns: {n} of {total}",adv_journal:"Journal",adv_map:"Journey",adv_jEmpty:"No pages yet. Every place you visit gives you one.",adv_loadErr:"Couldn't load the journey right now. Try refreshing.",adv_loading:"Loading the journey…",adv_end:"You finished the Lantern Valley journey 🏮 The next region opens soon, God willing.",adv_got:"Added to your journal: {x}",adv_lit:"A new lantern is lit 🏮",adv_pagesT:"Pages",adv_walkWith:"Companion: {n}",tab_report:"Report",tab_shop:"Shop",tab_char:"Character",tab_log:"Log",tab_settings:"Settings",
  a_health:"Health",a_learning:"Learning",a_relationships:"Relationships",a_spirit:"Spirit",a_work:"Work & Achievement",a_service:"Service",
  tip_health:"Walk for 10 minutes today",tip_learning:"Read or learn something for 10 minutes",tip_relationships:"Reach out to someone dear to you",
  tip_spirit:"Five quiet minutes of reflection or remembrance",tip_work:"Start your smallest postponed task for 10 minutes",tip_service:"Do a small kind act for someone",
@@ -257,7 +266,7 @@ en:{
  h_slipNote:"A slip costs a few coins only and never reduces your XP. Resisting afterwards earns a recovery bonus.",
  h_growth:"Growth opportunity",h_growthTxt:"In the last two weeks, the area you worked on least is {a}. A small suggestion: {tip}.",h_addTip:"Add as a habit",
  rp_title:"Report — {d}",rp_gained:"Today you earned {xp} and {c}.",rp_status:"Habit status",rp_none:"No habits yet.",
- rp_full:"✅ Complete",rp_part:"🟡 Partial {n}/{m}",rp_unlogged:"⚪ Not logged yet",rp_won:"✅ Resisted",rp_slipS:"🟠 Slip — recovery is possible",
+ rp_full:"Complete",rp_part:"Partial {n}/{m}",rp_unlogged:"Not logged yet",rp_won:"Resisted",rp_slipS:"Slip — recovery is possible",
  rp_honest:"What isn't logged counts as neither success nor failure. Honesty matters more than perfection.",rp_week:"XP — last 7 days",
  rp_refl:"Today's reflection",rp_reflPh:"What went well? What was hard? What's your next step?",rp_save:"Save",rp_next:"Suggested step for tomorrow: {tip}.",
  sh_title:"Real-life rewards shop",sh_add:"+ Reward",sh_balance:"Balance: {c} — set the prices yourself, and buy only when you've earned it.",
@@ -609,7 +618,7 @@ const $ = id => document.getElementById(id);
 const ADV_MAX_PER_DAY = 5, ADV_FILE = "content/lantern-valley.json";
 let ADV = null, ADV_ERR = false, advLoading = false;
 async function loadAdv(){
-  try{ const r=await fetch(ADV_FILE); if(!r.ok) throw new Error("http"); const d=await r.json(); d.byId=Object.fromEntries(d.nodes.map(n=>[n.id,n])); ADV=d; }
+  try{ const r=await fetch(ADV_FILE); if(!r.ok) throw new Error("http"); const d=await r.json(); d.byId=Object.fromEntries(d.nodes.map(n=>[n.id,n])); ADV=d; ui.playNode=state.adventure.pos||d.start; }
   catch(e){ ADV_ERR=true; }
   advLoading=false; if(ui.tab==="adv") render();
 }
@@ -660,24 +669,27 @@ function advGo(nodeId,choiceId){
    قواعد: مفيش ملامح وش أبدًا (سِراج وشه فاضي)، ملابس واسعة، الذهب مصدر الضوء الوحيد. رسم أصلي بالكامل. */
 const ART_BG = '<defs><radialGradient id="gl"><stop offset="0" stop-color="#f6d38a" stop-opacity=".55"/><stop offset="1" stop-color="#dba84a" stop-opacity="0"/></radialGradient><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b0e"/><stop offset="1" stop-color="#0c0a08"/></linearGradient></defs><rect width="320" height="140" fill="url(#sk)"/>';
 const artDunes = '<path d="M0 96 Q60 78 120 94 T240 90 T320 96 V140H0z" fill="#15120e"/><path d="M0 118 Q80 102 160 116 T320 112 V140H0z" fill="#1f1a13"/>';
-const artLan = (x,y,lit,k=1) => `<g transform="translate(${x} ${y}) scale(${k})">${lit?'<circle r="26" cy="-4" fill="url(#gl)"/>':''}<path d="M-3-12h6M-1.5-12v-3.5M1.5-12v-3.5" stroke="${lit?"#dba84a":"#5b4a30"}" fill="none" stroke-width="1.3" stroke-linecap="round"/><rect x="-5.5" y="-12" width="11" height="15" rx="4" fill="${lit?"#f6d38a":"#15120e"}" stroke="${lit?"#dba84a":"#5b4a30"}" stroke-width="1.5"/></g>`;
-const artSiraj = (x,y,k=1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0-26C-9-26-12-14-12-4L-15 22H15L12-4C12-14 9-26 0-26z" fill="#2a2013" stroke="#5b4a30" stroke-width="1.2"/><ellipse cx="0" cy="-12" rx="5.5" ry="7.5" fill="#0c0a08"/>${artLan(17,4,true,.9)}</g>`;
+const artLan = (x,y,lit,k=1) => `<g transform="translate(${x} ${y}) scale(${k})">${lit?'<circle class="gl" r="26" cy="-4" fill="url(#gl)"/>':''}<path d="M-3-12h6M-1.5-12v-3.5M1.5-12v-3.5" stroke="${lit?"#dba84a":"#5b4a30"}" fill="none" stroke-width="1.3" stroke-linecap="round"/><rect x="-5.5" y="-12" width="11" height="15" rx="4" fill="${lit?"#f6d38a":"#15120e"}" stroke="${lit?"#dba84a":"#5b4a30"}" stroke-width="1.5"/></g>`;
+const artSiraj = (x,y,k=1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0-26C-9-26-12-14-12-4L-15 22H15L12-4C12-14 9-26 0-26z" fill="#2a2013" stroke="#5b4a30" stroke-width="1.2"/><ellipse cx="0" cy="-12" rx="5.5" ry="7.5" fill="#0c0a08"/><g class="sway">${artLan(17,4,true,.9)}</g></g>`;
 const ART = {
   valley:(c)=>`${artDunes}<path d="M-10 132 Q110 112 170 104 T330 96" stroke="#3a3024" stroke-width="10" fill="none" stroke-linecap="round"/>`+[0,1,2,3,4,5].map(i=>artLan(40+i*44,92-(i%2)*6+(i>2?-4:0),c.lanterns>i)).join(""),
-  spring:(c)=>`${artDunes}<ellipse cx="160" cy="108" rx="${c.lit?78:46}" ry="${c.lit?13:8}" fill="#1a2823"/>${c.lit?'<ellipse cx="160" cy="108" rx="40" ry="5" fill="none" stroke="#dba84a" stroke-opacity=".5"/><ellipse cx="160" cy="108" rx="62" ry="9" fill="none" stroke="#dba84a" stroke-opacity=".25"/>':'<ellipse cx="128" cy="103" rx="7" ry="4" fill="#3a3024"/><ellipse cx="190" cy="106" rx="9" ry="4" fill="#3a3024"/><ellipse cx="170" cy="101" rx="5" ry="3" fill="#3a3024"/>'}<path d="M226 104v-26M232 106v-20M220 106v-16" stroke="#2f4a3c" stroke-width="2" stroke-linecap="round"/>${artLan(256,84,c.lit)}`,
+  spring:(c)=>`${artDunes}<ellipse cx="160" cy="108" rx="${c.lit?78:46}" ry="${c.lit?13:8}" fill="#1a2823"/>${c.lit?'<ellipse class="rip" cx="160" cy="108" rx="40" ry="5" fill="none" stroke="#dba84a" stroke-opacity=".5"/><ellipse class="rip" cx="160" cy="108" rx="62" ry="9" fill="none" stroke="#dba84a" stroke-opacity=".25"/>':'<ellipse cx="128" cy="103" rx="7" ry="4" fill="#3a3024"/><ellipse cx="190" cy="106" rx="9" ry="4" fill="#3a3024"/><ellipse cx="170" cy="101" rx="5" ry="3" fill="#3a3024"/>'}<path d="M226 104v-26M232 106v-20M220 106v-16" stroke="#2f4a3c" stroke-width="2" stroke-linecap="round"/>${artLan(256,84,c.lit)}`,
   library:(c)=>`${artDunes}<path d="M110 118V72a50 50 0 0 1 100 0v46z" fill="#0f0d0a" stroke="#5b4a30" stroke-width="1.5"/><path d="M122 118V74a38 38 0 0 1 76 0v44z" fill="#1a150e"/><g stroke="#3a3024" stroke-width="1.5"><path d="M128 92h64M128 106h64"/></g><g fill="#5b4a30">${[0,1,2,3,4].map(i=>`<rect x="${132+i*11}" y="82" width="6" height="10" rx="1"/>`).join("")}${[0,1,2,3].map(i=>`<rect x="${136+i*12}" y="96" width="7" height="10" rx="1"/>`).join("")}</g>${c.lit?'':'<path d="M96 120 Q160 96 224 120z" fill="#241d12"/>'}${artLan(160,60,c.lit,1.1)}`,
   market:(c)=>`${artDunes}${[78,160,242].map((x,i)=>`<path d="M${x-34} 112 L${x} 76 L${x+34} 112z" fill="${i===1?"#241d12":"#1c170f"}" stroke="#5b4a30" stroke-width="1.4"/><path d="M${x-34} 112h68" stroke="#3a3024" stroke-width="3"/>`).join("")}<path d="M60 70 Q160 56 260 70" stroke="#5b4a30" fill="none" stroke-width="1.2"/>${artLan(110,68,c.lit)}${artLan(210,68,c.lit)}${artLan(160,62,c.lit,1.15)}`,
-  hill:(c)=>`<path d="M0 118 Q90 40 190 70 T320 100 V140H0z" fill="#15120e"/><path d="M0 126 Q120 96 320 122 V140H0z" fill="#1f1a13"/><ellipse cx="146" cy="68" rx="26" ry="6" fill="#2a2013" stroke="#5b4a30"/><path d="${c.lit?"M268 36a16 16 0 1 1-12 27 13 13 0 1 0 12-27z":"M268 36a16 16 0 1 1-12 27 13 13 0 1 0 12-27z"}" fill="${c.lit?"#f6d38a":"#3a3024"}"/>${c.lit?'<circle cx="266" cy="52" r="34" fill="url(#gl)"/>':''}`,
-  workshop:(c)=>`${artDunes}<path d="M80 118V84L130 62l50 22v34z" fill="#1c170f" stroke="#5b4a30" stroke-width="1.4"/><rect x="118" y="92" width="24" height="26" fill="#0f0d0a"/>${c.lit?'<circle cx="130" cy="104" r="30" fill="url(#gl)"/><path d="M122 114c0-7 4-8 4-14 4 3 8 7 8 14z" fill="#f6d38a"/>':''}<path d="M214 116h46l-6-10h-34zM226 106v-8h22v8" fill="#2a2013" stroke="#5b4a30" stroke-width="1.4"/>${artLan(240,84,c.lit)}`,
+  hill:(c)=>`<path d="M0 118 Q90 40 190 70 T320 100 V140H0z" fill="#15120e"/><path d="M0 126 Q120 96 320 122 V140H0z" fill="#1f1a13"/><ellipse cx="146" cy="68" rx="26" ry="6" fill="#2a2013" stroke="#5b4a30"/><path d="${c.lit?"M268 36a16 16 0 1 1-12 27 13 13 0 1 0 12-27z":"M268 36a16 16 0 1 1-12 27 13 13 0 1 0 12-27z"}" fill="${c.lit?"#f6d38a":"#3a3024"}"/>${c.lit?'<circle class="gl" cx="266" cy="52" r="34" fill="url(#gl)"/>':''}`,
+  workshop:(c)=>`${artDunes}<path d="M80 118V84L130 62l50 22v34z" fill="#1c170f" stroke="#5b4a30" stroke-width="1.4"/><rect x="118" y="92" width="24" height="26" fill="#0f0d0a"/>${c.lit?'<circle class="gl" cx="130" cy="104" r="30" fill="url(#gl)"/><path class="flame" d="M122 114c0-7 4-8 4-14 4 3 8 7 8 14z" fill="#f6d38a"/>':''}<path d="M214 116h46l-6-10h-34zM226 106v-8h22v8" fill="#2a2013" stroke="#5b4a30" stroke-width="1.4"/>${artLan(240,84,c.lit)}`,
   orchard:(c)=>`${artDunes}${[84,160,236].map((x,i)=>`<rect x="${x-3}" y="88" width="6" height="26" fill="#2a2013"/><circle cx="${x}" cy="80" r="${c.lit?24:20}" fill="${c.lit?"#233226":"#1d2218"}" stroke="#3a3024"/>${c.lit?`<circle cx="${x-8}" cy="76" r="3" fill="#f6d38a"/><circle cx="${x+9}" cy="84" r="3" fill="#dba84a"/>`:''}`).join("")}${artLan(46,98,c.lit)}`,
-  great:(c)=>`${artDunes}<circle cx="160" cy="70" r="70" fill="url(#gl)"/><path d="M147 38h26M152 38v-10M168 38v-10" stroke="#dba84a" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="140" y="38" width="40" height="56" rx="14" fill="#f6d38a" stroke="#dba84a" stroke-width="2.4"/><path d="M160 50v32" stroke="#dba84a" stroke-width="2"/><path d="M146 104h28" stroke="#dba84a" stroke-width="2.4" stroke-linecap="round"/>`+[0,1,2,3,4,5].map(i=>artLan(36+i*50,108,true,.7)).join("")
+  great:(c)=>`${artDunes}<circle class="gl" cx="160" cy="70" r="70" fill="url(#gl)"/><path d="M147 38h26M152 38v-10M168 38v-10" stroke="#dba84a" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="140" y="38" width="40" height="56" rx="14" fill="#f6d38a" stroke="#dba84a" stroke-width="2.4"/><path d="M160 50v32" stroke="#dba84a" stroke-width="2"/><path d="M146 104h28" stroke="#dba84a" stroke-width="2.4" stroke-linecap="round"/>`+[0,1,2,3,4,5].map(i=>artLan(36+i*50,108,true,.7)).join("")
 };
+function heroScene(){
+  return `<div class="scene hero" aria-hidden="true"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${ART.valley({lit:false,lanterns:2})}${artSiraj(lang==="ar"?268:52,106,.95)}</svg></div>`;
+}
 function advScene(node){
   const fn=ART[node.art]; if(!fn) return "";
   const lit=!!(node.reward&&node.reward.type==="lantern");
   const body=fn({lit,lanterns:advLanterns()});
   const sir=(node.art==="valley"||node.art==="great")?"":(ADV.companion&&advHas("companion",ADV.companion.id)?artSiraj(lang==="ar"?36:284,100,.9):"");
-  return `<div class="scene" aria-hidden="true"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${body}${node.art==="valley"&&node.id==="n01"?artSiraj(268,100,.9):""}${node.art==="valley"&&node.id==="n02"?artSiraj(lang==="ar"?280:40,106,.9):""}${sir}</svg></div>`;
+  return `<div class="scene ${ui.playNode===node.id?"play":""}" aria-hidden="true"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${body}${node.art==="valley"&&node.id==="n01"?artSiraj(268,100,.9):""}${node.art==="valley"&&node.id==="n02"?artSiraj(lang==="ar"?280:40,106,.9):""}${sir}</svg></div>`;
 }
 function vAdventure(){
   if(ADV_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
@@ -707,6 +719,7 @@ function vAdventure(){
     }
     return `<div class="adv-choice"><button class="btn ${ok?"gold":""}" ${ok?"":"disabled"} data-a="advGo" data-n="${node.id}" data-c="${c.id}" style="width:100%;text-align:start">${esc(advTxt(c.label))}${badge}</button>${hint?`<small class="muted">${hint}</small>`:""}</div>`;
   }).join("")+`</div></div>`;
+  ui.playNode=null;
   h+=`<div class="card"><div class="row"><span class="grow">${ico("lantern")} ${t("adv_lanterns",{n:advLanterns(),total:lanternTotal})}${ADV.companion&&advHas("companion",ADV.companion.id)?` · ${t("adv_walkWith",{n:esc(advTxt(ADV.companion.name))})}`:""}</span>
     <button class="btn sm" data-a="advJournal">${ico("log")} ${t("adv_journal")}</button></div></div>`;
   return h;
@@ -881,10 +894,12 @@ function vReport(){
   h+=`<div class="card"><h3>${t("rp_status")}</h3>`;
   if(!state.habits.length) h+=`<p class="muted">${t("rp_none")}</p>`;
   state.habits.filter(x=>!x.archived).forEach(x=>{
-    let st;
-    if(x.type==="good"){ const n=todayEntries(x.id,"done").length; st=n>=x.target?t("rp_full"):n>0?t("rp_part",{n,m:x.target}):t("rp_unlogged"); }
-    else { st=todayEntries(x.id,"resist").length?t("rp_won"):todayEntries(x.id,"slip").length?t("rp_slipS"):t("rp_unlogged"); }
-    h+=`<div class="ent"><span class="grow">${esc(x.name)}</span><span>${st}</span></div>`;
+    let st, cl="off";
+    if(x.type==="good"){ const n=todayEntries(x.id,"done").length; if(n>=x.target){ st=t("rp_full"); cl="lit"; } else if(n>0){ st=t("rp_part",{n,m:x.target}); cl="part"; } else st=t("rp_unlogged"); }
+    else if(todayEntries(x.id,"resist").length){ st=t("rp_won"); cl="lit"; }
+    else if(todayEntries(x.id,"slip").length){ st=t("rp_slipS"); cl="rest"; }
+    else st=t("rp_unlogged");
+    h+=`<div class="ent"><span class="grow">${esc(x.name)}</span><span class="stat"><i class="dot ${cl}"></i>${st}</span></div>`;
   });
   h+=`<p class="muted">${t("rp_honest")}</p></div>`;
   const days=[...Array(7)].map((_,i)=>addDays(d0,i-6)), vals=days.map(d=>state.log.filter(e=>e.date===d).reduce((a,e)=>a+(e.xp||0),0)), mx=Math.max(1,...vals);
@@ -977,7 +992,7 @@ function openLangScreen(){
     <button class="btn langbtn" data-a="pickLang" data-v="en">English</button></div>`);
 }
 function openOnboarding(){
-  openModal(`<h2>${t("ob_title")}</h2><p class="muted">${t("ob_sub")}</p>
+  openModal(`${heroScene()}<h2>${t("ob_title")}</h2><p class="muted">${t("ob_sub")}</p>
   <form id="obf">
     <label>${t("ob_name")}</label><input name="name" required maxlength="30">
     <label>${t("ob_quest")}</label><input name="quest" maxlength="120">
@@ -1002,7 +1017,7 @@ function habitForm(id){
     <label>${t("hf_name")}</label><input name="name" required maxlength="60" value="${esc(h.name)}">
     <label>${t("hf_type")}</label><select name="type"><option value="good" ${h.type==="good"?"selected":""}>${t("hf_typeGood")}</option><option value="bad" ${h.type==="bad"?"selected":""}>${t("hf_typeBad")}</option></select>
     <label>${t("hf_attr")}</label><select name="attr">${ATTRS.map(a=>`<option value="${a.id}" ${h.attr===a.id?"selected":""}>${a.icon} ${attrName(a.id)}</option>`).join("")}</select>
-    <label>${t("hf_diff")}</label><select name="diff">${Object.entries(DIFF).map(([k,d])=>`<option value="${k}" ${h.diff===k?"selected":""}>${t("d_"+k)} — ${d.xp} ${t("xp")} / ${d.coins} 🪙</option>`).join("")}</select>
+    <label>${t("hf_diff")}</label><select name="diff">${Object.entries(DIFF).map(([k,d])=>`<option value="${k}" ${h.diff===k?"selected":""}>${t("d_"+k)} — ${d.xp} ${t("xp")} / ${d.coins} ${t("coinWord")}</option>`).join("")}</select>
     <label>${t("hf_times")}</label><input name="target" type="number" min="1" max="10" value="${h.target||1}">
     <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button>
     ${id?`<button class="btn soft" type="button" data-a="archiveHabit" data-id="${id}">${t("hf_hide")}</button>`:""}</div></form>`);
@@ -1047,7 +1062,7 @@ function langSwitchHTML(){ return `<div class="acts" style="justify-content:cent
 function showAuth(msg,isErr){
   document.documentElement.dir = lang==="ar"?"rtl":"ltr"; $("app").innerHTML="";
   const up = authMode==="signup", fg = authMode==="forgot";
-  openModal(`<h2 style="text-align:center">${ico("lantern")} ${lang==="ar"?"سعي":"Saai"}</h2>
+  openModal(`${heroScene()}<h2 style="text-align:center">${ico("lantern")} ${lang==="ar"?"سعي":"Saai"}</h2><p class="muted" style="text-align:center">${t("au_tag")}</p>
     ${fg?`<h3 style="text-align:center;margin:10px 0 0">${t("au_forgot")}</h3>`:`<div class="seg" style="margin:12px 0 4px"><button data-a="authTab" data-v="signin" class="${up?"":"on"}">${t("au_signin")}</button><button data-a="authTab" data-v="signup" class="${up?"on":""}">${t("au_signup")}</button></div>`}
     <form id="authf" novalidate>
       <label>${t("au_email")}</label><input name="email" type="email" autocomplete="email" dir="ltr" required>
@@ -1173,7 +1188,7 @@ document.addEventListener("click",ev=>{
   const a=el.dataset.a, id=el.dataset.id;
   switch(a){
     case "pickLang": case "setLang": setLang(el.dataset.v); break;
-    case "tab": ui.tab=el.dataset.v; render(); window.scrollTo(0,0); break;
+    case "tab": ui.tab=el.dataset.v; if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
     case "good": doGood(id); break;
     case "resist": doResist(id); break;
     case "slip": doSlip(id); break;
