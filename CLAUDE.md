@@ -31,8 +31,9 @@ Owner: Osama (Arabic/Egyptian speaker; the UI is bilingual ar/en). Live site: Gi
 1. `tests/run-all.sh` passes (auth flows, sync, i18n key parity, avatar face check).
 2. `CHANGELOG.md` updated; `docs/DESIGN.md` updated if rules/economy/data model changed.
 3. Looked at screenshots in both languages (rtl + ltr) and on a 390px-wide viewport.
-4. Small commits with clear messages. `main` is production; try risky changes on `?env=dev` first.
+4. **Real-service rule**: a feature that depends on an outside service (Supabase auth/email, Google, CDN library) is not done until it was tried against the real service on `?env=dev` (CI smoke test or by hand). Mocked tests prove our logic only, not the service's behaviour.
+5. Each feature adds 3–4 lines to `CHANGELOG.md` under "How to verify" (what the owner should see when it works).
+6. Small commits with clear messages. `main` is production; try risky changes on `?env=dev` first.
 
-## Backlog (not built yet)
-Account deletion (auth user, needs Edge Function) · split `log` into its own table ·
-AI Game Master via Supabase Edge Function (the API key must live server-side as a secret, never in the page) · adventure layer (campaign rewards only) · custom SMTP before any public launch.
+## Backlog
+See `docs/BACKLOG.md` (next steps, parked ideas, quality items). Add new ideas there; do not lose them in chat.

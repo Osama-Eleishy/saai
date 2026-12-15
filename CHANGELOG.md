@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- CI (GitHub Actions): mocked tests + real-library smoke test against `saai-dev`. `docs/BACKLOG.md` added.
+- How to verify password reset: tap "Forgot password?", open the emailed link in the same browser → a "New password" screen appears; save → you are signed in.
 - Project docs (`CLAUDE.md`, `docs/DESIGN.md`).
 - Automated tests (`tests/run-all.sh`): auth, sync, i18n parity, avatar face/modesty, economy rules.
 - **Multi-device safety**: cloud row has a `rev`; saves are conditional and conflicts are merged (log/habits/shop/inventory by id, deletions tracked in `tomb`). Tab refreshes from the cloud when it becomes visible.
