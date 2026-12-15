@@ -55,3 +55,10 @@ Multi-device: saves are conditional on `rev` (optimistic concurrency); on confli
 
 ## UI system (2026-12-15)
 Tokens/type/shape/nav/icon/imagery rules live in `docs/BRAND.md`. Implementation: CSS variables at the top of `index.html`; `ICON_PATHS` + `ico()` for icons; `NAV_ITEMS`/`MORE_KEYS` for navigation; `ART`/`advScene()` for scene art (data field `art` on each content node). Tests use `goTab()` because Report/Log/Settings are under More.
+
+
+## Gear and boxes (built 2026-12-15)
+- Data: `content/gear.json` (tiers, boxes/prices, slots, 70 items, gift odds 70/20/7/2.5/0.5, pity 9). State: `state.gear = {owned[], equipped{slot:[uid]}, buys[]}`; merged by union (claimed gift wins).
+- Adventure gold = sum of positive coin entries in the log minus box prices. Separate from coins (coins/XP never change).
+- Owner decision: the gift odds are NOT shown in the UI; the gift is presented as a free surprise. Mitigations that make this acceptable: the paid part is always known and guaranteed, the gift can't be bought, no real money, pity protects against dry streaks, no scarcity/timers, gear is adventure-only. Odds stay documented here and in the content file. Revisit if gear ever gets real-money or competitive effects (it must not).
+- Not yet: gear has no gameplay effect (power is display-only until adventure choices use it); mythic/unique tiers (milestone-earned) are not built.

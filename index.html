@@ -138,9 +138,9 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .opt span.o{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;border-radius:calc(var(--r2) - 4px);padding:10px 8px;min-height:44px;color:var(--mute);border:1px solid transparent;transition:background .15s,color .15s}
 .opt input:checked+span.o{background:var(--card2);color:var(--gold2);border-color:var(--gold)}
 .opt input:focus-visible+span.o{outline:2px solid var(--gold2);outline-offset:2px}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.chips .opt span.o{flex-direction:column;gap:4px;background:var(--card2);border-color:var(--line);padding:10px 4px;font-size:.82rem}
-.chips .opt svg{width:22px;height:22px}
+.achips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.achips .opt span.o{flex-direction:column;gap:4px;background:var(--card2);border-color:var(--line);padding:10px 4px;font-size:.82rem}
+.achips .opt svg{width:22px;height:22px}
 .dcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .dcards .opt span.o{flex-direction:column;gap:2px;background:var(--card2);border-color:var(--line);padding:10px 6px}
 .dcards .opt b{font-weight:600;color:var(--text)}
@@ -159,6 +159,15 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .emojis button:hover,.emojis button:focus-visible{border-color:var(--gold)}
 .fsec{margin-top:16px}
 .fsec>.fl{display:block;font-size:.88rem;color:var(--mute);margin:0 0 6px}
+
+/* gear */
+.gslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gcard{display:flex;flex-direction:column;gap:3px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px}
+.gcard .gsl{font-size:.76rem;color:var(--mute)}.gcard small{color:var(--mute)}.gcard .btn{margin-top:6px;align-self:flex-start}
+.gcard.empty{border-style:dashed;background:transparent;min-height:72px}
+.gcard.t-uncommon{border-color:#5d7f6b}.gcard.t-rare{border-color:#6f8fb0}.gcard.t-epic{border-color:#a07fc0}.gcard.t-legendary{border-color:var(--gold);box-shadow:0 0 14px rgba(219,168,74,.25)}
+.greveal{border-color:var(--gold)}.greveal .gcard{border-color:var(--gold2)}
+.card.gift{border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -262,6 +271,12 @@ ar:{
  ob_title:"أهلًا بك في «سعي»",ob_sub:"حياتك الحقيقية هي اللي بتصنع البطل. جاوب بسرعة، وتقدر تعدّل بعدين.",
  ob_name:"اسم الشخصية",ob_quest:"الهدف الأساسي (اختياري)",ob_good:"عادات تريد بناءها (كل عادة في سطر)",ob_goodPh:"مثال: مشي ٢٠ دقيقة",
  ob_bad:"عادات تريد التخلص منها (كل عادة في سطر)",ob_age:"العمر (اختياري)",ob_gender:"الجنس (للأفاتار فقط)",ob_start:"ابدأ رحلتي",
+ tab_gear:"العتاد",gr_link:"العتاد والصناديق",gr_got:"طلع معاك",gr_gold:"ذهب المغامرة",gr_goldNote:"بيتجمع من عاداتك زي العملات بالظبط، بس ده حسابه لوحده. فتح الصناديق مش بيخصم من عملاتك الحقيقية.",
+ gr_giftT:"هدية مننا",gr_giftNote:"هدية إضافية على صندوقك. ملهاش سعر ومش بتتشرى، وإحنا اللي بنختارها لك.",gr_giftBtn:"احصل على هديتك",
+ gr_boxes:"الصناديق",gr_box:"صندوق {tier}",gr_guar:"فيه قطعة عتاد {tier} أكيد.",gr_open:"افتح",gr_need:"ناقصك {n} ذهب.",gr_advOnly:"العتاد للمغامرة بس. مش بيغيّر الخبرة ولا المستوى ولا العملات.",
+ gr_equipped:"اللي لابسه",gr_bag:"شنطتك",gr_bagEmpty:"لسه فاضية. أول صندوق بيبدأ المجموعة.",gr_equip:"البس",gr_unequip:"اخلع",gr_slotEmpty:"فاضي",gr_power:"قوة {n}",
+ gr_s_head:"الرأس",gr_s_body:"الجسم",gr_s_main:"اليد الرئيسية",gr_s_off:"اليد التانية",gr_s_legs:"القدمين",gr_s_ring:"خاتم",gr_s_bracelet:"سوار",
+ gr_t_common:"عادي",gr_t_uncommon:"غير شائع",gr_t_rare:"نادر",gr_t_epic:"ملحمي",gr_t_legendary:"أسطوري",
  hf_new:"عادة جديدة",hf_edit:"تعديل عادة",hf_name:"الاسم",hf_type:"النوع",hf_typeGood:"عادة أبنيها",hf_typeBad:"عادة أتخلص منها",hf_attr:"الجانب",
  hf_diff:"الصعوبة (تحدد الخبرة والعملات)",hf_times:"مرات في اليوم (للعادات الكويسة)",hf_save:"حفظ",hf_hide:"إخفاء العادة",hf_namePh:"مثلاً: مشي ٢٠ دقيقة",hf_tipGood:"بتتحسب لما تعملها. كل ما تثبت، المستوى يزيد.",hf_tipBad:"بتتحسب لما تقاوم. لو زلّيت، بتخسر شوية عملات بس، والخبرة تفضل زي ما هي.",
  sf_new:"مكافأة جديدة",sf_edit:"تعديل مكافأة",sf_price:"السعر بالعملات",sf_icon:"أيقونة (إيموجي)",sf_namePh:"مثلاً: فنجان قهوة برّه",sf_priceTip:"حط السعر اللي يحسسك إنك استاهلتها.",sf_del:"حذف",
@@ -312,6 +327,12 @@ en:{
  ob_title:"Welcome to “Saai”",ob_sub:"Your real life is what builds the hero. Answer quickly — you can change everything later.",
  ob_name:"Character name",ob_quest:"Main goal (optional)",ob_good:"Habits you want to build (one per line)",ob_goodPh:"e.g. Walk 20 minutes",
  ob_bad:"Habits you want to quit (one per line)",ob_age:"Age (optional)",ob_gender:"Gender (for the avatar only)",ob_start:"Start my journey",
+ tab_gear:"Gear",gr_link:"Gear and boxes",gr_got:"You got",gr_gold:"Adventure gold",gr_goldNote:"It grows from your habits like coins do, but it is kept separately. Opening boxes never takes from your real coins.",
+ gr_giftT:"A gift from us",gr_giftNote:"An extra gift on your box. It has no price and can't be bought. We pick it for you.",gr_giftBtn:"Get your gift",
+ gr_boxes:"Boxes",gr_box:"{tier} box",gr_guar:"Always holds one {tier} piece of gear.",gr_open:"Open",gr_need:"{n} more gold needed.",gr_advOnly:"Gear is for the adventure only. It never changes XP, level or coins.",
+ gr_equipped:"Wearing",gr_bag:"Your bag",gr_bagEmpty:"Empty for now. Your first box starts the collection.",gr_equip:"Wear",gr_unequip:"Take off",gr_slotEmpty:"Empty",gr_power:"Power {n}",
+ gr_s_head:"Head",gr_s_body:"Body",gr_s_main:"Main hand",gr_s_off:"Off hand",gr_s_legs:"Feet",gr_s_ring:"Ring",gr_s_bracelet:"Bracelet",
+ gr_t_common:"Common",gr_t_uncommon:"Uncommon",gr_t_rare:"Rare",gr_t_epic:"Epic",gr_t_legendary:"Legendary",
  hf_new:"New habit",hf_edit:"Edit habit",hf_name:"Name",hf_type:"Type",hf_typeGood:"A habit I'm building",hf_typeBad:"A habit I'm quitting",hf_attr:"Area",
  hf_diff:"Difficulty (sets XP and coins)",hf_times:"Times per day (for good habits)",hf_save:"Save",hf_hide:"Hide habit",hf_namePh:"e.g. Walk 20 minutes",hf_tipGood:"Counts when you do it. Staying steady raises your level.",hf_tipBad:"Counts when you resist. A slip costs a few coins only; your XP stays.",
  sf_new:"New reward",sf_edit:"Edit reward",sf_price:"Price in coins",sf_icon:"Icon (emoji)",sf_namePh:"e.g. Coffee out",sf_priceTip:"Pick a price that makes it feel earned.",sf_del:"Delete",
@@ -387,7 +408,7 @@ const repo = {
 function freshState(){
   return {
     format:"saai-save", version:2, charId:uid(),
-    char:null, habits:[], log:[], shop:defaultShop(), inventory:[], titles:[], reflections:{}, tomb:[], adventure:{pos:null,items:[],spent:[]}, abilities:{passive:[],active:[],ultimate:[],handled:{passive:0,active:0,ultimate:0}}, shadows:[]
+    char:null, habits:[], log:[], shop:defaultShop(), inventory:[], titles:[], reflections:{}, tomb:[], adventure:{pos:null,items:[],spent:[]}, gear:{owned:[],equipped:{},buys:[]}, abilities:{passive:[],active:[],ultimate:[],handled:{passive:0,active:0,ultimate:0}}, shadows:[]
   };
 }
 function defaultShop(){ return DEFAULT_SHOP.map(([k,price,icon])=>({id:uid(),k,price,icon})); }
@@ -418,6 +439,10 @@ function mergeStates(L,R){
   const la=normalize(L).adventure, ra=R.adventure, prog=a=>a.items.length*1000+a.spent.length;
   const sp=new Map([...ra.spent,...la.spent].map(x=>[x.id,x])), it=new Map([...ra.items,...la.items].map(x=>[x.type+":"+x.id,x]));
   out.adventure={pos:(prog(la)>=prog(ra)?la.pos:ra.pos)||la.pos||ra.pos,items:[...it.values()],spent:[...sp.values()]};
+  const lg=normalize(L).gear, rg=R.gear, bm=new Map();
+  [...rg.buys,...lg.buys].forEach(b=>{ const q=bm.get(b.id); bm.set(b.id,q?Object.assign({},b,{gift:!!(q.gift||b.gift)}):b); });
+  const om=new Map([...rg.owned,...lg.owned].map(x=>[x.uid,x]));
+  out.gear={buys:[...bm.values()],owned:[...om.values()],equipped:Object.fromEntries(Object.entries(lg.equipped).map(([k,v])=>[k,v.filter(u=>om.has(u))]))};
   out.shadows=[...new Set([...(L.shadows||[]),...(normalize(R).shadows||[])])].slice(0,3);
   const lb=normalize(L).abilities, rb=normalize(R).abilities; out.abilities={passive:[],active:[],ultimate:[],handled:{}};
   ["passive","active","ultimate"].forEach(k=>{ const w=(rb.handled[k]>lb.handled[k])?rb:lb; out.abilities[k]=w[k].slice(); out.abilities.handled[k]=Math.max(lb.handled[k],rb.handled[k]); });
@@ -459,6 +484,9 @@ function normalize(s){
   if(typeof o.reflections!=="object"||!o.reflections) o.reflections={};
   if(!o.adventure||typeof o.adventure!=="object") o.adventure={pos:null,items:[],spent:[]};
   ["items","spent"].forEach(k=>{ if(!Array.isArray(o.adventure[k])) o.adventure[k]=[]; });
+  if(!o.gear||typeof o.gear!=="object") o.gear={};
+  if(!Array.isArray(o.gear.owned)) o.gear.owned=[]; if(!Array.isArray(o.gear.buys)) o.gear.buys=[];
+  if(!o.gear.equipped||typeof o.gear.equipped!=="object") o.gear.equipped={};
   if(!Array.isArray(o.shadows)) o.shadows=[];
   if(!o.abilities||typeof o.abilities!=="object") o.abilities={};
   ["passive","active","ultimate"].forEach(k=>{ if(!Array.isArray(o.abilities[k])) o.abilities[k]=[]; });
@@ -727,7 +755,7 @@ function vAdventure(){
   if(!ADV){ if(!advLoading){ advLoading=true; loadAdv(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
   const av=advAvail(), ea=advEarned();
   const lanternTotal=new Set(ADV.nodes.filter(n=>n.reward&&n.reward.type==="lantern").map(n=>n.reward.id)).size;
-  let h=`<div class="card"><h3>${t("adv_stepsT")}</h3>
+  let h=`<div class="acts" style="margin:0 0 12px"><button class="btn sm" data-a="tab" data-v="gear">${ico("bag")} ${t("gr_link")}</button></div><div class="card"><h3>${t("adv_stepsT")}</h3>
     <div class="chips">${ATTRS.map(a=>`<span class="chip">${a.icon} ${t("a_"+a.id)}: <b>${av[a.id]}</b></span>`).join("")}</div>
     <p class="muted" style="margin-top:8px">${t("adv_todayN",{n:ea.today,max:ADV_MAX_PER_DAY})}</p></div>`;
   if(ui.advJournal){
@@ -848,9 +876,9 @@ function vShadows(){
 }
 
 const TAB_KEYS = ["home","adv","char","shop","more","report","log","settings"];
-const NAV_ITEMS = [["home","sun"],["adv","compass"],["char","person"],["shop","bag"],["more","dots"]], MORE_KEYS = ["more","report","log","settings"];
+const NAV_ITEMS = [["home","sun"],["adv","compass"],["char","person"],["shop","bag"],["more","dots"]], MORE_KEYS = ["more","gear","report","log","settings"];
 function vMore(){
-  return `<div class="morelist">`+[["report","report"],["log","log"],["settings","settings"]].map(([k,ic])=>`<button data-a="tab" data-v="${k}">${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</div>`;
+  return `<div class="morelist">`+[["gear","bag"],["report","report"],["log","log"],["settings","settings"]].map(([k,ic])=>`<button data-a="tab" data-v="${k}">${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</div>`;
 }
 function render(){
   const app=$("app");
@@ -865,7 +893,7 @@ function render(){
   const inMore = MORE_KEYS.includes(ui.tab);
   const nav = `<nav class="nav" aria-label="${t("appTitle")}"><div class="brand">${ico("lantern")}<span>${lang==="ar"?"سعي":"Saai"}</span></div>`+
     NAV_ITEMS.map(([k,ic])=>`<button data-a="tab" data-v="${k}" class="${(ui.tab===k||(k==="more"&&inMore))?"on":""}" ${(ui.tab===k)?'aria-current="page"':""}>${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</nav>`;
-  const view = ({home:vHome,adv:vAdventure,more:vMore,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings}[ui.tab]||vHome)();
+  const view = ({home:vHome,adv:vAdventure,gear:vGear,more:vMore,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings}[ui.tab]||vHome)();
   h = `<div class="shell">${nav}<main class="main">${h}${ui.tab==="home"?"":`<h1 class="pagetitle">${t("tab_"+ui.tab)}</h1>`}${view}</main></div>`;
   app.innerHTML=h;
 }
@@ -961,6 +989,75 @@ function vShop(){
   return h+`</div>`;
 }
 function seg(k,cur,opts){ return `<div class="seg">${opts.map(([v,label])=>`<button data-a="setc" data-k="${k}" data-v="${v}" class="${cur===v?"on":""}">${label}</button>`).join("")}</div>`; }
+
+/* ====================== العتاد والصناديق ======================
+   Gear is adventure-only (hard rule 1): nothing here touches XP, coins, level or attributes.
+   Adventure gold = positive coin entries earned in the log minus box prices (tracked separately from treat coins).
+   A box = one guaranteed item of its tier. A "gift" can be claimed afterwards (seeded by the purchase id,
+   so refreshing or switching device never rerolls). The gift odds live in content/gear.json and are
+   intentionally not shown in the UI. */
+let GEAR = null, GEAR_ERR = false, grLoading = false;
+async function loadGear(){
+  try{ const r=await fetch("content/gear.json"); if(!r.ok) throw new Error("http"); const d=await r.json(); d.byId=Object.fromEntries(d.items.map(i=>[i.id,i])); d.tierIdx=Object.fromEntries(d.tiers.map((x,i)=>[x.id,i])); GEAR=d; }catch(e){ GEAR_ERR=true; }
+  grLoading=false; if(ui.tab==="gear"||ui.tab==="adv") render();
+}
+const gold = () => Math.max(0, state.log.reduce((a,e)=>a+((e.coins||0)>0?e.coins:0),0) - state.gear.buys.reduce((a,b)=>a+b.price,0));
+const grName = it => lang==="ar"?it.ar:it.en;
+const grOwnedIds = () => new Set(state.gear.owned.map(o=>o.item));
+function grPick(tier,rng){
+  const all=GEAR.items.filter(i=>i.tier===tier), have=grOwnedIds(), fresh=all.filter(i=>!have.has(i.id)), pool=fresh.length?fresh:all;
+  return pool[Math.floor(rng()*pool.length)];
+}
+function grPity(){
+  const gifts=state.gear.buys.filter(b=>b.gift).sort((a,b)=>(a.ts||0)-(b.ts||0)); let n=0;
+  for(let i=gifts.length-1;i>=0;i--){ const o=state.gear.owned.find(x=>x.uid===gifts[i].id+":g"); if(!o||GEAR.tierIdx[GEAR.byId[o.item].tier]>=2) break; n++; }
+  return n;
+}
+function grBuy(boxId){
+  if(!GEAR) return; const box=GEAR.boxes.find(b=>b.id===boxId); if(!box||gold()<box.price) return;
+  const b={id:uid(),box:boxId,price:box.price,ts:Date.now(),gift:false}, lvl=levelInfo(xpTotal()).lvl;
+  const it=grPick(box.tier,seedRng((state.charId||"c")+":box:"+b.id));
+  state.gear.buys.push(b); state.gear.owned.push({uid:b.id+":b",item:it.id,lvl,ts:b.ts});
+  ui.grReveal=[b.id+":b"]; save(); render();
+}
+function grGift(buyId){
+  const b=state.gear.buys.find(x=>x.id===buyId); if(!GEAR||!b||b.gift) return;
+  const rng=seedRng((state.charId||"c")+":gift:"+b.id), r=rng()*100, odds=GEAR.gift.odds; let acc=0, ti=0;
+  for(let i=0;i<odds.length;i++){ acc+=odds[i]; if(r<acc){ ti=i; break; } ti=i; }
+  if(grPity()>=GEAR.gift.pityAfter) ti=Math.max(ti,2);
+  const it=grPick(GEAR.tiers[ti].id,rng); b.gift=true;
+  state.gear.owned.push({uid:b.id+":g",item:it.id,lvl:levelInfo(xpTotal()).lvl,ts:Date.now()});
+  ui.grReveal=[b.id+":g"]; save(); render();
+}
+function grEquip(uidv){
+  const o=state.gear.owned.find(x=>x.uid===uidv); if(!o||!GEAR) return; const it=GEAR.byId[o.item], sl=GEAR.slots.find(x=>x.id===it.slot);
+  const list=(state.gear.equipped[it.slot]||[]).slice(), i=list.indexOf(uidv);
+  if(i>=0) list.splice(i,1); else { if(list.length>=sl.count) list.shift(); list.push(uidv); }
+  state.gear.equipped[it.slot]=list; save(); render();
+}
+const grPower = o => { const it=GEAR.byId[o.item]; return GEAR.tiers[GEAR.tierIdx[it.tier]].power+Math.floor((o.lvl||1)/3); };
+const grCard = (o,extra="") => { const it=GEAR.byId[o.item]; return `<div class="gcard t-${it.tier}"><div class="gsl">${t("gr_s_"+it.slot)}</div><b>${esc(grName(it))}</b><small>${t("gr_t_"+it.tier)} · ${t("gr_power",{n:grPower(o)})}</small>${extra}</div>`; };
+function vGear(){
+  if(GEAR_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
+  if(!GEAR){ if(!grLoading){ grLoading=true; loadGear(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
+  const g=gold(); let h="";
+  const rev=(ui.grReveal||[]).map(u=>state.gear.owned.find(o=>o.uid===u)).filter(Boolean);
+  if(rev.length) h+=`<div class="card greveal"><h3>${t("gr_got")}</h3>${rev.map(o=>grCard(o)).join("")}</div>`;
+  h+=`<div class="card"><div class="row"><h3 class="grow">${t("gr_gold")}</h3><span class="coins">${ico("coin")} <b>${g}</b></span></div><p class="muted">${t("gr_goldNote")}</p></div>`;
+  const pend=state.gear.buys.filter(b=>!b.gift);
+  if(pend.length) h+=`<div class="card gift"><h3>${t("gr_giftT")}</h3><p class="muted">${t("gr_giftNote")}</p><div class="acts"><button class="btn gold" data-a="grGift" data-id="${pend[0].id}">${t("gr_giftBtn")}</button></div></div>`;
+  h+=`<div class="card"><h3>${t("gr_boxes")}</h3>`+GEAR.boxes.map(b=>`<div class="item"><div class="row"><div class="grow"><b>${t("gr_box",{tier:t("gr_t_"+b.tier)})}</b><div class="muted">${t("gr_guar",{tier:t("gr_t_"+b.tier)})}</div></div>
+    <button class="btn ${g>=b.price?"gold":""} sm" data-a="grBuy" data-id="${b.id}" ${g>=b.price?"":"disabled"}>${t("gr_open")} · ${b.price}</button></div>${g>=b.price?"":`<div class="muted">${t("gr_need",{n:b.price-g})}</div>`}</div>`).join("")+`<p class="muted" style="margin-top:10px">${t("gr_advOnly")}</p></div>`;
+  const eq=state.gear.equipped, ownedBy=u=>state.gear.owned.find(o=>o.uid===u);
+  h+=`<div class="card"><h3>${t("gr_equipped")}</h3><div class="gslots">`+GEAR.slots.map(sl=>{
+    const list=(eq[sl.id]||[]).map(ownedBy).filter(Boolean); let cells="";
+    for(let i=0;i<sl.count;i++) cells+=list[i]?grCard(list[i],`<button class="btn sm soft" data-a="grEquip" data-id="${list[i].uid}">${t("gr_unequip")}</button>`):`<div class="gcard empty"><div class="gsl">${t("gr_s_"+sl.id)}</div><small>${t("gr_slotEmpty")}</small></div>`;
+    return cells; }).join("")+`</div></div>`;
+  const eqSet=new Set(Object.values(eq).flat());
+  const bag=state.gear.owned.filter(o=>!eqSet.has(o.uid)).sort((a,b)=>GEAR.tierIdx[GEAR.byId[b.item].tier]-GEAR.tierIdx[GEAR.byId[a.item].tier]);
+  h+=`<div class="card"><h3>${t("gr_bag")}</h3>${bag.length?`<div class="gslots">${bag.map(o=>grCard(o,`<button class="btn sm" data-a="grEquip" data-id="${o.uid}">${t("gr_equip")}</button>`)).join("")}</div>`:`<p class="muted">${t("gr_bagEmpty")}</p>`}</div>`;
+  return h;
+}
 function vChar(){ return vCharCard()+vAbilities()+vShadows(); }
 function vCharCard(){
   const c=state.char, xp=xpTotal(), li=levelInfo(xp);
@@ -1049,7 +1146,7 @@ function habitForm(id){
     <label for="hf_name">${t("hf_name")}</label><input id="hf_name" name="name" required maxlength="60" value="${esc(h.name)}" placeholder="${t("hf_namePh")}" autocomplete="off">
     <div class="fsec"><span class="fl">${t("hf_type")}</span><div class="seg" role="radiogroup">${optRadio("type","good",h.type!=="bad",t("hf_typeGood"))}${optRadio("type","bad",h.type==="bad",t("hf_typeBad"))}</div>
       <p class="fhint" id="hf_tip">${(h.type==="bad"?t("hf_tipBad"):t("hf_tipGood"))}</p></div>
-    <div class="fsec"><span class="fl">${t("hf_attr")}</span><div class="chips" role="radiogroup">${ATTRS.map(a=>optRadio("attr",a.id,h.attr===a.id,`${a.icon}<span>${attrName(a.id)}</span>`)).join("")}</div></div>
+    <div class="fsec"><span class="fl">${t("hf_attr")}</span><div class="achips" role="radiogroup">${ATTRS.map(a=>optRadio("attr",a.id,h.attr===a.id,`${a.icon}<span>${attrName(a.id)}</span>`)).join("")}</div></div>
     <div class="fsec"><span class="fl">${t("hf_diff")}</span><div class="dcards" role="radiogroup">${Object.entries(DIFF).map(([k,d])=>optRadio("diff",k,h.diff===k,`<b>${t("d_"+k)}</b><small>${d.xp} ${t("xp")} · ${d.coins} ${t("coinWord")}</small>`)).join("")}</div></div>
     <div class="fsec" id="hf_times" ${h.type==="bad"?"hidden":""}><label for="hf_target" style="margin-top:0">${t("hf_times")}</label>
       <div class="stepper"><button type="button" data-step="-1" aria-label="−">−</button><input id="hf_target" name="target" type="number" min="1" max="10" inputmode="numeric" value="${h.target||1}"><button type="button" data-step="1" aria-label="+">+</button></div></div>
@@ -1236,7 +1333,10 @@ document.addEventListener("click",ev=>{
   const a=el.dataset.a, id=el.dataset.id;
   switch(a){
     case "pickLang": case "setLang": setLang(el.dataset.v); break;
-    case "tab": ui.tab=el.dataset.v; if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
+    case "tab": ui.grReveal=null; ui.tab=el.dataset.v; if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
+    case "grBuy": grBuy(id); break;
+    case "grGift": grGift(id); break;
+    case "grEquip": grEquip(id); break;
     case "good": doGood(id); break;
     case "resist": doResist(id); break;
     case "slip": doSlip(id); break;

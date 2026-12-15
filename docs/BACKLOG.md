@@ -41,3 +41,9 @@
 - `node tools/render-scenes.js [outDir] [nodeId...]` seeks the CSS animations frame by frame and encodes 640x280, 24 fps, 3 s, H.264, no audio.
 - Measured: 15 scenes = 137 KB total (6-18 KB each). Size is not a problem; even 10x richer clips stay small.
 - Not wired into the app yet: today the clip is just a raster copy of the SVG animation, so it adds nothing. Wire it in (muted, playsinline, once, poster = SVG, reduced-motion = still) when painterly/richer clips exist. Real-device autoplay behaviour must be checked first.
+
+## Gear follow-ups
+- Use gear power in adventure choices (flavour/availability only, never XP/coins).
+- Mythic and unique tiers earned by long-term milestones (not rolled); extra box tiers (draft had 7-8).
+- Retune prices from the owner's real earnings (~25 coins/day assumed).
+- Gear illustrations (cards are text-only now).

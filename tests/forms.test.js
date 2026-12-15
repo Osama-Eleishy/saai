@@ -13,16 +13,14 @@ module.exports = async (t) => {
   await p.locator('#hf [data-step="1"]').click(); await p.locator('#hf [data-step="1"]').click();
   t.check(await p.inputValue('#hf_target') === '3', 'stepper increases times');
   await p.fill('#hf_name', 'Read pages');
-  await p.locator('#hf .chips .opt').nth(1).click(); await p.locator('#hf .dcards .opt').nth(2).click();
+  await p.locator('#hf .achips .opt').nth(1).click(); await p.locator('#hf .dcards .opt').nth(2).click();
   await p.click('#hf button[type=submit]');
   const h = await ev(() => state.habits.find(x => x.name === 'Read pages'));
   t.check(h && h.attr === 'learning' && h.diff === 'challenging' && h.target === 3 && h.type === 'good', 'saved habit has chosen type, area, difficulty and times');
-  // edit keeps values preselected
   await ev(id => habitForm(id), h.id);
   t.check(await p.locator('#hf input[name=attr]:checked').getAttribute('value') === 'learning' && await p.locator('#hf input[name=diff]:checked').getAttribute('value') === 'challenging', 'edit form preselects saved choices');
   t.check(await p.locator('#hf .fdanger [data-a=archiveHabit]').count() === 1, 'hide action is separated at the bottom');
-  await p.keyboard.press('Escape'); await ev(() => closeModal());
-  // shop
+  await ev(() => closeModal());
   await ev(() => shopForm());
   await p.fill('#sf_name', 'Coffee'); await p.locator('#sf [data-e="☕"]').click(); await p.locator('#sf [data-p="10"]').click();
   t.check(await p.textContent('#sf_pe') === '☕' && await p.textContent('#sf_pn') === 'Coffee' && await p.textContent('#sf_pp') === '60', 'shop preview follows name, icon, price');
