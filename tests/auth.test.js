@@ -65,6 +65,13 @@ module.exports = async (t) => {
   t.check(/confirmation email/i.test(await p.textContent('#authmsg')), 'confirm-email ON -> asks to confirm');
   await app.ctx.close(); be.confirmOn = false;
 
+  // --- Google button asks Supabase for the google provider and returns to this page ---
+  app = await t.openApp(t.browser, be, { lang: 'en' }); p = app.page; await p.waitForSelector('#authf');
+  await p.click('[data-a=google]'); await t.settle(150);
+  const oa = await p.evaluate(() => window.__oauth);
+  t.check(oa && oa.provider === 'google' && /index\.html|\/$/.test(oa.options.redirectTo), 'Google button starts OAuth with provider=google');
+  await app.ctx.close();
+
   // --- supabase library missing ---
   app = await t.openApp(t.browser, be, { lang: 'ar', noLib: true }); p = app.page; await p.waitForSelector('.modal');
   t.check(/تعذّر تحميل/.test(await p.innerText('.modal')), 'library missing -> clear message'); await app.ctx.close();

@@ -160,7 +160,7 @@ ar:{
  hf_diff:"الصعوبة (تحدد الخبرة والعملات)",hf_times:"مرات في اليوم (للعادات الكويسة)",hf_save:"حفظ",hf_hide:"إخفاء العادة",
  sf_new:"مكافأة جديدة",sf_edit:"تعديل مكافأة",sf_price:"السعر بالعملات",sf_icon:"أيقونة (إيموجي)",sf_del:"حذف",
  pf_title:"الاسم والهدف",pf_goal:"الهدف الأساسي",
- au_signin:"تسجيل الدخول",au_signup:"إنشاء حساب",au_email:"البريد الإلكتروني",au_pass:"كلمة المرور",au_passHint:"٦ أحرف على الأقل",
+ au_signin:"تسجيل الدخول",au_google:"الدخول بحساب جوجل",au_or:"أو",au_signup:"إنشاء حساب",au_email:"البريد الإلكتروني",au_pass:"كلمة المرور",au_passHint:"٦ أحرف على الأقل",
  au_err_invalid:"الإيميل أو كلمة المرور غير صحيحة",au_err_exists:"الإيميل ده مسجّل قبل كده، جرّب تسجيل الدخول",au_err_weak:"كلمة المرور ضعيفة (٦ أحرف على الأقل)",
  au_err_net:"تعذّر الاتصال. تأكد من الإنترنت وجرّب تاني",au_err_email:"اكتب إيميل صحيح",au_err_generic:"حصلت مشكلة، جرّب تاني بعد شوية",
  au_confirm:"بعتنالك إيميل تأكيد. أكّد الإيميل وبعدها سجّل الدخول.",au_loading:"جاري التحميل…",au_noLib:"تعذّر تحميل مكتبة الدخول. التطبيق محتاج اتصال بالإنترنت، جرّب تحدّث الصفحة.",
@@ -210,7 +210,7 @@ en:{
  hf_diff:"Difficulty (sets XP and coins)",hf_times:"Times per day (for good habits)",hf_save:"Save",hf_hide:"Hide habit",
  sf_new:"New reward",sf_edit:"Edit reward",sf_price:"Price in coins",sf_icon:"Icon (emoji)",sf_del:"Delete",
  pf_title:"Name and goal",pf_goal:"Main goal",
- au_signin:"Sign in",au_signup:"Create account",au_email:"Email",au_pass:"Password",au_passHint:"At least 6 characters",
+ au_signin:"Sign in",au_google:"Continue with Google",au_or:"or",au_signup:"Create account",au_email:"Email",au_pass:"Password",au_passHint:"At least 6 characters",
  au_err_invalid:"Incorrect email or password",au_err_exists:"This email is already registered — try signing in",au_err_weak:"Password is too weak (at least 6 characters)",
  au_err_net:"Couldn't connect. Check your internet and try again",au_err_email:"Enter a valid email",au_err_generic:"Something went wrong, please try again shortly",
  au_confirm:"We sent you a confirmation email. Confirm it, then sign in.",au_loading:"Loading…",au_noLib:"Couldn't load the sign-in library. The app needs an internet connection — try refreshing.",
@@ -759,7 +759,10 @@ function showAuth(msg,isErr){
       <label>${t("au_pass")}${up?` <span class="muted">· ${t("au_passHint")}</span>`:""}</label><input name="password" type="password" autocomplete="${up?"new-password":"current-password"}" dir="ltr" required minlength="6">
       <p id="authmsg" class="${isErr?"minus":"muted"}" style="margin-top:10px;min-height:1.4em">${msg?esc(msg):""}</p>
       <div class="acts"><button class="btn gold" type="submit" style="flex:1">${up?t("au_signup"):t("au_signin")}</button></div>
-    </form><div style="margin-top:12px">${langSwitchHTML()}</div>`);
+    </form>
+    <p class="muted" style="text-align:center;margin:10px 0 6px">${t("au_or")}</p>
+    <div class="acts"><button class="btn" type="button" data-a="google" style="flex:1">G&nbsp; ${t("au_google")}</button></div>
+    <div style="margin-top:12px">${langSwitchHTML()}</div>`);
   $("authf").onsubmit=submitAuth;
 }
 function authError(e){
@@ -850,6 +853,7 @@ document.addEventListener("click",ev=>{
     case "good": doGood(id); break;
     case "resist": doResist(id); break;
     case "slip": doSlip(id); break;
+    case "google": (async()=>{ try{ const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname+(ENV==="dev"?"?env=dev":"")}}); if(error) throw error; }catch(e){ const m=$("authmsg"); if(m){ m.className="minus"; m.textContent=authError(e); } } })(); break;
     case "undo": undo(id); break;
     case "buy": buy(id); break;
     case "use": useItem(id); break;
