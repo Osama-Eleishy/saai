@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Abilities (no classes, no AI):** Character tab shows passives (max 3), actives (max 3), one ultimate and current buffs. New offers (3 options, weighted toward the attributes you actually worked on, stable across devices) appear by level; pick, replace or skip. Pool: 12 passives, 14 actives, 6 ultimates, 6 buffs in `content/abilities.json`. Abilities never change XP/coins.
+- How to verify abilities: reach level 1 → Character tab shows "New offer — Passive/Active" with 3 options → pick one; it appears under your abilities and the offer disappears.
 - **Journey tab (adventure MVP, no AI):** Lantern Valley story with choices. Steps are derived from the log (first 5 real actions per day, by attribute); a step is spent to move to a place. Rewards are journal pages and lanterns only — never XP, coins or level. Slips cost nothing. Progress is stored in `state.adventure` and merged across devices.
 - How to verify the Journey tab: log a Health habit → open Journey → "The Spring" unlocks → pick a choice → a journal page and a lantern appear; XP/coins don't change from the story.
 - Adventure content: Region 1 "Lantern Valley" (15 nodes, `content/lantern-valley.json`) + validation tests. No UI yet. Readable draft: `docs/lantern-valley-preview-ar.md`.

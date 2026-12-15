@@ -8,6 +8,11 @@
 - Story steps are earned by real-life actions with a daily cap (owner suggested ~5), not bought. Business model (tokens/plans) is a later question; design limits/entitlements server-side so the model can change without rewrites.
 - Approach: lean validation (MVP with authored content first), not a full canvas up front. Plan agreed: docs/ADVENTURE_PLAN.md. Items/boxes/abilities spec + recommendations: docs/GAME_DESIGN_DRAFT.md (needs owner decisions).
 
+## UI/UX & brand pass (planned after the feature plan is done)
+- Brand guidelines: owner likes a **black + gold** look (the app is already dark with a gold accent). He referred to "Expedition cert 3" — clarify the reference; we take only the general black/gold mood, never any game's logo, art, fonts or characters.
+- Then: a full UI/UX review of every page (rtl + ltr, 390px), consistent type scale/spacing/components, accessibility (contrast, tap sizes), empty states, onboarding polish.
+- Owner noticed some **edge cases** in the Journey/Abilities flows — collect them (ask for the list) and fix before the UI pass.
+
 ## Quality / safety (parked)
 - **Preview environment before production**: today every push to `main` is live. Add a preview deploy (separate Pages path or branch) so new code is tried on its own URL first. Do it once there are users other than the owner.
 - **Real password-reset test in CI**: needs a `saai-dev` service key as a GitHub secret to generate a recovery link; never use prod keys in CI.

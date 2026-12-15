@@ -21,11 +21,11 @@ module.exports = async (t) => {
   const used = new Set(); for(const m of src.matchAll(/\bt\(\s*["']([A-Za-z0-9_]+)["']\s*[,)]/g)) used.add(m[1]);
   const missing = [...used].filter(k => !(k in d.ar));
   t.check(missing.length === 0, `all ${used.size} statically used keys exist` + (missing.length ? ': ' + missing.join(',') : ''));
-  const unused = ak.filter(k => !used.has(k) && !/^(a_|tip_|d_|lt_|ti_|g_|s_|tab_)/.test(k));
+  const unused = ak.filter(k => !used.has(k) && !/^(a_|tip_|d_|lt_|ti_|g_|s_|tab_|ab_(passive|active|ultimate)$)/.test(k));
   t.check(unused.length === 0, 'no dead translation keys' + (unused.length ? ': ' + unused.join(',') : ''));
 
   const fam = (prefix, ids) => ids.filter(i => !((prefix + i) in d.ar && (prefix + i) in d.en));
-  const gaps = [['a_', d.attrs], ['tip_', d.attrs], ['d_', d.diff], ['ti_', d.titles], ['s_', d.shop], ['tab_', d.tabs], ['lt_', [1, 3, 5, 10, 20]], ['g_', [3, 5, 10, 20]]]
+  const gaps = [['a_', d.attrs], ['tip_', d.attrs], ['d_', d.diff], ['ti_', d.titles], ['s_', d.shop], ['tab_', d.tabs], ['ab_', ['passive', 'active', 'ultimate']], ['lt_', [1, 3, 5, 10, 20]], ['g_', [3, 5, 10, 20]]]
     .flatMap(([pre, ids]) => fam(pre, ids).map(i => pre + i));
   t.check(gaps.length === 0, 'dynamic key families are complete' + (gaps.length ? ': ' + gaps.join(',') : ''));
 

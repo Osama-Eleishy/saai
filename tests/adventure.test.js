@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path');
 module.exports = async (t) => {
   const dir = path.resolve(__dirname, '..', 'content');
-  const files = fs.readdirSync(dir).filter(f => f.endsWith('.json'));
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.json') && Array.isArray(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).nodes));
   t.check(files.length > 0, 'adventure content files exist');
   const ATTRS = ['health', 'learning', 'relationships', 'spirit', 'work', 'service'];
   const REWARD_OK = new Set(['lore', 'lantern', 'companion', 'item', 'map']);

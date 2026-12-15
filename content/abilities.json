@@ -1,0 +1,443 @@
+{
+ "version": 1,
+ "passive": [
+  {
+   "id": "p_steady",
+   "attr": "health",
+   "name": {
+    "ar": "قلب ثابت",
+    "en": "Steady Heart"
+   },
+   "desc": {
+    "ar": "بتهدى أسرع بعد التعب.",
+    "en": "You settle faster after strain."
+   }
+  },
+  {
+   "id": "p_wellspring",
+   "attr": "health",
+   "name": {
+    "ar": "نبع الطاقة",
+    "en": "Wellspring"
+   },
+   "desc": {
+    "ar": "بتصحى بنشاط أكتر.",
+    "en": "You wake with more energy."
+   }
+  },
+  {
+   "id": "p_curious",
+   "attr": "learning",
+   "name": {
+    "ar": "فضول حي",
+    "en": "Living Curiosity"
+   },
+   "desc": {
+    "ar": "بتلاحظ تفاصيل غيرك بيعدّي عليها.",
+    "en": "You notice what others pass by."
+   }
+  },
+  {
+   "id": "p_memory",
+   "attr": "learning",
+   "name": {
+    "ar": "ذاكرة الرمل",
+    "en": "Sand Memory"
+   },
+   "desc": {
+    "ar": "اللي بتتعلمه بيثبت.",
+    "en": "What you learn stays."
+   }
+  },
+  {
+   "id": "p_warm",
+   "attr": "relationships",
+   "name": {
+    "ar": "دفا",
+    "en": "Warmth"
+   },
+   "desc": {
+    "ar": "الناس بترتاح لوجودك.",
+    "en": "People feel at ease around you."
+   }
+  },
+  {
+   "id": "p_listener",
+   "attr": "relationships",
+   "name": {
+    "ar": "أذن صاغية",
+    "en": "Open Ear"
+   },
+   "desc": {
+    "ar": "بتسمع قبل ما ترد.",
+    "en": "You listen before you answer."
+   }
+  },
+  {
+   "id": "p_calm",
+   "attr": "spirit",
+   "name": {
+    "ar": "سكينة",
+    "en": "Calm"
+   },
+   "desc": {
+    "ar": "بتحافظ على هدوءك وسط الزحمة.",
+    "en": "You keep your calm in the crowd."
+   }
+  },
+  {
+   "id": "p_grateful",
+   "attr": "spirit",
+   "name": {
+    "ar": "امتنان",
+    "en": "Gratitude"
+   },
+   "desc": {
+    "ar": "بتشوف النعم الصغيرة.",
+    "en": "You see the small blessings."
+   }
+  },
+  {
+   "id": "p_focus",
+   "attr": "work",
+   "name": {
+    "ar": "تركيز",
+    "en": "Focus"
+   },
+   "desc": {
+    "ar": "بتبدأ وتكمّل من غير تشتت.",
+    "en": "You start and finish without drifting."
+   }
+  },
+  {
+   "id": "p_patient",
+   "attr": "work",
+   "name": {
+    "ar": "نَفَس طويل",
+    "en": "Long Breath"
+   },
+   "desc": {
+    "ar": "بتكمّل الشغل الطويل بهدوء.",
+    "en": "You carry long work calmly."
+   }
+  },
+  {
+   "id": "p_kind",
+   "attr": "service",
+   "name": {
+    "ar": "كرم",
+    "en": "Generosity"
+   },
+   "desc": {
+    "ar": "إيدك مفتوحة بالخير.",
+    "en": "Your hand is open to good."
+   }
+  },
+  {
+   "id": "p_reliable",
+   "attr": "service",
+   "name": {
+    "ar": "كلمتك واحدة",
+    "en": "Reliable"
+   },
+   "desc": {
+    "ar": "اللي بتوعد بيه بتعمله.",
+    "en": "You do what you promise."
+   }
+  }
+ ],
+ "active": [
+  {
+   "id": "a_stretch",
+   "attr": "health",
+   "name": {
+    "ar": "تمدّد",
+    "en": "Stretch"
+   },
+   "desc": {
+    "ar": "بترجّع الجسم لمرونته.",
+    "en": "Bring your body back to ease."
+   }
+  },
+  {
+   "id": "a_hydrate",
+   "attr": "health",
+   "name": {
+    "ar": "رشفة ماء",
+    "en": "Sip of Water"
+   },
+   "desc": {
+    "ar": "بترد الروح.",
+    "en": "A small sip that revives you."
+   }
+  },
+  {
+   "id": "a_walk",
+   "attr": "health",
+   "name": {
+    "ar": "مشية خفيفة",
+    "en": "Light Walk"
+   },
+   "desc": {
+    "ar": "بتفتح الدماغ.",
+    "en": "A short walk that clears the mind."
+   }
+  },
+  {
+   "id": "a_question",
+   "attr": "learning",
+   "name": {
+    "ar": "السؤال الصح",
+    "en": "The Right Question"
+   },
+   "desc": {
+    "ar": "سؤال واحد يفتح الباب.",
+    "en": "One question that opens the door."
+   }
+  },
+  {
+   "id": "a_summarize",
+   "attr": "learning",
+   "name": {
+    "ar": "تلخيص",
+    "en": "Summarize"
+   },
+   "desc": {
+    "ar": "بتجمّع اللي فهمته في سطرين.",
+    "en": "Gather what you understood in two lines."
+   }
+  },
+  {
+   "id": "a_checkin",
+   "attr": "relationships",
+   "name": {
+    "ar": "اطمئنان",
+    "en": "Check-in"
+   },
+   "desc": {
+    "ar": "رسالة بسيطة بتفرق.",
+    "en": "A simple message that matters."
+   }
+  },
+  {
+   "id": "a_thanks",
+   "attr": "relationships",
+   "name": {
+    "ar": "شكر",
+    "en": "Thank You"
+   },
+   "desc": {
+    "ar": "كلمة شكر في وقتها.",
+    "en": "A word of thanks at the right time."
+   }
+  },
+  {
+   "id": "a_apology",
+   "attr": "relationships",
+   "name": {
+    "ar": "اعتذار صادق",
+    "en": "Honest Apology"
+   },
+   "desc": {
+    "ar": "بتصلّح اللي ينفع يتصلّح.",
+    "en": "Mend what can be mended."
+   }
+  },
+  {
+   "id": "a_breathe",
+   "attr": "spirit",
+   "name": {
+    "ar": "نَفَس عميق",
+    "en": "Deep Breath"
+   },
+   "desc": {
+    "ar": "ثلاث أنفاس بهدوء.",
+    "en": "Three slow breaths."
+   }
+  },
+  {
+   "id": "a_pause",
+   "attr": "spirit",
+   "name": {
+    "ar": "وقفة",
+    "en": "Pause"
+   },
+   "desc": {
+    "ar": "لحظة قبل ما تردّ أو تقرّر.",
+    "en": "A moment before you answer or decide."
+   }
+  },
+  {
+   "id": "a_first",
+   "attr": "work",
+   "name": {
+    "ar": "أصغر خطوة",
+    "en": "Smallest Step"
+   },
+   "desc": {
+    "ar": "ابدأ بأسهل حتة.",
+    "en": "Begin with the easiest part."
+   }
+  },
+  {
+   "id": "a_timebox",
+   "attr": "work",
+   "name": {
+    "ar": "وقت محدد",
+    "en": "Timebox"
+   },
+   "desc": {
+    "ar": "٢٥ دقيقة وبس، من غير تشتت.",
+    "en": "Just 25 minutes, no drifting."
+   }
+  },
+  {
+   "id": "a_help",
+   "attr": "service",
+   "name": {
+    "ar": "إيد مساعدة",
+    "en": "Helping Hand"
+   },
+   "desc": {
+    "ar": "بتشيل مع حد حِمل.",
+    "en": "Share someone's load."
+   }
+  },
+  {
+   "id": "a_share",
+   "attr": "service",
+   "name": {
+    "ar": "مشاركة",
+    "en": "Share"
+   },
+   "desc": {
+    "ar": "اللي معاك قسّمه.",
+    "en": "Divide what you have."
+   }
+  }
+ ],
+ "ultimate": [
+  {
+   "id": "u_spring",
+   "attr": "health",
+   "name": {
+    "ar": "ينبوع الحياة",
+    "en": "Spring of Life"
+   },
+   "desc": {
+    "ar": "طاقة كاملة بعد رحلة طويلة.",
+    "en": "Full energy after a long road."
+   }
+  },
+  {
+   "id": "u_library",
+   "attr": "learning",
+   "name": {
+    "ar": "مكتبة كاملة",
+    "en": "Whole Library"
+   },
+   "desc": {
+    "ar": "كل اللي اتعلمته يتجمّع في لحظة.",
+    "en": "Everything you learned gathers in a moment."
+   }
+  },
+  {
+   "id": "u_caravan",
+   "attr": "relationships",
+   "name": {
+    "ar": "قافلة الأصدقاء",
+    "en": "Friends' Caravan"
+   },
+   "desc": {
+    "ar": "ناسك حواليك وقت ما تحتاج.",
+    "en": "Your people around you when needed."
+   }
+  },
+  {
+   "id": "u_hill",
+   "attr": "spirit",
+   "name": {
+    "ar": "سكينة التلّة",
+    "en": "Hill Stillness"
+   },
+   "desc": {
+    "ar": "هدوء عميق مهما كانت الدنيا.",
+    "en": "Deep calm whatever the weather."
+   }
+  },
+  {
+   "id": "u_forge",
+   "attr": "work",
+   "name": {
+    "ar": "نار الحدّاد",
+    "en": "Smith's Fire"
+   },
+   "desc": {
+    "ar": "عزم بيحوّل الصعب لشغل.",
+    "en": "Resolve that turns hard into work."
+   }
+  },
+  {
+   "id": "u_orchard",
+   "attr": "service",
+   "name": {
+    "ar": "بستان الخير",
+    "en": "Orchard of Good"
+   },
+   "desc": {
+    "ar": "خيرك بيكبر ويوصل لناس كتير.",
+    "en": "Your good grows and reaches many."
+   }
+  }
+ ],
+ "buffs": [
+  {
+   "id": "b_health",
+   "attr": "health",
+   "name": {
+    "ar": "عافية",
+    "en": "Vigor"
+   }
+  },
+  {
+   "id": "b_learning",
+   "attr": "learning",
+   "name": {
+    "ar": "نور العلم",
+    "en": "Light of Learning"
+   }
+  },
+  {
+   "id": "b_relationships",
+   "attr": "relationships",
+   "name": {
+    "ar": "قرب",
+    "en": "Closeness"
+   }
+  },
+  {
+   "id": "b_spirit",
+   "attr": "spirit",
+   "name": {
+    "ar": "طمأنينة",
+    "en": "Serenity"
+   }
+  },
+  {
+   "id": "b_work",
+   "attr": "work",
+   "name": {
+    "ar": "عزم",
+    "en": "Resolve"
+   }
+  },
+  {
+   "id": "b_service",
+   "attr": "service",
+   "name": {
+    "ar": "أثر الخير",
+    "en": "Trace of Good"
+   }
+  }
+ ]
+}
