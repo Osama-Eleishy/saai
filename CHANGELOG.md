@@ -1,0 +1,19 @@
+# Changelog
+
+## Unreleased
+- Project docs (`CLAUDE.md`, `docs/DESIGN.md`).
+- Automated tests (`tests/run-all.sh`): auth, sync, i18n parity, avatar face/modesty, economy rules.
+- **Multi-device safety**: cloud row has a `rev`; saves are conditional and conflicts are merged (log/habits/shop/inventory by id, deletions tracked in `tomb`). Tab refreshes from the cloud when it becomes visible.
+- Removed an unused translation key.
+
+## 0.3 — Accounts
+- Email + password sign-up / sign-in (Supabase), cloud save per player with row-level security.
+- Earlier browser-only data is moved into the account on first sign-in.
+- Offline fallback to the last local copy with a warning banner.
+
+## 0.2 — Languages
+- Language screen (ar/en), full translation, rtl/ltr switching; log labels stored as structured data.
+
+## 0.1 — First version
+- Habits (build / quit), XP, coins, levels, streaks with grace day, recovery bonus.
+- Real-life rewards shop and inventory, character card with blank-face avatar, titles, daily report.

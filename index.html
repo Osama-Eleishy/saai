@@ -144,7 +144,7 @@ ar:{
  c_skin:"لون البشرة",c_robe:"لون الثوب",c_editProfile:"تعديل الاسم والهدف",c_note:"الأفاتار بوجه فاضي دايمًا، وبتظهر عليه أشياء بس لما تكسبها بمستواك.",
  c_attrs:"📊 السمات",c_attrLv:"مستوى {n} · {x} خبرة",c_titles:"🏅 الألقاب (من الحياة الحقيقية)",c_gear:"🎽 معداتك",c_gearLock:"{n} — مستوى {l}",c_aria:"شخصيتك",
  lo_empty:"السجل فاضي لسه.",lo_undo:"تراجع",
- st_data:"☁️ بياناتك",st_dataTxt:"بياناتك محفوظة في حسابك على السحابة، وتقدر تكمل من أي جهاز.",
+ st_dataTxt:"بياناتك محفوظة في حسابك على السحابة، وتقدر تكمل من أي جهاز.",
  st_danger:"⚠️ منطقة حساسة",st_dangerTxt:"مسح كل بيانات حسابك (الشخصية والعادات والسجل).",st_reset:"مسح كل شيء",st_lang:"🌐 اللغة",
  m_confirm:"تأكيد",m_yes:"نعم",m_cancel:"إلغاء",m_resetQ:"هتمسح كل بيانات حسابك نهائيًا. متأكد؟",
  ob_title:"أهلًا بك في «سعي» 🌙",ob_sub:"حياتك الحقيقية هي اللي بتصنع البطل. جاوب بسرعة، وتقدر تعدّل بعدين.",
@@ -194,7 +194,7 @@ en:{
  c_skin:"Skin tone",c_robe:"Robe color",c_editProfile:"Edit name and goal",c_note:"The avatar always has a blank face, and items appear on it only as you earn them by leveling up.",
  c_attrs:"📊 Attributes",c_attrLv:"Level {n} · {x} XP",c_titles:"🏅 Titles (earned in real life)",c_gear:"🎽 Your gear",c_gearLock:"{n} — level {l}",c_aria:"Your character",
  lo_empty:"The log is empty for now.",lo_undo:"Undo",
- st_data:"☁️ Your data",st_dataTxt:"Your data is saved to your account in the cloud, so you can continue from any device.",
+ st_dataTxt:"Your data is saved to your account in the cloud, so you can continue from any device.",
  st_danger:"⚠️ Danger zone",st_dangerTxt:"Erase all your account data (character, habits and log).",st_reset:"Erase everything",st_lang:"🌐 Language",
  m_confirm:"Confirm",m_yes:"Yes",m_cancel:"Cancel",m_resetQ:"This permanently erases all your account data. Are you sure?",
  ob_title:"Welcome to “Saai” 🌙",ob_sub:"Your real life is what builds the hero. Answer quickly — you can change everything later.",
@@ -233,19 +233,30 @@ const nice = s => dateOf(s).toLocaleDateString(locale(),{weekday:"long",day:"num
 let sb = null, user = null;
 try{ if(typeof supabase!=="undefined") sb = supabase.createClient(SUPA_URL, SUPA_KEY); }catch(e){ sb=null; }
 const cacheKey = () => "saai_cache_"+(user?user.id:"anon");
+let remoteRev = null; // revision of the cloud row we last saw (null = no row yet)
 const repo = {
   async load(){
-    const {data,error} = await sb.from("player_state").select("data").eq("user_id",user.id).maybeSingle();
+    const {data,error} = await sb.from("player_state").select("data,rev").eq("user_id",user.id).maybeSingle();
     if(error) throw error;
-    return data ? data.data : null;
+    return data ? {data:data.data, rev:data.rev||0} : null;
   },
+  /* حفظ شرطي: بيكتب بس لو النسخة اللي على السحابة هي اللي شفناها. غير كده بيرجّع conflict. */
   async save(s){
-    const {error} = await sb.from("player_state").upsert({user_id:user.id,data:s,updated_at:new Date().toISOString()});
+    const now=new Date().toISOString();
+    if(remoteRev===null){
+      const {error} = await sb.from("player_state").insert({user_id:user.id,data:s,rev:1,updated_at:now});
+      if(error){ if(error.code==="23505") return {conflict:true}; throw error; }
+      remoteRev=1; return {ok:true};
+    }
+    const {data,error} = await sb.from("player_state").update({data:s,rev:remoteRev+1,updated_at:now}).eq("user_id",user.id).eq("rev",remoteRev).select("rev");
     if(error) throw error;
+    if(!data||!data.length) return {conflict:true};
+    remoteRev=remoteRev+1; return {ok:true};
   },
   async clear(){
     const {error} = await sb.from("player_state").delete().eq("user_id",user.id);
     if(error) throw error;
+    remoteRev=null;
     try{ localStorage.removeItem(cacheKey()); }catch(e){}
   },
   cacheGet(){ try{ const r=localStorage.getItem(cacheKey()); return r?JSON.parse(r):null; }catch(e){ return null; } },
@@ -258,7 +269,7 @@ const repo = {
 function freshState(){
   return {
     format:"saai-save", version:2, charId:uid(),
-    char:null, habits:[], log:[], shop:defaultShop(), inventory:[], titles:[], reflections:{}
+    char:null, habits:[], log:[], shop:defaultShop(), inventory:[], titles:[], reflections:{}, tomb:[]
   };
 }
 function defaultShop(){ return DEFAULT_SHOP.map(([k,price,icon])=>({id:uid(),k,price,icon})); }
@@ -273,18 +284,54 @@ function save(){
   repo.cachePut(state);
   clearTimeout(saveTimer); saveTimer=setTimeout(flush,500);
 }
-async function flush(){
-  clearTimeout(saveTimer);
-  if(!user) return;
-  try{ await repo.save(state); if(!persistOK){ persistOK=true; render(); } }
-  catch(e){ if(persistOK){ persistOK=false; render(); } }
+/* دمج حالتين للاعب نفسه (جهازين). مفيش حاجة بتتمسح من غير ما تتسجّل في tomb. */
+function mergeStates(L,R){
+  R=normalize(R); const out=Object.assign({},R,L);
+  const tomb=[...new Set([...(L.tomb||[]),...(R.tomb||[])])], dead=new Set(tomb);
+  const uni=(a,b,fn)=>{ const m=new Map(); [...b,...a].forEach(x=>{ const p=m.get(x.id); m.set(x.id,p&&fn?fn(p,x):x); }); return [...m.values()].filter(x=>!dead.has(x.id)); };
+  out.tomb=tomb;
+  out.log=uni(L.log||[],R.log||[]).sort((x,y)=>(x.ts||0)-(y.ts||0));
+  out.habits=uni(L.habits||[],R.habits||[],(p,x)=>Object.assign({},x,{archived:!!(p.archived||x.archived)||undefined}));
+  out.shop=uni(L.shop||[],R.shop||[]);
+  out.inventory=uni(L.inventory||[],R.inventory||[],(p,x)=>Object.assign({},x,{used:p.used||x.used||null}));
+  out.titles=[...new Map([...(R.titles||[]),...(L.titles||[])].map(x=>[x.id,x])).values()];
+  out.reflections=Object.assign({},R.reflections||{},L.reflections||{});
+  out.char=L.char||R.char;
+  return out;
 }
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") flush(); });
+let flushing=null, flushAgain=false;
+async function flush(){
+  clearTimeout(saveTimer); saveTimer=null;
+  if(!user) return;
+  if(flushing){ flushAgain=true; return flushing; }
+  flushing=(async()=>{
+    try{
+      for(let i=0;i<4;i++){
+        const r=await repo.save(state);
+        if(r.ok) break;
+        const remote=await repo.load();           // conflict: another device saved first
+        if(!remote){ remoteRev=null; continue; }
+        remoteRev=remote.rev; state=mergeStates(state,remote.data); checkTitles(); repo.cachePut(state); render();
+        if(i===3) throw new Error("conflict");
+      }
+      if(!persistOK){ persistOK=true; render(); }
+    }catch(e){ if(persistOK){ persistOK=false; render(); } }
+    finally{ flushing=null; if(flushAgain){ flushAgain=false; flush(); } }
+  })();
+  return flushing;
+}
+/* لما التاب يرجع يظهر: هات آخر نسخة من السحابة وادمجها (لو مفيش حفظ معلّق). */
+async function refreshRemote(){
+  if(!user||!state.char||saveTimer||flushing) return;
+  try{ const remote=await repo.load(); if(!remote||remote.rev===remoteRev) return;
+    remoteRev=remote.rev; state=mergeStates(state,remote.data); checkTitles(); repo.cachePut(state); render(); flush(); }catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") flush(); else refreshRemote(); });
 window.addEventListener("pagehide",()=>{ flush(); });
 function normalize(s){
   const f = freshState();
   const o = Object.assign(f, s||{});
-  ["habits","log","shop","inventory","titles"].forEach(k=>{ if(!Array.isArray(o[k])) o[k]=f[k]; });
+  ["habits","log","shop","inventory","titles","tomb"].forEach(k=>{ if(!Array.isArray(o[k])) o[k]=f[k]; });
   if(typeof o.reflections!=="object"||!o.reflections) o.reflections={};
   /* ترحيل البيانات القديمة: تسميات السجل كانت نصوصًا عربية جاهزة */
   o.log.forEach(e=>{
@@ -384,7 +431,7 @@ function undo(entryId){
   const e=state.log.find(x=>x.id===entryId); if(!e) return;
   if(e.date!==today() || !["done","resist","slip"].includes(e.type)){ toast(t("tt_undoToday")); return; }
   if(coins()-(e.coins||0)<0){ toast(t("tt_undoNeg")); return; }
-  state.log = state.log.filter(x=>x.id!==entryId);
+  state.log = state.log.filter(x=>x.id!==entryId); state.tomb.push(entryId);
   afterChange(); toast(t("tt_undone"));
 }
 function buy(id){
@@ -740,8 +787,8 @@ async function enterApp(session){
   user=session.user; persistOK=true;
   $("app").innerHTML=`<p class="muted" style="text-align:center;margin-top:30vh">${t("au_loading")}</p>`;
   let remote=null, offline=false;
-  try{ remote=await repo.load(); }
-  catch(e){ offline=true; remote=repo.cacheGet(); }
+  try{ const r=await repo.load(); remoteRev=r?r.rev:null; remote=r?r.data:null; }
+  catch(e){ offline=true; remote=repo.cacheGet(); remoteRev=null; }
   let migrated=false;
   if(remote){ state=normalize(remote); }
   else if(!offline){
@@ -805,7 +852,7 @@ document.addEventListener("click",ev=>{
     case "profileForm": profileForm(); break;
     case "close": closeModal(); break;
     case "archiveHabit": state.habits.find(x=>x.id===id).archived=true; closeModal(); save(); render(); break;
-    case "delShop": state.shop=state.shop.filter(x=>x.id!==id); closeModal(); save(); render(); break;
+    case "delShop": state.shop=state.shop.filter(x=>x.id!==id); state.tomb.push(id); closeModal(); save(); render(); break;
     case "addTip": { state.habits.push({id:uid(),name:t("tip_"+id),type:"good",attr:id,diff:"routine",target:1}); save(); render(); toast(t("tt_habitAdded")); break; }
     case "setc": { const k=el.dataset.k; let v=el.dataset.v; if(k==="cover") v=v==="1"; else if(k==="skin"||k==="robe") v=+v; state.char[k]=v; save(); render(); break; }
     case "saveRefl": state.reflections[today()]=($("refl").value||"").slice(0,2000); save(); toast(t("tt_saved")); break;

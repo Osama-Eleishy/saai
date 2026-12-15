@@ -1,0 +1,46 @@
+# Saai — design reference
+
+## Economy (source of truth: the constants at the top of `index.html`)
+| Difficulty | XP | Coins |
+|---|---|---|
+| Routine | 10 | 5 |
+| Moderate | 20 | 10 |
+| Challenging | 35 | 18 |
+| Exceptional | 60 | 30 |
+
+- **Level**: XP needed to leave level L = `100 + (L-1)*30` (level 1→2 needs 100, 2→3 needs 130, …).
+- **Attribute level** = `1 + floor(attributeXP / 100)`. Attributes: health, learning, relationships, spirit, work, service.
+- **Good habit**: up to `target` completions per day. Streak multiplier = `1 + min(floor(streak/7), 4) * 0.05` (max +20%).
+- **Bad habit**: "resist" once per day per habit; "slip" once per day per habit.
+  A slip costs the habit's coin value (capped by the current balance) and **never** reduces XP.
+  A resist within 2 days after a slip gets a **×1.5 recovery bonus** on XP and coins.
+- **Streaks** tolerate one missed day (two consecutive missed days break it). Today not being logged yet is not a miss.
+- **Welcome-back bonus**: first earning action after ≥3 days without earning = +15 XP, +8 coins, once per day.
+- **Undo**: today's done/resist/slip entries only, and only if the balance would not go negative.
+- **Shop**: prices are set by the player; buying adds an inventory item; "I enjoyed it" marks it used.
+- **Avatar gear (earned by level)**: 3 sash · 5 satchel · 10 cloak · 20 chest star + calm glow.
+- **Life titles**: first step, week of consistency (7-day streak), level 5, level 10, back stronger (recovery), first real reward, balanced (XP in all six attributes).
+Anti-inflation principle: reward consistency and recovery over volume; keep numbers small and legible.
+
+## Data model (state JSON, `version: 2`)
+`char {name, quest, age, gender, skin, robe, cover}` · `habits[{id,name,type:good|bad,attr,diff,target,archived?}]` ·
+`log[{id,ts,date,type:done|resist|slip|buy|use|recovery,habitId?,attr?,label,xp,coins,rec?}]` · `shop[{id,k?|name,price,icon}]` ·
+`inventory[{id,name,icon,bought,used}]` · `titles[{id,date}]` · `reflections{date:text}`.
+`log` is append-only except same-day undo. Labels are stored as plain names (never translated text).
+
+## Sync model
+One row per user in `player_state`. The client keeps a local cache per user, debounces saves (500 ms) and flushes on tab hide.
+Multi-device: saves are conditional on `rev` (optimistic concurrency); on conflict the client merges (see `mergeStates`) and retries.
+
+## Decisions
+- **Single JSON row per player** — simplest thing that fits the current stage; revisit (separate `log` table) when rows grow past ~1 MB or analytics/multiplayer are needed.
+- **Derived XP/coins** — one source of truth, makes undo and merges safe.
+- **No file save/import** — accounts + cloud save replaced it (owner decision).
+- **Supabase** — email/password now, Google later; RLS enforces isolation; AI calls will go through an Edge Function.
+- **Single-file app, no build** — fastest iteration; split into modules only when the file becomes hard to navigate.
+
+## Roadmap
+1. Foundation (this plan): docs, tests, sync fix, dev environment, release checklist.
+2. Google sign-in + password reset (needs Site URL / redirect URLs configured in Supabase).
+3. Account deletion + privacy page.
+4. Adventure layer (campaign rewards only) and AI Game Master (Edge Function).

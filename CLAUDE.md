@@ -1,0 +1,37 @@
+# Saai (سعي) — project instructions
+
+A life-first RPG habit tracker. Real-life actions build a persistent character; rewards are real-life treats the owner prices himself.
+Owner: Osama (Arabic/Egyptian speaker; the UI is bilingual ar/en). Live site: GitHub Pages from `main` (`index.html`).
+
+## Architecture (keep it this simple until it hurts)
+- **One file**: `index.html` (HTML + CSS + JS, no build step, no npm dependencies in the app). `@supabase/supabase-js@2` is loaded from jsdelivr.
+- **Backend**: Supabase project `saai` (ref `xxxxuxjvnfrqhlhpojaa`, region eu-central-1).
+  Table `public.player_state(user_id pk -> auth.users, data jsonb, updated_at, rev int)`; RLS = each user touches only his own row.
+  Auth: email + password (Confirm email is OFF). Google sign-in is planned, not built.
+- **Data layer**: everything goes through the `repo` object in `index.html`. Never call Supabase from views/actions directly.
+- **State** is one JSON object per player. XP and coins are **derived** by summing `state.log`; never store them as fields.
+- Keys: the publishable key in the file is public by design. NEVER commit `service_role`/secret keys, DB passwords, or any `.env`.
+
+## Hard rules (from the original Saai design docs — do not break)
+1. **Real life creates the hero.** Permanent progression (XP, level, attributes, titles, avatar gear) comes only from real-life actions the player logs.
+   Any future adventure/campaign layer may grant only *campaign* rewards and must never raise permanent progression.
+2. **Avatar**: the player character ALWAYS has a completely blank, featureless face (no eyes, brows, nose, mouth, ears-as-features, marks). Female characters wear fully opaque, loose, modest, non-clinging clothing that does not outline the body; head covering is optional and respectful. A level-1 character looks like a beginner; gear appears only when earned by level.
+3. **Ethics**: never shame, guilt or frighten the player. Recovery over punishment (a slip costs a few coins, never XP; resisting afterwards earns a bonus). Do not infer completion from silence. Never claim divine acceptance/rejection of religious practice. Protect privacy: habits and spiritual practices are sensitive.
+4. **No file-based "returning player" flow.** The owner removed it; accounts replace it.
+
+## Conventions
+- **i18n**: every visible string lives in `I18N.ar` and `I18N.en` with identical keys. Do not store translated text in data; store ids/types and translate when rendering (see `entLabel`, `shopName`).
+- Escape all user-provided text with `esc()` before putting it in HTML.
+- Dates are local `YYYY-MM-DD` strings; use the helpers (`today`, `addDays`, `daysBetween`).
+- Database changes must be **additive** and backward compatible with the currently deployed `index.html` (use `apply_migration`; run Supabase advisors after DDL).
+- Keep UI texts in the owner's tone: Egyptian-colloquial Arabic, short and warm.
+
+## Definition of done (every change)
+1. `tests/run-all.sh` passes (auth flows, sync, i18n key parity, avatar face check).
+2. `CHANGELOG.md` updated; `docs/DESIGN.md` updated if rules/economy/data model changed.
+3. Looked at screenshots in both languages (rtl + ltr) and on a 390px-wide viewport.
+4. Small commits with clear messages. `main` is production until the dev environment exists.
+
+## Backlog (not built yet)
+Google sign-in · password reset · account deletion (auth user, needs Edge Function) · split `log` into its own table · dev/staging Supabase project ·
+AI Game Master via Supabase Edge Function (the API key must live server-side as a secret, never in the page) · adventure layer (campaign rewards only) · custom SMTP before any public launch.

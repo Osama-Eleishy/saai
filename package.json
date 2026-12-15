@@ -1,0 +1,7 @@
+{
+  "name": "saai",
+  "private": true,
+  "description": "Saai (سعي) - the app itself has no build step; this file only wires the tests.",
+  "scripts": { "test": "bash tests/run-all.sh" },
+  "devDependencies": { "playwright": "^1.50.0" }
+}
