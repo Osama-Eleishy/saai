@@ -8,7 +8,7 @@ Owner: Osama (Arabic/Egyptian speaker; the UI is bilingual ar/en). Live site: Gi
 - **Backend**: Supabase project `saai` (ref `xxxxuxjvnfrqhlhpojaa`, region eu-central-1).
   Table `public.player_state(user_id pk -> auth.users, data jsonb, updated_at, rev int)`; RLS = each user touches only his own row.
   Dev project `saai-dev` (ref `qkfxbgyjujpzadohljhq`), used via `?env=dev`; apply migrations to dev first.
-  Auth: email + password (Confirm email is OFF). Google sign-in is planned, not built.
+  Auth: email + password (Confirm email is OFF) and Google sign-in (live).
 - **Data layer**: everything goes through the `repo` object in `index.html`. Never call Supabase from views/actions directly.
 - **State** is one JSON object per player. XP and coins are **derived** by summing `state.log`; never store them as fields.
 - Keys: the publishable key in the file is public by design. NEVER commit `service_role`/secret keys, DB passwords, or any `.env`.
@@ -31,8 +31,8 @@ Owner: Osama (Arabic/Egyptian speaker; the UI is bilingual ar/en). Live site: Gi
 1. `tests/run-all.sh` passes (auth flows, sync, i18n key parity, avatar face check).
 2. `CHANGELOG.md` updated; `docs/DESIGN.md` updated if rules/economy/data model changed.
 3. Looked at screenshots in both languages (rtl + ltr) and on a 390px-wide viewport.
-4. Small commits with clear messages. `main` is production until the dev environment exists.
+4. Small commits with clear messages. `main` is production; try risky changes on `?env=dev` first.
 
 ## Backlog (not built yet)
-Google sign-in · password reset · account deletion (auth user, needs Edge Function) · split `log` into its own table · dev/staging Supabase project ·
+Password reset · account deletion (auth user, needs Edge Function) · split `log` into its own table ·
 AI Game Master via Supabase Edge Function (the API key must live server-side as a secret, never in the page) · adventure layer (campaign rewards only) · custom SMTP before any public launch.
