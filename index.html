@@ -175,6 +175,8 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .ms{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:.95rem}.ms input{position:static;opacity:1;width:20px;height:20px;accent-color:var(--gold);flex:none}.ms span{flex:1}
 .goal.gdone{opacity:.8}.pb{height:6px;background:var(--line);border-radius:3px;margin:8px 0;overflow:hidden}.pb i{display:block;height:100%;background:var(--gold)}
 .hstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hs{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:8px 10px}.hs .ic svg{width:20px;height:20px}.hs small{display:block}.gold-t{color:var(--gold2)}
+.fx{font-size:.8rem;color:var(--gold2);margin-top:2px}
+.cardprev{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:14px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -285,6 +287,9 @@ ar:{
  hs_title:"في الوادي",hs_note:"قوتك في المغامرة بتتحسب من حياتك الحقيقية (أكتر من ٨٠٪ منها) والعتاد بيزوّد شوية. ده للمغامرة بس.",hs_hp:"الحيوية",hs_def:"الدفاع",hs_atk:"الهجوم",hs_crit:"الحدس",hs_spd:"السرعة",hs_sta:"التحمّل",
  adv_stat:"محتاج {s} {n} (عندك {h}). بتزيد من «{a}».",adv_gold:"خدت {n} ذهب مغامرة",
  gr_t_mythic:"أسطوري أعلى",gr_t_unique:"فريد",gr_relicGoal:"هدفك جاب لك قطعة عتاد أسطورية. شوفها في العتاد.",gr_relicStreak:"{n} يوم ثابت! جاتلك قطعة فريدة في العتاد.",gr_milestoneNote:"فيه قطع بتتكسب من أهدافك وثباتك. مش بتتشرى ومش بتيجي بالحظ.",
+ fx_pct:"+{n}٪ {s}",fx_damage:"ضرر {n}",fx_heal:"علاج {n}",fx_shield:"درع {n}",fx_restore:"تحمّل +{n}",fx_haste:"سرعة +{n} لدورين",fx_all:"كل الأعداء/الفريق",fx_one:"هدف واحد",fx_cd:"تهدئة {n}",
+ cd_title:"بطاقاتي",cd_note:"صورة تقدر تنزّلها وتحتفظ بيها. بطاقة لحياتك الحقيقية، وبطاقة للبطل في الوادي.",cd_lifeT:"بطاقة حياتي",cd_heroT:"بطاقة البطل",cd_download:"نزّل الصورة",cd_wait:"بجهّز البطاقة…",cd_err:"معرفتش أجهّز البطاقة. جرّب تاني.",cd_privacy:"من غير أسماء عاداتك ولا أهدافك، وخصوصيتك محفوظة. وشّ الشخصية فاضي دايمًا.",
+ cd_days:"أيام إنجاز",cd_streak:"أطول ثبات",cd_goals:"أهداف اتحققت",cd_titles:"ألقاب",cd_buff:"تعزيز",cd_stats:"قوة البطل",cd_shadowRow:"ظل في {a}: قوته {n}",cd_ally:"بقى سند",cd_advOnly:"القوة دي للمغامرة بس. حياتك الحقيقية هي اللي بتصنعها.",
  tab_gear:"العتاد",gr_link:"العتاد والصناديق",gr_got:"طلع معاك",gr_gold:"ذهب المغامرة",gr_goldNote:"بيتجمع من عاداتك زي العملات بالظبط، بس ده حسابه لوحده. فتح الصناديق مش بيخصم من عملاتك الحقيقية.",
  gr_giftT:"هدية مننا",gr_giftNote:"هدية إضافية على صندوقك. ملهاش سعر ومش بتتشرى، وإحنا اللي بنختارها لك.",gr_giftBtn:"احصل على هديتك",
  gr_boxes:"الصناديق",gr_box:"صندوق {tier}",gr_guar:"فيه قطعة عتاد {tier} أكيد.",gr_open:"افتح",gr_need:"ناقصك {n} ذهب.",gr_advOnly:"العتاد للمغامرة بس. مش بيغيّر الخبرة ولا المستوى ولا العملات.",
@@ -348,6 +353,9 @@ en:{
  hs_title:"In the valley",hs_note:"Your strength in the adventure comes from your real life (more than 80% of it); gear adds a little. This is for the adventure only.",hs_hp:"Vitality",hs_def:"Defense",hs_atk:"Attack",hs_crit:"Insight",hs_spd:"Speed",hs_sta:"Stamina",
  adv_stat:"Needs {s} {n} (you have {h}). It grows with {a}.",adv_gold:"You received {n} adventure gold",
  gr_t_mythic:"Mythic",gr_t_unique:"Unique",gr_relicGoal:"Your goal earned you a mythic piece of gear. See it in Gear.",gr_relicStreak:"{n} steady days! A unique piece joined your gear.",gr_milestoneNote:"Some pieces are earned by your goals and consistency. They are not for sale and come only from what you do.",
+ fx_pct:"+{n}% {s}",fx_damage:"Damage {n}",fx_heal:"Heal {n}",fx_shield:"Shield {n}",fx_restore:"Stamina +{n}",fx_haste:"Speed +{n} for 2 turns",fx_all:"All foes/allies",fx_one:"One target",fx_cd:"Cooldown {n}",
+ cd_title:"My cards",cd_note:"An image you can download and keep: one card for your real life, one for the hero in the valley.",cd_lifeT:"Life card",cd_heroT:"Hero card",cd_download:"Download image",cd_wait:"Preparing your card…",cd_err:"Could not prepare the card. Try again.",cd_privacy:"No habit or goal names on it, so your privacy is kept. The hero's face stays blank.",
+ cd_days:"Active days",cd_streak:"Best streak",cd_goals:"Goals reached",cd_titles:"Titles",cd_buff:"Buff",cd_stats:"Hero strength",cd_shadowRow:"Shadow in {a}: strength {n}",cd_ally:"now an ally",cd_advOnly:"This strength is for the adventure only. Your real life creates it.",
  tab_gear:"Gear",gr_link:"Gear and boxes",gr_got:"You got",gr_gold:"Adventure gold",gr_goldNote:"It grows from your habits like coins do, but it is kept separately. Opening boxes never takes from your real coins.",
  gr_giftT:"A gift from us",gr_giftNote:"An extra gift on your box. It has no price and can't be bought. We pick it for you.",gr_giftBtn:"Get your gift",
  gr_boxes:"Boxes",gr_box:"{tier} box",gr_guar:"Always holds one {tier} piece of gear.",gr_open:"Open",gr_need:"{n} more gold needed.",gr_advOnly:"Gear is for the adventure only. It never changes XP, level or coins.",
@@ -867,7 +875,7 @@ function vAbilities(){
   if(ABIL_ERR) return "";
   if(!ABIL){ if(!abLoading){ abLoading=true; loadAbil(); } return ""; }
   const ab=state.abilities, L=levelInfo(xpTotal()).lvl;
-  const nm = x => `${attrIcon(x.attr)} <b>${esc(advTxt(x.name))}</b> <small class="muted">${esc(advTxt(x.desc||{}))}</small>`;
+  const nm = x => `${attrIcon(x.attr)} <b>${esc(advTxt(x.name))}</b> <small class="muted">${esc(advTxt(x.desc||{}))}</small>${x.fx?`<div class="fx">${esc(fxText(x))}</div>`:""}`;
   let h=`<div class="card"><h3>${t("ab_title")}</h3><p class="muted">${t("ab_note")}</p>`;
   AB_KINDS.forEach(k=>{
     const slots=abSlots(k,L);
@@ -875,7 +883,7 @@ function vAbilities(){
     h+=ab[k].length?ab[k].map(id=>{ const x=abItem(k,id); return x?`<div class="adv-page">${nm(x)}</div>`:""; }).join(""):`<p class="muted">${t("ab_none")}</p>`;
   });
   const bf=abBuffs();
-  h+=`<h4 style="margin:12px 0 4px">${t("ab_buffs")}</h4>`+(bf.length||shActiveHabits().some(x=>shInfo(x).ally)?bf.map(b=>`<div class="adv-page">${attrIcon(b.attr)} <b>${esc(advTxt(b.name))}</b></div>`).join("")+shActiveHabits().filter(x=>shInfo(x).ally).map(x=>`<div class="adv-page">${ico("shadow")} <b>${t("shd_ally",{n:esc(x.name)})}</b></div>`).join(""):`<p class="muted">${t("ab_buffsNone")}</p>`);
+  h+=`<h4 style="margin:12px 0 4px">${t("ab_buffs")}</h4>`+(bf.length||shActiveHabits().some(x=>shInfo(x).ally)?bf.map(b=>`<div class="adv-page">${attrIcon(b.attr)} <b>${esc(advTxt(b.name))}</b>${b.fx?`<div class="fx">${esc(fxText(b))}</div>`:""}</div>`).join("")+shActiveHabits().filter(x=>shInfo(x).ally).map(x=>`<div class="adv-page">${ico("shadow")} <b>${t("shd_ally",{n:esc(x.name)})}</b></div>`).join(""):`<p class="muted">${t("ab_buffsNone")}</p>`);
   h+=`</div>`;
   AB_KINDS.forEach(k=>{
     const offer=abOffer(k); if(!offer) return;
@@ -1201,22 +1209,139 @@ function goalsCardHome(){
 const STAT_OF_ATTR = { health:"hp", spirit:"def", work:"atk", learning:"crit", relationships:"spd", service:"sta" };
 const STAT_BASE = { hp:50, def:10, atk:10, crit:5, spd:10, sta:10 }, STAT_K = { hp:4, def:1.2, atk:1.2, crit:1, spd:1.2, sta:1.2 };
 const SLOT_STAT = { body:"hp", head:"def", off:"def", main:"atk", ring:"crit", legs:"spd", bracelet:"sta" }, GEAR_MULT = { hp:4, def:1.5, atk:1.5, crit:1, spd:1.5, sta:1.5 }, GEAR_CAP = 0.25;
+const ALLY_PCT = 4;
+/* Percent bonuses from chosen passives, current buffs and tamed shadows (adventure only). */
+function abilityPct(){
+  const o={}; Object.keys(STAT_BASE).forEach(k=>o[k]=0);
+  if(!ABIL) return o;
+  ["passive"].forEach(k=>state.abilities[k].forEach(id=>{ const x=abItem(k,id); if(x&&x.fx) o[x.fx.stat]+=x.fx.pct; }));
+  abBuffs().forEach(x=>{ if(x.fx) o[x.fx.stat]+=x.fx.pct; });
+  shActiveHabits().forEach(h=>{ if(shInfo(h).ally&&STAT_OF_ATTR[h.attr]) o[STAT_OF_ATTR[h.attr]]+=ALLY_PCT; });
+  return o;
+}
 function heroStats(){
   const xp={}; ATTRS.forEach(a=>xp[a.id]=0); state.log.forEach(e=>{ if(e.attr in xp) xp[e.attr]+=(e.xp||0); });
-  const out={}, raw={};
-  Object.entries(STAT_OF_ATTR).forEach(([a,st])=>{ out[st]={attr:a,life:Math.round(STAT_BASE[st]+STAT_K[st]*Math.sqrt(xp[a])),gear:0}; raw[st]=0; });
+  const out={}, raw={}, ap=abilityPct();
+  Object.entries(STAT_OF_ATTR).forEach(([a,st])=>{ out[st]={attr:a,life:Math.round(STAT_BASE[st]+STAT_K[st]*Math.sqrt(xp[a])),gear:0,abil:0}; raw[st]=0; });
   if(GEAR) Object.entries(state.gear.equipped||{}).forEach(([slot,list])=>(list||[]).forEach(u=>{
     const o=state.gear.owned.find(x=>x.uid===u); if(o&&GEAR.byId[o.item]&&SLOT_STAT[slot]) raw[SLOT_STAT[slot]]+=grPower(o)*GEAR_MULT[SLOT_STAT[slot]];
   }));
-  Object.keys(out).forEach(st=>{ out[st].gear=Math.min(Math.round(raw[st]),Math.floor(out[st].life*GEAR_CAP)); out[st].total=out[st].life+out[st].gear; });
+  Object.keys(out).forEach(st=>{
+    const cap=Math.floor(out[st].life*GEAR_CAP);
+    out[st].gear=Math.min(Math.round(raw[st]),cap);
+    out[st].abil=Math.min(Math.round(out[st].life*ap[st]/100),cap-out[st].gear);
+    out[st].total=out[st].life+out[st].gear+out[st].abil;
+  });
   return out;
 }
+/* Concrete effect of an ability, computed from your current stats. */
+function fxText(x){
+  const f=x.fx; if(!f) return "";
+  if(f.pct!==undefined) return t("fx_pct",{n:f.pct,s:t("hs_"+f.stat)});
+  const v=Math.round(heroStats()[f.stat].total*f.mult);
+  return t("fx_"+f.kind,{n:v})+" · "+t(f.targets==="all"?"fx_all":"fx_one")+" · "+t("fx_cd",{n:f.cd});
+}
 function vHeroStats(){
+  if(!ABIL&&!ABIL_ERR&&!abLoading){ abLoading=true; loadAbil(); }
   if(!GEAR&&!GEAR_ERR&&!grLoading){ grLoading=true; loadGear(); }
   const st=heroStats();
-  return `<div class="card"><h3>${t("hs_title")}</h3><p class="muted">${t("hs_note")}</p><div class="hstats">`+Object.entries(st).map(([k,v])=>`<div class="hs"><span class="ic">${attrIcon(v.attr)}</span><div class="grow"><b>${t("hs_"+k)}</b><small class="muted">${t("a_"+v.attr)}</small></div><b class="gold-t">${v.total}</b>${v.gear?`<small class="muted">+${v.gear}</small>`:""}</div>`).join("")+`</div></div>`;
+  return `<div class="card"><h3>${t("hs_title")}</h3><p class="muted">${t("hs_note")}</p><div class="hstats">`+Object.entries(st).map(([k,v])=>`<div class="hs"><span class="ic">${attrIcon(v.attr)}</span><div class="grow"><b>${t("hs_"+k)}</b><small class="muted">${t("a_"+v.attr)}</small></div><b class="gold-t">${v.total}</b>${(v.gear+v.abil)?`<small class="muted">+${v.gear+v.abil}</small>`:""}</div>`).join("")+`</div></div>`;
 }
-function vChar(){ return vCharCard()+vHeroStats()+vAbilities()+vShadows(); }
+
+/* ====================== بطاقات قابلة للتنزيل (PNG) ======================
+   Two cards drawn on a canvas: "life" (real-life side) and "hero" (adventure side: gear, stats, abilities, buffs, shadows).
+   Privacy: no habit names, goal titles, reflections or spiritual practices ever appear on a card. The avatar face stays blank. */
+const CARD_W = 1080, CARD_C = { ink:"#0c0a08", soot:"#15120e", ember:"#1f1a13", bronze:"#3a3024", gold:"#dba84a", glow:"#f6d38a", parch:"#f2ead9", ash:"#a89f8c", sage:"#86b79a" };
+const TIER_COL = { common:"#8a7f6a", uncommon:"#86b79a", rare:"#6f8fb0", epic:"#a07fc0", legendary:"#dba84a", mythic:"#f6d38a", unique:"#fff1c9" };
+const svgImg = (svg) => new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg); });
+function cardCtx(h){
+  const cv=document.createElement("canvas"); cv.width=CARD_W; cv.height=h; const c=cv.getContext("2d");
+  const g=c.createLinearGradient(0,0,0,h); g.addColorStop(0,"#1b150c"); g.addColorStop(.4,CARD_C.soot); g.addColorStop(1,CARD_C.ink); c.fillStyle=g; c.fillRect(0,0,CARD_W,h);
+  const r=c.createRadialGradient(CARD_W/2,0,10,CARD_W/2,0,760); r.addColorStop(0,"rgba(219,168,74,.22)"); r.addColorStop(1,"rgba(219,168,74,0)"); c.fillStyle=r; c.fillRect(0,0,CARD_W,h);
+  c.strokeStyle=CARD_C.gold; c.lineWidth=3; rr(c,24,24,CARD_W-48,h-48,34); c.stroke(); c.strokeStyle=CARD_C.bronze; c.lineWidth=1.5; rr(c,40,40,CARD_W-80,h-80,26); c.stroke();
+  c.direction=lang==="ar"?"rtl":"ltr"; return {cv,c,h};
+}
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+const F_D = '"Amiri","Noto Naskh Arabic","Times New Roman",serif', F_U = '"IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif';
+function fitText(c,txt,maxW){ txt=String(txt); if(c.measureText(txt).width<=maxW) return txt; while(txt.length>1&&c.measureText(txt+"…").width>maxW) txt=txt.slice(0,-1); return txt+"…"; }
+function put(c,txt,x,y,{font=`500 30px ${F_U}`,color=CARD_C.parch,align="center",max=CARD_W-160}={}){ c.font=font; c.fillStyle=color; c.textAlign=align; c.textBaseline="alphabetic"; c.fillText(fitText(c,txt,max),x,y); }
+function bar(c,x,y,w,pct,h=14){ c.fillStyle=CARD_C.bronze; rr(c,x,y,w,h,h/2); c.fill(); if(pct>0){ c.fillStyle=CARD_C.gold; rr(c,lang==="ar"?x+w-Math.max(h,w*pct/100):x,y,Math.max(h,w*pct/100),h,h/2); c.fill(); } }
+const rowX = () => lang==="ar" ? {start:CARD_W-90,align:"right",end:90} : {start:90,align:"left",end:CARD_W-90};
+async function cardFonts(){ try{ await Promise.all(["700 40px Amiri","400 40px Amiri","500 30px 'IBM Plex Sans Arabic'","600 30px 'IBM Plex Sans Arabic'"].map(f=>document.fonts.load(f))); }catch(e){} }
+const iconImg = (name,color) => svgImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="${color}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name]||""}</svg>`);
+function cardHead(c,title,sub){
+  put(c,t("appTitle")==="Saai"?"Saai":"سعي",CARD_W/2,112,{font:`700 40px ${F_D}`,color:CARD_C.gold});
+  put(c,title,CARD_W/2,200,{font:`700 66px ${F_D}`,color:CARD_C.glow});
+  put(c,sub,CARD_W/2,254,{font:`500 30px ${F_U}`,color:CARD_C.ash});
+}
+async function drawLifeCard(){
+  await cardFonts(); const {cv,c}=cardCtx(1500), ch=state.char, li=levelInfo(xpTotal()), X=rowX();
+  cardHead(c,ch.name,`${t("c_level",{n:li.lvl})} · ${lifeTitle(li.lvl)}`);
+  bar(c,140,290,CARD_W-280,Math.round(li.rem/li.need*100),18); put(c,`${li.rem}/${li.need} ${t("xp")}`,CARD_W/2,350,{font:`500 26px ${F_U}`,color:CARD_C.ash});
+  let y=440; put(c,t("c_attrs"),X.start,y,{font:`700 44px ${F_D}`,color:CARD_C.gold,align:X.align}); y+=40;
+  for(const a of ATTRS){
+    const v=attrXp(a.id), lv=1+Math.floor(v/100), r=v%100, im=await iconImg(a.id,CARD_C.gold);
+    c.drawImage(im,lang==="ar"?X.start-56:X.start,y+22,56,56);
+    const tx=lang==="ar"?X.start-76:X.start+76;
+    put(c,attrName(a.id),tx,y+54,{font:`600 34px ${F_U}`,align:X.align,max:380});
+    put(c,t("c_attrLv",{n:lv,x:v}),lang==="ar"?X.end:X.end,y+54,{font:`500 26px ${F_U}`,color:CARD_C.ash,align:lang==="ar"?"left":"right",max:400});
+    bar(c,140,y+78,CARD_W-280,r,12); y+=116;
+  }
+  const days=new Set(state.log.filter(e=>(e.xp||0)>0).map(e=>e.date)).size, best=Math.max(0,...state.habits.map(h=>streakOf(h)));
+  const stats=[[t("cd_days"),days],[t("cd_streak"),best],[t("cd_goals"),state.goals.filter(g=>g.done).length],[t("cd_titles"),state.titles.length]];
+  y+=30; stats.forEach((s,i)=>{ const x=170+i*247; c.fillStyle=CARD_C.ember; rr(c,x-105,y,210,150,22); c.fill(); c.strokeStyle=CARD_C.bronze; c.lineWidth=2; rr(c,x-105,y,210,150,22); c.stroke();
+    put(c,String(s[1]),x,y+78,{font:`700 56px ${F_D}`,color:CARD_C.glow,max:190}); put(c,s[0],x,y+122,{font:`500 21px ${F_U}`,color:CARD_C.ash,max:190}); });
+  put(c,new Date().toLocaleDateString(locale(),{day:"numeric",month:"long",year:"numeric"}),CARD_W/2,1440,{font:`500 24px ${F_U}`,color:CARD_C.ash});
+  return cv;
+}
+function heroEntries(){
+  const out=[]; if(!ABIL) return out;
+  [["passive","ab_passive"],["active","ab_active"],["ultimate","ab_ultimate"]].forEach(([k,lk])=>state.abilities[k].forEach(id=>{ const x=abItem(k,id); if(x) out.push({label:t(lk),name:advTxt(x.name),fx:fxText(x),col:k==="ultimate"?CARD_C.glow:null}); }));
+  abBuffs().forEach(b=>out.push({label:t("cd_buff"),name:advTxt(b.name),fx:fxText(b),col:CARD_C.sage}));
+  return out;
+}
+async function drawHeroCard(){
+  if(!GEAR&&!GEAR_ERR) await loadGear(); if(!ABIL&&!ABIL_ERR) await loadAbil();
+  await cardFonts(); const ENT=heroEntries(), H=1130+60+300+90+ENT.reduce((a,e)=>a+62+(e.fx?36:0),0)+Math.max(1,state.shadows.length)*74+210, {cv,c}=cardCtx(H), ch=state.char, li=levelInfo(xpTotal()), X=rowX(), st=heroStats();
+  cardHead(c,ch.name,`${t("c_level",{n:li.lvl})} · ${t("cd_heroT")}`);
+  // avatar (blank face, level-based look) in a glow
+  const cx=CARD_W/2, cy=640, gl=c.createRadialGradient(cx,cy,10,cx,cy,300); gl.addColorStop(0,"rgba(246,211,138,.35)"); gl.addColorStop(1,"rgba(246,211,138,0)"); c.fillStyle=gl; c.fillRect(cx-320,cy-320,640,640);
+  try{ const av=await svgImg(avatarSVG().replace("<svg ",'<svg width="400" height="600" ')); c.drawImage(av,cx-185,cy-290,370,555); }catch(e){}
+  // gear around the hero: 4 on each side
+  const L=["head","body","main","off"], R=["legs","ring","ring","bracelet"], eq=state.gear.equipped||{}, used={};
+  const cell=async(slot,x,y)=>{
+    const idx=used[slot]=(used[slot]||0), list=(eq[slot]||[]).map(u=>state.gear.owned.find(o=>o.uid===u)).filter(Boolean), o=list[idx]; used[slot]++;
+    c.fillStyle=CARD_C.ember; rr(c,x-82,y-82,164,164,24); c.fill();
+    const it=o&&GEAR&&GEAR.byId[o.item];
+    c.strokeStyle=it?TIER_COL[it.tier]:CARD_C.bronze; c.lineWidth=it?3:2; if(!it) c.setLineDash([8,8]); rr(c,x-82,y-82,164,164,24); c.stroke(); c.setLineDash([]);
+    if(it){ const im=await svgImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96" fill="none" stroke="${TIER_COL[it.tier]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${GEAR_ART[slot]}</svg>`); c.drawImage(im,x-48,y-60,96,96);
+      put(c,grName(it),x,y+66,{font:`500 17px ${F_U}`,color:CARD_C.parch,max:152}); }
+    else put(c,t("gr_s_"+slot),x,y+8,{font:`500 22px ${F_U}`,color:CARD_C.ash,max:150});
+  };
+  for(let i=0;i<4;i++){ await cell(L[i],150,380+i*170); await cell(R[i],CARD_W-150,380+i*170); }
+  let y=1130; put(c,t("cd_stats"),X.start,y,{font:`700 44px ${F_D}`,color:CARD_C.gold,align:X.align});
+  y+=30; Object.entries(st).forEach(([k,v],i)=>{ const col=i%3, row=Math.floor(i/3), x=200+col*340, yy=y+row*130;
+    c.fillStyle=CARD_C.ember; rr(c,x-140,yy,280,110,20); c.fill(); c.strokeStyle=CARD_C.bronze; c.lineWidth=2; rr(c,x-140,yy,280,110,20); c.stroke();
+    put(c,String(v.total),x,yy+62,{font:`700 52px ${F_D}`,color:CARD_C.glow,max:260}); put(c,t("hs_"+k)+((v.gear+v.abil)?`  +${v.gear+v.abil}`:""),x,yy+94,{font:`500 22px ${F_U}`,color:CARD_C.ash,max:280}); });
+  y+=330; put(c,t("ab_title"),X.start,y,{font:`700 44px ${F_D}`,color:CARD_C.gold,align:X.align}); y+=22;
+  ENT.forEach(e=>{ y+=62; put(c,`${e.label}: ${e.name}`,X.start,y,{font:`600 29px ${F_U}`,color:e.col||CARD_C.parch,align:X.align}); if(e.fx){ y+=36; put(c,e.fx,X.start,y,{font:`500 23px ${F_U}`,color:CARD_C.ash,align:X.align}); } });
+  y+=80; put(c,t("shd_title"),X.start,y+20,{font:`700 44px ${F_D}`,color:CARD_C.gold,align:X.align}); y+=20;
+  const sh=shActiveHabits(); if(!sh.length){ y+=56; put(c,"—",X.start,y,{font:`500 26px ${F_U}`,color:CARD_C.ash,align:X.align}); }
+  sh.forEach(h=>{ const i=shInfo(h); y+=62; put(c,t("cd_shadowRow",{a:attrName(h.attr),n:i.strength})+(i.ally?" · "+t("cd_ally"):""),X.start,y,{font:`600 27px ${F_U}`,color:i.ally?CARD_C.sage:CARD_C.parch,align:X.align}); bar(c,140,y+14,CARD_W-280,i.strength,10); y+=12; });
+  put(c,t("cd_advOnly"),CARD_W/2,H-80,{font:`500 22px ${F_U}`,color:CARD_C.ash,max:CARD_W-200});
+  return cv;
+}
+async function showCard(kind){
+  openModal(`<h2>${t(kind==="life"?"cd_lifeT":"cd_heroT")}</h2><p class="muted">${t("cd_wait")}</p>`);
+  try{
+    const cv=await (kind==="life"?drawLifeCard():drawHeroCard()), blob=await new Promise(r=>cv.toBlob(r,"image/png")), url=URL.createObjectURL(blob);
+    openModal(`<h2>${t(kind==="life"?"cd_lifeT":"cd_heroT")}</h2><img class="cardprev" src="${url}" alt="${t(kind==="life"?"cd_lifeT":"cd_heroT")}"><p class="muted">${t("cd_privacy")}</p>
+      <div class="acts"><a class="btn gold" download="saai-${kind}-card.png" href="${url}">${t("cd_download")}</a><button class="btn" data-a="close">${t("m_cancel")}</button></div>`);
+    ui.cardLast={kind,w:cv.width,h:cv.height};
+  }catch(e){ openModal(`<h2>${t("cd_err")}</h2><div class="acts"><button class="btn" data-a="close">${t("m_cancel")}</button></div>`); }
+}
+const vCards = () => `<div class="card"><h3>${t("cd_title")}</h3><p class="muted">${t("cd_note")}</p><div class="acts"><button class="btn gold" data-a="card" data-id="life">${t("cd_lifeT")}</button><button class="btn gold" data-a="card" data-id="hero">${t("cd_heroT")}</button></div></div>`;
+function vChar(){ return vCharCard()+vCards()+vHeroStats()+vAbilities()+vShadows(); }
 function vCharCard(){
   const c=state.char, xp=xpTotal(), li=levelInfo(xp);
   let h=`<div class="card"><div class="avwrap"><div class="av">${avatarSVG()}</div><div class="grow" style="min-width:230px">
@@ -1505,6 +1630,7 @@ document.addEventListener("click",ev=>{
     case "goalDone": { const g=state.goals.find(x=>x.id===id); if(g&&!g.done){ g.done=today(); toast(t("gl_toastDone")); relicForGoal(g); save(); render(); } break; }
     case "goalDel": confirmBox(t("gl_delQ"),()=>{ state.goals=state.goals.filter(x=>x.id!==id); state.tomb.push(id); closeModal(); save(); render(); }); break;
     case "goalFromQuest": state.goals.push({id:uid(),title:state.char.quest,attr:guessAttr(state.char.quest),due:"",milestones:[],habitIds:[],done:null,ts:Date.now()}); save(); render(); break;
+    case "card": showCard(id); break;
     case "grBuy": grBuy(id); break;
     case "grGift": grGift(id); break;
     case "grEquip": grEquip(id); break;

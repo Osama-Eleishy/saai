@@ -52,3 +52,8 @@
 - Gear power does not yet affect story text beyond side-quest gates; consider gear-gated flavour lines.
 - More side quests per region; more unique milestones (levels, 100-day streaks); relic art variants.
 - Real-device check of the date picker (iOS/Android) and of gear card layout.
+
+## Cards and effects follow-ups
+- Combat/trials engine that actually uses actives and ultimates (cooldowns, targets); today only the numbers exist.
+- Check card fonts (Amiri / IBM Plex) on a real device; canvas uses the page fonts, the sandbox only had fallbacks.
+- Optional: share-sheet button (Web Share API) for the PNG; extra card themes.

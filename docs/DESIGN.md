@@ -69,3 +69,7 @@ Tokens/type/shape/nav/icon/imagery rules live in `docs/BRAND.md`. Implementation
 - Hero stats: area XP -> sqrt curve; gear <= 25% of the life part; adventure-only, one-way arrow.
 - Side quests: `requires.stat`; reward type `gold` (<=100, one-time) is campaign gold, never XP/coins. Main path never gated by stats.
 - Relics: mythic (old goal, 3+ steps), unique (60-day streak), deterministic uids `goal:<id>` / `streak:<habitId>`.
+
+## Effects and cards (2026-12-15)
+- `fx` in content/abilities.json: passives/buffs `{stat,pct}`, actives/ultimates `{kind,stat,mult,cd,targets}`. Gear + passives + buffs + allies share one cap of 25% of the life part per stat.
+- Cards are drawn on a canvas (page fonts), never include habit/goal names or reflections (tested by spying fillText).

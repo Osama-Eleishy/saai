@@ -11,6 +11,10 @@
    "desc": {
     "ar": "بتهدى أسرع بعد التعب.",
     "en": "You settle faster after strain."
+   },
+   "fx": {
+    "stat": "hp",
+    "pct": 5
    }
   },
   {
@@ -23,6 +27,10 @@
    "desc": {
     "ar": "بتصحى بنشاط أكتر.",
     "en": "You wake with more energy."
+   },
+   "fx": {
+    "stat": "sta",
+    "pct": 6
    }
   },
   {
@@ -35,6 +43,10 @@
    "desc": {
     "ar": "بتلاحظ تفاصيل غيرك بيعدّي عليها.",
     "en": "You notice what others pass by."
+   },
+   "fx": {
+    "stat": "crit",
+    "pct": 6
    }
   },
   {
@@ -47,6 +59,10 @@
    "desc": {
     "ar": "اللي بتتعلمه بيثبت.",
     "en": "What you learn stays."
+   },
+   "fx": {
+    "stat": "crit",
+    "pct": 5
    }
   },
   {
@@ -59,6 +75,10 @@
    "desc": {
     "ar": "الناس بترتاح لوجودك.",
     "en": "People feel at ease around you."
+   },
+   "fx": {
+    "stat": "spd",
+    "pct": 6
    }
   },
   {
@@ -71,6 +91,10 @@
    "desc": {
     "ar": "بتسمع قبل ما ترد.",
     "en": "You listen before you answer."
+   },
+   "fx": {
+    "stat": "def",
+    "pct": 5
    }
   },
   {
@@ -83,6 +107,10 @@
    "desc": {
     "ar": "بتحافظ على هدوءك وسط الزحمة.",
     "en": "You keep your calm in the crowd."
+   },
+   "fx": {
+    "stat": "def",
+    "pct": 6
    }
   },
   {
@@ -95,6 +123,10 @@
    "desc": {
     "ar": "بتشوف النعم الصغيرة.",
     "en": "You see the small blessings."
+   },
+   "fx": {
+    "stat": "hp",
+    "pct": 4
    }
   },
   {
@@ -107,6 +139,10 @@
    "desc": {
     "ar": "بتبدأ وتكمّل من غير تشتت.",
     "en": "You start and finish without drifting."
+   },
+   "fx": {
+    "stat": "atk",
+    "pct": 6
    }
   },
   {
@@ -119,6 +155,10 @@
    "desc": {
     "ar": "بتكمّل الشغل الطويل بهدوء.",
     "en": "You carry long work calmly."
+   },
+   "fx": {
+    "stat": "sta",
+    "pct": 5
    }
   },
   {
@@ -131,6 +171,10 @@
    "desc": {
     "ar": "إيدك مفتوحة بالخير.",
     "en": "Your hand is open to good."
+   },
+   "fx": {
+    "stat": "sta",
+    "pct": 4
    }
   },
   {
@@ -143,6 +187,10 @@
    "desc": {
     "ar": "اللي بتوعد بيه بتعمله.",
     "en": "You do what you promise."
+   },
+   "fx": {
+    "stat": "def",
+    "pct": 4
    }
   }
  ],
@@ -157,6 +205,13 @@
    "desc": {
     "ar": "بترجّع الجسم لمرونته.",
     "en": "Bring your body back to ease."
+   },
+   "fx": {
+    "kind": "heal",
+    "stat": "hp",
+    "mult": 0.25,
+    "cd": 2,
+    "targets": 1
    }
   },
   {
@@ -169,6 +224,13 @@
    "desc": {
     "ar": "بترد الروح.",
     "en": "A small sip that revives you."
+   },
+   "fx": {
+    "kind": "restore",
+    "stat": "sta",
+    "mult": 0.25,
+    "cd": 2,
+    "targets": 1
    }
   },
   {
@@ -181,6 +243,13 @@
    "desc": {
     "ar": "بتفتح الدماغ.",
     "en": "A short walk that clears the mind."
+   },
+   "fx": {
+    "kind": "haste",
+    "stat": "spd",
+    "mult": 0.2,
+    "cd": 3,
+    "targets": 1
    }
   },
   {
@@ -193,6 +262,13 @@
    "desc": {
     "ar": "سؤال واحد يفتح الباب.",
     "en": "One question that opens the door."
+   },
+   "fx": {
+    "kind": "damage",
+    "stat": "crit",
+    "mult": 1.4,
+    "cd": 2,
+    "targets": 1
    }
   },
   {
@@ -205,6 +281,13 @@
    "desc": {
     "ar": "بتجمّع اللي فهمته في سطرين.",
     "en": "Gather what you understood in two lines."
+   },
+   "fx": {
+    "kind": "shield",
+    "stat": "def",
+    "mult": 0.8,
+    "cd": 3,
+    "targets": 1
    }
   },
   {
@@ -217,6 +300,13 @@
    "desc": {
     "ar": "رسالة بسيطة بتفرق.",
     "en": "A simple message that matters."
+   },
+   "fx": {
+    "kind": "heal",
+    "stat": "hp",
+    "mult": 0.2,
+    "cd": 1,
+    "targets": 1
    }
   },
   {
@@ -229,6 +319,13 @@
    "desc": {
     "ar": "كلمة شكر في وقتها.",
     "en": "A word of thanks at the right time."
+   },
+   "fx": {
+    "kind": "restore",
+    "stat": "sta",
+    "mult": 0.2,
+    "cd": 1,
+    "targets": 1
    }
   },
   {
@@ -241,6 +338,13 @@
    "desc": {
     "ar": "بتصلّح اللي ينفع يتصلّح.",
     "en": "Mend what can be mended."
+   },
+   "fx": {
+    "kind": "shield",
+    "stat": "def",
+    "mult": 0.6,
+    "cd": 2,
+    "targets": 1
    }
   },
   {
@@ -253,6 +357,13 @@
    "desc": {
     "ar": "ثلاث أنفاس بهدوء.",
     "en": "Three slow breaths."
+   },
+   "fx": {
+    "kind": "restore",
+    "stat": "sta",
+    "mult": 0.3,
+    "cd": 3,
+    "targets": 1
    }
   },
   {
@@ -265,6 +376,13 @@
    "desc": {
     "ar": "لحظة قبل ما تردّ أو تقرّر.",
     "en": "A moment before you answer or decide."
+   },
+   "fx": {
+    "kind": "shield",
+    "stat": "def",
+    "mult": 1.0,
+    "cd": 3,
+    "targets": 1
    }
   },
   {
@@ -277,6 +395,13 @@
    "desc": {
     "ar": "ابدأ بأسهل حتة.",
     "en": "Begin with the easiest part."
+   },
+   "fx": {
+    "kind": "damage",
+    "stat": "atk",
+    "mult": 1.2,
+    "cd": 1,
+    "targets": 1
    }
   },
   {
@@ -289,6 +414,13 @@
    "desc": {
     "ar": "٢٥ دقيقة وبس، من غير تشتت.",
     "en": "Just 25 minutes, no drifting."
+   },
+   "fx": {
+    "kind": "damage",
+    "stat": "atk",
+    "mult": 1.6,
+    "cd": 3,
+    "targets": 1
    }
   },
   {
@@ -301,6 +433,13 @@
    "desc": {
     "ar": "بتشيل مع حد حِمل.",
     "en": "Share someone's load."
+   },
+   "fx": {
+    "kind": "heal",
+    "stat": "hp",
+    "mult": 0.3,
+    "cd": 3,
+    "targets": 1
    }
   },
   {
@@ -313,6 +452,13 @@
    "desc": {
     "ar": "اللي معاك قسّمه.",
     "en": "Divide what you have."
+   },
+   "fx": {
+    "kind": "heal",
+    "stat": "hp",
+    "mult": 0.25,
+    "cd": 2,
+    "targets": 1
    }
   }
  ],
@@ -327,6 +473,13 @@
    "desc": {
     "ar": "طاقة كاملة بعد رحلة طويلة.",
     "en": "Full energy after a long road."
+   },
+   "fx": {
+    "kind": "heal",
+    "stat": "hp",
+    "mult": 0.8,
+    "cd": 6,
+    "targets": "all"
    }
   },
   {
@@ -339,6 +492,13 @@
    "desc": {
     "ar": "كل اللي اتعلمته يتجمّع في لحظة.",
     "en": "Everything you learned gathers in a moment."
+   },
+   "fx": {
+    "kind": "damage",
+    "stat": "crit",
+    "mult": 2.0,
+    "cd": 6,
+    "targets": "all"
    }
   },
   {
@@ -351,6 +511,13 @@
    "desc": {
     "ar": "ناسك حواليك وقت ما تحتاج.",
     "en": "Your people around you when needed."
+   },
+   "fx": {
+    "kind": "shield",
+    "stat": "def",
+    "mult": 1.2,
+    "cd": 6,
+    "targets": "all"
    }
   },
   {
@@ -363,6 +530,13 @@
    "desc": {
     "ar": "هدوء عميق مهما كانت الدنيا.",
     "en": "Deep calm whatever the weather."
+   },
+   "fx": {
+    "kind": "shield",
+    "stat": "def",
+    "mult": 1.6,
+    "cd": 6,
+    "targets": "all"
    }
   },
   {
@@ -375,6 +549,13 @@
    "desc": {
     "ar": "عزم بيحوّل الصعب لشغل.",
     "en": "Resolve that turns hard into work."
+   },
+   "fx": {
+    "kind": "damage",
+    "stat": "atk",
+    "mult": 2.4,
+    "cd": 6,
+    "targets": "all"
    }
   },
   {
@@ -387,6 +568,13 @@
    "desc": {
     "ar": "خيرك بيكبر ويوصل لناس كتير.",
     "en": "Your good grows and reaches many."
+   },
+   "fx": {
+    "kind": "heal",
+    "stat": "hp",
+    "mult": 0.9,
+    "cd": 6,
+    "targets": "all"
    }
   }
  ],
@@ -397,6 +585,10 @@
    "name": {
     "ar": "عافية",
     "en": "Vigor"
+   },
+   "fx": {
+    "stat": "hp",
+    "pct": 5
    }
   },
   {
@@ -405,6 +597,10 @@
    "name": {
     "ar": "نور العلم",
     "en": "Light of Learning"
+   },
+   "fx": {
+    "stat": "crit",
+    "pct": 5
    }
   },
   {
@@ -413,6 +609,10 @@
    "name": {
     "ar": "قرب",
     "en": "Closeness"
+   },
+   "fx": {
+    "stat": "spd",
+    "pct": 5
    }
   },
   {
@@ -421,6 +621,10 @@
    "name": {
     "ar": "طمأنينة",
     "en": "Serenity"
+   },
+   "fx": {
+    "stat": "def",
+    "pct": 5
    }
   },
   {
@@ -429,6 +633,10 @@
    "name": {
     "ar": "عزم",
     "en": "Resolve"
+   },
+   "fx": {
+    "stat": "atk",
+    "pct": 5
    }
   },
   {
@@ -437,6 +645,10 @@
    "name": {
     "ar": "أثر الخير",
     "en": "Trace of Good"
+   },
+   "fx": {
+    "stat": "sta",
+    "pct": 5
    }
   }
  ]
