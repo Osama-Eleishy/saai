@@ -72,6 +72,17 @@ module.exports = async (t) => {
   t.check(oa && oa.provider === 'google' && /index\.html|\/$/.test(oa.options.redirectTo), 'Google button starts OAuth with provider=google');
   await app.ctx.close();
 
+  // --- account deletion removes the sign-in account and the data ---
+  app = await t.freshPlayer(t.browser, be, 'del@b.co', { name: 'Gone', good: ['Walk'] }); p = app.page; await t.settle(900);
+  const delId = Object.keys(be.users).map(k => be.users[k]).find(u => u.email === 'del@b.co').id;
+  t.check(!!be.rows[delId], 'account to delete has cloud data');
+  await p.click('[data-a=tab][data-v=settings]'); await p.click('[data-a=delAcc]'); await p.click('#cy'); await p.waitForSelector('#authf'); await t.settle(200);
+  t.check(!be.users['del@b.co'] && !be.rows[delId], 'delete account: sign-in account and data are gone');
+  t.check(/تم|اتحذف|deleted/i.test(await p.textContent('#authmsg')), 'delete account: friendly confirmation shown');
+  await p.click('[data-a=authTab][data-v=signin]'); await t.fillAuth(p, 'del@b.co', 'secret1'); await t.settle(250);
+  t.check(/Incorrect|غير صحيحة/.test(await p.textContent('#authmsg')), 'deleted account can no longer sign in');
+  t.noErrors(app); await app.ctx.close();
+
   // --- password reset: request link, then set a new password after the email link ---
   app = await t.openApp(t.browser, be, { lang: 'en' }); p = app.page; await p.waitForSelector('#authf');
   await p.click('[data-a=forgot]'); await p.waitForSelector('#authf');

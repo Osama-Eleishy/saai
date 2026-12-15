@@ -151,7 +151,7 @@ ar:{
  c_attrs:"📊 السمات",c_attrLv:"مستوى {n} · {x} خبرة",c_titles:"🏅 الألقاب (من الحياة الحقيقية)",c_gear:"🎽 معداتك",c_gearLock:"{n} — مستوى {l}",c_aria:"شخصيتك",
  lo_empty:"السجل فاضي لسه.",lo_undo:"تراجع",
  st_dataTxt:"بياناتك محفوظة في حسابك على السحابة، وتقدر تكمل من أي جهاز.",
- st_danger:"⚠️ منطقة حساسة",st_dangerTxt:"مسح كل بيانات حسابك (الشخصية والعادات والسجل).",st_reset:"مسح كل شيء",st_lang:"🌐 اللغة",
+ st_danger:"⚠️ منطقة حساسة",st_dangerTxt:"مسح كل بيانات حسابك (الشخصية والعادات والسجل).",st_reset:"مسح كل شيء",st_delAcc:"حذف حسابي نهائيًا",st_delAccTxt:"بيمسح حساب الدخول نفسه وكل بياناتك، ومش بيترجّع.",m_delAccQ:"هتحذف حسابك وكل بياناتك نهائيًا، ومش هتقدر ترجّعهم. متأكد؟",au_deleted:"اتحذف حسابك. في أمان الله 🌙",st_lang:"🌐 اللغة",
  m_confirm:"تأكيد",m_yes:"نعم",m_cancel:"إلغاء",m_resetQ:"هتمسح كل بيانات حسابك نهائيًا. متأكد؟",
  ob_title:"أهلًا بك في «سعي» 🌙",ob_sub:"حياتك الحقيقية هي اللي بتصنع البطل. جاوب بسرعة، وتقدر تعدّل بعدين.",
  ob_name:"اسم الشخصية",ob_quest:"الهدف الأساسي (اختياري)",ob_good:"عادات تريد بناءها (كل عادة في سطر)",ob_goodPh:"مثال: مشي ٢٠ دقيقة",
@@ -201,7 +201,7 @@ en:{
  c_attrs:"📊 Attributes",c_attrLv:"Level {n} · {x} XP",c_titles:"🏅 Titles (earned in real life)",c_gear:"🎽 Your gear",c_gearLock:"{n} — level {l}",c_aria:"Your character",
  lo_empty:"The log is empty for now.",lo_undo:"Undo",
  st_dataTxt:"Your data is saved to your account in the cloud, so you can continue from any device.",
- st_danger:"⚠️ Danger zone",st_dangerTxt:"Erase all your account data (character, habits and log).",st_reset:"Erase everything",st_lang:"🌐 Language",
+ st_danger:"⚠️ Danger zone",st_dangerTxt:"Erase all your account data (character, habits and log).",st_reset:"Erase everything",st_delAcc:"Delete my account permanently",st_delAccTxt:"Removes the sign-in account itself and all your data. This cannot be undone.",m_delAccQ:"This permanently deletes your account and all your data. You will not be able to get them back. Are you sure?",au_deleted:"Your account was deleted. Take care 🌙",st_lang:"🌐 Language",
  m_confirm:"Confirm",m_yes:"Yes",m_cancel:"Cancel",m_resetQ:"This permanently erases all your account data. Are you sure?",
  ob_title:"Welcome to “Saai” 🌙",ob_sub:"Your real life is what builds the hero. Answer quickly — you can change everything later.",
  ob_name:"Character name",ob_quest:"Main goal (optional)",ob_good:"Habits you want to build (one per line)",ob_goodPh:"e.g. Walk 20 minutes",
@@ -669,7 +669,9 @@ function vSettings(){
   <div class="card"><h3>${t("st_account")}</h3><p class="muted">${t("st_signedAs",{e:`<b dir="ltr">${esc(user.email||"")}</b>`})}</p>
     <p class="muted">${t("st_dataTxt")}</p><div class="acts"><button class="btn" data-a="signout">${t("st_signout")}</button></div></div>
   <div class="card"><h3>${t("st_danger")}</h3><p class="muted">${t("st_dangerTxt")}</p>
-    <div class="acts"><button class="btn soft" data-a="reset">${t("st_reset")}</button></div></div>`;
+    <div class="acts"><button class="btn soft" data-a="reset">${t("st_reset")}</button></div>
+    <p class="muted" style="margin-top:14px">${t("st_delAccTxt")}</p>
+    <div class="acts"><button class="btn soft" data-a="delAcc">${t("st_delAcc")}</button></div></div>`;
 }
 
 /* ====================== النوافذ ====================== */
@@ -905,6 +907,11 @@ document.addEventListener("click",ev=>{
     case "authTab": authMode=el.dataset.v; showAuth(); break;
     case "signout": signOut(); break;
     case "reload": location.reload(); break;
+    case "delAcc": confirmBox(t("m_delAccQ"),async()=>{
+      try{ const {error}=await sb.functions.invoke("delete-account"); if(error) throw error; }catch(e){ toast(t("au_err_net")); return; }
+      try{ localStorage.removeItem(cacheKey()); }catch(e){}
+      const u=user; user=null; state=freshState(); remoteRev=null; try{ await sb.auth.signOut(); }catch(e){}
+      authMode="signup"; showAuth(t("au_deleted"),false); }); break;
     case "reset": confirmBox(t("m_resetQ"),async()=>{ try{ await repo.clear(); }catch(e){ toast(t("au_err_net")); return; } state=freshState(); ui.tab="home"; render(); }); break;
   }
 });

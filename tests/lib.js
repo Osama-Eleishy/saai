@@ -32,6 +32,7 @@ class Backend {
         r.data = p.data; r.rev = p.rev; return { rows: [{ rev: r.rev }] };
       }
       case 'upsert': { const r = this.rows[p.user_id]; this.rows[p.user_id] = { data: p.data, rev: r ? r.rev : 0 }; return {}; }
+      case 'deleteAccount': { for(const k of Object.keys(this.users)) if(this.users[k].id === p.user_id) delete this.users[k]; delete this.rows[p.user_id]; return {}; }
       case 'del': delete this.rows[p.user_id]; return {};
     }
     return {};
@@ -76,6 +77,7 @@ function mockClientScript(){
       async signOut(){ setSess(null); listeners.forEach(f => f('SIGNED_OUT')); return { error: null }; },
       onAuthStateChange(cb){ listeners.push(cb); return { data: { subscription: {} } }; }
     },
+    functions: { async invoke(name){ window.__fn = name; const sess = JSON.parse(localStorage.getItem('mock_session') || 'null'); const r = await window.__be('deleteAccount', { user_id: sess && sess.user.id }); if(r.netErr) return { data: null, error: { message: 'Failed to fetch' } }; return { data: { ok: true }, error: null }; } },
     from: () => ({
       select: () => builder('select'),
       insert: row => builder('insert', row),

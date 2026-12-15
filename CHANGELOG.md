@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Account deletion: Settings → "Delete my account permanently" removes the sign-in account and all data (Edge Function `delete-account`, source in `supabase/functions/`; deployed to both Supabase projects).
+- How to verify account deletion: create a throw-away account, delete it from Settings, then try to sign in with it → "Incorrect email or password".
 - CI (GitHub Actions): mocked tests + real-library smoke test against `saai-dev`. `docs/BACKLOG.md` added.
 - How to verify password reset: tap "Forgot password?", open the emailed link in the same browser → a "New password" screen appears; save → you are signed in.
 - Project docs (`CLAUDE.md`, `docs/DESIGN.md`).

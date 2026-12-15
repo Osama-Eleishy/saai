@@ -1,8 +1,7 @@
 # Backlog & ideas (single place to park things — review at each milestone)
 
 ## Next, in order (agreed with the owner)
-1. Account deletion (auth user; needs an Edge Function with the service role kept server-side).
-2. The game itself: AI Game Master (Edge Function, API key as server secret) and adventure layer (campaign rewards only, never permanent progression).
+1. The game itself: AI Game Master (Edge Function, API key as server secret) and adventure layer (campaign rewards only, never permanent progression).
 
 ## Quality / safety (parked)
 - **Preview environment before production**: today every push to `main` is live. Add a preview deploy (separate Pages path or branch) so new code is tried on its own URL first. Do it once there are users other than the owner.
