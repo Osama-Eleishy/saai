@@ -44,3 +44,10 @@ Multi-device: saves are conditional on `rev` (optimistic concurrency); on confli
 2. Google sign-in + password reset (needs Site URL / redirect URLs configured in Supabase).
 3. Account deletion + privacy page.
 4. Adventure layer (campaign rewards only) and AI Game Master (Edge Function).
+
+
+## Adventure (MVP, 2026-12-15)
+- Content: `content/lantern-valley.json` (nodes, choices, lore; ar/en inside the file). Loaded with `fetch` at runtime.
+- State: `state.adventure = {pos, items[{type,id}], spent[{id,attr}]}` inside `player_state.data` for now (deliberate shortcut: reuses rev-based sync/merge). ADVENTURE_PLAN.md planned a separate table; keep all adventure code behind the `adv*` helpers so moving it later is easy.
+- Steps are derived, never stored: per day only the first 5 `done`/`resist` log entries count, each yields 1 step of its attribute; spent steps are recorded in `adventure.spent`. Undo can reduce earned steps; available steps are clamped at 0.
+- Rewards are campaign-only: `lore`, `lantern`, `companion` (later `item`, `map`). Tests enforce this.

@@ -3,10 +3,10 @@
    Prereq: "Confirm email" is OFF in saai-dev. Creates a throw-away account each run. */
 const { chromium } = require('playwright');
 const path = require('path');
-const APP = process.env.APP_URL || 'file://' + path.resolve(__dirname, '..', '..', 'index.html');
-const { signUp, signIn, createChar, settle } = require('../lib');
+const lib = require('../lib'); const { signUp, signIn, createChar, settle } = lib;
 let fails = 0; const check = (ok, m) => { console.log((ok ? '  PASS ' : '  FAIL ') + m); if(!ok) fails++; };
 (async () => {
+  await lib.serve(); const APP = lib.appUrl();
   const browser = await chromium.launch();
   const email = `ci+${Date.now()}@example.com`;
   const ctx = await browser.newContext(); await ctx.addInitScript(() => localStorage.setItem('saai_lang', 'en'));

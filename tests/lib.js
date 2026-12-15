@@ -1,7 +1,21 @@
 /* Shared test helpers: a fake Supabase backend + page factory. */
 const { chromium } = require('playwright');
 const path = require('path');
-const APP = process.env.APP_URL || 'file://' + path.resolve(__dirname, '..', 'index.html');
+const http = require('http'), fs = require('fs');
+let APP = process.env.APP_URL || null, server = null;
+/* Serve the repo folder over http (the app fetches content/*.json, which file:// can't do). */
+async function serve(){
+  if(APP) return;
+  const root = path.resolve(__dirname, '..'), types = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8' };
+  server = http.createServer((req, res) => {
+    const f = path.join(root, decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
+    if(!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  APP = `http://127.0.0.1:${server.address().port}/index.html`;
+}
+const stopServe = () => server && server.close();
 
 class Backend {
   constructor(){ this.users = {}; this.rows = {}; this.uid = 0; this.netDown = false; this.confirmOn = false; }
@@ -128,4 +142,4 @@ async function freshPlayer(browser, backend, email, charOpts = {}, appOpts = {})
   return app;
 }
 const settle = ms => new Promise(r => setTimeout(r, ms));
-module.exports = { APP, Backend, launch, openApp, signUp, signIn, fillAuth, createChar, freshPlayer, settle };
+module.exports = { serve, stopServe, appUrl: () => APP, Backend, launch, openApp, signUp, signIn, fillAuth, createChar, freshPlayer, settle };

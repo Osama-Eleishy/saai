@@ -38,6 +38,7 @@ nav.tabs button.on{background:var(--gold);color:#1b1405;border-color:var(--gold)
 .hab{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--card2);margin-bottom:8px;border:1px solid transparent}
 .hab.done{border-color:#2f6b4f;background:#1f3029}
 .hab .nm{font-weight:600}
+.btn.gold small{color:#5a4410}.adv-choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}.adv-choice{display:flex;flex-direction:column;gap:4px}.adv-page{padding:10px 0;border-top:1px solid var(--line)}.adv-page p{margin:4px 0 0;line-height:1.8}
 .chip{display:inline-block;font-size:.76rem;padding:2px 9px;border-radius:99px;background:#2b3547;color:var(--mute);margin-inline-end:5px}
 .chip.fire{background:#3a2a17;color:#f0b872}
 .btn{padding:9px 16px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
@@ -119,7 +120,7 @@ const LEGACY_SHOP = {"فنجان قهوة بره":"coffee","ساعة ألعاب 
 const I18N = {
 ar:{
  appTitle:"سعي — رحلتك الحقيقية",
- tab_home:"اليوم",tab_report:"التقرير",tab_shop:"المتجر",tab_char:"الشخصية",tab_log:"السجل",tab_settings:"الإعدادات",
+ tab_home:"اليوم",tab_adv:"المغامرة",adv_stepsT:"🧭 خطوات الرحلة",adv_todayN:"اتكسب النهاردة {n} من {max} خطوات. كل إنجاز حقيقي بيفتحلك خطوة.",adv_cost:"خطوة {a}",adv_costAny:"خطوة",adv_need:"محتاج خطوة {a} — سجّل إنجاز في {a} وتعالى 🌿",adv_needAny:"محتاج خطوة — سجّل أي إنجاز وتعالى 🌿",adv_gate:"محتاج {n} فوانيس منوّرة",adv_lanterns:"🏮 الفوانيس: {n} من {total}",adv_journal:"📖 اليوميات",adv_map:"↩ الرحلة",adv_jEmpty:"لسه مفيش صفحات. كل مكان بتزوره بيدّيك صفحة.",adv_loadErr:"مقدرناش نحمّل الرحلة دلوقتي. جرّب تحدّث الصفحة.",adv_loading:"جاري تحميل الرحلة…",adv_end:"خلصت رحلة وادي الفوانيس 🏮 المنطقة الجاية قريب بإذن الله.",adv_got:"اتضافت لليوميات: {x}",adv_lit:"فانوس جديد ولّع 🏮",adv_pagesT:"الصفحات",adv_walkWith:"رفيقك: {n}",tab_report:"التقرير",tab_shop:"المتجر",tab_char:"الشخصية",tab_log:"السجل",tab_settings:"الإعدادات",
  a_health:"الصحة",a_learning:"العلم",a_relationships:"العلاقات",a_spirit:"الروح",a_work:"العمل والإنجاز",a_service:"الخدمة",
  tip_health:"امشِ ١٠ دقائق اليوم",tip_learning:"اقرأ أو تعلّم شيئًا لمدة ١٠ دقائق",tip_relationships:"كلّم شخصًا عزيزًا عليك",
  tip_spirit:"خمس دقائق هدوء وتأمّل أو ذكر",tip_work:"ابدأ أصغر مهمة مؤجَّلة لمدة ١٠ دقائق",tip_service:"اعمل معروفًا صغيرًا لأحدهم",
@@ -169,7 +170,7 @@ ar:{
 },
 en:{
  appTitle:"Saai — Your Real Journey",
- tab_home:"Today",tab_report:"Report",tab_shop:"Shop",tab_char:"Character",tab_log:"Log",tab_settings:"Settings",
+ tab_home:"Today",tab_adv:"Journey",adv_stepsT:"🧭 Journey steps",adv_todayN:"Earned {n} of {max} steps today. Every real action opens a step.",adv_cost:"{a} step",adv_costAny:"Any step",adv_need:"Needs a {a} step — log a {a} action and come back 🌿",adv_needAny:"Needs a step — log any action and come back 🌿",adv_gate:"Needs {n} lit lanterns",adv_lanterns:"🏮 Lanterns: {n} of {total}",adv_journal:"📖 Journal",adv_map:"↩ Journey",adv_jEmpty:"No pages yet. Every place you visit gives you one.",adv_loadErr:"Couldn't load the journey right now. Try refreshing.",adv_loading:"Loading the journey…",adv_end:"You finished the Lantern Valley journey 🏮 The next region opens soon, God willing.",adv_got:"Added to your journal: {x}",adv_lit:"A new lantern is lit 🏮",adv_pagesT:"Pages",adv_walkWith:"Companion: {n}",tab_report:"Report",tab_shop:"Shop",tab_char:"Character",tab_log:"Log",tab_settings:"Settings",
  a_health:"Health",a_learning:"Learning",a_relationships:"Relationships",a_spirit:"Spirit",a_work:"Work & Achievement",a_service:"Service",
  tip_health:"Walk for 10 minutes today",tip_learning:"Read or learn something for 10 minutes",tip_relationships:"Reach out to someone dear to you",
  tip_spirit:"Five quiet minutes of reflection or remembrance",tip_work:"Start your smallest postponed task for 10 minutes",tip_service:"Do a small kind act for someone",
@@ -281,7 +282,7 @@ const repo = {
 function freshState(){
   return {
     format:"saai-save", version:2, charId:uid(),
-    char:null, habits:[], log:[], shop:defaultShop(), inventory:[], titles:[], reflections:{}, tomb:[]
+    char:null, habits:[], log:[], shop:defaultShop(), inventory:[], titles:[], reflections:{}, tomb:[], adventure:{pos:null,items:[],spent:[]}
   };
 }
 function defaultShop(){ return DEFAULT_SHOP.map(([k,price,icon])=>({id:uid(),k,price,icon})); }
@@ -309,6 +310,9 @@ function mergeStates(L,R){
   out.titles=[...new Map([...(R.titles||[]),...(L.titles||[])].map(x=>[x.id,x])).values()];
   out.reflections=Object.assign({},R.reflections||{},L.reflections||{});
   out.char=L.char||R.char;
+  const la=normalize(L).adventure, ra=R.adventure, prog=a=>a.items.length*1000+a.spent.length;
+  const sp=new Map([...ra.spent,...la.spent].map(x=>[x.id,x])), it=new Map([...ra.items,...la.items].map(x=>[x.type+":"+x.id,x]));
+  out.adventure={pos:(prog(la)>=prog(ra)?la.pos:ra.pos)||la.pos||ra.pos,items:[...it.values()],spent:[...sp.values()]};
   return out;
 }
 let flushing=null, flushAgain=false;
@@ -345,6 +349,8 @@ function normalize(s){
   const o = Object.assign(f, s||{});
   ["habits","log","shop","inventory","titles","tomb"].forEach(k=>{ if(!Array.isArray(o[k])) o[k]=f[k]; });
   if(typeof o.reflections!=="object"||!o.reflections) o.reflections={};
+  if(!o.adventure||typeof o.adventure!=="object") o.adventure={pos:null,items:[],spent:[]};
+  ["items","spent"].forEach(k=>{ if(!Array.isArray(o.adventure[k])) o.adventure[k]=[]; });
   /* ترحيل البيانات القديمة: تسميات السجل كانت نصوصًا عربية جاهزة */
   o.log.forEach(e=>{
     if(typeof e.label!=="string") return;
@@ -524,7 +530,93 @@ function avatarSVG(){
 
 /* ====================== العرض ====================== */
 const $ = id => document.getElementById(id);
-const TAB_KEYS = ["home","report","shop","char","log","settings"];
+/* ====================== المغامرة ======================
+   المحتوى مكتوب مسبقًا (content/*.json). الخطوات بتتحسب من السجل (مش مخزّنة): أول 5 إنجازات حقيقية في اليوم، كل واحد بسمته.
+   المكافآت: صفحات يوميات وفوانيس بس — مش XP ولا عملات ولا مستوى. الزلّة ما بتكلّف خطوات. */
+const ADV_MAX_PER_DAY = 5, ADV_FILE = "content/lantern-valley.json";
+let ADV = null, ADV_ERR = false, advLoading = false;
+async function loadAdv(){
+  try{ const r=await fetch(ADV_FILE); if(!r.ok) throw new Error("http"); const d=await r.json(); d.byId=Object.fromEntries(d.nodes.map(n=>[n.id,n])); ADV=d; }
+  catch(e){ ADV_ERR=true; }
+  advLoading=false; if(ui.tab==="adv") render();
+}
+const advTxt = o => o ? (o[lang]||o.ar||"") : "";
+function advEarned(){
+  const per={}, by={}; ATTRS.forEach(a=>by[a.id]=0);
+  state.log.slice().sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(e=>{
+    if(!(e.type==="done"||e.type==="resist")||!(e.attr in by)) return;
+    per[e.date]=(per[e.date]||0)+1; if(per[e.date]<=ADV_MAX_PER_DAY) by[e.attr]++;
+  });
+  return {by, today:Math.min(per[today()]||0,ADV_MAX_PER_DAY)};
+}
+function advAvail(){
+  const e=advEarned().by, o={}; ATTRS.forEach(a=>o[a.id]=e[a.id]-state.adventure.spent.filter(s=>s.attr===a.id).length);
+  ATTRS.forEach(a=>{ if(o[a.id]<0) o[a.id]=0; }); return o;
+}
+const advTotal = av => ATTRS.reduce((s,a)=>s+av[a.id],0);
+const advHas = (type,id) => state.adventure.items.some(x=>x.type===type&&x.id===id);
+const advLanterns = () => state.adventure.items.filter(x=>x.type==="lantern").length;
+const advCan = c => {
+  const av=advAvail(), cost=c.cost;
+  if(c.requires&&c.requires.lanterns&&advLanterns()<c.requires.lanterns) return false;
+  if(!cost) return true;
+  return cost.attr ? av[cost.attr]>=cost.steps : advTotal(av)>=cost.steps;
+};
+function advCollect(r){
+  if(!r||advHas(r.type,r.id)) return;
+  state.adventure.items.push({type:r.type,id:r.id,ts:Date.now()});
+  if(r.type==="lore") toast(t("adv_got",{x:advTxt(ADV.lore[r.id]&&ADV.lore[r.id].title)}));
+  else if(r.type==="lantern") toast(t("adv_lit"));
+}
+function advGo(nodeId,choiceId){
+  if(!ADV) return;
+  const pos=state.adventure.pos||ADV.start, node=ADV.byId[pos]; if(!node||pos!==nodeId) return;
+  const c=node.choices.find(x=>x.id===choiceId); if(!c||!advCan(c)) return;
+  if(c.cost){
+    let n=c.cost.steps; const av=advAvail();
+    while(n-->0){
+      const attr=c.cost.attr||ATTRS.slice().sort((a,b)=>av[b.id]-av[a.id])[0].id;
+      state.adventure.spent.push({id:uid(),attr,ts:Date.now()}); av[attr]--;
+    }
+  }
+  advCollect(c.reward);
+  state.adventure.pos=c.next; advCollect((ADV.byId[c.next]||{}).reward);
+  save(); render(); window.scrollTo(0,0);
+}
+function vAdventure(){
+  if(ADV_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
+  if(!ADV){ if(!advLoading){ advLoading=true; loadAdv(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
+  const av=advAvail(), ea=advEarned();
+  const lanternTotal=new Set(ADV.nodes.filter(n=>n.reward&&n.reward.type==="lantern").map(n=>n.reward.id)).size;
+  let h=`<div class="card"><h3>${t("adv_stepsT")}</h3>
+    <div class="chips">${ATTRS.map(a=>`<span class="chip">${a.icon} ${t("a_"+a.id)}: <b>${av[a.id]}</b></span>`).join("")}</div>
+    <p class="muted" style="margin-top:8px">${t("adv_todayN",{n:ea.today,max:ADV_MAX_PER_DAY})}</p></div>`;
+  if(ui.advJournal){
+    const pages=state.adventure.items.filter(x=>x.type==="lore");
+    h+=`<div class="card"><div class="row"><h3 class="grow">${t("adv_pagesT")}</h3><button class="btn sm" data-a="advJournal">${t("adv_map")}</button></div>`;
+    h+=pages.length?pages.map(x=>{ const l=ADV.lore[x.id]; return l?`<div class="adv-page"><b>${esc(advTxt(l.title))}</b><p class="muted">${esc(advTxt(l.text))}</p></div>`:""; }).join(""):`<p class="muted">${t("adv_jEmpty")}</p>`;
+    return h+`</div>`;
+  }
+  const pos=state.adventure.pos||ADV.start, node=ADV.byId[pos]||ADV.byId[ADV.start];
+  if(!state.adventure.pos){ state.adventure.pos=ADV.start; }
+  h+=`<div class="card adv-story"><p style="font-size:1.05em;line-height:1.9">${esc(advTxt(node.text))}</p>`;
+  if(node.end) h+=`<p class="plus" style="margin-top:10px">${t("adv_end")}</p>`;
+  h+=`<div class="adv-choices">`+node.choices.map(c=>{
+    const ok=advCan(c), cost=c.cost;
+    const badge=cost?` <small class="muted">· ${cost.attr?t("adv_cost",{a:attrName(cost.attr)}):t("adv_costAny")}</small>`:"";
+    let hint="";
+    if(!ok){
+      if(c.requires&&c.requires.lanterns&&advLanterns()<c.requires.lanterns) hint=t("adv_gate",{n:c.requires.lanterns});
+      else hint=cost&&cost.attr?t("adv_need",{a:attrName(cost.attr)}):t("adv_needAny");
+    }
+    return `<div class="adv-choice"><button class="btn ${ok?"gold":""}" ${ok?"":"disabled"} data-a="advGo" data-n="${node.id}" data-c="${c.id}" style="width:100%;text-align:start">${esc(advTxt(c.label))}${badge}</button>${hint?`<small class="muted">${hint}</small>`:""}</div>`;
+  }).join("")+`</div></div>`;
+  h+=`<div class="card"><div class="row"><span class="grow">${t("adv_lanterns",{n:advLanterns(),total:lanternTotal})}${ADV.companion&&advHas("companion",ADV.companion.id)?` · ${t("adv_walkWith",{n:esc(advTxt(ADV.companion.name))})}`:""}</span>
+    <button class="btn sm" data-a="advJournal">${t("adv_journal")}</button></div></div>`;
+  return h;
+}
+
+const TAB_KEYS = ["home","adv","report","shop","char","log","settings"];
 function render(){
   const app=$("app");
   if(!lang||!user) return;
@@ -536,7 +628,7 @@ function render(){
     <div class="coins">🪙 ${coins()}</div></header>`;
   if(!persistOK) h+=`<div class="banner">${t("b_persist")}</div>`;
   h += `<nav class="tabs">${TAB_KEYS.map(k=>`<button data-a="tab" data-v="${k}" class="${ui.tab===k?"on":""}">${t("tab_"+k)}</button>`).join("")}</nav>`;
-  h += ({home:vHome,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings}[ui.tab]||vHome)();
+  h += ({home:vHome,adv:vAdventure,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings}[ui.tab]||vHome)();
   app.innerHTML=h;
 }
 const attrName = id => ATTRS.some(a=>a.id===id) ? t("a_"+id) : "—";
@@ -890,6 +982,8 @@ document.addEventListener("click",ev=>{
     case "good": doGood(id); break;
     case "resist": doResist(id); break;
     case "slip": doSlip(id); break;
+    case "advGo": advGo(el.dataset.n,el.dataset.c); break;
+    case "advJournal": ui.advJournal=!ui.advJournal; render(); break;
     case "forgot": ev.preventDefault(); authMode="forgot"; showAuth(); break;
     case "google": clearReset(); (async()=>{ try{ const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname+(ENV==="dev"?"?env=dev":"")}}); if(error) throw error; }catch(e){ const m=$("authmsg"); if(m){ m.className="minus"; m.textContent=authError(e); } } })(); break;
     case "undo": undo(id); break;
