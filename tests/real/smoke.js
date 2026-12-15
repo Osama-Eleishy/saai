@@ -19,9 +19,9 @@ let fails = 0; const check = (ok, m) => { console.log((ok ? '  PASS ' : '  FAIL 
   await page.reload(); await page.waitForSelector('.hab', { timeout: 15000 });
   check((await page.textContent('.who b')) === 'CI', 'sign-up + character + action survive a reload (cloud save)');
   await page.click('[data-a=tab][data-v=settings]'); await page.click('[data-a=signout]'); await page.waitForSelector('#authf');
+  check(await page.locator('[data-a=google]').count() === 1, 'Google button is present on the sign-in screen');
   await signIn(page, email); await page.waitForSelector('.hab', { timeout: 15000 });
   check(await page.evaluate(() => state.log.length >= 1), 'sign-in again restores the data');
-  check(await page.locator('[data-a=google]').count() === 1, 'Google button is present');
   check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
   await browser.close();
   if(fails){ console.log(fails + ' failed'); process.exit(1); } console.log('smoke OK');
