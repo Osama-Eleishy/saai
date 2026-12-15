@@ -34,5 +34,5 @@ Owner: Osama (Arabic/Egyptian speaker; the UI is bilingual ar/en). Live site: Gi
 4. Small commits with clear messages. `main` is production; try risky changes on `?env=dev` first.
 
 ## Backlog (not built yet)
-Password reset · account deletion (auth user, needs Edge Function) · split `log` into its own table ·
+Account deletion (auth user, needs Edge Function) · split `log` into its own table ·
 AI Game Master via Supabase Edge Function (the API key must live server-side as a secret, never in the page) · adventure layer (campaign rewards only) · custom SMTP before any public launch.

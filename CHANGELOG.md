@@ -5,7 +5,8 @@
 - Automated tests (`tests/run-all.sh`): auth, sync, i18n parity, avatar face/modesty, economy rules.
 - **Multi-device safety**: cloud row has a `rev`; saves are conditional and conflicts are merged (log/habits/shop/inventory by id, deletions tracked in `tomb`). Tab refreshes from the cloud when it becomes visible.
 - Removed an unused translation key.
-- Google sign-in button (needs the provider enabled in Supabase).
+- Google sign-in.
+- Password reset: "Forgot password?" sends an email link; the link opens a "new password" screen.
 - Dev environment: second Supabase project `saai-dev`, selected with `?env=dev`.
 
 ## 0.3 — Accounts

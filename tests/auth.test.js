@@ -72,6 +72,21 @@ module.exports = async (t) => {
   t.check(oa && oa.provider === 'google' && /index\.html|\/$/.test(oa.options.redirectTo), 'Google button starts OAuth with provider=google');
   await app.ctx.close();
 
+  // --- password reset: request link, then set a new password after the email link ---
+  app = await t.openApp(t.browser, be, { lang: 'en' }); p = app.page; await p.waitForSelector('#authf');
+  await p.click('[data-a=forgot]'); await p.waitForSelector('#authf');
+  t.check(await p.locator('input[name=password]').count() === 0, 'forgot screen asks for the email only');
+  await p.fill('input[name=email]', 'bad'); await p.click('#authf button[type=submit]'); t.check(/valid/i.test(await p.textContent('#authmsg')), 'forgot: invalid email message');
+  await p.fill('input[name=email]', 'a@b.co'); await p.click('#authf button[type=submit]'); await t.settle(200);
+  t.check(await p.evaluate(() => window.__reset && window.__reset.email) === 'a@b.co', 'forgot: asks Supabase to send the reset email');
+  t.check(/If that email/.test(await p.textContent('#authmsg')), 'forgot: neutral confirmation message');
+  await p.click('[data-a=authTab][data-v=signin]'); await p.waitForSelector('input[name=password]');
+  await p.evaluate(() => window.__fire('PASSWORD_RECOVERY')); await p.waitForSelector('#newpf');
+  await p.fill('#newpf input[name=password]', '123'); await p.click('#newpf button[type=submit]'); t.check(/6 characters/.test(await p.textContent('#authmsg')), 'new password: too short is refused');
+  await p.fill('#newpf input[name=password]', 'newsecret1'); await p.click('#newpf button[type=submit]'); await t.settle(300);
+  t.check(await p.evaluate(() => window.__upd && window.__upd.password) === 'newsecret1', 'new password sent to Supabase');
+  t.noErrors(app); await app.ctx.close();
+
   // --- supabase library missing ---
   app = await t.openApp(t.browser, be, { lang: 'ar', noLib: true }); p = app.page; await p.waitForSelector('.modal');
   t.check(/تعذّر تحميل/.test(await p.innerText('.modal')), 'library missing -> clear message'); await app.ctx.close();

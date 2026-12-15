@@ -160,7 +160,7 @@ ar:{
  hf_diff:"الصعوبة (تحدد الخبرة والعملات)",hf_times:"مرات في اليوم (للعادات الكويسة)",hf_save:"حفظ",hf_hide:"إخفاء العادة",
  sf_new:"مكافأة جديدة",sf_edit:"تعديل مكافأة",sf_price:"السعر بالعملات",sf_icon:"أيقونة (إيموجي)",sf_del:"حذف",
  pf_title:"الاسم والهدف",pf_goal:"الهدف الأساسي",
- au_signin:"تسجيل الدخول",au_google:"الدخول بحساب جوجل",au_or:"أو",au_signup:"إنشاء حساب",au_email:"البريد الإلكتروني",au_pass:"كلمة المرور",au_passHint:"٦ أحرف على الأقل",
+ au_signin:"تسجيل الدخول",au_forgot:"نسيت كلمة المرور؟",au_sendLink:"ابعتلي لينك",au_resetSent:"لو الإيميل ده عليه حساب، هتلاقي رسالة فيها لينك لتغيير كلمة المرور. بص في الـ Spam كمان.",au_back:"رجوع",au_newPass:"كلمة مرور جديدة",au_newPassSave:"حفظ وكمّل",au_passChanged:"اتغيّرت كلمة المرور ✅",au_google:"الدخول بحساب جوجل",au_or:"أو",au_signup:"إنشاء حساب",au_email:"البريد الإلكتروني",au_pass:"كلمة المرور",au_passHint:"٦ أحرف على الأقل",
  au_err_invalid:"الإيميل أو كلمة المرور غير صحيحة",au_err_exists:"الإيميل ده مسجّل قبل كده، جرّب تسجيل الدخول",au_err_weak:"كلمة المرور ضعيفة (٦ أحرف على الأقل)",
  au_err_net:"تعذّر الاتصال. تأكد من الإنترنت وجرّب تاني",au_err_email:"اكتب إيميل صحيح",au_err_generic:"حصلت مشكلة، جرّب تاني بعد شوية",
  au_confirm:"بعتنالك إيميل تأكيد. أكّد الإيميل وبعدها سجّل الدخول.",au_loading:"جاري التحميل…",au_noLib:"تعذّر تحميل مكتبة الدخول. التطبيق محتاج اتصال بالإنترنت، جرّب تحدّث الصفحة.",
@@ -210,7 +210,7 @@ en:{
  hf_diff:"Difficulty (sets XP and coins)",hf_times:"Times per day (for good habits)",hf_save:"Save",hf_hide:"Hide habit",
  sf_new:"New reward",sf_edit:"Edit reward",sf_price:"Price in coins",sf_icon:"Icon (emoji)",sf_del:"Delete",
  pf_title:"Name and goal",pf_goal:"Main goal",
- au_signin:"Sign in",au_google:"Continue with Google",au_or:"or",au_signup:"Create account",au_email:"Email",au_pass:"Password",au_passHint:"At least 6 characters",
+ au_signin:"Sign in",au_forgot:"Forgot password?",au_sendLink:"Send me a link",au_resetSent:"If that email has an account, you'll get a message with a link to change the password. Check Spam too.",au_back:"Back",au_newPass:"New password",au_newPassSave:"Save and continue",au_passChanged:"Password changed ✅",au_google:"Continue with Google",au_or:"or",au_signup:"Create account",au_email:"Email",au_pass:"Password",au_passHint:"At least 6 characters",
  au_err_invalid:"Incorrect email or password",au_err_exists:"This email is already registered — try signing in",au_err_weak:"Password is too weak (at least 6 characters)",
  au_err_net:"Couldn't connect. Check your internet and try again",au_err_email:"Enter a valid email",au_err_generic:"Something went wrong, please try again shortly",
  au_confirm:"We sent you a confirmation email. Confirm it, then sign in.",au_loading:"Loading…",au_noLib:"Couldn't load the sign-in library. The app needs an internet connection — try refreshing.",
@@ -237,6 +237,7 @@ const nice = s => dateOf(s).toLocaleDateString(locale(),{weekday:"long",day:"num
    كل قراءة/كتابة للبيانات بتعدّي من هنا فقط. الحالة كلها صف JSON واحد لكل لاعب
    في جدول player_state، وقواعد RLS بتضمن إن اللاعب يوصل لصفّه هو بس. */
 let sb = null, user = null;
+let recovering = /type=recovery/.test(location.hash); // came from a password-reset email
 try{ if(typeof supabase!=="undefined") sb = supabase.createClient(SUPA_URL, SUPA_KEY); }catch(e){ sb=null; }
 const cacheKey = () => "saai_cache_"+(ENV==="dev"?"dev_":"")+(user?user.id:"anon");
 let remoteRev = null; // revision of the cloud row we last saw (null = no row yet)
@@ -751,19 +752,39 @@ let authMode = "signin";
 function langSwitchHTML(){ return `<div class="acts" style="justify-content:center"><button class="btn sm" data-a="setLang" data-v="${lang==="ar"?"en":"ar"}">${lang==="ar"?"English":"العربية"}</button></div>`; }
 function showAuth(msg,isErr){
   document.documentElement.dir = lang==="ar"?"rtl":"ltr"; $("app").innerHTML="";
-  const up = authMode==="signup";
+  const up = authMode==="signup", fg = authMode==="forgot";
   openModal(`<h2 style="text-align:center">🌙 ${lang==="ar"?"سعي":"Saai"}</h2>
-    <div class="seg" style="margin:12px 0 4px"><button data-a="authTab" data-v="signin" class="${up?"":"on"}">${t("au_signin")}</button><button data-a="authTab" data-v="signup" class="${up?"on":""}">${t("au_signup")}</button></div>
+    ${fg?`<h3 style="text-align:center;margin:10px 0 0">${t("au_forgot")}</h3>`:`<div class="seg" style="margin:12px 0 4px"><button data-a="authTab" data-v="signin" class="${up?"":"on"}">${t("au_signin")}</button><button data-a="authTab" data-v="signup" class="${up?"on":""}">${t("au_signup")}</button></div>`}
     <form id="authf" novalidate>
       <label>${t("au_email")}</label><input name="email" type="email" autocomplete="email" dir="ltr" required>
-      <label>${t("au_pass")}${up?` <span class="muted">· ${t("au_passHint")}</span>`:""}</label><input name="password" type="password" autocomplete="${up?"new-password":"current-password"}" dir="ltr" required minlength="6">
+      ${fg?"":`<label>${t("au_pass")}${up?` <span class="muted">· ${t("au_passHint")}</span>`:""}</label><input name="password" type="password" autocomplete="${up?"new-password":"current-password"}" dir="ltr" required minlength="6">`}
       <p id="authmsg" class="${isErr?"minus":"muted"}" style="margin-top:10px;min-height:1.4em">${msg?esc(msg):""}</p>
-      <div class="acts"><button class="btn gold" type="submit" style="flex:1">${up?t("au_signup"):t("au_signin")}</button></div>
+      <div class="acts"><button class="btn gold" type="submit" style="flex:1">${fg?t("au_sendLink"):up?t("au_signup"):t("au_signin")}</button></div>
     </form>
+    ${fg?`<div class="acts" style="margin-top:8px"><button class="btn" type="button" data-a="authTab" data-v="signin" style="flex:1">${t("au_back")}</button></div>`
+      :`${authMode==="signin"?`<p style="text-align:center;margin:10px 0 0"><a href="#" data-a="forgot" class="muted">${t("au_forgot")}</a></p>`:""}
     <p class="muted" style="text-align:center;margin:10px 0 6px">${t("au_or")}</p>
-    <div class="acts"><button class="btn" type="button" data-a="google" style="flex:1">G&nbsp; ${t("au_google")}</button></div>
+    <div class="acts"><button class="btn" type="button" data-a="google" style="flex:1">G&nbsp; ${t("au_google")}</button></div>`}
     <div style="margin-top:12px">${langSwitchHTML()}</div>`);
   $("authf").onsubmit=submitAuth;
+}
+function showNewPass(msg,isErr){
+  document.documentElement.dir = lang==="ar"?"rtl":"ltr"; $("app").innerHTML="";
+  openModal(`<h2 style="text-align:center">🌙 ${t("au_newPass")}</h2>
+    <form id="newpf" novalidate><label>${t("au_pass")} <span class="muted">· ${t("au_passHint")}</span></label>
+      <input name="password" type="password" autocomplete="new-password" dir="ltr" required minlength="6">
+      <p id="authmsg" class="${isErr?"minus":"muted"}" style="margin-top:10px;min-height:1.4em">${msg?esc(msg):""}</p>
+      <div class="acts"><button class="btn gold" type="submit" style="flex:1">${t("au_newPassSave")}</button></div></form>`);
+  $("newpf").onsubmit=async ev=>{
+    ev.preventDefault(); const pw=String(new FormData(ev.target).get("password")), m=$("authmsg"), btn=ev.target.querySelector("button[type=submit]");
+    if(pw.length<6){ m.className="minus"; m.textContent=t("au_err_weak"); return; }
+    btn.disabled=true;
+    try{
+      const {error}=await sb.auth.updateUser({password:pw}); if(error) throw error;
+      recovering=false; const {data}=await sb.auth.getSession(); closeModal();
+      if(data&&data.session){ await enterApp(data.session); setTimeout(()=>toast(t("au_passChanged")),400); } else showAuth();
+    }catch(e){ btn.disabled=false; m.className="minus"; m.textContent=authError(e); }
+  };
 }
 function authError(e){
   const c=(e&&(e.code||"")).toString(), m=((e&&e.message)||"").toLowerCase();
@@ -776,9 +797,17 @@ function authError(e){
 }
 async function submitAuth(ev){
   ev.preventDefault();
-  const f=new FormData(ev.target), email=String(f.get("email")).trim(), password=String(f.get("password"));
+  const f=new FormData(ev.target), email=String(f.get("email")).trim(), password=String(f.get("password")||"");
   const msg=$("authmsg"), btn=ev.target.querySelector("button[type=submit]");
   if(!/^\S+@\S+\.\S+$/.test(email)){ msg.className="minus"; msg.textContent=t("au_err_email"); return; }
+  if(authMode==="forgot"){
+    btn.disabled=true; msg.className="muted"; msg.textContent=t("au_loading");
+    try{ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+(ENV==="dev"?"?env=dev":"")});
+      if(error && !/not found/i.test(error.message||"")) throw error;
+      btn.disabled=false; msg.className="muted"; msg.textContent=t("au_resetSent"); }
+    catch(e){ btn.disabled=false; msg.className="minus"; msg.textContent=authError(e); }
+    return;
+  }
   if(password.length<6){ msg.className="minus"; msg.textContent=t("au_err_weak"); return; }
   btn.disabled=true; msg.className="muted"; msg.textContent=t("au_loading");
   try{
@@ -823,11 +852,11 @@ async function start(){
   }
   try{
     const {data}=await sb.auth.getSession();
-    if(data&&data.session){ await enterApp(data.session); return; }
+    if(data&&data.session){ if(recovering){ showNewPass(); return; } await enterApp(data.session); return; }
   }catch(e){}
   showAuth();
 }
-if(sb) sb.auth.onAuthStateChange(ev=>{ if(ev==="SIGNED_OUT" && user){ user=null; state=freshState(); showAuth(); } });
+if(sb) sb.auth.onAuthStateChange(ev=>{ if(ev==="PASSWORD_RECOVERY"){ recovering=true; if(started) showNewPass(); } if(ev==="SIGNED_OUT" && user){ user=null; state=freshState(); showAuth(); } });
 
 /* ====================== اللغة ====================== */
 let started=false;
@@ -853,6 +882,7 @@ document.addEventListener("click",ev=>{
     case "good": doGood(id); break;
     case "resist": doResist(id); break;
     case "slip": doSlip(id); break;
+    case "forgot": ev.preventDefault(); authMode="forgot"; showAuth(); break;
     case "google": (async()=>{ try{ const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname+(ENV==="dev"?"?env=dev":"")}}); if(error) throw error; }catch(e){ const m=$("authmsg"); if(m){ m.className="minus"; m.textContent=authError(e); } } })(); break;
     case "undo": undo(id); break;
     case "buy": buy(id); break;

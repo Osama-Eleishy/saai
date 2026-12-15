@@ -64,12 +64,15 @@ function mockClientScript(){
     };
     return b;
   };
+  window.__fire = ev => listeners.forEach(f => f(ev));
   window.supabase = { createClient: () => ({
     auth: {
       async getSession(){ const s = localStorage.getItem('mock_session'); return { data: { session: s ? JSON.parse(s) : null } }; },
       async signUp(p){ const r = await authCall('signUp', p); if(r.data && r.data.session) setSess(r.data.session); return r; },
       async signInWithPassword(p){ const r = await authCall('signIn', p); if(r.data && r.data.session) setSess(r.data.session); return r; },
       async signInWithOAuth(p){ window.__oauth = p; return { data: {}, error: null }; },
+      async resetPasswordForEmail(email, o){ window.__reset = { email, o }; return { data: {}, error: null }; },
+      async updateUser(p){ window.__upd = p; return { data: {}, error: null }; },
       async signOut(){ setSess(null); listeners.forEach(f => f('SIGNED_OUT')); return { error: null }; },
       onAuthStateChange(cb){ listeners.push(cb); return { data: { subscription: {} } }; }
     },
