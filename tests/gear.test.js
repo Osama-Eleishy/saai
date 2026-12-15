@@ -6,7 +6,7 @@ module.exports = async (t) => {
   t.check(G.gift.odds.reduce((a, b) => a + b, 0) === 100, 'gift odds sum to 100');
   t.check(G.boxes.every((b, i) => i === 0 || b.price > G.boxes[i - 1].price), 'box prices strictly increase');
   t.check(G.items.every(i => i.ar && i.en && G.tiers.some(x => x.id === i.tier) && G.slots.some(s => s.id === i.slot)), 'every item has ar/en names, a valid tier and slot');
-  t.check(G.tiers.every(tr => G.slots.every(s => G.items.filter(i => i.tier === tr.id && i.slot === s.id).length >= 2)), 'every tier has at least 2 items per slot');
+  t.check(G.tiers.filter(x => !x.milestone).every(tr => G.slots.every(s => G.items.filter(i => i.tier === tr.id && i.slot === s.id).length >= 2)), 'every tier has at least 2 items per slot');
   t.check(!JSON.stringify(G).match(/xp|coins|level"/i) || !Object.keys(G).includes('xpBonus'), 'gear content carries no XP/coin/level effects');
 
   const be = new t.Backend();

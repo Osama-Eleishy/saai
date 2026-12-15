@@ -47,3 +47,8 @@
 - Mythic and unique tiers earned by long-term milestones (not rolled); extra box tiers (draft had 7-8).
 - Retune prices from the owner's real earnings (~25 coins/day assumed).
 - Gear illustrations (cards are text-only now).
+
+## After integration
+- Gear power does not yet affect story text beyond side-quest gates; consider gear-gated flavour lines.
+- More side quests per region; more unique milestones (levels, 100-day streaks); relic art variants.
+- Real-device check of the date picker (iOS/Android) and of gear card layout.

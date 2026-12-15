@@ -139,6 +139,36 @@
     "ar": "كل فانوس بدأ بفعل حقيقي صغير. الوادي مش نوّر لوحده، إنت اللي نوّرته بحياتك.",
     "en": "Every lantern began with a small real act. The valley did not light itself — your own life lit it."
    }
+  },
+  "l_s1": {
+   "title": {
+    "ar": "شمعدان البئر",
+    "en": "The well's candlestick"
+   },
+   "text": {
+    "ar": "الأعماق مش بتخوّف لما تنزلها بنَفَس هادي. كل مرة تهدأ فيها قبل ما تتحرك، بتوصل أبعد.",
+    "en": "Depths are not frightening when you go down with a calm breath. Each time you settle before you move, you get further."
+   }
+  },
+  "l_s2": {
+   "title": {
+    "ar": "باب الصدى",
+    "en": "The echo door"
+   },
+   "text": {
+    "ar": "الفهم بيبدأ بالسكوت. لما تتعلم تسمع، الصوت الصح بيبان.",
+    "en": "Understanding starts with quiet. When you learn to listen, the true sound stands out."
+   }
+  },
+  "l_s3": {
+   "title": {
+    "ar": "مفتاح الحدّاد",
+    "en": "The smith's key"
+   },
+   "text": {
+    "ar": "الإتقان مفيهوش اختصار. كل ضربة ثابتة بتقرّبك من الشكل اللي في دماغك.",
+    "en": "Craft has no shortcut. Every steady blow brings you closer to the shape in your mind."
+   }
   }
  },
  "nodes": [
@@ -237,6 +267,45 @@
      "cost": {
       "steps": 1,
       "attr": "service"
+     }
+    },
+    {
+     "id": "c_s1",
+     "label": {
+      "ar": "مهمة جانبية: البئر القديم",
+      "en": "Side quest: The Old Well"
+     },
+     "next": "s1",
+     "requires": {
+      "stat": {
+       "hp": 65
+      }
+     }
+    },
+    {
+     "id": "c_s2",
+     "label": {
+      "ar": "مهمة جانبية: ممر الأصداء",
+      "en": "Side quest: Corridor of Echoes"
+     },
+     "next": "s2",
+     "requires": {
+      "stat": {
+       "crit": 12
+      }
+     }
+    },
+    {
+     "id": "c_s3",
+     "label": {
+      "ar": "مهمة جانبية: ورشة الحدّاد",
+      "en": "Side quest: The Smith's Trial"
+     },
+     "next": "s3",
+     "requires": {
+      "stat": {
+       "atk": 18
+      }
      }
     },
     {
@@ -654,6 +723,90 @@
    },
    "end": true,
    "art": "great"
+  },
+  {
+   "id": "s1",
+   "side": true,
+   "art": "spring",
+   "text": {
+    "ar": "في طرف الوادي بئر قديم، وحجارته لسه دافية. محتاج نَفَس طويل عشان تنزل لقاعه وترجع. نزلت بهدوء، ولقيت شمعدان صغير منسي عند القاع. رجعت ومعاك ضوّه.",
+    "en": "At the edge of the valley sits an old well, its stones still warm. It takes a long breath to go down and come back up. You descend slowly and find a small forgotten candlestick at the bottom. You return carrying its glow."
+   },
+   "choices": [
+    {
+     "id": "back",
+     "label": {
+      "ar": "أطلع وأرجع للمفترق",
+      "en": "Climb out and return to the crossroads"
+     },
+     "next": "n02",
+     "reward": {
+      "type": "gold",
+      "id": "s1",
+      "amt": 15
+     }
+    }
+   ],
+   "reward": {
+    "type": "lore",
+    "id": "l_s1"
+   }
+  },
+  {
+   "id": "s2",
+   "side": true,
+   "art": "library",
+   "text": {
+    "ar": "ممر طويل كل صوت فيه بيرجع لك متأخر. اللي بيسمع كويس بيعرف يلاقي الباب الصح وسط الأصداء. وقفت شوية، سمعت، وفتحت الباب اللي صوته مختلف.",
+    "en": "A long corridor where every sound returns late. Those who listen well can find the right door among the echoes. You paused, listened, and opened the door whose sound was different."
+   },
+   "choices": [
+    {
+     "id": "back",
+     "label": {
+      "ar": "أرجع للمفترق",
+      "en": "Return to the crossroads"
+     },
+     "next": "n02",
+     "reward": {
+      "type": "gold",
+      "id": "s2",
+      "amt": 20
+     }
+    }
+   ],
+   "reward": {
+    "type": "lore",
+    "id": "l_s2"
+   }
+  },
+  {
+   "id": "s3",
+   "side": true,
+   "art": "workshop",
+   "text": {
+    "ar": "الحدّاد مدّلك قطعة حديد باردة وقال: الشغل مش بالقوة، الشغل بالإيد الثابتة. شكّلتها ضربة ضربة لحد ما بقت مفتاح صغير. الحدّاد ابتسم من غير كلام.",
+    "en": "The smith hands you a cold piece of iron and says: the work is not strength, it is a steady hand. You shape it blow by blow until it becomes a small key. The smith smiles without a word."
+   },
+   "choices": [
+    {
+     "id": "back",
+     "label": {
+      "ar": "أرجع للمفترق",
+      "en": "Return to the crossroads"
+     },
+     "next": "n02",
+     "reward": {
+      "type": "gold",
+      "id": "s3",
+      "amt": 25
+     }
+    }
+   ],
+   "reward": {
+    "type": "lore",
+    "id": "l_s3"
+   }
   }
  ]
 }

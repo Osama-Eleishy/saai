@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **Hero stats (adventure only):** Character tab shows "In the valley": Health->Vitality, Spirit->Defense, Work->Attack, Learning->Insight, Relationships->Speed, Service->Stamina. Computed from your area XP; gear adds at most 25% of the life part, so 80%+ of every stat is real life. Stats never feed back into XP, coins or level. Tests: `tests/stats.test.js`.
+- **Side quests:** three optional trials at the crossroads (old well, corridor of echoes, smith's workshop) need a hero stat; locked ones say which life area raises it. They give a small one-time adventure gold + a lore page. The main path never needs a stat (tested). Tests: `tests/sidequest.test.js`.
+- **Mythic and unique gear:** mythic = finish a goal that is 14+ days old with 3+ ticked steps; unique = a 60-day streak on a habit. Never rolled, bought or given by boxes/gifts; same milestone gives the same piece on every device, once. Tests: `tests/relics.test.js`.
+- **Gear card art:** seven original object silhouettes (no avatar overlay, no faces), coloured and glowing by rarity.
+- How to verify: Character shows six stats; Journey at the crossroads shows side quests locked with a hint, unlocking after real habit progress; finishing an old goal with 3 steps adds a mythic piece to Gear; cards show icons tinted by rarity.
 - **Goals (your direction):** More -> Goals, plus a "Your direction" card on Today. A goal has a title, an area, an optional date, up to 8 steps and linked habits. Progress is only what you tick; finishing is an explicit "I reached it"; a passed date just offers to move it, never shames. Your onboarding "main goal" becomes the first goal; quit-habits are listed as "things you are overcoming". Goals never change XP or coins. Tests: `tests/goals.test.js`.
 - How to verify goals: More -> Goals -> New goal, add 3 steps and link a habit -> tick a step and the bar moves -> "I reached it" moves it to "Reached" and nothing about XP/coins changes.
 - **Log an earlier day:** on Today, a day bar (previous/next arrows + date picker) lets you record habits for any past day (never the future). Same rewards as today, entries are marked `late`, can be undone, no welcome-back bonus is triggered, and the story still caps at 5 steps per day so it can't be farmed. Plan: `docs/INTEGRATION_PLAN.md`. Tests: `tests/backdate.test.js`.

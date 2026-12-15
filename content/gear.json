@@ -4,23 +4,38 @@
  "tiers": [
   {
    "id": "common",
-   "power": 1
+   "power": 1,
+   "milestone": false
   },
   {
    "id": "uncommon",
-   "power": 2
+   "power": 2,
+   "milestone": false
   },
   {
    "id": "rare",
-   "power": 4
+   "power": 4,
+   "milestone": false
   },
   {
    "id": "epic",
-   "power": 7
+   "power": 7,
+   "milestone": false
   },
   {
    "id": "legendary",
-   "power": 12
+   "power": 12,
+   "milestone": false
+  },
+  {
+   "id": "mythic",
+   "power": 20,
+   "milestone": true
+  },
+  {
+   "id": "unique",
+   "power": 35,
+   "milestone": true
   }
  ],
  "boxes": [
@@ -580,6 +595,104 @@
    "tier": "legendary",
    "ar": "سوار الفوانيس",
    "en": "Lantern bracelet"
+  },
+  {
+   "id": "head_mythic_1",
+   "slot": "head",
+   "tier": "mythic",
+   "ar": "تاج الوعد المنوّر",
+   "en": "Crown of the kept promise"
+  },
+  {
+   "id": "body_mythic_1",
+   "slot": "body",
+   "tier": "mythic",
+   "ar": "عباءة الطريق الطويل",
+   "en": "Mantle of the long road"
+  },
+  {
+   "id": "main_mythic_1",
+   "slot": "main",
+   "tier": "mythic",
+   "ar": "سيف الخطوة الثابتة",
+   "en": "Blade of the steady step"
+  },
+  {
+   "id": "off_mythic_1",
+   "slot": "off",
+   "tier": "mythic",
+   "ar": "كتاب الأيام المكتوبة",
+   "en": "Book of written days"
+  },
+  {
+   "id": "legs_mythic_1",
+   "slot": "legs",
+   "tier": "mythic",
+   "ar": "خُفّ المسافة",
+   "en": "Boots of the far miles"
+  },
+  {
+   "id": "ring_mythic_1",
+   "slot": "ring",
+   "tier": "mythic",
+   "ar": "خاتم القلوب القريبة",
+   "en": "Ring of near hearts"
+  },
+  {
+   "id": "bracelet_mythic_1",
+   "slot": "bracelet",
+   "tier": "mythic",
+   "ar": "سوار اليد المعطاءة",
+   "en": "Bracelet of the giving hand"
+  },
+  {
+   "id": "head_unique_1",
+   "slot": "head",
+   "tier": "unique",
+   "ar": "إكليل الفجر الثابت",
+   "en": "Circlet of the unbroken dawn"
+  },
+  {
+   "id": "body_unique_1",
+   "slot": "body",
+   "tier": "unique",
+   "ar": "كسوة الستين يومًا",
+   "en": "Vestment of sixty days"
+  },
+  {
+   "id": "main_unique_1",
+   "slot": "main",
+   "tier": "unique",
+   "ar": "رمح الصبر الطويل",
+   "en": "Spear of long patience"
+  },
+  {
+   "id": "off_unique_1",
+   "slot": "off",
+   "tier": "unique",
+   "ar": "فانوس الإصرار",
+   "en": "Lantern of persistence"
+  },
+  {
+   "id": "legs_unique_1",
+   "slot": "legs",
+   "tier": "unique",
+   "ar": "خطى لا تتوقف",
+   "en": "Steps that do not stop"
+  },
+  {
+   "id": "ring_unique_1",
+   "slot": "ring",
+   "tier": "unique",
+   "ar": "خاتم العهد الباقي",
+   "en": "Ring of the lasting vow"
+  },
+  {
+   "id": "bracelet_unique_1",
+   "slot": "bracelet",
+   "tier": "unique",
+   "ar": "سوار الشعلة الدائمة",
+   "en": "Bracelet of the lasting flame"
   }
  ]
 }

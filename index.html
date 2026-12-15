@@ -165,12 +165,16 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .gcard{display:flex;flex-direction:column;gap:3px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px}
 .gcard .gsl{font-size:.76rem;color:var(--mute)}.gcard small{color:var(--mute)}.gcard .btn{margin-top:6px;align-self:flex-start}
 .gcard.empty{border-style:dashed;background:transparent;min-height:72px}
-.gcard.t-uncommon{border-color:#5d7f6b}.gcard.t-rare{border-color:#6f8fb0}.gcard.t-epic{border-color:#a07fc0}.gcard.t-legendary{border-color:var(--gold);box-shadow:0 0 14px rgba(219,168,74,.25)}
+.gcard.t-uncommon{border-color:#5d7f6b}.gcard.t-rare{border-color:#6f8fb0}.gcard.t-epic{border-color:#a07fc0}.grow2{display:flex;align-items:center;gap:10px}.gart{width:42px;height:42px;flex:none;color:#8a7f6a;filter:drop-shadow(0 0 0 transparent)}
+.t-uncommon .gart{color:#86b79a}.t-rare .gart{color:#6f8fb0}.t-epic .gart{color:#a07fc0}.t-legendary .gart{color:var(--gold);filter:drop-shadow(0 0 5px rgba(219,168,74,.6))}.t-mythic .gart{color:var(--gold2);filter:drop-shadow(0 0 7px rgba(246,211,138,.7))}.t-unique .gart{color:#fff1c9;filter:drop-shadow(0 0 9px rgba(246,211,138,.95))}
+.gcard.t-mythic{border-color:var(--gold2);box-shadow:0 0 18px rgba(246,211,138,.35)}.gcard.t-unique{border-color:var(--gold2);background:linear-gradient(160deg,#2a2112,var(--card2));box-shadow:0 0 22px rgba(246,211,138,.5)}
+.gcard.t-legendary{border-color:var(--gold);box-shadow:0 0 14px rgba(219,168,74,.25)}
 .greveal{border-color:var(--gold)}.greveal .gcard{border-color:var(--gold2)}
 .card.gift{border-color:var(--gold)}
 .daybar{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}.daybar input{width:auto;min-width:150px;padding:8px 10px}.dyn{margin:-4px 2px 12px;color:var(--gold2)}
 .ms{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:.95rem}.ms input{position:static;opacity:1;width:20px;height:20px;accent-color:var(--gold);flex:none}.ms span{flex:1}
 .goal.gdone{opacity:.8}.pb{height:6px;background:var(--line);border-radius:3px;margin:8px 0;overflow:hidden}.pb i{display:block;height:100%;background:var(--gold)}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hs{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:8px 10px}.hs .ic svg{width:20px;height:20px}.hs small{display:block}.gold-t{color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -278,6 +282,9 @@ ar:{
  tab_goals:"الأهداف",gl_add:"هدف جديد",gl_new:"هدف جديد",gl_edit:"تعديل هدف",gl_title:"عايز توصل لإيه؟",gl_titlePh:"مثلاً: أخلّص كورس السباكة",gl_dueL:"موعد (اختياري)",gl_ms:"خطوات في الطريق (كل خطوة في سطر)",gl_msPh:"مثلاً: أسجّل في الكورس",gl_habits:"عادات بتخدم الهدف ده",
  gl_due:"لحد {d}",gl_days:"أيام التزام بالعادات المرتبطة في آخر ١٤ يوم: {n}",gl_passed:"الموعد عدّى. تحب تأجله ولا تكمّل زي ما إنت؟ كله تمام.",gl_finish:"خلّصت الهدف",gl_finished:"اتحقق في {d}",gl_toastDone:"مبروك! هدف اتحقق.",gl_delQ:"تمسح الهدف ده؟",
  gl_empty:"لسه مفيش أهداف. اكتب أول حاجة عايز توصلها، والعادات اللي تخدمها تتربط بيها.",gl_fromQuest:"خلّي «{q}» هدف",gl_overcome:"حاجات بتتغلّب عليها",gl_overcomeNote:"دي العادات اللي بتتخلص منها. تابعها من شاشة اليوم.",gl_doneT:"اللي اتحقق",gl_homeT:"وجهتك",gl_homeEmpty:"اكتب هدف تمشي ناحيته، وكل يوم يقرّبك منه.",
+ hs_title:"في الوادي",hs_note:"قوتك في المغامرة بتتحسب من حياتك الحقيقية (أكتر من ٨٠٪ منها) والعتاد بيزوّد شوية. ده للمغامرة بس.",hs_hp:"الحيوية",hs_def:"الدفاع",hs_atk:"الهجوم",hs_crit:"الحدس",hs_spd:"السرعة",hs_sta:"التحمّل",
+ adv_stat:"محتاج {s} {n} (عندك {h}). بتزيد من «{a}».",adv_gold:"خدت {n} ذهب مغامرة",
+ gr_t_mythic:"أسطوري أعلى",gr_t_unique:"فريد",gr_relicGoal:"هدفك جاب لك قطعة عتاد أسطورية. شوفها في العتاد.",gr_relicStreak:"{n} يوم ثابت! جاتلك قطعة فريدة في العتاد.",gr_milestoneNote:"فيه قطع بتتكسب من أهدافك وثباتك. مش بتتشرى ومش بتيجي بالحظ.",
  tab_gear:"العتاد",gr_link:"العتاد والصناديق",gr_got:"طلع معاك",gr_gold:"ذهب المغامرة",gr_goldNote:"بيتجمع من عاداتك زي العملات بالظبط، بس ده حسابه لوحده. فتح الصناديق مش بيخصم من عملاتك الحقيقية.",
  gr_giftT:"هدية مننا",gr_giftNote:"هدية إضافية على صندوقك. ملهاش سعر ومش بتتشرى، وإحنا اللي بنختارها لك.",gr_giftBtn:"احصل على هديتك",
  gr_boxes:"الصناديق",gr_box:"صندوق {tier}",gr_guar:"فيه قطعة عتاد {tier} أكيد.",gr_open:"افتح",gr_need:"ناقصك {n} ذهب.",gr_advOnly:"العتاد للمغامرة بس. مش بيغيّر الخبرة ولا المستوى ولا العملات.",
@@ -338,6 +345,9 @@ en:{
  tab_goals:"Goals",gl_add:"New goal",gl_new:"New goal",gl_edit:"Edit goal",gl_title:"What do you want to reach?",gl_titlePh:"e.g. Finish the plumbing course",gl_dueL:"Date (optional)",gl_ms:"Steps on the way (one per line)",gl_msPh:"e.g. Sign up for the course",gl_habits:"Habits that serve this goal",
  gl_due:"by {d}",gl_days:"Days you kept linked habits in the last 14: {n}",gl_passed:"The date has passed. Move it or keep going as you are. Either is fine.",gl_finish:"I reached it",gl_finished:"Reached on {d}",gl_toastDone:"Well done! Goal reached.",gl_delQ:"Delete this goal?",
  gl_empty:"No goals yet. Write the first thing you want to reach and link the habits that serve it.",gl_fromQuest:"Make «{q}» a goal",gl_overcome:"Things you are overcoming",gl_overcomeNote:"These are the habits you are quitting. Track them from Today.",gl_doneT:"Reached",gl_homeT:"Your direction",gl_homeEmpty:"Write a goal to walk towards, and each day brings you closer.",
+ hs_title:"In the valley",hs_note:"Your strength in the adventure comes from your real life (more than 80% of it); gear adds a little. This is for the adventure only.",hs_hp:"Vitality",hs_def:"Defense",hs_atk:"Attack",hs_crit:"Insight",hs_spd:"Speed",hs_sta:"Stamina",
+ adv_stat:"Needs {s} {n} (you have {h}). It grows with {a}.",adv_gold:"You received {n} adventure gold",
+ gr_t_mythic:"Mythic",gr_t_unique:"Unique",gr_relicGoal:"Your goal earned you a mythic piece of gear. See it in Gear.",gr_relicStreak:"{n} steady days! A unique piece joined your gear.",gr_milestoneNote:"Some pieces are earned by your goals and consistency. They are not for sale and come only from what you do.",
  tab_gear:"Gear",gr_link:"Gear and boxes",gr_got:"You got",gr_gold:"Adventure gold",gr_goldNote:"It grows from your habits like coins do, but it is kept separately. Opening boxes never takes from your real coins.",
  gr_giftT:"A gift from us",gr_giftNote:"An extra gift on your box. It has no price and can't be bought. We pick it for you.",gr_giftBtn:"Get your gift",
  gr_boxes:"Boxes",gr_box:"{tier} box",gr_guar:"Always holds one {tier} piece of gear.",gr_open:"Open",gr_need:"{n} more gold needed.",gr_advOnly:"Gear is for the adventure only. It never changes XP, level or coins.",
@@ -642,7 +652,7 @@ function checkTitles(){
     }
   });
 }
-function afterChange(){ checkTitles(); save(); render(); }
+function afterChange(){ checkTitles(); checkRelics(); save(); render(); }
 
 /* ====================== الأفاتار (وجه فاضي دائمًا) ====================== */
 function avatarSVG(){
@@ -694,6 +704,7 @@ const $ = id => document.getElementById(id);
 const ADV_MAX_PER_DAY = 5, ADV_FILE = "content/lantern-valley.json";
 let ADV = null, ADV_ERR = false, advLoading = false;
 async function loadAdv(){
+  if(!GEAR&&!GEAR_ERR&&!grLoading){ grLoading=true; await loadGear(); }   // trials may check gear power
   try{ const r=await fetch(ADV_FILE); if(!r.ok) throw new Error("http"); const d=await r.json(); d.byId=Object.fromEntries(d.nodes.map(n=>[n.id,n])); ADV=d; ui.playNode=state.adventure.pos||d.start; }
   catch(e){ ADV_ERR=true; }
   advLoading=false; if(ui.tab==="adv") render();
@@ -714,17 +725,25 @@ function advAvail(){
 const advTotal = av => ATTRS.reduce((s,a)=>s+av[a.id],0);
 const advHas = (type,id) => state.adventure.items.some(x=>x.type===type&&x.id===id);
 const advLanterns = () => state.adventure.items.filter(x=>x.type==="lantern").length;
+/* Optional trials may ask for a hero stat or gear power. The main path never does. */
+function advUnmet(c){
+  const r=c.requires||{}, out=[];
+  if(r.stat){ const hs=heroStats(); Object.entries(r.stat).forEach(([k,v])=>{ if((hs[k]||{total:0}).total<v) out.push({stat:k,need:v,have:(hs[k]||{total:0}).total}); }); }
+  return out;
+}
 const advCan = c => {
   const av=advAvail(), cost=c.cost;
   if(c.requires&&c.requires.lanterns&&advLanterns()<c.requires.lanterns) return false;
+  if(advUnmet(c).length) return false;
   if(!cost) return true;
   return cost.attr ? av[cost.attr]>=cost.steps : advTotal(av)>=cost.steps;
 };
 function advCollect(r){
   if(!r||advHas(r.type,r.id)) return;
-  state.adventure.items.push({type:r.type,id:r.id,ts:Date.now()});
+  state.adventure.items.push(r.type==="gold"?{type:r.type,id:r.id,amt:Math.max(0,Math.min(+r.amt||0,100)),ts:Date.now()}:{type:r.type,id:r.id,ts:Date.now()});
   if(r.type==="lore") toast(t("adv_got",{x:advTxt(ADV.lore[r.id]&&ADV.lore[r.id].title)}));
   else if(r.type==="lantern") toast(t("adv_lit"));
+  else if(r.type==="gold") toast(t("adv_gold",{n:Math.min(+r.amt||0,100)}));
 }
 function advGo(nodeId,choiceId){
   if(!ADV) return;
@@ -790,7 +809,9 @@ function vAdventure(){
     const badge=cost?` <small class="muted">· ${cost.attr?t("adv_cost",{a:attrName(cost.attr)}):t("adv_costAny")}</small>`:"";
     let hint="";
     if(!ok){
+      const um=advUnmet(c);
       if(c.requires&&c.requires.lanterns&&advLanterns()<c.requires.lanterns) hint=t("adv_gate",{n:c.requires.lanterns});
+      else if(um.length) hint=um.map(u=>t("adv_stat",{s:t("hs_"+u.stat),n:u.need,h:u.have,a:t("a_"+Object.keys(STAT_OF_ATTR).find(k=>STAT_OF_ATTR[k]===u.stat))})).join(" ");
       else hint=cost&&cost.attr?t("adv_need",{a:attrName(cost.attr)}):t("adv_needAny");
     }
     return `<div class="adv-choice"><button class="btn ${ok?"gold":""}" ${ok?"":"disabled"} data-a="advGo" data-n="${node.id}" data-c="${c.id}" style="width:100%;text-align:start">${esc(advTxt(c.label))}${badge}</button>${hint?`<small class="muted">${hint}</small>`:""}</div>`;
@@ -1028,7 +1049,8 @@ async function loadGear(){
   try{ const r=await fetch("content/gear.json"); if(!r.ok) throw new Error("http"); const d=await r.json(); d.byId=Object.fromEntries(d.items.map(i=>[i.id,i])); d.tierIdx=Object.fromEntries(d.tiers.map((x,i)=>[x.id,i])); GEAR=d; }catch(e){ GEAR_ERR=true; }
   grLoading=false; if(ui.tab==="gear"||ui.tab==="adv") render();
 }
-const gold = () => Math.max(0, state.log.reduce((a,e)=>a+((e.coins||0)>0?e.coins:0),0) - state.gear.buys.reduce((a,b)=>a+b.price,0));
+const advGoldBonus = () => state.adventure.items.filter(x=>x.type==="gold").reduce((a,x)=>a+(x.amt||0),0);
+const gold = () => Math.max(0, state.log.reduce((a,e)=>a+((e.coins||0)>0?e.coins:0),0) + advGoldBonus() - state.gear.buys.reduce((a,b)=>a+b.price,0));
 const grName = it => lang==="ar"?it.ar:it.en;
 const grOwnedIds = () => new Set(state.gear.owned.map(o=>o.item));
 function grPick(tier,rng){
@@ -1062,8 +1084,39 @@ function grEquip(uidv){
   if(i>=0) list.splice(i,1); else { if(list.length>=sl.count) list.shift(); list.push(uidv); }
   state.gear.equipped[it.slot]=list; save(); render();
 }
+/* Milestone gear (mythic / unique): earned by long-term real-life milestones, never rolled or bought.
+   Ids are deterministic, so the same milestone gives the same piece on every device and only once. */
+const RELIC = { goalMinDays:14, goalMinSteps:3, uniqueStreak:60, slotByAttr:{health:"body",spirit:"head",work:"main",learning:"off",relationships:"ring",service:"bracelet"} }, RELIC_SLOTS=["head","body","main","off","legs","ring","bracelet"];
+function grAward(uidv,itemId){
+  if(state.gear.owned.some(o=>o.uid===uidv)) return false;
+  state.gear.owned.push({uid:uidv,item:itemId,lvl:levelInfo(xpTotal()).lvl,ts:Date.now(),src:"milestone"}); return true;
+}
+function relicForGoal(g){
+  const steps=(g.milestones||[]).filter(m=>m.done).length, age=g.ts?daysBetween(new Date(g.ts).toISOString().slice(0,10),today()):0;
+  if(steps<RELIC.goalMinSteps||age<RELIC.goalMinDays) return false;
+  const got=grAward("goal:"+g.id,(RELIC.slotByAttr[g.attr]||"body")+"_mythic_1"); if(got) toast(t("gr_relicGoal")); return got;
+}
+function checkRelics(){
+  state.habits.filter(h=>!h.archived).forEach(h=>{
+    if(streakOf(h)<RELIC.uniqueStreak||state.gear.owned.some(o=>o.uid==="streak:"+h.id)) return;
+    const have=new Set(state.gear.owned.map(o=>o.item)), free=RELIC_SLOTS.filter(s=>!have.has(s+"_unique_1")); if(!free.length) return;
+    const pick=free[Math.floor(seedRng((state.charId||"c")+":unique:"+h.id)()*free.length)];
+    if(grAward("streak:"+h.id,pick+"_unique_1")) toast(t("gr_relicStreak",{n:RELIC.uniqueStreak}));
+  });
+}
 const grPower = o => { const it=GEAR.byId[o.item]; return GEAR.tiers[GEAR.tierIdx[it.tier]].power+Math.floor((o.lvl||1)/3); };
-const grCard = (o,extra="") => { const it=GEAR.byId[o.item]; return `<div class="gcard t-${it.tier}"><div class="gsl">${t("gr_s_"+it.slot)}</div><b>${esc(grName(it))}</b><small>${t("gr_t_"+it.tier)} · ${t("gr_power",{n:grPower(o)})}</small>${extra}</div>`; };
+/* Original object silhouettes (never worn on the avatar, no faces). Colour and glow come from the tier. */
+const GEAR_ART = {
+  head:'<path d="M9 33Q9 13 24 11Q39 13 39 33Z"/><path d="M9 33H39M24 11V6"/>',
+  body:'<path d="M17 9L9 20L13 40H35L39 20L31 9Q24 14 17 9Z"/><path d="M24 14V40"/>',
+  main:'<path d="M12 36L34 10L38 14L16 40Z"/><path d="M9 39L15 33M30 8L40 18"/>',
+  off:'<path d="M24 7L38 11V25Q38 37 24 42Q10 37 10 25V11Z"/><path d="M24 14V34M16 22H32"/>',
+  legs:'<path d="M17 7V29L9 35V40H30V34H25V7Z"/><path d="M9 40H30"/>',
+  ring:'<circle cx="24" cy="28" r="11"/><path d="M24 17L20 11H28Z"/>',
+  bracelet:'<ellipse cx="24" cy="26" rx="14" ry="9"/><ellipse cx="24" cy="26" rx="14" ry="9" transform="translate(0 6)" opacity=".5"/><circle cx="24" cy="17" r="3"/>'
+};
+const gearArt = (slot) => `<svg class="gart" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${GEAR_ART[slot]||""}</svg>`;
+const grCard = (o,extra="") => { const it=GEAR.byId[o.item]; return `<div class="gcard t-${it.tier}"><div class="grow2">${gearArt(it.slot)}<div><div class="gsl">${t("gr_s_"+it.slot)}</div><b>${esc(grName(it))}</b></div></div><small>${t("gr_t_"+it.tier)} · ${t("gr_power",{n:grPower(o)})}</small>${extra}</div>`; };
 function vGear(){
   if(GEAR_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
   if(!GEAR){ if(!grLoading){ grLoading=true; loadGear(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
@@ -1074,7 +1127,7 @@ function vGear(){
   const pend=state.gear.buys.filter(b=>!b.gift);
   if(pend.length) h+=`<div class="card gift"><h3>${t("gr_giftT")}</h3><p class="muted">${t("gr_giftNote")}</p><div class="acts"><button class="btn gold" data-a="grGift" data-id="${pend[0].id}">${t("gr_giftBtn")}</button></div></div>`;
   h+=`<div class="card"><h3>${t("gr_boxes")}</h3>`+GEAR.boxes.map(b=>`<div class="item"><div class="row"><div class="grow"><b>${t("gr_box",{tier:t("gr_t_"+b.tier)})}</b><div class="muted">${t("gr_guar",{tier:t("gr_t_"+b.tier)})}</div></div>
-    <button class="btn ${g>=b.price?"gold":""} sm" data-a="grBuy" data-id="${b.id}" ${g>=b.price?"":"disabled"}>${t("gr_open")} · ${b.price}</button></div>${g>=b.price?"":`<div class="muted">${t("gr_need",{n:b.price-g})}</div>`}</div>`).join("")+`<p class="muted" style="margin-top:10px">${t("gr_advOnly")}</p></div>`;
+    <button class="btn ${g>=b.price?"gold":""} sm" data-a="grBuy" data-id="${b.id}" ${g>=b.price?"":"disabled"}>${t("gr_open")} · ${b.price}</button></div>${g>=b.price?"":`<div class="muted">${t("gr_need",{n:b.price-g})}</div>`}</div>`).join("")+`<p class="muted" style="margin-top:10px">${t("gr_milestoneNote")}</p><p class="muted">${t("gr_advOnly")}</p></div>`;
   const eq=state.gear.equipped, ownedBy=u=>state.gear.owned.find(o=>o.uid===u);
   h+=`<div class="card"><h3>${t("gr_equipped")}</h3><div class="gslots">`+GEAR.slots.map(sl=>{
     const list=(eq[sl.id]||[]).map(ownedBy).filter(Boolean); let cells="";
@@ -1141,7 +1194,29 @@ function goalsCardHome(){
   if(!open.length) return state.goals.length?"":`<div class="card"><h3>${t("gl_homeT")}</h3><p class="muted">${t("gl_homeEmpty")}</p><div class="acts"><button class="btn sm" data-a="tab" data-v="goals">${t("gl_add")}</button></div></div>`;
   return `<div class="card"><div class="row"><h3 class="grow">${t("gl_homeT")}</h3><button class="btn sm" data-a="tab" data-v="goals">${t("tab_goals")}</button></div>`+open.map(g=>`<div class="item"><div class="row"><span>${attrIcon(g.attr)}</span><b class="grow">${esc(g.title)}</b><span class="muted">${goalPct(g)}%</span></div>${(g.milestones||[]).length?`<div class="pb"><i style="width:${goalPct(g)}%"></i></div>`:""}</div>`).join("")+`</div>`;
 }
-function vChar(){ return vCharCard()+vAbilities()+vShadows(); }
+
+/* ====================== إحصائيات البطل (للمغامرة فقط) ======================
+   One-way arrow: real life -> game. Each of the six areas feeds one stat. Gear may add at most 25% of the
+   life part, so at least 80% of every stat comes from real life. Stats never change XP, coins or level. */
+const STAT_OF_ATTR = { health:"hp", spirit:"def", work:"atk", learning:"crit", relationships:"spd", service:"sta" };
+const STAT_BASE = { hp:50, def:10, atk:10, crit:5, spd:10, sta:10 }, STAT_K = { hp:4, def:1.2, atk:1.2, crit:1, spd:1.2, sta:1.2 };
+const SLOT_STAT = { body:"hp", head:"def", off:"def", main:"atk", ring:"crit", legs:"spd", bracelet:"sta" }, GEAR_MULT = { hp:4, def:1.5, atk:1.5, crit:1, spd:1.5, sta:1.5 }, GEAR_CAP = 0.25;
+function heroStats(){
+  const xp={}; ATTRS.forEach(a=>xp[a.id]=0); state.log.forEach(e=>{ if(e.attr in xp) xp[e.attr]+=(e.xp||0); });
+  const out={}, raw={};
+  Object.entries(STAT_OF_ATTR).forEach(([a,st])=>{ out[st]={attr:a,life:Math.round(STAT_BASE[st]+STAT_K[st]*Math.sqrt(xp[a])),gear:0}; raw[st]=0; });
+  if(GEAR) Object.entries(state.gear.equipped||{}).forEach(([slot,list])=>(list||[]).forEach(u=>{
+    const o=state.gear.owned.find(x=>x.uid===u); if(o&&GEAR.byId[o.item]&&SLOT_STAT[slot]) raw[SLOT_STAT[slot]]+=grPower(o)*GEAR_MULT[SLOT_STAT[slot]];
+  }));
+  Object.keys(out).forEach(st=>{ out[st].gear=Math.min(Math.round(raw[st]),Math.floor(out[st].life*GEAR_CAP)); out[st].total=out[st].life+out[st].gear; });
+  return out;
+}
+function vHeroStats(){
+  if(!GEAR&&!GEAR_ERR&&!grLoading){ grLoading=true; loadGear(); }
+  const st=heroStats();
+  return `<div class="card"><h3>${t("hs_title")}</h3><p class="muted">${t("hs_note")}</p><div class="hstats">`+Object.entries(st).map(([k,v])=>`<div class="hs"><span class="ic">${attrIcon(v.attr)}</span><div class="grow"><b>${t("hs_"+k)}</b><small class="muted">${t("a_"+v.attr)}</small></div><b class="gold-t">${v.total}</b>${v.gear?`<small class="muted">+${v.gear}</small>`:""}</div>`).join("")+`</div></div>`;
+}
+function vChar(){ return vCharCard()+vHeroStats()+vAbilities()+vShadows(); }
 function vCharCard(){
   const c=state.char, xp=xpTotal(), li=levelInfo(xp);
   let h=`<div class="card"><div class="avwrap"><div class="av">${avatarSVG()}</div><div class="grow" style="min-width:230px">
@@ -1427,7 +1502,7 @@ document.addEventListener("click",ev=>{
     case "dayToday": ui.day=null; render(); break;
     case "tab": ui.grReveal=null; ui.day=null; ui.tab=el.dataset.v; if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
     case "goalForm": goalForm(id); break;
-    case "goalDone": { const g=state.goals.find(x=>x.id===id); if(g&&!g.done){ g.done=today(); save(); render(); toast(t("gl_toastDone")); } break; }
+    case "goalDone": { const g=state.goals.find(x=>x.id===id); if(g&&!g.done){ g.done=today(); toast(t("gl_toastDone")); relicForGoal(g); save(); render(); } break; }
     case "goalDel": confirmBox(t("gl_delQ"),()=>{ state.goals=state.goals.filter(x=>x.id!==id); state.tomb.push(id); closeModal(); save(); render(); }); break;
     case "goalFromQuest": state.goals.push({id:uid(),title:state.char.quest,attr:guessAttr(state.char.quest),due:"",milestones:[],habitIds:[],done:null,ts:Date.now()}); save(); render(); break;
     case "grBuy": grBuy(id); break;

@@ -62,3 +62,10 @@ Tokens/type/shape/nav/icon/imagery rules live in `docs/BRAND.md`. Implementation
 - Adventure gold = sum of positive coin entries in the log minus box prices. Separate from coins (coins/XP never change).
 - Owner decision: the gift odds are NOT shown in the UI; the gift is presented as a free surprise. Mitigations that make this acceptable: the paid part is always known and guaranteed, the gift can't be bought, no real money, pity protects against dry streaks, no scarcity/timers, gear is adventure-only. Odds stay documented here and in the content file. Revisit if gear ever gets real-money or competitive effects (it must not).
 - Not yet: gear has no gameplay effect (power is display-only until adventure choices use it); mythic/unique tiers (milestone-earned) are not built.
+
+## Integration (2026-12-15), see docs/INTEGRATION_PLAN.md
+- Backdating: `viewDay()`/`ui.day`; entries get `late:true`; no welcome-back bonus on past days; story steps still capped 5/day.
+- Goals: `state.goals[{id,title,attr,due,milestones[],habitIds[],done,ts}]`, merge by id (ticks and finish win), deletions via tomb.
+- Hero stats: area XP -> sqrt curve; gear <= 25% of the life part; adventure-only, one-way arrow.
+- Side quests: `requires.stat`; reward type `gold` (<=100, one-time) is campaign gold, never XP/coins. Main path never gated by stats.
+- Relics: mythic (old goal, 3+ steps), unique (60-day streak), deterministic uids `goal:<id>` / `streak:<habitId>`.
