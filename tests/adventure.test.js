@@ -34,6 +34,7 @@ module.exports = async (t) => {
     t.check(lanterns.size >= need, f + ': the lantern gate can be opened (' + lanterns.size + ' obtainable, ' + need + ' needed)');
     // each attribute has a place
     t.check(ATTRS.every(a => d.nodes.some(n => n.attr === a)), f + ': every life attribute has a place in the story');
+    t.check(d.nodes.every(n => n.art), f + ': every node names its illustration');
     // tone
     const all = JSON.stringify([d.nodes.map(n => [n.text, n.choices.map(c => c.label)]), Object.values(d.lore)]);
     t.check(!BAD.test(all), f + ': no shaming / punishing wording');

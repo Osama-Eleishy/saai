@@ -116,6 +116,7 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .morelist{display:flex;flex-direction:column;gap:10px}
 .morelist button{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-align:start;font-size:1.05rem;width:100%}
 .morelist .ic{width:24px;height:24px;color:var(--gold)}
+.scene{border-radius:var(--r2);overflow:hidden;margin:0 0 14px;border:1px solid var(--line)}.scene svg{display:block;width:100%;height:auto;max-height:230px}
 .daysum{display:flex;align-items:baseline;gap:10px;margin:0 2px 14px}
 .daysum b{font-family:var(--display);font-size:1.5rem;color:var(--gold2)}
 </style>
@@ -655,6 +656,29 @@ function advGo(nodeId,choiceId){
   state.adventure.pos=c.next; advCollect((ADV.byId[c.next]||{}).reward);
   save(); render(); window.scrollTo(0,0);
 }
+/* ====================== رسومات المغامرة (SVG خفيفة، حروف سودا وذهب) ======================
+   قواعد: مفيش ملامح وش أبدًا (سِراج وشه فاضي)، ملابس واسعة، الذهب مصدر الضوء الوحيد. رسم أصلي بالكامل. */
+const ART_BG = '<defs><radialGradient id="gl"><stop offset="0" stop-color="#f6d38a" stop-opacity=".55"/><stop offset="1" stop-color="#dba84a" stop-opacity="0"/></radialGradient><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b0e"/><stop offset="1" stop-color="#0c0a08"/></linearGradient></defs><rect width="320" height="140" fill="url(#sk)"/>';
+const artDunes = '<path d="M0 96 Q60 78 120 94 T240 90 T320 96 V140H0z" fill="#15120e"/><path d="M0 118 Q80 102 160 116 T320 112 V140H0z" fill="#1f1a13"/>';
+const artLan = (x,y,lit,k=1) => `<g transform="translate(${x} ${y}) scale(${k})">${lit?'<circle r="26" cy="-4" fill="url(#gl)"/>':''}<path d="M-3-12h6M-1.5-12v-3.5M1.5-12v-3.5" stroke="${lit?"#dba84a":"#5b4a30"}" fill="none" stroke-width="1.3" stroke-linecap="round"/><rect x="-5.5" y="-12" width="11" height="15" rx="4" fill="${lit?"#f6d38a":"#15120e"}" stroke="${lit?"#dba84a":"#5b4a30"}" stroke-width="1.5"/></g>`;
+const artSiraj = (x,y,k=1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0-26C-9-26-12-14-12-4L-15 22H15L12-4C12-14 9-26 0-26z" fill="#2a2013" stroke="#5b4a30" stroke-width="1.2"/><ellipse cx="0" cy="-12" rx="5.5" ry="7.5" fill="#0c0a08"/>${artLan(17,4,true,.9)}</g>`;
+const ART = {
+  valley:(c)=>`${artDunes}<path d="M-10 132 Q110 112 170 104 T330 96" stroke="#3a3024" stroke-width="10" fill="none" stroke-linecap="round"/>`+[0,1,2,3,4,5].map(i=>artLan(40+i*44,92-(i%2)*6+(i>2?-4:0),c.lanterns>i)).join(""),
+  spring:(c)=>`${artDunes}<ellipse cx="160" cy="108" rx="${c.lit?78:46}" ry="${c.lit?13:8}" fill="#1a2823"/>${c.lit?'<ellipse cx="160" cy="108" rx="40" ry="5" fill="none" stroke="#dba84a" stroke-opacity=".5"/><ellipse cx="160" cy="108" rx="62" ry="9" fill="none" stroke="#dba84a" stroke-opacity=".25"/>':'<ellipse cx="128" cy="103" rx="7" ry="4" fill="#3a3024"/><ellipse cx="190" cy="106" rx="9" ry="4" fill="#3a3024"/><ellipse cx="170" cy="101" rx="5" ry="3" fill="#3a3024"/>'}<path d="M226 104v-26M232 106v-20M220 106v-16" stroke="#2f4a3c" stroke-width="2" stroke-linecap="round"/>${artLan(256,84,c.lit)}`,
+  library:(c)=>`${artDunes}<path d="M110 118V72a50 50 0 0 1 100 0v46z" fill="#0f0d0a" stroke="#5b4a30" stroke-width="1.5"/><path d="M122 118V74a38 38 0 0 1 76 0v44z" fill="#1a150e"/><g stroke="#3a3024" stroke-width="1.5"><path d="M128 92h64M128 106h64"/></g><g fill="#5b4a30">${[0,1,2,3,4].map(i=>`<rect x="${132+i*11}" y="82" width="6" height="10" rx="1"/>`).join("")}${[0,1,2,3].map(i=>`<rect x="${136+i*12}" y="96" width="7" height="10" rx="1"/>`).join("")}</g>${c.lit?'':'<path d="M96 120 Q160 96 224 120z" fill="#241d12"/>'}${artLan(160,60,c.lit,1.1)}`,
+  market:(c)=>`${artDunes}${[78,160,242].map((x,i)=>`<path d="M${x-34} 112 L${x} 76 L${x+34} 112z" fill="${i===1?"#241d12":"#1c170f"}" stroke="#5b4a30" stroke-width="1.4"/><path d="M${x-34} 112h68" stroke="#3a3024" stroke-width="3"/>`).join("")}<path d="M60 70 Q160 56 260 70" stroke="#5b4a30" fill="none" stroke-width="1.2"/>${artLan(110,68,c.lit)}${artLan(210,68,c.lit)}${artLan(160,62,c.lit,1.15)}`,
+  hill:(c)=>`<path d="M0 118 Q90 40 190 70 T320 100 V140H0z" fill="#15120e"/><path d="M0 126 Q120 96 320 122 V140H0z" fill="#1f1a13"/><ellipse cx="146" cy="68" rx="26" ry="6" fill="#2a2013" stroke="#5b4a30"/><path d="${c.lit?"M268 36a16 16 0 1 1-12 27 13 13 0 1 0 12-27z":"M268 36a16 16 0 1 1-12 27 13 13 0 1 0 12-27z"}" fill="${c.lit?"#f6d38a":"#3a3024"}"/>${c.lit?'<circle cx="266" cy="52" r="34" fill="url(#gl)"/>':''}`,
+  workshop:(c)=>`${artDunes}<path d="M80 118V84L130 62l50 22v34z" fill="#1c170f" stroke="#5b4a30" stroke-width="1.4"/><rect x="118" y="92" width="24" height="26" fill="#0f0d0a"/>${c.lit?'<circle cx="130" cy="104" r="30" fill="url(#gl)"/><path d="M122 114c0-7 4-8 4-14 4 3 8 7 8 14z" fill="#f6d38a"/>':''}<path d="M214 116h46l-6-10h-34zM226 106v-8h22v8" fill="#2a2013" stroke="#5b4a30" stroke-width="1.4"/>${artLan(240,84,c.lit)}`,
+  orchard:(c)=>`${artDunes}${[84,160,236].map((x,i)=>`<rect x="${x-3}" y="88" width="6" height="26" fill="#2a2013"/><circle cx="${x}" cy="80" r="${c.lit?24:20}" fill="${c.lit?"#233226":"#1d2218"}" stroke="#3a3024"/>${c.lit?`<circle cx="${x-8}" cy="76" r="3" fill="#f6d38a"/><circle cx="${x+9}" cy="84" r="3" fill="#dba84a"/>`:''}`).join("")}${artLan(46,98,c.lit)}`,
+  great:(c)=>`${artDunes}<circle cx="160" cy="70" r="70" fill="url(#gl)"/><path d="M147 38h26M152 38v-10M168 38v-10" stroke="#dba84a" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="140" y="38" width="40" height="56" rx="14" fill="#f6d38a" stroke="#dba84a" stroke-width="2.4"/><path d="M160 50v32" stroke="#dba84a" stroke-width="2"/><path d="M146 104h28" stroke="#dba84a" stroke-width="2.4" stroke-linecap="round"/>`+[0,1,2,3,4,5].map(i=>artLan(36+i*50,108,true,.7)).join("")
+};
+function advScene(node){
+  const fn=ART[node.art]; if(!fn) return "";
+  const lit=!!(node.reward&&node.reward.type==="lantern");
+  const body=fn({lit,lanterns:advLanterns()});
+  const sir=(node.art==="valley"||node.art==="great")?"":(ADV.companion&&advHas("companion",ADV.companion.id)?artSiraj(lang==="ar"?36:284,100,.9):"");
+  return `<div class="scene" aria-hidden="true"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${body}${node.art==="valley"&&node.id==="n01"?artSiraj(268,100,.9):""}${node.art==="valley"&&node.id==="n02"?artSiraj(lang==="ar"?280:40,106,.9):""}${sir}</svg></div>`;
+}
 function vAdventure(){
   if(ADV_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
   if(!ADV){ if(!advLoading){ advLoading=true; loadAdv(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
@@ -671,7 +695,7 @@ function vAdventure(){
   }
   const pos=state.adventure.pos||ADV.start, node=ADV.byId[pos]||ADV.byId[ADV.start];
   if(!state.adventure.pos){ state.adventure.pos=ADV.start; }
-  h+=`<div class="card adv-story"><p style="font-size:1.05em;line-height:1.9">${esc(advTxt(node.text))}</p>`;
+  h+=`<div class="card adv-story">${advScene(node)}<p style="font-size:1.05em;line-height:1.9">${esc(advTxt(node.text))}</p>`;
   if(node.end) h+=`<p class="plus" style="margin-top:10px">${t("adv_end")}</p>`;
   h+=`<div class="adv-choices">`+node.choices.map(c=>{
     const ok=advCan(c), cost=c.cost;

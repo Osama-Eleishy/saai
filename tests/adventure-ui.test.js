@@ -6,6 +6,8 @@ module.exports = async (t) => {
   await ev(() => { window.toast = () => {}; });
   await t.goTab(p, 'adv'); await p.waitForSelector('.adv-story');
   t.check((await p.locator('.adv-story').textContent()).length > 20, 'Journey tab shows the first story node (content loaded over fetch)');
+  t.check(await p.locator('.adv-story .scene svg').count() === 1 && await ev(() => ADV.nodes.every(n => typeof ART[n.art] === 'function')), 'every story node has an illustration (inline SVG)');
+  t.check(await ev(() => ADV.nodes.every(n => !/<(text|image|use|line|polyline)\b/i.test(advScene(n)))), 'illustrations are plain shapes only (no text/images/face-drawing elements)');
   // free first step, no step needed
   await p.click('[data-a=advGo]'); await p.waitForSelector('[data-c=c_health]');
   t.check(await p.locator('[data-c=c_health]').isDisabled(), 'a place that needs a Health step is locked until a Health action is logged');

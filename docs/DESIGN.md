@@ -51,3 +51,7 @@ Multi-device: saves are conditional on `rev` (optimistic concurrency); on confli
 - State: `state.adventure = {pos, items[{type,id}], spent[{id,attr}]}` inside `player_state.data` for now (deliberate shortcut: reuses rev-based sync/merge). ADVENTURE_PLAN.md planned a separate table; keep all adventure code behind the `adv*` helpers so moving it later is easy.
 - Steps are derived, never stored: per day only the first 5 `done`/`resist` log entries count, each yields 1 step of its attribute; spent steps are recorded in `adventure.spent`. Undo can reduce earned steps; available steps are clamped at 0.
 - Rewards are campaign-only: `lore`, `lantern`, `companion` (later `item`, `map`). Tests enforce this.
+
+
+## UI system (2026-12-15)
+Tokens/type/shape/nav/icon/imagery rules live in `docs/BRAND.md`. Implementation: CSS variables at the top of `index.html`; `ICON_PATHS` + `ico()` for icons; `NAV_ITEMS`/`MORE_KEYS` for navigation; `ART`/`advScene()` for scene art (data field `art` on each content node). Tests use `goTab()` because Report/Log/Settings are under More.

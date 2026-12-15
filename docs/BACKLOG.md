@@ -14,6 +14,13 @@
 - Then: a full UI/UX review of every page (rtl + ltr, 390px), consistent type scale/spacing/components, accessibility (contrast, tap sizes), empty states, onboarding polish.
 - Owner noticed some **edge cases** in the Journey/Abilities flows — collect them (ask for the list) and fix before the UI pass.
 
+## UI follow-ups (after pass 1)
+- Real-device check of fonts (Amiri / IBM Plex Sans Arabic load from CDN; my screenshots used fallbacks).
+- Onboarding, auth and forms still use the old layout inside the new palette — redesign them (spacing, illustration of Siraj).
+- Shop item icons are emoji chosen by the player (kept on purpose). Toasts/log keep warm emoji.
+- Add illustrations to the journal pages and the character screen; add a lantern-lighting micro-moment when a lantern is earned.
+- Accessibility pass: contrast audit with a tool, focus order, screen-reader labels for the scenes.
+
 ## Quality / safety (parked)
 - **Preview environment before production**: today every push to `main` is live. Add a preview deploy (separate Pages path or branch) so new code is tried on its own URL first. Do it once there are users other than the owner.
 - **Real password-reset test in CI**: needs a `saai-dev` service key as a GitHub secret to generate a recovery link; never use prod keys in CI.

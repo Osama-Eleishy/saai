@@ -157,7 +157,8 @@
      },
      "next": "n02"
     }
-   ]
+   ],
+   "art": "valley"
   },
   {
    "id": "n02",
@@ -253,7 +254,8 @@
    "reward": {
     "type": "companion",
     "id": "siraj"
-   }
+   },
+   "art": "valley"
   },
   {
    "id": "n03",
@@ -293,7 +295,8 @@
      }
     }
    ],
-   "attr": "health"
+   "attr": "health",
+   "art": "spring"
   },
   {
    "id": "n04",
@@ -315,7 +318,8 @@
    "reward": {
     "type": "lantern",
     "id": "health"
-   }
+   },
+   "art": "spring"
   },
   {
    "id": "n05",
@@ -355,7 +359,8 @@
      }
     }
    ],
-   "attr": "learning"
+   "attr": "learning",
+   "art": "library"
   },
   {
    "id": "n06",
@@ -377,7 +382,8 @@
    "reward": {
     "type": "lantern",
     "id": "learning"
-   }
+   },
+   "art": "library"
   },
   {
    "id": "n07",
@@ -417,7 +423,8 @@
      }
     }
    ],
-   "attr": "relationships"
+   "attr": "relationships",
+   "art": "market"
   },
   {
    "id": "n08",
@@ -439,7 +446,8 @@
    "reward": {
     "type": "lantern",
     "id": "relationships"
-   }
+   },
+   "art": "market"
   },
   {
    "id": "n09",
@@ -479,7 +487,8 @@
      }
     }
    ],
-   "attr": "spirit"
+   "attr": "spirit",
+   "art": "hill"
   },
   {
    "id": "n10",
@@ -501,7 +510,8 @@
    "reward": {
     "type": "lantern",
     "id": "spirit"
-   }
+   },
+   "art": "hill"
   },
   {
    "id": "n11",
@@ -541,7 +551,8 @@
      }
     }
    ],
-   "attr": "work"
+   "attr": "work",
+   "art": "workshop"
   },
   {
    "id": "n12",
@@ -563,7 +574,8 @@
    "reward": {
     "type": "lantern",
     "id": "work"
-   }
+   },
+   "art": "workshop"
   },
   {
    "id": "n13",
@@ -603,7 +615,8 @@
      }
     }
    ],
-   "attr": "service"
+   "attr": "service",
+   "art": "orchard"
   },
   {
    "id": "n14",
@@ -625,7 +638,8 @@
    "reward": {
     "type": "lantern",
     "id": "service"
-   }
+   },
+   "art": "orchard"
   },
   {
    "id": "n15",
@@ -638,7 +652,8 @@
     "type": "lore",
     "id": "l_end"
    },
-   "end": true
+   "end": true,
+   "art": "great"
   }
  ]
 }

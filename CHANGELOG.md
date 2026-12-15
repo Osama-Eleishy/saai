@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **UI/UX + brand pass (v1):** black + gold identity ("gold is the only light": done habits are lit, pending are unlit), Amiri + IBM Plex Sans Arabic (loaded from CDN, system fallback), bottom navigation on phones / side rail on desktop (Today, Journey, Character, Shop, More; Report/Log/Settings under More), page titles, one inline-SVG icon set replacing emoji chrome, a single "ignite" animation when you complete a habit (respects reduced motion). See `docs/BRAND.md`.
+- **Illustrations:** 15 small inline-SVG scenes for the Lantern Valley (hooded faceless companion Siraj, lanterns that light as you progress). Tests check every node has art and that art uses plain shapes only.
+- How to verify: open the app on a phone-width window → bottom bar with 5 items; complete a habit → its circle lights gold; open Journey → scene above the story; More → Report/Log/Settings.
 - **Shadows (replace debuffs):** in the Character tab, up to 3 habits you are quitting can become a Shadow. Strength comes only from logged resist days in the last 14 days (silence is never counted, a slip never strengthens it). A weak shadow becomes an ally in your buffs. No effect on XP/coins.
 - Test added: duplicate keys in the i18n dictionaries (found and fixed a real collision with the shop title).
 - How to verify shadows: Character tab → "Make it a shadow" on a quit-habit → resist it a few days → its bar shrinks; log a slip → nothing gets worse.
