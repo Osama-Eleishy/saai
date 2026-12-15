@@ -29,5 +29,5 @@ let fails = 0; const check = (ok, m) => { console.log((ok ? '  PASS ' : '  FAIL 
   check(/Incorrect/i.test(await page.textContent('#authmsg')), 'deleted account (real Edge Function) can no longer sign in');
   check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
   await browser.close();
-  if(fails){ console.log(fails + ' failed'); process.exit(1); } console.log('smoke OK');
+  if(fails){ console.log(fails + ' failed'); process.exit(1); } console.log("smoke OK"); lib.stopServe(); process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
