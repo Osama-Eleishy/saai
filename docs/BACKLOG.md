@@ -6,7 +6,7 @@
 ## Adventure / AI Game Master — direction under discussion (owner's idea, 2026-12-15)
 - Authored spine in the database: regions, events as decision trees (branches). AI is an OPTIONAL layer that writes flavour text from the player's real achievements; AI never decides outcomes, economy or permanent progression.
 - Story steps are earned by real-life actions with a daily cap (owner suggested ~5), not bought. Business model (tokens/plans) is a later question; design limits/entitlements server-side so the model can change without rewrites.
-- Approach: lean validation (MVP with authored content first), not a full canvas up front. Plan agreed: docs/ADVENTURE_PLAN.md.
+- Approach: lean validation (MVP with authored content first), not a full canvas up front. Plan agreed: docs/ADVENTURE_PLAN.md. Items/boxes/abilities spec + recommendations: docs/GAME_DESIGN_DRAFT.md (needs owner decisions).
 
 ## Quality / safety (parked)
 - **Preview environment before production**: today every push to `main` is live. Add a preview deploy (separate Pages path or branch) so new code is tried on its own URL first. Do it once there are users other than the owner.
