@@ -1,5 +1,12 @@
 # Changelog
 
+## Gear stats by rarity, shadow debuffs, weapons that look like weapons
+- Every gear piece has one primary stat plus one more, different stat for each step up in rarity: common 1 stat in all, uncommon 2, rare 3, epic 4, legendary 5, mythic 6, unique 7 (primary + all six). The primary is fixed by the slot (weapon = attack, shield = defense, body = health, boots = speed, bracelet = stamina; rings vary). The extras are random but fixed per piece, so every device shows the same. Gear cards list the stats; the total is still capped at 25% of the life part.
+- Each shadow now lowers the stat of its habit's area in the adventure: -10% while strong, -5% while fading; a weak shadow stops and becomes an ally. Shown on the shadow card and in the valley stats. Never touches XP, coins or level.
+- Held items are drawn as what they are: sword, dagger, staff, spear, hammer, sickle, bow, scepter; shield, book, lantern, mirror, bell.
+- Coins are hidden on the Character page; the valley note has space under it.
+- How to verify: Character > Hero, equip "Spark blade" and see a sword, a shield in the other hand; open a gear card and see the primary stat in gold with extras; a rare piece lists 3 stats; a strong shadow card shows "-10%" with its stat; the top of Character has no coin counter.
+
 ## Abilities and shadows as cards; first 3 are automatic; age removed
 - Passives, actives, the ultimate, buffs and shadows are now cards (icon, name, a short clamped description, the effect). Tap a card for the full details. Slots not unlocked yet show as locked cards.
 - The first 3 passives, 3 actives and the first ultimate are placed on your hero automatically. After that you are offered 3 choices; tap one and pick which of your current ones it replaces (or ignore the offer).

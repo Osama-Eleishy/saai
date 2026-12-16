@@ -101,3 +101,8 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 ## Auto-assigned loadout (2026-12-16)
 - `autoAssign()` (run in `render`, idempotent): fills open ability slots with the first offered ability (passive 3, active 3, ultimate 1) and puts each quit-habit not yet considered (`habit.shAuto`) into the 3 shadow slots. Offers once slots are full are choose-and-replace.
 - Removing a shadow never re-adds it; `shAuto` marks a habit as already considered.
+
+## Gear stats and shadow debuffs (2026-12-16)
+- `grAttrs(o)`: primary stat by slot (`SLOT_STAT`; rings seeded per item) + (tier index) distinct extra stats seeded by the item id, valued 40% of the primary. Total gear per stat still capped by `GEAR_CAP` (25% of the life part).
+- `shDeb(h)`: a shadow lowers `STAT_OF_ATTR[h.attr]` by 10% (strong) or 5% (fading), max 15% per stat; ally shadows give +`ALLY_PCT`. Adventure stats only.
+- `GEAR_SHAPE` maps weapon/off-hand items to their drawing in `heldArt`.
