@@ -1,5 +1,10 @@
 # Changelog
 
+## Quests merged: main + side, each with description, needs and rewards
+- Journal is gone; everything is under Quests, grouped per region into Main quests (the six places and the Great one) and Side quests. Each row has a short description, what it needs (steps, lanterns/embers or a hero stat) and what it gives (small gold, lantern/ember, gear, ability offer). Finished quests keep their story page under "Read the page".
+- A "Places" button sits next to the Story/Quests switcher in every view and returns to the first page of the region.
+- How to verify: open Journey > Quests and see two groups with rewards on every row; go into a place, open Quests, tap Places and land on the region's first page.
+
 ## Journey page: quests, back to places, rewards
 - Journey has three views: Story, Quests, Journal. The old "Pages" list is the Journal; Quests lists side quests per region with what each needs (hero stat) and what it gives.
 - "Back to places" is always there inside any place, so you can never get stuck (this fixed being stuck in the Blacksmith's workshop with no steps). Places you already paid to enter are free to re-enter.

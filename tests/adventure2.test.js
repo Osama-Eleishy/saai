@@ -6,37 +6,46 @@ module.exports = async (t) => {
   await ev(() => { window.toast = () => {}; });
   await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && GEAR);
   t.check(await p.locator('header.top .coins').count() === 0 && await p.locator('.main [data-a=tab][data-v=gear]').count() === 0, 'no coins in the header and no gear link on the adventure page');
-  t.check(await p.locator('.advseg button').count() === 3 && await p.locator('.achips2 .chip.ac').count() === 6, 'story / quests / journal switcher and six coloured step chips');
+  t.check(await p.locator('.advseg button').count() === 2 && await p.locator('.achips2 .chip.ac').count() === 6, 'story / quests switcher and six coloured step chips');
   // stuck in a place with no steps: you can always go back, and coming back in is free
   await ev(() => { state.adventure.pos = 'n02'; state.adventure.visited = ['n02', 'n11']; state.adventure.spent = []; state.adventure.pos = 'n11'; render(); });
   t.check(await p.locator('[data-a=advGo]').first().isDisabled(), 'the place needs a step you do not have');
-  await p.click('[data-a=advHub]');
+  await p.locator('[data-a=advHub]').first().click();
   t.check(await ev(() => state.adventure.pos) === 'n02', 'back to places returns to the hub');
   t.check(await p.locator('[data-c=c_work]').isEnabled(), 're-entering a place you already paid for is free');
   await p.click('[data-c=c_work]');
   t.check(await ev(() => state.adventure.pos === 'n11' && state.adventure.spent.length === 0), 'free re-entry spends no step');
-  t.check(await p.locator('[data-a=advHub]').count() === 1, 'the back button shows inside a place');
+  t.check(await p.locator('[data-a=advHub]').count() >= 1, 'the back button shows inside a place');
+  await p.click('[data-a=advView][data-v=quests]');
+  t.check(await p.locator('.advbar .places').count() === 1, 'the Places button stays available from the quests view');
+  await p.click('.advbar .places');
+  t.check(await ev(() => state.adventure.pos === 'n02' && ui.advView === 'story') && await p.locator('.adv-story').count() === 1, 'Places returns to the first page from any view');
+  await ev(() => { state.adventure.pos = 'n11'; render(); }); await p.locator('[data-a=advHub]').first().click(); await p.locator('[data-c=c_work]').click(); await ev(() => { state.adventure.pos = 'n02'; render(); });
   await ev(() => { state.adventure.pos = 'n02'; render(); });
   t.check(await p.locator('[data-a=advHub]').count() === 0, 'no back button on the hub itself');
   // quests tab
   await p.click('[data-a=advView][data-v=quests]');
-  t.check(await p.locator('.qrow').count() === 3 && await p.locator('.qrow [data-a=advQuest]:disabled').count() === 3, 'three region-1 quests, all locked at the start');
-  t.check(await p.locator('.qrow').first().locator('.qchips .chip').count() >= 2 && /Vitality|الحيوية/.test(await p.locator('.qrow').first().innerText()), 'each quest shows what it needs and what it gives');
+  t.check(await p.locator('.qrow').count() === 10 && await p.locator('.qrow [data-a=advQuest]:disabled').count() === 9 && await p.locator('[data-a=advQuest][data-id=n11]').isEnabled(), 'seven main and three side quests; all locked except the place you already paid for');
+  t.check(await p.locator('.qgrp').count() === 2 && await p.locator('.qrow .qdesc').count() === 10, 'main and side groups, each quest has a description');
+  const spring = p.locator('.qrow').first();
+  t.check(await spring.locator('.rw-gold').count() === 1 && await spring.locator('.rw-lamp').count() === 1 && await spring.locator('.qchips .chip.a-health').count() === 1, 'a main quest shows its steps need and its rewards (gold + lantern)');
+  const sq = p.locator('.qrow:has([data-id=s1])');
+  t.check(await sq.locator('.qchips .chip').count() >= 3 && /Vitality|الحيوية/.test(await sq.innerText()), 'a side quest shows its stat need and its gold and gear');
   t.check(await p.locator('.qrow').filter({ hasText: /Ember|الجمر/ }).count() === 0, 'region 2 quests stay hidden until you reach that region');
   // start a quest once its need is met by real progress
   await ev(() => { for (let i = 0; i < 20; i++) state.log.push({ id: 'h' + i, ts: i, date: addDays(today(), -i), type: 'done', habitId: 'h', attr: 'health', label: 'x', xp: 20, coins: 5 }); render(); });
   const before = await ev(() => ({ xp: xpTotal(), c: coins(), g: gold(), own: state.gear.owned.length, lvl: levelInfo(xpTotal()).lvl }));
-  await p.locator('.qrow').first().locator('[data-a=advQuest]').click();
+  await p.locator('[data-a=advQuest][data-id=s1]').click();
   t.check(await ev(() => state.adventure.pos) === 's1' && await p.locator('.adv-story').count() === 1, 'starting a quest opens it in the story view');
   await ev(() => { advCollect({ type: 'trial', id: 's1' }); render(); });
-  await p.click('[data-a=advHub]');   // leaving a won quest pays it out
+  await p.locator('[data-a=advHub]').first().click();   // leaving a won quest pays it out
   const after = await ev(() => ({ xp: xpTotal(), c: coins(), g: gold(), own: state.gear.owned.filter(o => o.src === 'quest').length, lvl: levelInfo(xpTotal()).lvl, pos: state.adventure.pos }));
   t.check(after.g - before.g === 15 && after.own === 1 && after.pos === 'n02', 'a won quest gives gold and a gear piece');
   t.check(after.xp === before.xp && after.c === before.c && after.lvl === before.lvl, 'quest rewards never change XP, coins or level (campaign only)');
   await ev(() => { state.adventure.pos = 's1'; render(); }); await p.click('[data-c=back]');
   t.check(await ev(() => advGoldBonus() === 15 && state.gear.owned.filter(o => o.src === 'quest').length === 1), 'rewards are one-time');
   await ev(() => { ui.advView = 'quests'; render(); });
-  t.check(await p.locator('.qrow.qd').count() === 1, 'a finished quest is marked done');
+  t.check(await p.locator('.qrow.qd').count() === 1 && await p.locator('.qrow.qd .qlore').count() === 1, 'a finished quest is marked done and keeps its journal page');
   // ability offer from finishing a region
   const ab0 = await ev(() => abOfferCount('active', 1));
   await ev(() => { advCollect(ADV.byId.n15.bonus); });
