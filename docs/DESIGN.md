@@ -97,3 +97,7 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 - Each life title has `rw:[[attr,xp],...]` (First Step +20 work, Week of Consistency +40 health, Level 5 +50 learning, Level 10 +80 work, Back Stronger +40 spirit, First Real Reward +20 relationships, Balanced +15 in each area). Granted as log entries `{id:"title:<id>:<attr>", type:"title", titleId, attr, xp}`; fixed ids keep two devices from doubling it.
 - Title tests use `xpReal()` (XP without title gifts), so a gift can never unlock another title by itself.
 - Avatar: `avatarSVG("me")` draws level gear; `avatarSVG("hero")` draws equipped adventure gear (`gearLayer`) and no level gear. Gear never covers the face.
+
+## Auto-assigned loadout (2026-12-16)
+- `autoAssign()` (run in `render`, idempotent): fills open ability slots with the first offered ability (passive 3, active 3, ultimate 1) and puts each quit-habit not yet considered (`habit.shAuto`) into the 3 shadow slots. Offers once slots are full are choose-and-replace.
+- Removing a shadow never re-adds it; `shAuto` marks a habit as already considered.

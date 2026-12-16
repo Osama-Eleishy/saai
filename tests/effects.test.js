@@ -26,5 +26,5 @@ module.exports = async (t) => {
   t.check(r.capOk, 'gear + abilities + buffs never exceed 25% of the life part');
   t.check(r.x0 === 1200 && r.c0 === 150, 'effects never change XP or coins');
   await ev(() => { state.abilities.passive = ['p_focus']; render(); });
-  t.check(await p.locator('.fx').count() >= 1, 'effects are shown on the Character screen');
+  t.check(await p.locator('.acard .afx').count() >= 1, 'effects are shown on the Character screen');
 };

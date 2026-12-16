@@ -29,24 +29,32 @@ module.exports = async (t) => {
   // personality: heavy Work XP makes Work abilities far more likely
   const share = await ev(() => { let w = 0, n = 0; for(let i = 0; i < 200; i++){ state.charId = 'c' + i; state.log = [{ id: 'x', ts: 1, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 300, coins: 0 }]; const o = abOffer('active'); if(!o) continue; n += o.length; w += o.filter(x => x.attr === 'work').length; } return w / n; });
   t.check(share > 0.4, 'offers lean toward the attribute you worked on (work share ' + share.toFixed(2) + ' vs 0.14 baseline)');
-  // UI flow: pick first passive at level 1
+  // auto-assign: the first passive/active are placed on the hero without a choice; nothing is left to pick at level 1
   await ev(() => { state.charId = 'fixed'; state.log = []; state.abilities = { passive: [], active: [], ultimate: [], handled: { passive: 0, active: 0, ultimate: 0 } }; render(); });
   await t.goTab(p, 'home'); await t.goTab(p, 'hero');
-  await p.locator('[data-a=abPick][data-k=passive]').first().click();
-  t.check(await ev(() => state.abilities.passive.length === 1 && state.abilities.handled.passive === 1), 'picking an offer fills a slot');
-  t.check(await ev(() => abOffer('passive')) === null, 'no second passive offer until level 2');
-  // ignore
+  t.check(await ev(() => state.abilities.passive.length === 1 && state.abilities.active.length === 1 && state.abilities.handled.passive === 1), 'the first passive and active are assigned automatically');
+  t.check(await p.locator('[data-a=abOpen][data-offer]').count() === 0 && await p.locator('.acard:not(.empty)').count() >= 2, 'abilities show as cards and no choice is asked while slots are open');
+  t.check(await p.locator('.acard.empty').count() >= 4, 'slots not unlocked yet show as locked cards');
+  // a card opens its full details
+  await p.locator('[data-a=abOpen][data-k=passive]').first().click();
+  t.check(await p.locator('.modal .tm h2').count() === 1 && await p.locator('.modal .tm .afx').count() === 1, 'tapping a card shows the full details and effect');
+  await p.click('.modal [data-a=close]');
+  // level 2 -> second passive auto, not offered
   await ev(() => { state.log = [{ id: 'x', ts: 1, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 130, coins: 0 }]; render(); });
   await t.goTab(p, 'home'); await t.goTab(p, 'hero');
-  await p.locator('[data-a=abSkip][data-k=passive]').click();
-  t.check(await ev(() => state.abilities.passive.length === 1 && state.abilities.handled.passive === 2), 'ignoring an offer keeps the loadout and uses up the offer');
-  // slots full -> replace flow (level 10: passives 3 filled, then new offer at 7 and 10)
+  t.check(await ev(() => state.abilities.passive.length === 2 && state.abilities.handled.passive === 2), 'the second passive arrives automatically at level 2');
+  // slots full -> a 3-choice offer, open a card, choose which one to replace
   await ev(() => { state.log = [{ id: 'x', ts: 1, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 100000, coins: 0 }]; state.abilities.passive = ['p_steady', 'p_calm', 'p_kind']; state.abilities.handled.passive = 3; render(); });
   await t.goTab(p, 'home'); await t.goTab(p, 'hero');
-  const offerId = await p.locator('[data-a=abPick][data-k=passive]').first().getAttribute('data-id');
-  await p.locator('[data-a=abPick][data-k=passive]').first().click();
-  t.check(await p.locator('[data-a=abReplace]').count() === 3, 'with full slots, choosing asks which one to replace');
-  await p.locator('[data-a=abReplace]').nth(1).click();
+  t.check(await p.locator('[data-a=abOpen][data-offer][data-k=passive]').count() === 3, 'once the 3 slots are full you are offered 3 choices');
+  await p.locator('[data-a=abSkip][data-k=passive]').click();
+  t.check(await ev(() => state.abilities.passive.join() === 'p_steady,p_calm,p_kind' && state.abilities.handled.passive === 4), 'ignoring an offer keeps the loadout and uses up the offer');
+  await ev(() => { state.abilities.handled.passive = 3; render(); });
+  await t.goTab(p, 'home'); await t.goTab(p, 'hero');
+  const offerId = await p.locator('[data-a=abOpen][data-offer][data-k=passive]').first().getAttribute('data-id');
+  await p.locator('[data-a=abOpen][data-offer][data-k=passive]').first().click();
+  t.check(await p.locator('.modal [data-a=abReplace]').count() === 3, 'with full slots, choosing asks which one to replace');
+  await p.locator('.modal [data-a=abReplace]').nth(1).click();
   t.check(await ev(id => state.abilities.passive.length === 3 && state.abilities.passive[1] === id, offerId), 'replacing swaps exactly the chosen slot');
   // campaign-only: abilities never change XP/coins
   t.check(await ev(() => { const a = xpTotal(), c = coins(); abSkip('passive'); return a === xpTotal() && c === coins(); }), 'abilities never change XP or coins');

@@ -1,5 +1,12 @@
 # Changelog
 
+## Abilities and shadows as cards; first 3 are automatic; age removed
+- Passives, actives, the ultimate, buffs and shadows are now cards (icon, name, a short clamped description, the effect). Tap a card for the full details. Slots not unlocked yet show as locked cards.
+- The first 3 passives, 3 actives and the first ultimate are placed on your hero automatically. After that you are offered 3 choices; tap one and pick which of your current ones it replaces (or ignore the offer).
+- The first 3 habits you are quitting become shadows automatically. Tap a shadow to swap it for another habit or remove it; a shadow you removed is not added back. Each habit is considered only once.
+- The age no longer shows at the top of the Me tab (it stays in Edit name and goal).
+- How to verify: open Character > Hero and see cards in a grid with the first abilities already worn; tap one for details; with 4 habits you quit, see 3 shadow cards, tap one and swap it; Me tab shows no age.
+
 ## Avatar, title details, gear tiles, Customize stays open
 - The male avatar's black band across the forehead is gone: the hair is now part of the head shape. Both avatars got soft shading. Faces stay blank.
 - Equipment shows on the figure. On "Me" the level gear (sash, satchel, cloak, star) is drawn; on "Hero" the adventure pieces you wear (head, body, legs, weapon, shield, bracelet, rings) are drawn in their tier colour. Body pieces are loose and opaque; the face is never covered.

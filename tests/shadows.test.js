@@ -5,11 +5,14 @@ module.exports = async (t) => {
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
   await t.goTab(p, 'hero');
-  t.check(await p.locator('[data-a=shPick]').count() === 4, 'every habit you are quitting can be turned into a shadow (your choice)');
-  await p.locator('[data-a=shPick]').first().click();
-  t.check(await ev(() => state.shadows.length) === 1 && (await p.locator('.pb').count()) >= 1, 'picking a shadow shows it with a strength bar');
-  await p.locator('[data-a=shPick]').first().click(); await p.locator('[data-a=shPick]').first().click();
-  t.check(await ev(() => state.shadows.length) === 3 && await p.locator('[data-a=shPick]').count() === 0, 'at most 3 shadows');
+  t.check(await ev(() => state.shadows.length) === 3 && await ev(() => state.shadows.join() === state.habits.filter(h => h.type === 'bad').slice(0, 3).map(h => h.id).join()), 'the first 3 habits you are quitting become shadows automatically');
+  t.check(await p.locator('.acard.shd').count() === 3 && await p.locator('[data-a=shPick]').count() === 0, 'shadows show as cards; no free pick while 3 are set');
+  await p.locator('.acard.shd').first().click();
+  t.check(await p.locator('.modal .tm h2').count() === 1 && await p.locator('.modal [data-a=shSwap]').count() === 1 && await p.locator('.modal [data-a=shDrop]').count() === 1, 'tapping a shadow shows its details with swap and remove');
+  const first = await ev(() => state.shadows[0]), fourth = await ev(() => state.habits.filter(h => h.type === 'bad')[3].id);
+  await p.locator('.modal [data-a=shSwap]').click();
+  t.check(await ev((a) => state.shadows[0] === a, fourth) && await ev(() => state.shadows.length) === 3, 'a shadow can be swapped for another habit');
+  t.check(await ev(() => { autoAssign(); return state.shadows.length; }) === 3, 'auto-assign never overfills the 3 slots');
   // strength: starts 100, resisting weakens, slips never strengthen or cost anything
   const r = await ev(() => {
     const h = shActiveHabits()[0], base = { xp: xpTotal(), c: coins() }, s0 = shInfo(h).strength;
@@ -28,7 +31,9 @@ module.exports = async (t) => {
   t.check(await ev(() => { state.log = []; return shInfo(shActiveHabits()[1]).strength; }) === 100, 'no entries (silence) is never treated as resisting');
   // remove
   await t.goTab(p, 'home'); await t.goTab(p, 'hero');
-  await p.locator('[data-a=shDrop]').first().click(); t.check(await ev(() => state.shadows.length) === 2, 'a shadow can be removed at any time');
+  await p.locator('.acard.shd').first().click(); const dropped = await ev(() => state.shadows[0]); await p.locator('.modal [data-a=shDrop]').click();
+  t.check(await ev(() => state.shadows.length) === 2, 'a shadow can be removed at any time');
+  t.check(await ev((d) => { autoAssign(); render(); return !state.shadows.includes(d) && state.shadows.length === 2; }, dropped), 'a removed shadow is not re-added automatically');
   // archived habit disappears from shadows
   t.check(await ev(() => { state.habits.find(h => h.id === state.shadows[0]).archived = true; return shActiveHabits().length; }) === 1, 'archiving the habit removes its shadow from view');
   t.check(await ev(() => { const a = normalize({ shadows: ['a', 'b'] }), b = normalize({ shadows: ['b', 'c', 'd'] }); return mergeStates(a, b).shadows.length; }) === 3, 'merge keeps at most 3 shadows');
