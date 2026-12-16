@@ -1,5 +1,9 @@
 # Changelog
 
+## Two currencies, two looks
+- Real-life coins keep the ring icon in pale gold. Adventure gold now has its own ingot icon in warm amber (header chip in the Adventure shop, box progress, quest rewards), so the two are never confused.
+- How to verify: Shop > My rewards shows the ring coin; Shop > Adventure shop shows an amber ingot beside the gold amount and on every box card; a quest reward "15 gold" has the ingot.
+
 ## Goal date uses the brand calendar
 - The goal form's date is now the same brand calendar (black and gold) instead of the browser's date input. It opens inside the form, so what you typed is never lost. Past days are greyed out; "No date" clears it.
 - How to verify: Goals > New goal, tap the date row, pick a day and see it close with the date shown; the title you typed is still there.
