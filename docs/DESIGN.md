@@ -84,3 +84,6 @@ Tokens/type/shape/nav/icon/imagery rules live in `docs/BRAND.md`. Implementation
 
 ## Auth screen
 Sign-in is the first screen. Language defaults to the saved choice, else the browser language. Terms and Privacy (`terms.html`, `privacy.html`) are accepted by a tick box on the sign-up tab only; consent version is stored in auth user metadata, not in player state.
+
+## Quest rewards (campaign only)
+Side quests and region endings may grant adventure gold, a gear piece (box tiers only, deterministic uid `quest:<id>`) and extra ability offers (adventure items of type `ability`). They never grant XP, coins or levels. `state.adventure.visited` lists entered places; re-entering one is free. Hubs are nodes with `hub:true`.

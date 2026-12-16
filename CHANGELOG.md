@@ -1,5 +1,12 @@
 # Changelog
 
+## Journey page: quests, back to places, rewards
+- Journey has three views: Story, Quests, Journal. The old "Pages" list is the Journal; Quests lists side quests per region with what each needs (hero stat) and what it gives.
+- "Back to places" is always there inside any place, so you can never get stuck (this fixed being stuck in the Blacksmith's workshop with no steps). Places you already paid to enter are free to re-enter.
+- Rewards are campaign-only: small gold when you finish each place, gold + a gear piece for each side quest, and an extra ability offer when a region ends. Never XP, coins or level (hard rule 1).
+- Coins are hidden on this page; the gear and boxes link left the page (gear is still under More until it moves to Character). Step chips use the attribute colours.
+- How to verify: open Journey, tap Quests and see needs/rewards; go into a place with no steps and tap Back to places; finish a side quest and see gold and a gear piece arrive.
+
 ## Undo by tapping, 30-day limit, neutral type picker
 - Tapping a done habit's check again undoes it (XP and coins return). Multi-count habits show a tappable counter that removes one count; "resisted" and "slip" buttons toggle too. A small hint appears once something is done.
 - Logging back is limited to 30 days: the calendar greys out older days and stops month browsing, the previous-day arrow stops, and `viewDay()` clamps anything older. Enforced in the app only (not in the database).

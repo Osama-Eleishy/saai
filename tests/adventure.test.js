@@ -5,7 +5,7 @@ module.exports = async (t) => {
   const files = fs.readdirSync(dir).filter(f => f.endsWith('.json') && Array.isArray(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).nodes));
   t.check(files.length > 0, 'adventure content files exist');
   const ATTRS = ['health', 'learning', 'relationships', 'spirit', 'work', 'service'];
-  const REWARD_OK = new Set(['lore', 'lantern', 'companion', 'item', 'map', 'gold', 'trial', 'ember']);
+  const REWARD_OK = new Set(['lore', 'lantern', 'companion', 'item', 'map', 'gold', 'trial', 'ember', 'gear', 'ability']);
   const BAD = /فشل|فاشل|عيب|عقاب|ذنب|failure|failed|shame|punish|guilt|sinful|you lost/i;
   for(const f of files){
     const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), nodes = new Map(d.nodes.map(n => [n.id, n]));
@@ -25,7 +25,9 @@ module.exports = async (t) => {
     t.check(unreachable.length === 0, f + ': every node is reachable' + (unreachable.length ? ': ' + unreachable : ''));
     t.check(d.nodes.filter(n => n.end).every(n => n.choices.length === 0) && d.nodes.some(n => n.end), f + ': there is an ending and it has no exits');
     // rewards: campaign-only
-    const rewards = [...d.nodes.map(n => n.reward), ...choices.map(({ c }) => c.reward)].filter(Boolean);
+    const rewards = [...d.nodes.map(n => n.reward), ...d.nodes.flatMap(n => n.bonus || []), ...choices.map(({ c }) => c.reward), ...choices.flatMap(({ c }) => c.rewards || [])].filter(Boolean);
+    t.check(rewards.filter(r => r.type === 'gear').every(r => ['common', 'uncommon', 'rare', 'epic', 'legendary'].includes(r.tier)) && rewards.filter(r => r.type === 'ability').every(r => ['passive', 'active'].includes(r.kind)), f + ': gear rewards use box tiers only (no milestone gear); ability rewards are valid');
+    t.check(d.nodes.some(n => n.hub) && d.nodes.filter(n => n.side).every(q => q.choices.some(c => d.nodes.find(h => h.hub && h.id === c.next))), f + ': there is a hub and every side quest leads back to it');
     t.check(rewards.every(r => REWARD_OK.has(r.type)), f + ': rewards are campaign types only (never xp/coins/level)');
     t.check(rewards.filter(r => r.type === 'lore').every(r => d.lore[r.id] && tr(d.lore[r.id].title) && tr(d.lore[r.id].text)), f + ': every lore page exists in both languages');
     // gate must be satisfiable: required lanterns <= lanterns obtainable

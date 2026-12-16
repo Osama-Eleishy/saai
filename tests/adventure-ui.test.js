@@ -44,9 +44,9 @@ module.exports = async (t) => {
   await p.click('[data-c=c_great]'); await p.waitForSelector('.plus');
   t.check(await ev(() => advHas('lore', 'l_end')), 'the ending gives its journal page');
   // journal
-  await p.click('[data-a=advJournal]'); t.check((await p.locator('.adv-page').count()) >= 1, 'journal lists collected pages');
+  await p.click('[data-a=advView][data-v=journal]'); t.check((await p.locator('.adv-page').count()) >= 1, 'journal lists collected pages');
   // language switch re-renders the story in English
-  await ev(() => { lang = 'en'; ui.advJournal = false; render(); });
+  await ev(() => { lang = 'en'; ui.advView = 'story'; render(); });
   t.check(!/[؀-ۿ]/.test((await p.locator('.adv-story').innerText()).replace(/سِراج/g, '')), 'English mode shows the story in English');
   // sync: adventure progress survives a merge between two devices
   const m = await ev(() => { const a = normalize({ adventure: { pos: 'n04', items: [{ type: 'lantern', id: 'health' }], spent: [{ id: 'x1', attr: 'health' }] } }); const b = normalize({ adventure: { pos: 'n06', items: [{ type: 'lantern', id: 'learning' }], spent: [{ id: 'x2', attr: 'learning' }] } }); const r = mergeStates(a, b).adventure; return { items: r.items.length, spent: r.spent.length }; });

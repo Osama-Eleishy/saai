@@ -48,5 +48,5 @@ module.exports = async (t) => {
   const m = await ev(() => { const L = JSON.parse(JSON.stringify(state)), R = JSON.parse(JSON.stringify(state)); L.gear.buys = [{ id: 'b1', box: 'box_common', price: 15, ts: 1, gift: false }]; L.gear.owned = [{ uid: 'b1:b', item: 'head_common_1', lvl: 1, ts: 1 }]; R.gear.buys = [{ id: 'b1', box: 'box_common', price: 15, ts: 1, gift: true }, { id: 'b2', box: 'box_rare', price: 100, ts: 2, gift: false }]; R.gear.owned = [{ uid: 'b1:b', item: 'head_common_1', lvl: 1, ts: 1 }, { uid: 'b1:g', item: 'ring_common_2', lvl: 1, ts: 2 }, { uid: 'b2:b', item: 'main_rare_1', lvl: 1, ts: 3 }]; const o = mergeStates(L, R); return { buys: o.gear.buys.length, owned: o.gear.owned.length, gift: o.gear.buys.find(b => b.id === 'b1').gift }; });
   t.check(m.buys === 2 && m.owned === 3 && m.gift === true, 'gear merges across devices (union, claimed gift stays claimed)');
   await t.goTab(p, 'adv'); await p.waitForSelector('.main [data-a=tab][data-v=gear]', { timeout: 5000 }).catch(() => {});
-  t.check(await p.locator('.main [data-a=tab][data-v=gear]').count() >= 1, 'Journey links to gear and boxes');
+  t.check(await p.locator('.main [data-a=tab][data-v=gear]').count() === 0, 'Journey no longer shows the gear and boxes link (it moves to Character)');
 };
