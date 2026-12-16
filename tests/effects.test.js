@@ -10,7 +10,7 @@ module.exports = async (t) => {
   const app = await t.freshPlayer(t.browser, be, 'fx@b.co', { name: 'Fx', good: ['Walk'], bad: [] });
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
-  await t.goTab(p, 'char'); await p.waitForFunction(() => ABIL && typeof GEAR !== 'undefined');
+  await t.goTab(p, 'hero'); await p.waitForFunction(() => ABIL && typeof GEAR !== 'undefined');
   const r = await ev(async () => {
     if(!GEAR) await loadGear();
     state.log = []; for (let i = 0; i < 30; i++) state.log.push({ id: 'x' + i, ts: i, date: addDays(today(), -(i % 5)), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 40, coins: 5 });

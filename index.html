@@ -237,6 +237,27 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .fsec>.fl{display:block;font-size:.88rem;color:var(--mute);margin:0 0 6px}
 
 /* gear */
+.tabseg{margin-bottom:12px}.tabseg button{padding:11px 6px}
+.stage{background:radial-gradient(120% 80% at 50% 0%,#2b2214 0%,var(--card) 62%);border-color:#4a3b22;text-align:center;position:relative;overflow:hidden}
+.stage .av.big{width:190px;margin:4px auto 10px;background:radial-gradient(circle at 50% 38%,#3a2d17,#15120e 72%);border:2px solid #5a4520;border-radius:50% 50% 18px 18px/38% 38% 18px 18px;box-shadow:0 0 34px #dba84a33,inset 0 0 22px #0008}
+.hname{font-family:var(--display);font-size:1.7rem;margin:0}.hmeta{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.lvbadge{border:1px solid var(--gold);color:var(--gold2);border-radius:10px;padding:1px 10px;font-weight:600;font-size:.85rem;background:#dba84a14}
+.xpbar{max-width:320px;margin:8px auto 0}.xpbar .pb{height:10px}.hchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.hchips .chip{margin:0}
+.hquest{margin:12px 0 0;font-size:.92rem;color:var(--mute)}.custom{margin-top:14px;text-align:start;border-top:1px solid var(--line);padding-top:10px}.custom summary{cursor:pointer;color:var(--gold);text-align:center}
+.atiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.atile{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;background:var(--card2);border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line));border-radius:var(--r2);padding:12px 6px}
+.atile .ring{--p:0%;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) var(--p),#2a2318 0);position:relative}
+.atile .ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card2)}.atile .ring span{position:relative;color:var(--ac)}.atile .ring svg{width:24px;height:24px}
+.atile b{font-size:.9rem}.atile small{color:var(--mute);font-size:.72rem}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.medal{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1px solid var(--line);background:var(--card2);border-radius:var(--r2);padding:12px 8px;font-size:.85rem}
+.medal svg{width:26px;height:26px}.medal.on{border-color:var(--gold);color:var(--glow,#f6d38a);background:linear-gradient(160deg,#2a2112,var(--card2));box-shadow:0 0 14px #dba84a33}.medal.locked{opacity:.5}
+.doll{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.dcol{display:flex;flex-direction:column;gap:8px}
+.dslot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:76px;padding:6px 4px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);color:var(--mute);text-align:center}
+.dslot small{font-size:.68rem;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.dslot .gart{width:30px;height:30px}
+.dslot.empty{border-style:dashed;background:transparent;opacity:.8}.dslot:hover{border-color:var(--gold)}
+.dslot.t-common{border-color:#8a7f6a;color:var(--text)}.dslot.t-uncommon{border-color:#5d7f6b;color:var(--text)}.dslot.t-rare{border-color:#6f8fb0;color:var(--text)}.dslot.t-epic{border-color:#a07fc0;color:var(--text)}
+.dslot.t-legendary{border-color:var(--gold);color:var(--text);box-shadow:0 0 14px #dba84a40}.dslot.t-mythic,.dslot.t-unique{border-color:var(--gold2);color:var(--text);box-shadow:0 0 20px #f6d38a59}
+.doll .av.big{width:150px;margin:0}
+@media(max-width:560px){.stage .av.big{width:150px}.doll .av.big{width:112px;margin:0}.dslot{min-height:68px}.atiles{gap:8px}}
 .gslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .gcard{display:flex;flex-direction:column;gap:3px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px}
 .gcard .gsl{font-size:.76rem;color:var(--mute)}.gcard small{color:var(--mute)}.gcard .btn{margin-top:6px;align-self:flex-start}
@@ -324,7 +345,7 @@ const LEGACY_SHOP = {"فنجان قهوة بره":"coffee","ساعة ألعاب 
 const I18N = {
 ar:{
  appTitle:"سعي — رحلتك الحقيقية",
- tab_home:"عاداتي",h_undoMark:"إلغاء التسجيل",h_undoHint:"لو ضغطت بالغلط، اضغط على العلامة تاني وهتتلغى.",h_slipUndo:"شيل الزلّة",cal_limit:"تقدر تسجّل لحد 30 يوم لورا.",cal_pm:"الشهر اللي قبله",cal_nm:"الشهر اللي بعده",coinWord:"عملة",au_tag:"حياتك الحقيقية هي اللي بتصنع البطل.",au_agree:"قرأت {terms} و{privacy} وبوافق عليهم.",au_agreeNeed:"علّم على الموافقة على الشروط وسياسة الخصوصية الأول.",au_terms:"شروط الاستخدام",au_privacy:"سياسة الخصوصية",au_legal:"القانوني",tab_more:"المزيد",shd_title:"ظلالك",shd_note:"الظل مش حكم عليك ولا عقاب. هو عادة اخترت تشتغل على تخفيفها. كل يوم بتقاوم فيه بيضعف، والزلّة ما بتقوّيهوش. وكل ما يضعف بيبقى سند ليك. اختيارك ده خاص بيك.",shd_pick:"خلّيها ظل",shd_drop:"شيل الظل",shd_none:"لسه مفيش ظلال. اختار لحد 3 من عاداتك اللي بتشتغل عليها.",shd_noBad:"أضف عادة بتحب تبطلها وهتقدر تحوّلها لظل.",shd_strong:"لسه قوي",shd_fading:"بيضعف",shd_weak:"ضعيف وبيساعدك",shd_str:"القوة {n}٪ · قاومت {d} يوم من آخر 14",shd_ally:"ظل مروّض: {n}",ab_title:"قدراتك",ab_passive:"دائمة",ab_active:"نشطة",ab_ultimate:"نهائية",ab_buffs:"التعزيزات الحالية (من أكتر سماتك شغلًا الأسبوع ده)",ab_none:"لسه مفيش — بتظهر مع التقدّم.",ab_offer:"عرض جديد — قدرة {k}",ab_offerHint:"اختار واحدة، أو سيبهم لو مش محتاج دلوقتي.",ab_skip:"مش دلوقتي",ab_replaceQ:"السلوتات مليانة. تبدّل أنهي واحدة؟",ab_cancel:"رجوع",ab_slots:"{n} من {m}",ab_buffsNone:"اشتغل على أي سمة الأسبوع ده وهتظهر.",ab_note:"القدرات هوية لشخصيتك في المغامرة، وبتتعرض عليك حسب السمات اللي اشتغلت عليها فعلًا.",tab_adv:"المغامرة",adv_stepsT:"خطوات الرحلة",adv_vStory:"القصة",adv_vQuests:"المهام",adv_places:"الأماكن",adv_qMain:"المهام الأساسية",adv_qSide:"المهام الجانبية",adv_qSteps:"الخطوات",adv_qLamps:"فوانيس {n}/{total}",adv_qEmbers:"جمرات {n}/{total}",adv_qRead:"اقرا الصفحة",adv_rwLantern:"فانوس",adv_rwEmber:"جمرة",adv_hub:"رجوع للأماكن",adv_qNote:"كل مهمة بتديك مكافأة صغيرة، لكن تقدّمك الحقيقي دايمًا من عاداتك.",adv_qNone:"لسه مفيش مهام. كمّل في القصة وهتتفتح لك.",adv_qNeed:"المطلوب",adv_qGet:"المكافأة",adv_qStart:"ابدأ",adv_qContinue:"كمّل",adv_qDone:"خلصت",adv_rg_valley:"وادي الفوانيس",adv_rg_ember:"تلال الجمر",adv_rwGold:"{n} ذهب",adv_rwGear:"عتاد {r}",adv_rwAbA:"قدرة نشطة",adv_rwAbP:"قدرة دائمة",adv_gearGot:"طلع معاك عتاد: {x}",adv_abGot:"اتفتحلك عرض قدرة جديد في الشخصية",adv_todayN:"اتكسب النهاردة {n} من {max} خطوات. كل إنجاز حقيقي بيفتحلك خطوة.",adv_cost:"خطوة {a}",adv_costAny:"خطوة",adv_need:"محتاج خطوة {a} — سجّل إنجاز في {a} وتعالى 🌿",adv_needAny:"محتاج خطوة — سجّل أي إنجاز وتعالى 🌿",adv_gate:"محتاج {n} فوانيس منوّرة",adv_lanterns:"الفوانيس: {n} من {total}",adv_loadErr:"مقدرناش نحمّل الرحلة دلوقتي. جرّب تحدّث الصفحة.",adv_loading:"جاري تحميل الرحلة…",adv_end:"خلصت رحلة وادي الفوانيس 🏮 فيه تلال فوق الوادي لو عايز تكمّل.",adv_end2:"خلصت رحلة تلال الجمر 🔥 المنطقة الجاية قريب بإذن الله.",adv_got:"اتضافت لليوميات: {x}",adv_lit:"فانوس جديد ولّع 🏮",adv_walkWith:"رفيقك: {n}",tab_report:"التقرير",tab_shop:"المتجر",tab_char:"الشخصية",tab_log:"السجل",tab_settings:"الإعدادات",
+ tab_home:"عاداتي",ch_me:"أنا",ch_hero:"البطل",sh_treats:"مكافآتي",sh_adv:"متجر المغامرة",c_custom:"تخصيص الشكل",c_best:"أطول ثبات: {n}",c_days:"أيام نشطة: {n}",ch_rank:"رتبتك",ch_next:"اللقب الجاي: {t} عند المستوى {l} (فاضل {k})",ch_maxRank:"وصلت لأعلى لقب. ربنا يبارك لك.",ch_slotNone:"مفيش قطعة تنفع هنا لسه.",ch_dollHint:"اضغط على أي خانة علشان تلبس أو تبدّل.",h_undoMark:"إلغاء التسجيل",h_undoHint:"لو ضغطت بالغلط، اضغط على العلامة تاني وهتتلغى.",h_slipUndo:"شيل الزلّة",cal_limit:"تقدر تسجّل لحد 30 يوم لورا.",cal_pm:"الشهر اللي قبله",cal_nm:"الشهر اللي بعده",coinWord:"عملة",au_tag:"حياتك الحقيقية هي اللي بتصنع البطل.",au_agree:"قرأت {terms} و{privacy} وبوافق عليهم.",au_agreeNeed:"علّم على الموافقة على الشروط وسياسة الخصوصية الأول.",au_terms:"شروط الاستخدام",au_privacy:"سياسة الخصوصية",au_legal:"القانوني",tab_more:"المزيد",shd_title:"ظلالك",shd_note:"الظل مش حكم عليك ولا عقاب. هو عادة اخترت تشتغل على تخفيفها. كل يوم بتقاوم فيه بيضعف، والزلّة ما بتقوّيهوش. وكل ما يضعف بيبقى سند ليك. اختيارك ده خاص بيك.",shd_pick:"خلّيها ظل",shd_drop:"شيل الظل",shd_none:"لسه مفيش ظلال. اختار لحد 3 من عاداتك اللي بتشتغل عليها.",shd_noBad:"أضف عادة بتحب تبطلها وهتقدر تحوّلها لظل.",shd_strong:"لسه قوي",shd_fading:"بيضعف",shd_weak:"ضعيف وبيساعدك",shd_str:"القوة {n}٪ · قاومت {d} يوم من آخر 14",shd_ally:"ظل مروّض: {n}",ab_title:"قدراتك",ab_passive:"دائمة",ab_active:"نشطة",ab_ultimate:"نهائية",ab_buffs:"التعزيزات الحالية (من أكتر سماتك شغلًا الأسبوع ده)",ab_none:"لسه مفيش — بتظهر مع التقدّم.",ab_offer:"عرض جديد — قدرة {k}",ab_offerHint:"اختار واحدة، أو سيبهم لو مش محتاج دلوقتي.",ab_skip:"مش دلوقتي",ab_replaceQ:"السلوتات مليانة. تبدّل أنهي واحدة؟",ab_cancel:"رجوع",ab_slots:"{n} من {m}",ab_buffsNone:"اشتغل على أي سمة الأسبوع ده وهتظهر.",ab_note:"القدرات هوية لشخصيتك في المغامرة، وبتتعرض عليك حسب السمات اللي اشتغلت عليها فعلًا.",tab_adv:"المغامرة",adv_stepsT:"خطوات الرحلة",adv_vStory:"القصة",adv_vQuests:"المهام",adv_places:"الأماكن",adv_qMain:"المهام الأساسية",adv_qSide:"المهام الجانبية",adv_qSteps:"الخطوات",adv_qLamps:"فوانيس {n}/{total}",adv_qEmbers:"جمرات {n}/{total}",adv_qRead:"اقرا الصفحة",adv_rwLantern:"فانوس",adv_rwEmber:"جمرة",adv_hub:"رجوع للأماكن",adv_qNote:"كل مهمة بتديك مكافأة صغيرة، لكن تقدّمك الحقيقي دايمًا من عاداتك.",adv_qNone:"لسه مفيش مهام. كمّل في القصة وهتتفتح لك.",adv_qNeed:"المطلوب",adv_qGet:"المكافأة",adv_qStart:"ابدأ",adv_qContinue:"كمّل",adv_qDone:"خلصت",adv_rg_valley:"وادي الفوانيس",adv_rg_ember:"تلال الجمر",adv_rwGold:"{n} ذهب",adv_rwGear:"عتاد {r}",adv_rwAbA:"قدرة نشطة",adv_rwAbP:"قدرة دائمة",adv_gearGot:"طلع معاك عتاد: {x}",adv_abGot:"اتفتحلك عرض قدرة جديد في الشخصية",adv_todayN:"اتكسب النهاردة {n} من {max} خطوات. كل إنجاز حقيقي بيفتحلك خطوة.",adv_cost:"خطوة {a}",adv_costAny:"خطوة",adv_need:"محتاج خطوة {a} — سجّل إنجاز في {a} وتعالى 🌿",adv_needAny:"محتاج خطوة — سجّل أي إنجاز وتعالى 🌿",adv_gate:"محتاج {n} فوانيس منوّرة",adv_lanterns:"الفوانيس: {n} من {total}",adv_loadErr:"مقدرناش نحمّل الرحلة دلوقتي. جرّب تحدّث الصفحة.",adv_loading:"جاري تحميل الرحلة…",adv_end:"خلصت رحلة وادي الفوانيس 🏮 فيه تلال فوق الوادي لو عايز تكمّل.",adv_end2:"خلصت رحلة تلال الجمر 🔥 المنطقة الجاية قريب بإذن الله.",adv_got:"اتضافت لليوميات: {x}",adv_lit:"فانوس جديد ولّع 🏮",adv_walkWith:"رفيقك: {n}",tab_report:"التقرير",tab_shop:"المتجر",tab_char:"الشخصية",tab_log:"السجل",tab_settings:"الإعدادات",
  a_health:"الصحة",a_learning:"العلم",a_relationships:"العلاقات",a_spirit:"الروح",a_work:"العمل والإنجاز",a_service:"الخدمة",
  tip_health:"امشِ ١٠ دقائق اليوم",tip_learning:"اقرأ أو تعلّم شيئًا لمدة ١٠ دقائق",tip_relationships:"كلّم شخصًا عزيزًا عليك",
  tip_spirit:"خمس دقائق هدوء وتأمّل أو ذكر",tip_work:"ابدأ أصغر مهمة مؤجَّلة لمدة ١٠ دقائق",tip_service:"اعمل معروفًا صغيرًا لأحدهم",
@@ -351,7 +372,7 @@ ar:{
  rp_refl:"تأمّل اليوم",rp_reflPh:"إيه اللي نجح؟ إيه اللي صعب؟ إيه خطوتك الجاية؟",rp_save:"حفظ",rp_next:"خطوة مقترحة بكرة: {tip}.",
  sh_title:"متجر المكافآت الحقيقية",sh_add:"+ مكافأة",sh_balance:"رصيدك: {c} — حدّد الأسعار بنفسك، واشترِ بس لما تستحق.",
  sh_buy:"اشترِ",sh_inv:"مخزونك",sh_empty:"لسه فاضي. أول مكافأة بتشتريها هتظهر هنا.",sh_boughtOn:"اشتريت {d}",sh_usedS:"استُخدمت ✓",sh_use:"استمتعت بيها",
- c_level:"المستوى {n}",c_age:"{n} سنة",c_goal:"الهدف:",c_gender:"الجنس (للأفاتار)",c_m:"ذكر",c_f:"أنثى",c_cover:"غطاء الرأس",c_yes:"نعم",c_no:"لا",
+ c_level:"المستوى {n}",c_age:"{n} سنة",c_goal:"الهدف:",c_gender:"الجنس (للأفاتار)",c_m:"ذكر",c_f:"أنثى",
  c_skin:"لون البشرة",c_robe:"لون الثوب",c_editProfile:"تعديل الاسم والهدف",c_note:"الأفاتار بوجه فاضي دايمًا، وبتظهر عليه أشياء بس لما تكسبها بمستواك.",
  c_attrs:"السمات",c_attrLv:"مستوى {n} · {x} خبرة",c_titles:"الألقاب (من الحياة الحقيقية)",c_gear:"معداتك",c_gearLock:"{n} — مستوى {l}",c_aria:"شخصيتك",
  lo_empty:"السجل فاضي لسه.",lo_undo:"تراجع",
@@ -375,10 +396,10 @@ ar:{
  tr_cd:"بعد {n} دور",tr_noSta:"التحمّل مش كفاية",tr_cost:"تحمّل {n}",tr_shield:"درع {n}",
  tr_ward:"حماية {n}",tr_wave:"موجة {n}/{m}",tr_log_ward:"{foe} امتص الحماية: {n}",tr_log_regen:"{foe} استعاد {n}",tr_log_wave:"موجة جديدة قدّامك",adv_embers:"الجمرات: {n}/{total}",adv_gateEmber:"لازم تشعل {n} جمرات الأول.",
  tr_log_hit:"ضربت {foe} بقوة {n}",tr_log_crit:"ضربة قوية! {n} على {foe}",tr_log_down:"{foe} اتهزم",tr_log_foe:"{foe} لمسك: {n}",tr_log_absorb:"الدرع امتص {n}",tr_log_heal:"اتعالجت {n}",tr_log_shield:"درع جديد {n}",tr_log_sta:"تحمّل +{n}",tr_log_haste:"بقيت أسرع لدورين",tr_log_rest:"ارتحت: تحمّل +{n}",
- tab_gear:"العتاد",gr_got:"طلع معاك",gr_gold:"ذهب المغامرة",gr_goldNote:"بيتجمع من عاداتك زي العملات بالظبط، بس ده حسابه لوحده. فتح الصناديق مش بيخصم من عملاتك الحقيقية.",
+ gr_got:"طلع معاك",gr_gold:"ذهب المغامرة",gr_goldNote:"بيتجمع من عاداتك زي العملات بالظبط، بس ده حسابه لوحده. فتح الصناديق مش بيخصم من عملاتك الحقيقية.",
  gr_giftT:"هدية مننا",gr_giftNote:"هدية إضافية على صندوقك. ملهاش سعر ومش بتتشرى، وإحنا اللي بنختارها لك.",gr_giftBtn:"احصل على هديتك",
  gr_boxes:"الصناديق",gr_box:"صندوق {tier}",gr_guar:"فيه قطعة عتاد {tier} أكيد.",gr_open:"افتح",gr_need:"ناقصك {n} ذهب.",gr_advOnly:"العتاد للمغامرة بس. مش بيغيّر الخبرة ولا المستوى ولا العملات.",
- gr_equipped:"اللي لابسه",gr_bag:"شنطتك",gr_bagEmpty:"لسه فاضية. أول صندوق بيبدأ المجموعة.",gr_equip:"البس",gr_unequip:"اخلع",gr_slotEmpty:"فاضي",gr_power:"قوة {n}",
+ gr_equipped:"اللي لابسه",gr_bag:"شنطتك",gr_bagEmpty:"لسه فاضية. أول صندوق بيبدأ المجموعة.",gr_equip:"البس",gr_unequip:"اخلع",gr_power:"قوة {n}",
  gr_s_head:"الرأس",gr_s_body:"الجسم",gr_s_main:"اليد الرئيسية",gr_s_off:"اليد التانية",gr_s_legs:"القدمين",gr_s_ring:"خاتم",gr_s_bracelet:"سوار",
  gr_t_common:"عادي",gr_t_uncommon:"غير شائع",gr_t_rare:"نادر",gr_t_epic:"ملحمي",gr_t_legendary:"أسطوري",
  hf_new:"عادة جديدة",hf_edit:"تعديل عادة",hf_name:"الاسم",hf_type:"النوع",hf_typeGood:"عادة أبنيها",hf_typeBad:"عادة أتخلص منها",hf_attr:"الجانب",
@@ -394,7 +415,7 @@ ar:{
 },
 en:{
  appTitle:"Saai — Your Real Journey",
- tab_home:"My habits",h_undoMark:"Undo this entry",h_undoHint:"Tapped by mistake? Tap the check again to undo it.",h_slipUndo:"Undo slip",cal_limit:"You can log up to 30 days back.",cal_pm:"Previous month",cal_nm:"Next month",coinWord:"coins",au_tag:"Your real life builds the hero.",au_agree:"I have read and agree to the {terms} and the {privacy}.",au_agreeNeed:"Please tick the box to accept the Terms and Privacy Policy first.",au_terms:"Terms of Use",au_privacy:"Privacy Policy",au_legal:"Legal",tab_more:"More",shd_title:"Your shadows",shd_note:"A shadow is not a verdict or a punishment. It is a habit you chose to ease. Each day you resist, it fades, and a slip never strengthens it. As it fades it becomes an ally. This choice is private to you.",shd_pick:"Make it a shadow",shd_drop:"Remove shadow",shd_none:"No shadows yet. Pick up to 3 of the habits you are working on.",shd_noBad:"Add a habit you want to quit and you can turn it into a shadow.",shd_strong:"Still strong",shd_fading:"Fading",shd_weak:"Weak and helping you",shd_str:"Strength {n}% · resisted {d} of the last 14 days",shd_ally:"Tamed shadow: {n}",ab_title:"Your abilities",ab_passive:"Passives",ab_active:"Actives",ab_ultimate:"Ultimate",ab_buffs:"Current buffs (from the attributes you worked on most this week)",ab_none:"None yet — they appear as you progress.",ab_offer:"New offer — {k}",ab_offerHint:"Pick one, or leave them if you don't need one now.",ab_skip:"Not now",ab_replaceQ:"Your slots are full. Replace which one?",ab_cancel:"Back",ab_slots:"{n} of {m}",ab_buffsNone:"Work on any attribute this week and they will show up.",ab_note:"Abilities are your character's identity in the journey, offered according to the attributes you really worked on.",tab_adv:"Journey",adv_stepsT:"Journey steps",adv_vStory:"Story",adv_vQuests:"Quests",adv_places:"Places",adv_qMain:"Main quests",adv_qSide:"Side quests",adv_qSteps:"Steps",adv_qLamps:"Lanterns {n}/{total}",adv_qEmbers:"Embers {n}/{total}",adv_qRead:"Read the page",adv_rwLantern:"Lantern",adv_rwEmber:"Ember",adv_hub:"Back to places",adv_qNote:"Every quest gives a small reward, but your real progress always comes from your habits.",adv_qNone:"No quests yet. Keep going in the story and they will open.",adv_qNeed:"Needed",adv_qGet:"Reward",adv_qStart:"Start",adv_qContinue:"Continue",adv_qDone:"Done",adv_rg_valley:"Lantern Valley",adv_rg_ember:"Ember Hills",adv_rwGold:"{n} gold",adv_rwGear:"{r} gear",adv_rwAbA:"Active ability",adv_rwAbP:"Passive ability",adv_gearGot:"You found gear: {x}",adv_abGot:"A new ability offer is waiting in Character",adv_todayN:"Earned {n} of {max} steps today. Every real action opens a step.",adv_cost:"{a} step",adv_costAny:"Any step",adv_need:"Needs a {a} step — log a {a} action and come back 🌿",adv_needAny:"Needs a step — log any action and come back 🌿",adv_gate:"Needs {n} lit lanterns",adv_lanterns:"Lanterns: {n} of {total}",adv_loadErr:"Couldn't load the journey right now. Try refreshing.",adv_loading:"Loading the journey…",adv_end:"You finished the Lantern Valley journey 🏮 There are hills above the valley if you wish to continue.",adv_end2:"You finished the Ember Hills journey 🔥 The next region opens soon, God willing.",adv_got:"Added to your journal: {x}",adv_lit:"A new lantern is lit 🏮",adv_walkWith:"Companion: {n}",tab_report:"Report",tab_shop:"Shop",tab_char:"Character",tab_log:"Log",tab_settings:"Settings",
+ tab_home:"My habits",ch_me:"Me",ch_hero:"Hero",sh_treats:"My rewards",sh_adv:"Adventure shop",c_custom:"Customize look",c_best:"Best streak: {n}",c_days:"Active days: {n}",ch_rank:"Your rank",ch_next:"Next title: {t} at level {l} ({k} to go)",ch_maxRank:"You reached the highest title.",ch_slotNone:"No piece fits here yet.",ch_dollHint:"Tap a slot to equip or swap.",h_undoMark:"Undo this entry",h_undoHint:"Tapped by mistake? Tap the check again to undo it.",h_slipUndo:"Undo slip",cal_limit:"You can log up to 30 days back.",cal_pm:"Previous month",cal_nm:"Next month",coinWord:"coins",au_tag:"Your real life builds the hero.",au_agree:"I have read and agree to the {terms} and the {privacy}.",au_agreeNeed:"Please tick the box to accept the Terms and Privacy Policy first.",au_terms:"Terms of Use",au_privacy:"Privacy Policy",au_legal:"Legal",tab_more:"More",shd_title:"Your shadows",shd_note:"A shadow is not a verdict or a punishment. It is a habit you chose to ease. Each day you resist, it fades, and a slip never strengthens it. As it fades it becomes an ally. This choice is private to you.",shd_pick:"Make it a shadow",shd_drop:"Remove shadow",shd_none:"No shadows yet. Pick up to 3 of the habits you are working on.",shd_noBad:"Add a habit you want to quit and you can turn it into a shadow.",shd_strong:"Still strong",shd_fading:"Fading",shd_weak:"Weak and helping you",shd_str:"Strength {n}% · resisted {d} of the last 14 days",shd_ally:"Tamed shadow: {n}",ab_title:"Your abilities",ab_passive:"Passives",ab_active:"Actives",ab_ultimate:"Ultimate",ab_buffs:"Current buffs (from the attributes you worked on most this week)",ab_none:"None yet — they appear as you progress.",ab_offer:"New offer — {k}",ab_offerHint:"Pick one, or leave them if you don't need one now.",ab_skip:"Not now",ab_replaceQ:"Your slots are full. Replace which one?",ab_cancel:"Back",ab_slots:"{n} of {m}",ab_buffsNone:"Work on any attribute this week and they will show up.",ab_note:"Abilities are your character's identity in the journey, offered according to the attributes you really worked on.",tab_adv:"Journey",adv_stepsT:"Journey steps",adv_vStory:"Story",adv_vQuests:"Quests",adv_places:"Places",adv_qMain:"Main quests",adv_qSide:"Side quests",adv_qSteps:"Steps",adv_qLamps:"Lanterns {n}/{total}",adv_qEmbers:"Embers {n}/{total}",adv_qRead:"Read the page",adv_rwLantern:"Lantern",adv_rwEmber:"Ember",adv_hub:"Back to places",adv_qNote:"Every quest gives a small reward, but your real progress always comes from your habits.",adv_qNone:"No quests yet. Keep going in the story and they will open.",adv_qNeed:"Needed",adv_qGet:"Reward",adv_qStart:"Start",adv_qContinue:"Continue",adv_qDone:"Done",adv_rg_valley:"Lantern Valley",adv_rg_ember:"Ember Hills",adv_rwGold:"{n} gold",adv_rwGear:"{r} gear",adv_rwAbA:"Active ability",adv_rwAbP:"Passive ability",adv_gearGot:"You found gear: {x}",adv_abGot:"A new ability offer is waiting in Character",adv_todayN:"Earned {n} of {max} steps today. Every real action opens a step.",adv_cost:"{a} step",adv_costAny:"Any step",adv_need:"Needs a {a} step — log a {a} action and come back 🌿",adv_needAny:"Needs a step — log any action and come back 🌿",adv_gate:"Needs {n} lit lanterns",adv_lanterns:"Lanterns: {n} of {total}",adv_loadErr:"Couldn't load the journey right now. Try refreshing.",adv_loading:"Loading the journey…",adv_end:"You finished the Lantern Valley journey 🏮 There are hills above the valley if you wish to continue.",adv_end2:"You finished the Ember Hills journey 🔥 The next region opens soon, God willing.",adv_got:"Added to your journal: {x}",adv_lit:"A new lantern is lit 🏮",adv_walkWith:"Companion: {n}",tab_report:"Report",tab_shop:"Shop",tab_char:"Character",tab_log:"Log",tab_settings:"Settings",
  a_health:"Health",a_learning:"Learning",a_relationships:"Relationships",a_spirit:"Spirit",a_work:"Work & Achievement",a_service:"Service",
  tip_health:"Walk for 10 minutes today",tip_learning:"Read or learn something for 10 minutes",tip_relationships:"Reach out to someone dear to you",
  tip_spirit:"Five quiet minutes of reflection or remembrance",tip_work:"Start your smallest postponed task for 10 minutes",tip_service:"Do a small kind act for someone",
@@ -421,7 +442,7 @@ en:{
  rp_refl:"Today's reflection",rp_reflPh:"What went well? What was hard? What's your next step?",rp_save:"Save",rp_next:"Suggested step for tomorrow: {tip}.",
  sh_title:"Real-life rewards shop",sh_add:"+ Reward",sh_balance:"Balance: {c} — set the prices yourself, and buy only when you've earned it.",
  sh_buy:"Buy",sh_inv:"Your inventory",sh_empty:"Empty for now. Your first reward will show up here.",sh_boughtOn:"bought {d}",sh_usedS:"Used ✓",sh_use:"I enjoyed it",
- c_level:"Level {n}",c_age:"{n} years old",c_goal:"Goal:",c_gender:"Gender (for the avatar)",c_m:"Male",c_f:"Female",c_cover:"Head covering",c_yes:"Yes",c_no:"No",
+ c_level:"Level {n}",c_age:"{n} years old",c_goal:"Goal:",c_gender:"Gender (for the avatar)",c_m:"Male",c_f:"Female",
  c_skin:"Skin tone",c_robe:"Robe color",c_editProfile:"Edit name and goal",c_note:"The avatar always has a blank face, and items appear on it only as you earn them by leveling up.",
  c_attrs:"Attributes",c_attrLv:"Level {n} · {x} XP",c_titles:"Titles (earned in real life)",c_gear:"Your gear",c_gearLock:"{n} — level {l}",c_aria:"Your character",
  lo_empty:"The log is empty for now.",lo_undo:"Undo",
@@ -445,10 +466,10 @@ en:{
  tr_cd:"in {n} turns",tr_noSta:"Not enough stamina",tr_cost:"Stamina {n}",tr_shield:"Shield {n}",
  tr_ward:"Ward {n}",tr_wave:"Wave {n}/{m}",tr_log_ward:"{foe} soaked up the ward: {n}",tr_log_regen:"{foe} recovered {n}",tr_log_wave:"A new wave steps forward",adv_embers:"Embers: {n}/{total}",adv_gateEmber:"Kindle {n} embers first.",
  tr_log_hit:"You hit {foe} for {n}",tr_log_crit:"A strong blow! {n} on {foe}",tr_log_down:"{foe} is defeated",tr_log_foe:"{foe} touches you: {n}",tr_log_absorb:"Your shield absorbed {n}",tr_log_heal:"You healed {n}",tr_log_shield:"New shield {n}",tr_log_sta:"Stamina +{n}",tr_log_haste:"You are faster for 2 turns",tr_log_rest:"You rested: stamina +{n}",
- tab_gear:"Gear",gr_got:"You got",gr_gold:"Adventure gold",gr_goldNote:"It grows from your habits like coins do, but it is kept separately. Opening boxes never takes from your real coins.",
+ gr_got:"You got",gr_gold:"Adventure gold",gr_goldNote:"It grows from your habits like coins do, but it is kept separately. Opening boxes never takes from your real coins.",
  gr_giftT:"A gift from us",gr_giftNote:"An extra gift on your box. It has no price and can't be bought. We pick it for you.",gr_giftBtn:"Get your gift",
  gr_boxes:"Boxes",gr_box:"{tier} box",gr_guar:"Always holds one {tier} piece of gear.",gr_open:"Open",gr_need:"{n} more gold needed.",gr_advOnly:"Gear is for the adventure only. It never changes XP, level or coins.",
- gr_equipped:"Wearing",gr_bag:"Your bag",gr_bagEmpty:"Empty for now. Your first box starts the collection.",gr_equip:"Wear",gr_unequip:"Take off",gr_slotEmpty:"Empty",gr_power:"Power {n}",
+ gr_equipped:"Wearing",gr_bag:"Your bag",gr_bagEmpty:"Empty for now. Your first box starts the collection.",gr_equip:"Wear",gr_unequip:"Take off",gr_power:"Power {n}",
  gr_s_head:"Head",gr_s_body:"Body",gr_s_main:"Main hand",gr_s_off:"Off hand",gr_s_legs:"Feet",gr_s_ring:"Ring",gr_s_bracelet:"Bracelet",
  gr_t_common:"Common",gr_t_uncommon:"Uncommon",gr_t_rare:"Rare",gr_t_epic:"Epic",gr_t_legendary:"Legendary",
  hf_new:"New habit",hf_edit:"Edit habit",hf_name:"Name",hf_type:"Type",hf_typeGood:"A habit I'm building",hf_typeBad:"A habit I'm quitting",hf_attr:"Area",
@@ -772,7 +793,7 @@ function avatarSVG(){
     s+=`<path d="M64 96 L44 200 L62 206 L74 130 Z" fill="${dark}"/><path d="M136 96 L156 200 L138 206 L126 130 Z" fill="${dark}"/>`;
     s+=`<circle cx="53" cy="205" r="8" fill="${skin}"/><circle cx="147" cy="205" r="8" fill="${skin}"/>`;
     s+=`<rect x="90" y="76" width="20" height="22" rx="8" fill="${skin}"/>`;
-    if(c.cover){
+    if(true){   // the female avatar always wears the head covering (owner decision)
       s+=`<path d="M100 28 C66 28 62 66 66 98 C80 110 120 110 134 98 C138 66 134 28 100 28Z" fill="${robe}"/>`;
       s+=`<ellipse cx="100" cy="62" rx="21" ry="25" fill="${skin}"/>`;
     } else {
@@ -1127,9 +1148,9 @@ function vShadows(){
 }
 
 const TAB_KEYS = ["home","adv","char","shop","more","report","log","settings"];
-const NAV_ITEMS = [["home","sun"],["adv","compass"],["char","person"],["shop","bag"],["more","dots"]], MORE_KEYS = ["more","goals","gear","report","log","settings"];
+const NAV_ITEMS = [["home","sun"],["adv","compass"],["char","person"],["shop","bag"],["more","dots"]], MORE_KEYS = ["more","goals","report","log","settings"];
 function vMore(){
-  return `<div class="morelist">`+[["goals","compass"],["gear","bag"],["report","report"],["log","log"],["settings","settings"]].map(([k,ic])=>`<button data-a="tab" data-v="${k}">${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</div>`;
+  return `<div class="morelist">`+[["goals","compass"],["report","report"],["log","log"],["settings","settings"]].map(([k,ic])=>`<button data-a="tab" data-v="${k}">${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</div>`;
 }
 function render(){
   const app=$("app");
@@ -1144,7 +1165,7 @@ function render(){
   const inMore = MORE_KEYS.includes(ui.tab);
   const nav = `<nav class="nav" aria-label="${t("appTitle")}"><div class="brand">${ico("lantern")}<span>${lang==="ar"?"سعي":"Saai"}</span></div>`+
     NAV_ITEMS.map(([k,ic])=>`<button data-a="tab" data-v="${k}" class="${(ui.tab===k||(k==="more"&&inMore))?"on":""}" ${(ui.tab===k)?'aria-current="page"':""}>${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</nav>`;
-  const view = ({home:vHome,adv:vAdventure,goals:vGoals,gear:vGear,more:vMore,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings}[ui.tab]||vHome)();
+  const view = ({home:vHome,adv:vAdventure,goals:vGoals,more:vMore,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings}[ui.tab]||vHome)();
   h = `<div class="shell">${nav}<main class="main">${h}${ui.tab==="home"?"":`<h1 class="pagetitle">${t("tab_"+ui.tab)}</h1>`}${view}</main></div>`;
   app.innerHTML=h;
 }
@@ -1271,6 +1292,11 @@ function vReport(){
   return h;
 }
 function vShop(){
+  const view=ui.shopView==="adv"?"adv":"treats";
+  const tabs=viewTabs("shopView",view,[["treats",t("sh_treats")],["adv",t("sh_adv")]]);
+  return tabs+(view==="adv"?vBoxes():vTreats());
+}
+function vTreats(){
   const c=coins();
   let h=`<div class="card"><div class="row"><h3 class="grow">${t("sh_title")}</h3><button class="btn gold sm" data-a="shopForm">${t("sh_add")}</button></div>
     <p class="muted">${t("sh_balance",{c:`<b style="color:var(--gold2)">${ico("coin")} ${c}</b>`})}</p><div class="grid" style="margin-top:10px">`;
@@ -1299,7 +1325,7 @@ function seg(k,cur,opts){ return `<div class="seg">${opts.map(([v,label])=>`<but
 let GEAR = null, GEAR_ERR = false, grLoading = false;
 async function loadGear(){
   try{ const r=await fetch("content/gear.json"); if(!r.ok) throw new Error("http"); const d=await r.json(); d.byId=Object.fromEntries(d.items.map(i=>[i.id,i])); d.tierIdx=Object.fromEntries(d.tiers.map((x,i)=>[x.id,i])); GEAR=d; }catch(e){ GEAR_ERR=true; }
-  grLoading=false; if(ui.tab==="gear"||ui.tab==="adv") render();
+  grLoading=false; if(["char","shop","adv"].includes(ui.tab)) render();
 }
 const advGoldBonus = () => state.adventure.items.filter(x=>x.type==="gold").reduce((a,x)=>a+(x.amt||0),0);
 const gold = () => Math.max(0, state.log.reduce((a,e)=>a+((e.coins||0)>0?e.coins:0),0) + advGoldBonus() - state.gear.buys.reduce((a,b)=>a+b.price,0));
@@ -1369,7 +1395,7 @@ const GEAR_ART = {
 };
 const gearArt = (slot) => `<svg class="gart" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${GEAR_ART[slot]||""}</svg>`;
 const grCard = (o,extra="") => { const it=GEAR.byId[o.item]; return `<div class="gcard t-${it.tier}"><div class="grow2">${gearArt(it.slot)}<div><div class="gsl">${t("gr_s_"+it.slot)}</div><b>${esc(grName(it))}</b></div></div><small>${t("gr_t_"+it.tier)} · ${t("gr_power",{n:grPower(o)})}</small>${extra}</div>`; };
-function vGear(){
+function vBoxes(){
   if(GEAR_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
   if(!GEAR){ if(!grLoading){ grLoading=true; loadGear(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
   const g=gold(); let h="";
@@ -1380,15 +1406,31 @@ function vGear(){
   if(pend.length) h+=`<div class="card gift"><h3>${t("gr_giftT")}</h3><p class="muted">${t("gr_giftNote")}</p><div class="acts"><button class="btn gold" data-a="grGift" data-id="${pend[0].id}">${t("gr_giftBtn")}</button></div></div>`;
   h+=`<div class="card"><h3>${t("gr_boxes")}</h3>`+GEAR.boxes.map(b=>`<div class="item"><div class="row"><div class="grow"><b>${t("gr_box",{tier:t("gr_t_"+b.tier)})}</b><div class="muted">${t("gr_guar",{tier:t("gr_t_"+b.tier)})}</div></div>
     <button class="btn ${g>=b.price?"gold":""} sm" data-a="grBuy" data-id="${b.id}" ${g>=b.price?"":"disabled"}>${t("gr_open")} · ${b.price}</button></div>${g>=b.price?"":`<div class="muted">${t("gr_need",{n:b.price-g})}</div>`}</div>`).join("")+`<p class="muted" style="margin-top:10px">${t("gr_milestoneNote")}</p><p class="muted">${t("gr_advOnly")}</p></div>`;
-  const eq=state.gear.equipped, ownedBy=u=>state.gear.owned.find(o=>o.uid===u);
-  h+=`<div class="card"><h3>${t("gr_equipped")}</h3><div class="gslots">`+GEAR.slots.map(sl=>{
-    const list=(eq[sl.id]||[]).map(ownedBy).filter(Boolean); let cells="";
-    for(let i=0;i<sl.count;i++) cells+=list[i]?grCard(list[i],`<button class="btn sm soft" data-a="grEquip" data-id="${list[i].uid}">${t("gr_unequip")}</button>`):`<div class="gcard empty"><div class="gsl">${t("gr_s_"+sl.id)}</div><small>${t("gr_slotEmpty")}</small></div>`;
-    return cells; }).join("")+`</div></div>`;
-  const eqSet=new Set(Object.values(eq).flat());
-  const bag=state.gear.owned.filter(o=>!eqSet.has(o.uid)).sort((a,b)=>GEAR.tierIdx[GEAR.byId[b.item].tier]-GEAR.tierIdx[GEAR.byId[a.item].tier]);
-  h+=`<div class="card"><h3>${t("gr_bag")}</h3>${bag.length?`<div class="gslots">${bag.map(o=>grCard(o,`<button class="btn sm" data-a="grEquip" data-id="${o.uid}">${t("gr_equip")}</button>`)).join("")}</div>`:`<p class="muted">${t("gr_bagEmpty")}</p>`}</div>`;
   return h;
+}
+
+const DOLL_L=[["head",0],["body",0],["legs",0],["bracelet",0]], DOLL_R=[["main",0],["off",0],["ring",0],["ring",1]];
+function dollSlot([sl,idx]){
+  const eq=state.gear.equipped, o=(eq[sl]||[]).map(u=>state.gear.owned.find(x=>x.uid===u)).filter(Boolean)[idx];
+  if(o){ const it=GEAR.byId[o.item]; return `<button class="dslot t-${it.tier}" data-a="slotOpen" data-v="${sl}" data-i="${idx}" aria-label="${esc(grName(it))}">${gearArt(sl)}<small>${esc(grName(it))}</small></button>`; }
+  return `<button class="dslot empty" data-a="slotOpen" data-v="${sl}" data-i="${idx}" aria-label="${t("gr_s_"+sl)}">${gearArt(sl)}<small>${t("gr_s_"+sl)}</small></button>`;
+}
+function slotPicker(sl,idx){
+  const eq=state.gear.equipped, cur=(eq[sl]||[]).map(u=>state.gear.owned.find(x=>x.uid===u)).filter(Boolean)[idx];
+  const eqSet=new Set(Object.values(eq).flat());
+  const bag=state.gear.owned.filter(o=>GEAR.byId[o.item].slot===sl&&!eqSet.has(o.uid)).sort((a,b)=>GEAR.tierIdx[GEAR.byId[b.item].tier]-GEAR.tierIdx[GEAR.byId[a.item].tier]);
+  openModal(`<h2>${t("gr_s_"+sl)}</h2>${cur?`<h3>${t("gr_equipped")}</h3><div class="gslots">${grCard(cur,`<button class="btn sm soft" data-a="grEquip" data-id="${cur.uid}">${t("gr_unequip")}</button>`)}</div>`:""}
+    ${bag.length?`<h3 style="margin-top:12px">${t("gr_bag")}</h3><div class="gslots">${bag.map(o=>grCard(o,`<button class="btn sm gold" data-a="grEquip" data-id="${o.uid}">${t("gr_equip")}</button>`)).join("")}</div>`:`<p class="muted">${t("ch_slotNone")}</p>`}
+    <div class="acts"><button class="btn" data-a="close">${t("m_cancel")}</button></div>`);
+}
+function vLoadout(){
+  if(GEAR_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
+  if(!GEAR){ if(!grLoading){ grLoading=true; loadGear(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
+  const eq=state.gear.equipped, eqSet=new Set(Object.values(eq).flat());
+  let h=`<div class="card stage"><h3>${t("gr_equipped")}</h3><div class="doll"><div class="dcol">${DOLL_L.map(dollSlot).join("")}</div><div class="av big">${avatarSVG()}</div><div class="dcol">${DOLL_R.map(dollSlot).join("")}</div></div>
+    <p class="muted" style="text-align:center;margin:8px 0 0">${t("ch_dollHint")}</p></div>`;
+  const bag=state.gear.owned.filter(o=>!eqSet.has(o.uid)).sort((a,b)=>GEAR.tierIdx[GEAR.byId[b.item].tier]-GEAR.tierIdx[GEAR.byId[a.item].tier]);
+  return h+`<div class="card"><h3>${t("gr_bag")}</h3>${bag.length?`<div class="gslots">${bag.map(o=>grCard(o,`<button class="btn sm" data-a="grEquip" data-id="${o.uid}">${t("gr_equip")}</button>`)).join("")}</div>`:`<p class="muted">${t("gr_bagEmpty")}</p>`}</div>`;
 }
 
 /* ====================== الأهداف ======================
@@ -1659,29 +1701,37 @@ function vFight(f){
   s+=`<div class="flog">${f.log.slice(-4).reverse().map(e=>`<div>${fightLine(e)}</div>`).join("")}</div></div>`;
   return s;
 }
-function vChar(){ return vCharCard()+vCards()+vHeroStats()+vAbilities()+vShadows(); }
-function vCharCard(){
-  const c=state.char, xp=xpTotal(), li=levelInfo(xp);
-  let h=`<div class="card"><div class="avwrap"><div class="av">${avatarSVG()}</div><div class="grow" style="min-width:230px">
-    <h3 style="font-size:1.3rem">${esc(c.name)}</h3>
-    <p class="muted">${t("c_level",{n:li.lvl})} · ${lifeTitle(li.lvl)}${c.age?` · ${t("c_age",{n:esc(c.age)})}`:""}</p>
-    ${c.quest?`<p style="margin-top:8px">${ico("work")} <b>${t("c_goal")}</b> ${esc(c.quest)}</p>`:""}
+const viewTabs=(a,cur,items)=>`<div class="seg tabseg" role="tablist">${items.map(([k,l])=>`<button data-a="${a}" data-v="${k}" class="${cur===k?"on":""}" role="tab" aria-selected="${cur===k}">${l}</button>`).join("")}</div>`;
+function vChar(){
+  const view=ui.charView==="hero"?"hero":"me";
+  return viewTabs("charView",view,[["me",t("ch_me")],["hero",t("ch_hero")]])+(view==="hero"?vHero():vMe());
+}
+function vHero(){ return vLoadout()+vHeroStats()+vAbilities()+vShadows(); }
+function vMe(){
+  const c=state.char, xp=xpTotal(), li=levelInfo(xp), pct=Math.round(li.rem/li.need*100);
+  const goods=state.habits.filter(h=>h.type==="good"&&!h.archived), best=Math.max(0,...goods.map(h=>streakOf(h)));
+  const days=new Set(state.log.filter(e=>e.type==="done"||e.type==="resist").map(e=>e.date)).size;
+  let h=`<div class="card stage"><div class="av big">${avatarSVG()}</div><h2 class="hname">${esc(c.name)}</h2>
+    <div class="hmeta"><span class="rank r${rankTier(li.lvl)}">${lifeTitle(li.lvl)}</span><span class="lvbadge">${t("c_level",{n:li.lvl})}</span>${c.age?`<span class="muted">${t("c_age",{n:esc(c.age)})}</span>`:""}</div>
+    <div class="xpbar"><div class="pb"><i style="width:${pct}%"></i></div><small class="muted">${li.rem}/${li.need} ${t("xp")}</small></div>
+    <div class="hchips"><span class="chip ac">${ico("flame")}<span>${t("c_best",{n:best})}</span></span><span class="chip ac a-learning">${ico("calendar")}<span>${t("c_days",{n:days})}</span></span></div>
+    ${c.quest?`<p class="hquest">${ico("work")} <b>${t("c_goal")}</b> ${esc(c.quest)}</p>`:""}
+    <details class="custom"><summary>${t("c_custom")}</summary>
     <label>${t("c_gender")}</label>${seg("gender",c.gender==="f"?"f":"m",[["m",t("c_m")],["f",t("c_f")]])}
-    ${c.gender==="f"?`<label>${t("c_cover")}</label>${seg("cover",c.cover?"1":"0",[["1",t("c_yes")],["0",t("c_no")]])}`:""}
     <label>${t("c_skin")}</label><div>${SKIN.map((s,i)=>`<button class="sw ${(c.skin??0)===i?"on":""}" style="background:${s}" data-a="setc" data-k="skin" data-v="${i}" aria-label="${t("c_skin")} ${i+1}"></button>`).join("")}</div>
     <label>${t("c_robe")}</label><div>${ROBE.map((s,i)=>`<button class="sw ${(c.robe??0)===i?"on":""}" style="background:${s}" data-a="setc" data-k="robe" data-v="${i}" aria-label="${t("c_robe")} ${i+1}"></button>`).join("")}</div>
-    <div class="acts"><button class="btn sm" data-a="profileForm">${t("c_editProfile")}</button></div>
-    <p class="muted" style="margin-top:6px">${t("c_note")}</p>
-    </div></div></div>`;
-  h+=`<div class="card"><h3>${t("c_attrs")}</h3>`;
-  ATTRS.forEach(a=>{ const v=attrXp(a.id), lv=1+Math.floor(v/100), r=v%100;
-    h+=`<div style="margin-bottom:10px"><div class="row"><span class="grow">${a.icon} ${attrName(a.id)}</span><span class="muted">${t("c_attrLv",{n:lv,x:v})}</span></div><div class="pb"><i style="width:${r}%"></i></div></div>`; });
-  h+=`</div><div class="card"><h3>${t("c_titles")}</h3>`;
-  h+=TITLES.map(x=>{const e=state.titles.find(y=>y.id===x.id);
-     return `<span class="pill ${e?"":"locked"}">${e?ico("lantern"):ico("lock")} ${t("ti_"+x.id)}</span>`}).join("")+`</div>`;
+    <div class="acts"><button class="btn sm" data-a="profileForm">${t("c_editProfile")}</button></div><p class="muted" style="margin-top:6px">${t("c_note")}</p></details></div>`;
+  h+=`<div class="card"><h3>${t("c_attrs")}</h3><div class="atiles">`+ATTRS.map(a=>{ const v=attrXp(a.id), lv=1+Math.floor(v/100), r=v%100;
+    return `<div class="atile a-${a.id}"><div class="ring" style="--p:${r}%"><span>${a.icon}</span></div><b>${attrName(a.id)}</b><small>${t("c_attrLv",{n:lv,x:v})}</small></div>`; }).join("")+`</div></div>`;
+  const tier=rankTier(li.lvl), nxt=RANK_AT[tier]; 
+  h+=`<div class="card"><h3>${t("ch_rank")}</h3><div class="hmeta" style="justify-content:flex-start"><span class="rank r${tier}">${lifeTitle(li.lvl)}</span></div>`+(nxt
+    ?`<div class="pb" style="margin:10px 0 4px"><i style="width:${Math.round((li.lvl-RANK_AT[tier-1])/(nxt-RANK_AT[tier-1])*100)}%"></i></div><small class="muted">${t("ch_next",{t:t("lt_"+nxt),l:nxt,k:nxt-li.lvl})}</small>`
+    :`<p class="muted">${t("ch_maxRank")}</p>`)+`</div>`;
+  h+=`<div class="card"><h3>${t("c_titles")}</h3><div class="medals">`+TITLES.map(x=>{const e=state.titles.find(y=>y.id===x.id);
+     return `<div class="medal ${e?"on":"locked"}">${e?ico("lantern"):ico("lock")}<span>${t("ti_"+x.id)}</span></div>`}).join("")+`</div></div>`;
   h+=`<div class="card"><h3>${t("c_gear")}</h3>`+[3,5,10,20].map(l=>{const n=t("g_"+l);
      return `<span class="pill ${li.lvl>=l?"":"locked"}">${li.lvl>=l?ico("check")+" "+n:ico("lock")+" "+t("c_gearLock",{n,l})}</span>`}).join("")+`</div>`;
-  return h;
+  return h+vCards();
 }
 function vLog(){
   if(!state.log.length) return `<div class="card"><p class="muted">${t("lo_empty")}</p></div>`;
@@ -1945,7 +1995,7 @@ document.addEventListener("click",ev=>{
     case "calMonth": { const [y,m]=(ui.calM||viewDay().slice(0,7)).split("-").map(Number), n=new Date(y,m-1+Number(el.dataset.v),1); ui.calM=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}`; if(ui.calM>today().slice(0,7)) ui.calM=today().slice(0,7); if(ui.calM<minDay().slice(0,7)) ui.calM=minDay().slice(0,7); $("modalRoot").querySelector(".modal").innerHTML=calHTML(); break; }
     case "calPick": { const v=el.dataset.v; ui.day=(/^\d{4}-\d\d-\d\d$/.test(v)&&v<today()&&v>=minDay())?v:null; closeModal(); render(); break; }
     case "calToday": ui.day=null; closeModal(); render(); break;
-    case "tab": ui.grReveal=null; ui.day=null; ui.fight=null; ui.tab=el.dataset.v; if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
+    case "tab": if(el.dataset.v==="gear"){ ui.tab="char"; ui.charView="hero"; render(); break; } ui.grReveal=null; ui.day=null; ui.fight=null; ui.tab=el.dataset.v; if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
     case "goalForm": goalForm(id); break;
     case "goalDone": { const g=state.goals.find(x=>x.id===id); if(g&&!g.done){ g.done=today(); toast(t("gl_toastDone")); relicForGoal(g); save(); render(); } break; }
     case "goalDel": confirmBox(t("gl_delQ"),()=>{ state.goals=state.goals.filter(x=>x.id!==id); state.tomb.push(id); closeModal(); save(); render(); }); break;
@@ -1957,7 +2007,10 @@ document.addEventListener("click",ev=>{
     case "card": showCard(id); break;
     case "grBuy": grBuy(id); break;
     case "grGift": grGift(id); break;
-    case "grEquip": grEquip(id); break;
+    case "grEquip": closeModal(); grEquip(id); break;
+    case "slotOpen": slotPicker(el.dataset.v,+el.dataset.i||0); break;
+    case "charView": ui.charView=el.dataset.v; render(); window.scrollTo(0,0); break;
+    case "shopView": ui.shopView=el.dataset.v; ui.grReveal=null; render(); window.scrollTo(0,0); break;
     case "undoHab": { const ty=el.dataset.t; const e=[...state.log].reverse().find(x=>x.habitId===id&&x.type===ty&&x.date===viewDay()); if(e) undo(e.id); break; }
     case "good": doGood(id); break;
     case "resist": doResist(id); break;

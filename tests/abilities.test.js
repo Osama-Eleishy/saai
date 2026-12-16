@@ -17,7 +17,7 @@ module.exports = async (t) => {
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
   const setXp = xp => ev(x => { state.log = [{ id: 'x', ts: 1, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: x, coins: 0 }]; state.abilities = { passive: [], active: [], ultimate: [], handled: { passive: 0, active: 0, ultimate: 0 } }; }, xp);
-  await t.goTab(p, 'char'); await p.waitForFunction(() => typeof ABIL !== 'undefined' && ABIL);
+  await t.goTab(p, 'hero'); await p.waitForFunction(() => typeof ABIL !== 'undefined' && ABIL);
   // slots by level
   const slots = await ev(() => [1, 2, 3, 4, 5, 10].map(L => ['passive', 'active', 'ultimate'].map(k => abSlots(k, L)).join('')));
   t.check(JSON.stringify(slots) === JSON.stringify(['110', '210', '220', '320', '331', '331']), 'slots by level: P1/A1 at L1, P2 L2, A2 L3, P3 L4, A3 + ultimate L5 (got ' + slots + ')');
@@ -31,18 +31,18 @@ module.exports = async (t) => {
   t.check(share > 0.4, 'offers lean toward the attribute you worked on (work share ' + share.toFixed(2) + ' vs 0.14 baseline)');
   // UI flow: pick first passive at level 1
   await ev(() => { state.charId = 'fixed'; state.log = []; state.abilities = { passive: [], active: [], ultimate: [], handled: { passive: 0, active: 0, ultimate: 0 } }; render(); });
-  await t.goTab(p, 'home'); await t.goTab(p, 'char');
+  await t.goTab(p, 'home'); await t.goTab(p, 'hero');
   await p.locator('[data-a=abPick][data-k=passive]').first().click();
   t.check(await ev(() => state.abilities.passive.length === 1 && state.abilities.handled.passive === 1), 'picking an offer fills a slot');
   t.check(await ev(() => abOffer('passive')) === null, 'no second passive offer until level 2');
   // ignore
   await ev(() => { state.log = [{ id: 'x', ts: 1, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 130, coins: 0 }]; render(); });
-  await t.goTab(p, 'home'); await t.goTab(p, 'char');
+  await t.goTab(p, 'home'); await t.goTab(p, 'hero');
   await p.locator('[data-a=abSkip][data-k=passive]').click();
   t.check(await ev(() => state.abilities.passive.length === 1 && state.abilities.handled.passive === 2), 'ignoring an offer keeps the loadout and uses up the offer');
   // slots full -> replace flow (level 10: passives 3 filled, then new offer at 7 and 10)
   await ev(() => { state.log = [{ id: 'x', ts: 1, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 100000, coins: 0 }]; state.abilities.passive = ['p_steady', 'p_calm', 'p_kind']; state.abilities.handled.passive = 3; render(); });
-  await t.goTab(p, 'home'); await t.goTab(p, 'char');
+  await t.goTab(p, 'home'); await t.goTab(p, 'hero');
   const offerId = await p.locator('[data-a=abPick][data-k=passive]').first().getAttribute('data-id');
   await p.locator('[data-a=abPick][data-k=passive]').first().click();
   t.check(await p.locator('[data-a=abReplace]').count() === 3, 'with full slots, choosing asks which one to replace');

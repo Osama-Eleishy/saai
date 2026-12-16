@@ -1,5 +1,11 @@
 # Changelog
 
+## Character in two tabs, gear moved, Shop with two tabs, head covering always on
+- Character has two tabs. "Me" is the person: big avatar, rank badge, level and XP bar, six attribute tiles with progress rings, rank ladder, life-title medals, avatar gear by level. "Hero" is the game: a paper-doll (tap a slot to equip, swap or take off), your bag, valley stats, abilities, shadows.
+- Gear left More. Boxes and adventure gold moved to the Shop, which now has two tabs: "My rewards" (your real-life treats) and "Adventure shop" (boxes bought with adventure gold).
+- The head-covering yes/no option is gone: the female avatar always wears it (owner decision; the face stays blank).
+- How to verify: open Character and switch Me/Hero; in Hero tap a doll slot and equip a piece; open Shop and see two tabs, buy a box from the Adventure tab; More no longer lists Gear; choose female in Customise and see the head covering with no option to remove it.
+
 ## Quests merged: main + side, each with description, needs and rewards
 - Journal is gone; everything is under Quests, grouped per region into Main quests (the six places and the Great one) and Side quests. Each row has a short description, what it needs (steps, lanterns/embers or a hero stat) and what it gives (small gold, lantern/ember, gear, ability offer). Finished quests keep their story page under "Read the page".
 - A "Places" button sits next to the Story/Quests switcher in every view and returns to the first page of the region.

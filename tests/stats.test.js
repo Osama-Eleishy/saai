@@ -4,7 +4,7 @@ module.exports = async (t) => {
   const app = await t.freshPlayer(t.browser, be, 'st@b.co', { name: 'St', good: ['Walk'], bad: [] });
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
-  await t.goTab(p, 'char'); await p.waitForSelector('.hstats');
+  await t.goTab(p, 'hero'); await p.waitForSelector('.hstats');
   t.check(await p.locator('.hs').count() === 6, 'six stats are shown, one per area');
   const r = await ev(async () => {
     if(!GEAR){ await loadGear(); }

@@ -144,6 +144,8 @@ async function freshPlayer(browser, backend, email, charOpts = {}, appOpts = {})
 }
 /* go to a tab; report/log/settings live under "More" */
 async function goTab(page, name){
+  if(name === 'hero'){ await goTab(page, 'char'); await page.click('[data-a=charView][data-v=hero]'); return; }
+  if(name === 'boxes' || name === 'gear'){ await goTab(page, 'shop'); await page.click('[data-a=shopView][data-v=adv]'); return; }
   if(!['home', 'adv', 'char', 'shop', 'more'].includes(name)){
     if(!(await page.locator(`[data-a=tab][data-v=${name}]`).count())) await page.click('nav [data-a=tab][data-v=more]');
   }

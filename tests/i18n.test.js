@@ -46,5 +46,10 @@ module.exports = async (t) => {
     let txt = await p.innerText('#app'); txt = txt.replace('العربية', '');
     t.check(!AR.test(txt), `English '${tab}' tab shows no Arabic`);
   }
+  for(const tab of ['hero', 'boxes']){
+    await t.goTab(p, tab); await p.waitForFunction(() => typeof GEAR !== 'undefined' && GEAR && ABIL).catch(() => {}); await t.settle(150);
+    let txt = await p.innerText('#app'); txt = txt.replace('العربية', '');
+    t.check(!AR.test(txt), `English '${tab}' view shows no Arabic`);
+  }
   t.noErrors(app); await app.ctx.close();
 };

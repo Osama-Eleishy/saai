@@ -47,6 +47,13 @@ module.exports = async (t) => {
   // merge across devices
   const m = await ev(() => { const L = JSON.parse(JSON.stringify(state)), R = JSON.parse(JSON.stringify(state)); L.gear.buys = [{ id: 'b1', box: 'box_common', price: 15, ts: 1, gift: false }]; L.gear.owned = [{ uid: 'b1:b', item: 'head_common_1', lvl: 1, ts: 1 }]; R.gear.buys = [{ id: 'b1', box: 'box_common', price: 15, ts: 1, gift: true }, { id: 'b2', box: 'box_rare', price: 100, ts: 2, gift: false }]; R.gear.owned = [{ uid: 'b1:b', item: 'head_common_1', lvl: 1, ts: 1 }, { uid: 'b1:g', item: 'ring_common_2', lvl: 1, ts: 2 }, { uid: 'b2:b', item: 'main_rare_1', lvl: 1, ts: 3 }]; const o = mergeStates(L, R); return { buys: o.gear.buys.length, owned: o.gear.owned.length, gift: o.gear.buys.find(b => b.id === 'b1').gift }; });
   t.check(m.buys === 2 && m.owned === 3 && m.gift === true, 'gear merges across devices (union, claimed gift stays claimed)');
-  await t.goTab(p, 'adv'); await p.waitForSelector('.main [data-a=tab][data-v=gear]', { timeout: 5000 }).catch(() => {});
-  t.check(await p.locator('.main [data-a=tab][data-v=gear]').count() === 0, 'Journey no longer shows the gear and boxes link (it moves to Character)');
+  await t.goTab(p, 'adv');
+  t.check(await p.locator('.main [data-a=tab][data-v=gear]').count() === 0 && await p.locator('nav [data-a=tab][data-v=more]').count() === 1, 'Journey has no gear link; boxes live in the shop, equipment in Character');
+  await t.goTab(p, 'hero');
+  t.check(await p.locator('.doll .dslot').count() === 8 && await p.locator('.doll .av').count() === 1, 'Character > Hero shows the paper-doll with eight slots around the avatar');
+  await ev(() => { state.gear.owned = [{ uid: 'dd1', item: 'ring_common_1', lvl: 1, ts: 1 }]; state.gear.equipped = {}; render(); });
+  await p.locator('.dslot[data-v=ring]').first().click();
+  t.check(await p.locator('.modal [data-a=grEquip]').count() === 1, 'tapping a slot lists the pieces that fit it');
+  await p.click('.modal [data-a=grEquip]');
+  t.check(await ev(() => state.gear.equipped.ring.length) === 1 && await p.locator('.modal').count() === 0 && await p.locator('.dslot.t-common').count() === 1, 'equipping from the slot picker closes it and fills the slot');
 };

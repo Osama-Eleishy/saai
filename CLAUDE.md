@@ -16,7 +16,7 @@ Owner: Osama (Arabic/Egyptian speaker; the UI is bilingual ar/en). Live site: Gi
 ## Hard rules (from the original Saai design docs — do not break)
 1. **Real life creates the hero.** Permanent progression (XP, level, attributes, titles, avatar gear) comes only from real-life actions the player logs.
    Any future adventure/campaign layer may grant only *campaign* rewards and must never raise permanent progression.
-2. **Avatar**: the player character ALWAYS has a completely blank, featureless face (no eyes, brows, nose, mouth, ears-as-features, marks). Female characters wear fully opaque, loose, modest, non-clinging clothing that does not outline the body; head covering is optional and respectful. A level-1 character looks like a beginner; gear appears only when earned by level.
+2. **Avatar**: the player character ALWAYS has a completely blank, featureless face (no eyes, brows, nose, mouth, ears-as-features, marks). Female characters wear fully opaque, loose, modest, non-clinging clothing that does not outline the body; the head covering is always on (owner decision, 2026-12-16) and respectful. A level-1 character looks like a beginner; gear appears only when earned by level.
 3. **Ethics**: never shame, guilt or frighten the player. Recovery over punishment (a slip costs a few coins, never XP; resisting afterwards earns a bonus). Do not infer completion from silence. Never claim divine acceptance/rejection of religious practice. Protect privacy: habits and spiritual practices are sensitive.
 4. **No file-based "returning player" flow.** The owner removed it; accounts replace it.
 

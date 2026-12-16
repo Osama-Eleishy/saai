@@ -23,7 +23,7 @@
 Anti-inflation principle: reward consistency and recovery over volume; keep numbers small and legible.
 
 ## Data model (state JSON, `version: 2`)
-`char {name, quest, age, gender, skin, robe, cover}` · `habits[{id,name,type:good|bad,attr,diff,target,archived?}]` ·
+`char {name, quest, age, gender, skin, robe}` · `habits[{id,name,type:good|bad,attr,diff,target,archived?}]` ·
 `log[{id,ts,date,type:done|resist|slip|buy|use|recovery,habitId?,attr?,label,xp,coins,rec?}]` · `shop[{id,k?|name,price,icon}]` ·
 `inventory[{id,name,icon,bought,used}]` · `titles[{id,date}]` · `reflections{date:text}`.
 `log` is append-only except same-day undo. Labels are stored as plain names (never translated text).
@@ -87,3 +87,8 @@ Sign-in is the first screen. Language defaults to the saved choice, else the bro
 
 ## Quest rewards (campaign only)
 Side quests and region endings may grant adventure gold, a gear piece (box tiers only, deterministic uid `quest:<id>`) and extra ability offers (adventure items of type `ability`). They never grant XP, coins or levels. `state.adventure.visited` lists entered places; re-entering one is free. Hubs are nodes with `hub:true`.
+
+## Character, gear and shop layout (2026-12-16)
+- Character page: tabs Me (attributes, rank, titles, avatar gear by level, cards) and Hero (paper-doll equipment, bag, valley stats, abilities, shadows).
+- Shop page: tabs "My rewards" (real-life treats, coins) and "Adventure shop" (boxes, adventure gold). Gear is no longer under More.
+- Owner decision: the female avatar ALWAYS wears a head covering; there is no option. `char.cover` is no longer used (old saved values are ignored).
