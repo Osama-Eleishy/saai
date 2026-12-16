@@ -9,7 +9,7 @@ module.exports = async (t) => {
   t.check(await ev(() => { const l = levelInfo(150); return l.lvl === 2 && l.rem === 50 && l.need === 130; }), 'level progress remainder is correct');
 
   // good habit: once per day when target is 1
-  let r = await ev(() => { const h = state.habits.find(x => x.type === 'good'); doGood(h.id); doGood(h.id); return { n: state.log.filter(e => e.type === 'done').length, xp: xpTotal(), c: coins() }; });
+  let r = await ev(() => { const h = state.habits.find(x => x.type === 'good'); doGood(h.id); doGood(h.id); return { n: state.log.filter(e => e.type === 'done').length, xp: xpReal(), c: coins() }; });
   t.check(r.n === 1 && r.xp === 10 && r.c === 5, 'good habit counts once per day (10 XP, 5 coins)');
 
   // resist once a day, slip once a day, slip never reduces XP
@@ -54,7 +54,7 @@ module.exports = async (t) => {
     const e = state.log[0]; state.log.push({ id: 'b', ts: 1, date: today(), type: 'buy', label: 'x', xp: 0, coins: -5 }); undo(e.id);
     return { stillThere: state.log.some(x => x.id === e.id), coins: coins() }; });
   t.check(r.stillThere === true && r.coins === 0, 'undo is refused when it would make the balance negative');
-  r = await ev(() => { state.log = []; const h = state.habits.find(x => x.type === 'good'); doGood(h.id); undo(state.log[0].id); return state.log.length; });
+  r = await ev(() => { state.log = []; const h = state.habits.find(x => x.type === 'good'); doGood(h.id); undo(state.log[0].id); return state.log.filter(e => e.type !== "title").length; });
   t.check(r === 0, "undo removes today's entry");
 
   // buying

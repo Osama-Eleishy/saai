@@ -18,7 +18,7 @@ module.exports = async (t) => {
   t.check(/Health|health/.test(await p.locator('.adv-choice').nth(0).innerText()), 'locked choice explains what is needed (no shaming wording)');
   t.check(await p.locator('[data-c=c_great]').isDisabled(), 'the Great Lantern is locked until 6 lanterns are lit');
   // earn a step by a real action
-  const before = await ev(() => ({ xp: xpTotal(), coins: coins(), lvl: levelInfo(xpTotal()).lvl }));
+  const before = await ev(() => ({ xp: xpReal(), coins: coins(), lvl: levelInfo(xpReal()).lvl }));
   await ev(() => { const h = state.habits.find(x => x.attr === 'health') || state.habits[0]; state.habits.forEach(x => x.attr = 'health'); doGood(state.habits[0].id); });
   await t.goTab(p, 'adv');
   t.check(!(await p.locator('[data-c=c_health]').isDisabled()), 'a Health action opens a Health step');
@@ -26,7 +26,7 @@ module.exports = async (t) => {
   const gotLore = await ev(() => { advGo('n03', 'a'); return state.adventure.items.map(i => i.type + ':' + i.id); });
   // that second move needs a step too; we only had one
   t.check(!gotLore.some(x => x.startsWith('lantern')), 'a move without a step available does nothing');
-  const after = await ev(() => ({ xp: xpTotal(), coins: coins(), lvl: levelInfo(xpTotal()).lvl }));
+  const after = await ev(() => ({ xp: xpReal(), coins: coins(), lvl: levelInfo(xpReal()).lvl }));
   t.check(after.xp === before.xp + 10 && after.coins === before.coins + 5, 'story progress never changes XP, coins or level (only the real action did)');
   // earn more and finish a place
   await ev(() => { for(let i = 0; i < 3; i++) state.log.push({ id: 'e' + i, ts: 10 + i, date: today(), type: 'done', habitId: state.habits[0].id, attr: 'health', label: 'x', xp: 0, coins: 0 }); render(); });

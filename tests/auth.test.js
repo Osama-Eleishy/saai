@@ -20,7 +20,7 @@ module.exports = async (t) => {
   await t.createChar(p, { name: 'سالم', good: ['مشي', 'قراءة'], bad: ['سكريات'] });
   await p.locator('.round').nth(0).click(); await t.settle(900);
   const row = be.rows['u1'];
-  t.check(row && row.data.char && row.data.char.name === 'سالم' && row.data.habits.length === 3 && row.data.log.length === 1, 'state saved to the backend (debounced)');
+  t.check(row && row.data.char && row.data.char.name === 'سالم' && row.data.habits.length === 3 && row.data.log.filter(e => e.type !== 'title').length === 1, 'state saved to the backend (debounced)');
   t.check(row && row.rev >= 1, 'row has a revision number');
   await p.reload(); await p.waitForSelector('.hab'); t.check((await p.textContent('.who b')) === 'سالم', 'session persists after reload');
   await t.goTab(p, 'settings'); t.check(/a@b\.co/.test(await p.innerText('#app')), 'settings shows the account email');

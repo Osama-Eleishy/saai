@@ -92,3 +92,8 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 - Character page: tabs Me (attributes, rank, titles, avatar gear by level, cards) and Hero (paper-doll equipment, bag, valley stats, abilities, shadows).
 - Shop page: tabs "My rewards" (real-life treats, coins) and "Adventure shop" (boxes, adventure gold). Gear is no longer under More.
 - Owner decision: the female avatar ALWAYS wears a head covering; there is no option. `char.cover` is no longer used (old saved values are ignored).
+
+## Titles give a one-time XP gift (2026-12-16)
+- Each life title has `rw:[[attr,xp],...]` (First Step +20 work, Week of Consistency +40 health, Level 5 +50 learning, Level 10 +80 work, Back Stronger +40 spirit, First Real Reward +20 relationships, Balanced +15 in each area). Granted as log entries `{id:"title:<id>:<attr>", type:"title", titleId, attr, xp}`; fixed ids keep two devices from doubling it.
+- Title tests use `xpReal()` (XP without title gifts), so a gift can never unlock another title by itself.
+- Avatar: `avatarSVG("me")` draws level gear; `avatarSVG("hero")` draws equipped adventure gear (`gearLayer`) and no level gear. Gear never covers the face.

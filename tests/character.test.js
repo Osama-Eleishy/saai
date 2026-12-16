@@ -19,5 +19,33 @@ module.exports = async (t) => {
   t.check(await p.locator('.tabseg button').count() === 2 && await p.locator('[data-a=buy]').count() >= 1 && await p.locator('[data-a=grBuy]').count() === 0, 'Shop opens on My rewards');
   await p.click('[data-a=shopView][data-v=adv]'); await p.waitForSelector('[data-a=grBuy]');
   t.check(await p.locator('[data-a=grBuy]').count() === 5 && await p.locator('[data-a=buy]').count() === 0, 'the Adventure shop sells the boxes');
+  // --- titles: tap for details; the one-time XP gift is exact and never doubled
+  await t.goTab(p, 'char'); await p.click('[data-a=charView][data-v=me]');
+  const g0 = await ev(() => ({ x: xpTotal(), w: attrXp('work') }));
+  await ev(() => { doGood(state.habits.find(h => h.type === 'good').id); });
+  const g1 = await ev(() => ({ x: xpTotal(), w: attrXp('work'), n: state.log.filter(e => e.type === 'title').length }));
+  t.check(g1.n === 1 && g1.x - g0.x === 10 + 20, 'first real action earns the "First Step" title with a one-time +20 XP gift');
+  await ev(() => { checkTitles(); checkTitles(); });
+  t.check(await ev(() => state.log.filter(e => e.type === 'title').length) === 1, 'a title gift is never granted twice');
+  await p.click('[data-a=titleOpen][data-id=first]');
+  const tmTxt = await p.locator('.modal .tm').innerText();
+  t.check(await p.locator('.modal .tm .rw .chip').count() === 1 && /20/.test(tmTxt), 'tapping a title shows its icon, description and reward');
+  await p.click('.modal [data-a=close]');
+  await p.click('[data-a=titleOpen][data-id=streak7]');
+  t.check(await p.locator('.modal .tm .big svg').count() === 1 && await p.locator('.modal .tm .rw .chip').count() === 1, 'a locked title still explains what it takes and what it gives');
+  await p.click('.modal [data-a=close]');
+  // --- customize stays open while choosing
+  await p.evaluate(() => { document.querySelector('details.custom').open = true; });
+  await p.click('[data-k=skin][data-v="2"]');
+  t.check(await ev(() => document.querySelector('details.custom').open), 'Customize look stays open after picking an option');
+  t.check(await p.locator('details.custom summary').evaluate(e => getComputedStyle(e, '::marker').content !== 'normal' || getComputedStyle(e).listStyleType === 'none'), 'no arrow marker on Customize look');
+  // --- avatar: no band across the male face; hero avatar shows equipped adventure gear
+  const male = await ev(() => { state.char.gender = 'm'; return avatarSVG(); });
+  t.check(!/C121 50 112 44/.test(male.replace(/\s+/g, ' ')) || /<ellipse cx="100" cy="66"/.test(male), 'male hair is part of the head shape');
+  await p.click('[data-a=charView][data-v=hero]'); await p.waitForSelector('.doll .dslot');
+  const base = await ev(() => avatarSVG('hero').length);
+  const geared = await ev(async () => { const it = GEAR.items.find(x => x.slot === 'main'); state.gear.owned.push({ uid: 'tm1', item: it.id, lvl: 1 }); state.gear.equipped.main = ['tm1']; return avatarSVG('hero').length; });
+  t.check(geared > base, 'an equipped piece is drawn on the hero avatar');
+  t.check(await ev(() => !/<rect x="66" y="152"/.test(avatarSVG('hero'))), 'the hero avatar shows adventure gear only, not level gear');
   t.noErrors(app, 'no console errors'); await app.ctx.close();
 };

@@ -1,5 +1,12 @@
 # Changelog
 
+## Avatar, title details, gear tiles, Customize stays open
+- The male avatar's black band across the forehead is gone: the hair is now part of the head shape. Both avatars got soft shading. Faces stay blank.
+- Equipment shows on the figure. On "Me" the level gear (sash, satchel, cloak, star) is drawn; on "Hero" the adventure pieces you wear (head, body, legs, weapon, shield, bracelet, rings) are drawn in their tier colour. Body pieces are loose and opaque; the face is never covered.
+- Tap a title to see its icon, description, what it takes and what it gives. Each title now gives a one-time small XP gift in the attribute(s) it names (First Step +20 Work, Week of Consistency +40 Health, and so on). The gift is a log entry of type `title` with a fixed id, so it can't be doubled. Titles still depend only on real actions. Note: undoing the action that earned a title keeps the title and its gift (titles are permanent).
+- "Your gear" is now tiles like the titles, each with its level. The arrow on "Customize look" is gone and it stays open while you pick options.
+- How to verify: open Character > Me, tap "First Step" and see the description and +20 XP; open Customize look, pick a skin tone and see it stay open; in Hero equip a weapon and see it in the figure's hand; the male avatar has no dark band on the head.
+
 ## Character in two tabs, gear moved, Shop with two tabs, head covering always on
 - Character has two tabs. "Me" is the person: big avatar, rank badge, level and XP bar, six attribute tiles with progress rings, rank ladder, life-title medals, avatar gear by level. "Hero" is the game: a paper-doll (tap a slot to equip, swap or take off), your bag, valley stats, abilities, shadows.
 - Gear left More. Boxes and adventure gold moved to the Shop, which now has two tabs: "My rewards" (your real-life treats) and "Adventure shop" (boxes bought with adventure gold).

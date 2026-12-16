@@ -8,11 +8,11 @@ module.exports = async (t) => {
   await p.locator('[data-a=dayPrev]').click();
   const d = await ev(() => viewDay());
   t.check(d === await ev(() => addDays(today(), -1)) && await p.locator('.dyn').count() === 1, 'previous day selected with a friendly banner');
-  const xp0 = await ev(() => xpTotal());
+  const xp0 = await ev(() => xpReal());
   await p.locator('[data-a=good]').first().click();
   const e = await ev(() => state.log.find(x => x.type === 'done'));
   t.check(e.date === d && e.late === true && e.xp > 0, 'entry is dated to the chosen day, marked late, and earns the normal reward');
-  t.check(await ev(() => xpTotal()) - xp0 === e.xp && await ev(() => todayEntries(state.habits[0].id, 'done').length) === 1, 'the chosen day shows its own progress');
+  t.check(await ev(() => xpReal()) - xp0 === e.xp && await ev(() => todayEntries(state.habits[0].id, 'done').length) === 1, 'the chosen day shows its own progress');
   await p.locator('[data-a=dayToday]').click();
   t.check(await ev(() => todayEntries(state.habits[0].id, 'done').length) === 0, 'today is unaffected by a late entry');
   // picking a date in the brand calendar; future days are disabled

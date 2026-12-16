@@ -243,13 +243,13 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .hname{font-family:var(--display);font-size:1.7rem;margin:0}.hmeta{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}
 .lvbadge{border:1px solid var(--gold);color:var(--gold2);border-radius:10px;padding:1px 10px;font-weight:600;font-size:.85rem;background:#dba84a14}
 .xpbar{max-width:320px;margin:8px auto 0}.xpbar .pb{height:10px}.hchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.hchips .chip{margin:0}
-.hquest{margin:12px 0 0;font-size:.92rem;color:var(--mute)}.custom{margin-top:14px;text-align:start;border-top:1px solid var(--line);padding-top:10px}.custom summary{cursor:pointer;color:var(--gold);text-align:center}
+.hquest{margin:12px 0 0;font-size:.92rem;color:var(--mute)}.custom{margin-top:14px;text-align:start;border-top:1px solid var(--line);padding-top:10px}.custom summary{cursor:pointer;color:var(--gold);text-align:center;list-style:none}.custom summary::-webkit-details-marker{display:none}.custom summary::marker{content:""}
 .atiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.atile{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;background:var(--card2);border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line));border-radius:var(--r2);padding:12px 6px}
 .atile .ring{--p:0%;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) var(--p),#2a2318 0);position:relative}
 .atile .ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card2)}.atile .ring span{position:relative;color:var(--ac)}.atile .ring svg{width:24px;height:24px}
 .atile b{font-size:.9rem}.atile small{color:var(--mute);font-size:.72rem}
 .medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.medal{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1px solid var(--line);background:var(--card2);border-radius:var(--r2);padding:12px 8px;font-size:.85rem}
-.medal svg{width:26px;height:26px}.medal.on{border-color:var(--gold);color:var(--glow,#f6d38a);background:linear-gradient(160deg,#2a2112,var(--card2));box-shadow:0 0 14px #dba84a33}.medal.locked{opacity:.5}
+button.medal{font:inherit;font-size:.85rem;color:inherit;cursor:pointer}.tm h3{margin:12px 0 4px}.medal small{color:var(--mute);font-size:.75rem}.medal svg{width:26px;height:26px}.tm{text-align:center}.tm .big{width:68px;height:68px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(160deg,#2a2112,var(--card2));color:var(--glow,#f6d38a)}.tm .big svg{width:32px;height:32px}.tm .rw{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0 12px}.medal.on{border-color:var(--gold);color:var(--glow,#f6d38a);background:linear-gradient(160deg,#2a2112,var(--card2));box-shadow:0 0 14px #dba84a33}.medal.locked{opacity:.5}
 .doll{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.dcol{display:flex;flex-direction:column;gap:8px}
 .dslot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:76px;padding:6px 4px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);color:var(--mute);text-align:center}
 .dslot small{font-size:.68rem;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.dslot .gart{width:30px;height:30px}
@@ -374,7 +374,7 @@ ar:{
  sh_buy:"اشترِ",sh_inv:"مخزونك",sh_empty:"لسه فاضي. أول مكافأة بتشتريها هتظهر هنا.",sh_boughtOn:"اشتريت {d}",sh_usedS:"استُخدمت ✓",sh_use:"استمتعت بيها",
  c_level:"المستوى {n}",c_age:"{n} سنة",c_goal:"الهدف:",c_gender:"الجنس (للأفاتار)",c_m:"ذكر",c_f:"أنثى",
  c_skin:"لون البشرة",c_robe:"لون الثوب",c_editProfile:"تعديل الاسم والهدف",c_note:"الأفاتار بوجه فاضي دايمًا، وبتظهر عليه أشياء بس لما تكسبها بمستواك.",
- c_attrs:"السمات",c_attrLv:"مستوى {n} · {x} خبرة",c_titles:"الألقاب (من الحياة الحقيقية)",c_gear:"معداتك",c_gearLock:"{n} — مستوى {l}",c_aria:"شخصيتك",
+ c_attrs:"السمات",c_attrLv:"مستوى {n} · {x} خبرة",c_titles:"الألقاب (من الحياة الحقيقية)",c_gear:"معداتك",c_gearNote:"كل قطعة بتظهر على شكلك فوق أول ما توصل لمستواها.",tm_reward:"المكافأة",tm_earned:"اتفتح يوم {d}",tm_locked:"لسه ما اتفتحش. المكتوب فوق هو المطلوب.",lg_title:"لقب: ",td_first:"أول مرة تسجّل إنجاز حقيقي. البداية دايمًا أصعب خطوة.",td_streak7:"عادة واحدة على الأقل مشيت عليها 7 أيام ورا بعض.",td_lvl5:"وصلت المستوى 5 بإنجازاتك الحقيقية.",td_lvl10:"وصلت المستوى 10. همّتك باينة.",td_recover:"قاومت بعد زلّة وكمّلت. الرجوع قوّة مش ضعف.",td_reward:"اشتريت أول مكافأة حقيقية بعملاتك. استحقيتها.",td_balance:"اشتغلت على السمات الست كلها ولو شوية. حياتك متوازنة.",c_aria:"شخصيتك",
  lo_empty:"السجل فاضي لسه.",lo_undo:"تراجع",
  st_dataTxt:"بياناتك محفوظة في حسابك على السحابة، وتقدر تكمل من أي جهاز.",
  st_danger:"منطقة حساسة",st_dangerTxt:"مسح كل بيانات حسابك (الشخصية والعادات والسجل).",st_reset:"مسح كل شيء",st_delAcc:"حذف حسابي نهائيًا",st_delAccTxt:"بيمسح حساب الدخول نفسه وكل بياناتك، ومش بيترجّع.",m_delAccQ:"هتحذف حسابك وكل بياناتك نهائيًا، ومش هتقدر ترجّعهم. متأكد؟",au_deleted:"اتحذف حسابك. في أمان الله ",st_lang:"اللغة",
@@ -444,7 +444,7 @@ en:{
  sh_buy:"Buy",sh_inv:"Your inventory",sh_empty:"Empty for now. Your first reward will show up here.",sh_boughtOn:"bought {d}",sh_usedS:"Used ✓",sh_use:"I enjoyed it",
  c_level:"Level {n}",c_age:"{n} years old",c_goal:"Goal:",c_gender:"Gender (for the avatar)",c_m:"Male",c_f:"Female",
  c_skin:"Skin tone",c_robe:"Robe color",c_editProfile:"Edit name and goal",c_note:"The avatar always has a blank face, and items appear on it only as you earn them by leveling up.",
- c_attrs:"Attributes",c_attrLv:"Level {n} · {x} XP",c_titles:"Titles (earned in real life)",c_gear:"Your gear",c_gearLock:"{n} — level {l}",c_aria:"Your character",
+ c_attrs:"Attributes",c_attrLv:"Level {n} · {x} XP",c_titles:"Titles (earned in real life)",c_gear:"Your gear",c_gearNote:"Each piece shows on your figure above as soon as you reach its level.",tm_reward:"Reward",tm_earned:"Earned on {d}",tm_locked:"Not earned yet. What is written above is what it takes.",lg_title:"Title: ",td_first:"The first time you log a real achievement. The start is always the hardest step.",td_streak7:"At least one habit kept going for 7 days in a row.",td_lvl5:"You reached level 5 with your real achievements.",td_lvl10:"You reached level 10. Your drive shows.",td_recover:"You resisted after a slip and kept going. Coming back is strength.",td_reward:"You bought your first real reward with your coins. You earned it.",td_balance:"You worked on all six attributes, even a little. A balanced life.",c_aria:"Your character",
  lo_empty:"The log is empty for now.",lo_undo:"Undo",
  st_dataTxt:"Your data is saved to your account in the cloud, so you can continue from any device.",
  st_danger:"Danger zone",st_dangerTxt:"Erase all your account data (character, habits and log).",st_reset:"Erase everything",st_delAcc:"Delete my account permanently",st_delAccTxt:"Removes the sign-in account itself and all your data. This cannot be undone.",m_delAccQ:"This permanently deletes your account and all your data. You will not be able to get them back. Are you sure?",au_deleted:"Your account was deleted. Take care ",st_lang:"Language",
@@ -648,6 +648,7 @@ function normalize(s){
 }
 const entLabel = e => ({
   recovery: ()=>t("lg_return"),
+  title: ()=>t("lg_title")+t("ti_"+e.titleId),
   buy: ()=>t("lg_bought")+e.label,
   use: ()=>t("lg_used")+e.label,
   slip: ()=>e.label+t("lg_slipSfx"),
@@ -757,61 +758,111 @@ function useItem(id){
 }
 
 /* ألقاب الحياة (دائمة) */
+const xpReal = () => state.log.reduce((a,e)=>a+(e.type==="title"?0:(e.xp||0)),0);   // titles never count toward the tests that unlock titles
+const realAttr = id => state.log.some(e=>e.attr===id&&e.xp>0&&e.type!=="title");
 const TITLES = [
-  {id:"first",test:()=>state.log.some(e=>e.xp>0)},
-  {id:"streak7",test:()=>state.habits.some(h=>streakOf(h)>=7)},
-  {id:"lvl5",test:()=>levelInfo(xpTotal()).lvl>=5},
-  {id:"lvl10",test:()=>levelInfo(xpTotal()).lvl>=10},
-  {id:"recover",test:()=>state.log.some(e=>e.type==="recovery"||e.rec)},
-  {id:"reward",test:()=>state.log.some(e=>e.type==="buy")},
-  {id:"balance",test:()=>ATTRS.every(a=>attrXp(a.id)>0)}
+  {id:"first",ic:"spark",rw:[["work",20]],test:()=>state.log.some(e=>e.type!=="title"&&e.xp>0)},
+  {id:"streak7",ic:"flame",rw:[["health",40]],test:()=>state.habits.some(h=>streakOf(h)>=7)},
+  {id:"lvl5",ic:"person",rw:[["learning",50]],test:()=>levelInfo(xpReal()).lvl>=5},
+  {id:"lvl10",ic:"compass",rw:[["work",80]],test:()=>levelInfo(xpReal()).lvl>=10},
+  {id:"recover",ic:"undo",rw:[["spirit",40]],test:()=>state.log.some(e=>e.type==="recovery"||e.rec)},
+  {id:"reward",ic:"coin",rw:[["relationships",20]],test:()=>state.log.some(e=>e.type==="buy")},
+  {id:"balance",ic:"sun",rw:ATTRS.map(a=>[a.id,15]),test:()=>ATTRS.every(a=>realAttr(a.id))}
 ];
+/* a title gives a small one-time XP gift in the attribute(s) it names; the entry id is fixed so two devices never double it */
+function grantTitle(x,date){
+  x.rw.forEach(([a,xp])=>{ const id="title:"+x.id+":"+a;
+    if(!state.log.some(e=>e.id===id)) state.log.push({id,ts:Date.now(),date,type:"title",titleId:x.id,attr:a,xp,coins:0,label:""}); });
+}
 function checkTitles(){
   TITLES.forEach(x=>{
-    if(!state.titles.some(y=>y.id===x.id) && x.test()){
-      state.titles.push({id:x.id,date:today()});
+    let e=state.titles.find(y=>y.id===x.id);
+    if(!e && x.test()){
+      e={id:x.id,date:today()}; state.titles.push(e);
       setTimeout(()=>toast(t("tt_title",{n:t("ti_"+x.id)})),900);
     }
+    if(e) grantTitle(x,e.date||today());
   });
+}
+function titleModal(id){
+  const x=TITLES.find(y=>y.id===id); if(!x) return; const e=state.titles.find(y=>y.id===id);
+  openModal(`<div class="tm"><div class="big">${e?ico(x.ic):ico("lock")}</div><h2>${t("ti_"+id)}</h2><p>${t("td_"+id)}</p>
+    <h3>${t("tm_reward")}</h3><div class="rw">${x.rw.map(([a,v])=>`<span class="chip ac a-${a}">${ico(a)}<span>+${v} ${t("xp")} · ${attrName(a)}</span></span>`).join("")}</div>
+    <p class="muted">${e?t("tm_earned",{d:nice(e.date)}):t("tm_locked")}</p></div><div class="acts"><button class="btn" data-a="close">${t("m_cancel")}</button></div>`);
 }
 function afterChange(){ checkTitles(); checkRelics(); save(); render(); }
 
 /* ====================== الأفاتار (وجه فاضي دائمًا) ====================== */
-function avatarSVG(){
+function eqPiece(sl,i){
+  if(!GEAR||!state.gear) return null;
+  const o=((state.gear.equipped||{})[sl]||[]).map(u=>state.gear.owned.find(x=>x.uid===u)).filter(Boolean)[i||0]; if(!o) return null;
+  const it=GEAR.byId[o.item]; if(!it) return null;
+  return {it,col:TIER_COL[it.tier]||"#b3a88f",hi:GEAR.tierIdx[it.tier]>=2,v:[...it.id].reduce((a,c)=>a+c.charCodeAt(0),0)%2};
+}
+/* adventure gear drawn on the hero: loose pieces only, the face is never touched */
+function gearLayer(f,skin){
+  const hx1=f?53:57, hy=f?205:196, hx2=f?147:143, dk="#00000070";
+  let s="", p=eqPiece("legs");
+  if(p) s+=f?`<path d="M47 258 Q100 272 153 258 L156 276 Q100 288 44 276Z" fill="${p.col}" stroke="${dk}" stroke-width="1.5"/>`
+    :`<rect x="76" y="226" width="21" height="42" rx="6" fill="${p.col}"/><rect x="103" y="226" width="21" height="42" rx="6" fill="${p.col}"/><rect x="72" y="264" width="28" height="14" rx="5" fill="${p.col}" stroke="${dk}"/><rect x="100" y="264" width="28" height="14" rx="5" fill="${p.col}" stroke="${dk}"/>`;
+  p=eqPiece("body");
+  if(p){
+    s+=f?`<path d="M67 104 Q100 94 133 104 L149 250 Q100 260 51 250Z" fill="${p.col}"/><path d="M100 98 V256" stroke="${dk}" stroke-width="2"/>`
+      :`<path d="M70 98 Q100 90 130 98 L136 188 Q100 196 64 188Z" fill="${p.col}"/><path d="M100 94 V194" stroke="${dk}" stroke-width="2"/>`;
+    if(p.hi) s+=`<circle cx="100" cy="${f?132:122}" r="5" fill="#fff9"/>`;
+  }
+  p=eqPiece("head");
+  if(p){ const y=f?40:38;
+    s+=`<path d="M76 ${y+12} C78 ${y-8} 122 ${y-8} 124 ${y+12} L124 ${y+17} C112 ${y+9} 88 ${y+9} 76 ${y+17}Z" fill="${p.col}" stroke="${dk}" stroke-width="1.5"/>`;
+    if(p.hi) s+=`<circle cx="100" cy="${y+3}" r="3.6" fill="#fff"/>`;
+  }
+  p=eqPiece("main");
+  if(p){
+    s+=p.v?`<rect x="${hx1-3}" y="${hy-104}" width="6" height="136" rx="3" fill="#8a5d32"/><circle cx="${hx1}" cy="${hy-108}" r="9" fill="${p.col}" stroke="${dk}"/>`
+      :`<rect x="${hx1-3}" y="${hy-98}" width="6" height="94" rx="2" fill="${p.col}" stroke="${dk}"/><rect x="${hx1-12}" y="${hy-6}" width="24" height="5" rx="2" fill="#8a5d32"/><rect x="${hx1-2.5}" y="${hy-2}" width="5" height="18" rx="2" fill="#6b4a2a"/>`;
+    s+=`<circle cx="${hx1}" cy="${hy}" r="8" fill="${skin}"/>`;
+  }
+  p=eqPiece("off");
+  if(p) s+=`<path d="M${hx2-4} ${hy-28} h32 v22 q0 18 -16 27 q-16 -9 -16 -27z" fill="${p.col}" stroke="${dk}" stroke-width="1.5"/><circle cx="${hx2+12}" cy="${hy-9}" r="4.5" fill="#fff8"/>`;
+  p=eqPiece("bracelet");
+  if(p) s+=`<rect x="${hx1-11}" y="${hy-15}" width="22" height="6" rx="3" fill="${p.col}" stroke="${dk}"/>`;
+  [0,1].forEach(i=>{ p=eqPiece("ring",i); if(p) s+=`<circle cx="${(i?hx2:hx1)+(i?-1:1)*3}" cy="${hy+7}" r="3.4" fill="none" stroke="${p.col}" stroke-width="2.6"/>`; });
+  return s;
+}
+function avatarSVG(mode){
+  const hero=mode==="hero";
   const c=state.char||{}, lvl=levelInfo(xpTotal()).lvl;
   const skin=SKIN[c.skin??0]||SKIN[0], robe=ROBE[c.robe??0]||ROBE[0];
-  const dark = "#00000030", gold="#e8b04a";
+  const dark = "#00000030", gold="#e8b04a", hair="#2d2420";
   const f = c.gender==="f";
-  let s = `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${t('c_aria')}">`;
-  if(lvl>=20) s+=`<circle cx="100" cy="150" r="118" fill="#e8b04a" opacity=".07"/>`;
-  if(lvl>=10) s+=`<path d="M62 92 Q100 82 138 92 L150 262 Q100 276 50 262 Z" fill="${robe}" opacity=".55"/><path d="M62 92 Q100 82 138 92 L150 262 Q100 276 50 262 Z" fill="${dark}"/>`;
+  let s = `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${t('c_aria')}"><defs><linearGradient id="avsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>`;
+  if(!hero&&lvl>=20) s+=`<circle cx="100" cy="150" r="118" fill="#e8b04a" opacity=".07"/>`;
+  if(!hero&&lvl>=10) s+=`<path d="M62 92 Q100 82 138 92 L150 262 Q100 276 50 262 Z" fill="${robe}" opacity=".55"/><path d="M62 92 Q100 82 138 92 L150 262 Q100 276 50 262 Z" fill="${dark}"/>`;
   s+=`<ellipse cx="100" cy="284" rx="52" ry="8" fill="#0006"/>`;
   if(f){
-    /* عباءة واسعة سابغة، أكمام طويلة، تغطي الجسم بالكامل */
-    s+=`<path d="M64 96 Q100 84 136 96 L156 276 Q100 288 44 276 Z" fill="${robe}"/>`;
+    /* loose, full-length, opaque robe with long sleeves; the head covering is always on (owner decision) */
+    s+=`<path d="M64 96 Q100 84 136 96 L156 276 Q100 288 44 276 Z" fill="${robe}"/><path d="M64 96 Q100 84 136 96 L156 276 Q100 288 44 276 Z" fill="url(#avsh)"/>`;
     s+=`<path d="M64 96 L44 200 L62 206 L74 130 Z" fill="${robe}"/><path d="M136 96 L156 200 L138 206 L126 130 Z" fill="${robe}"/>`;
     s+=`<path d="M64 96 L44 200 L62 206 L74 130 Z" fill="${dark}"/><path d="M136 96 L156 200 L138 206 L126 130 Z" fill="${dark}"/>`;
     s+=`<circle cx="53" cy="205" r="8" fill="${skin}"/><circle cx="147" cy="205" r="8" fill="${skin}"/>`;
     s+=`<rect x="90" y="76" width="20" height="22" rx="8" fill="${skin}"/>`;
-    if(true){   // the female avatar always wears the head covering (owner decision)
-      s+=`<path d="M100 28 C66 28 62 66 66 98 C80 110 120 110 134 98 C138 66 134 28 100 28Z" fill="${robe}"/>`;
-      s+=`<ellipse cx="100" cy="62" rx="21" ry="25" fill="${skin}"/>`;
-    } else {
-      s+=`<path d="M100 30 C70 30 68 60 72 78 L128 78 C132 60 130 30 100 30Z" fill="#3b2a22"/>`;
-      s+=`<ellipse cx="100" cy="62" rx="24" ry="27" fill="${skin}"/>`;
-      s+=`<path d="M76 58 C78 36 122 36 124 58 C112 46 88 46 76 58Z" fill="#3b2a22"/>`;
-    }
+    s+=`<path d="M100 28 C66 28 62 66 66 98 C80 110 120 110 134 98 C138 66 134 28 100 28Z" fill="${robe}"/><path d="M100 28 C66 28 62 66 66 98 C80 110 120 110 134 98 C138 66 134 28 100 28Z" fill="url(#avsh)"/>`;
+    s+=`<ellipse cx="100" cy="62" rx="21" ry="25" fill="${skin}"/>`;
   } else {
-    s+=`<path d="M68 96 Q100 86 132 96 L142 190 Q100 200 58 190 Z" fill="${robe}"/>`;
+    s+=`<path d="M68 96 Q100 86 132 96 L142 190 Q100 200 58 190 Z" fill="${robe}"/><path d="M68 96 Q100 86 132 96 L142 190 Q100 200 58 190 Z" fill="url(#avsh)"/>`;
     s+=`<path d="M68 96 L50 190 L66 196 L78 128 Z" fill="${robe}"/><path d="M132 96 L150 190 L134 196 L122 128 Z" fill="${robe}"/>`;
     s+=`<path d="M68 96 L50 190 L66 196 L78 128 Z" fill="${dark}"/><path d="M132 96 L150 190 L134 196 L122 128 Z" fill="${dark}"/>`;
     s+=`<circle cx="57" cy="196" r="8" fill="${skin}"/><circle cx="143" cy="196" r="8" fill="${skin}"/>`;
     s+=`<rect x="76" y="188" width="21" height="82" rx="6" fill="#4b5563"/><rect x="103" y="188" width="21" height="82" rx="6" fill="#4b5563"/>`;
     s+=`<rect x="72" y="266" width="28" height="12" rx="5" fill="#2b2b2b"/><rect x="100" y="266" width="28" height="12" rx="5" fill="#2b2b2b"/>`;
     s+=`<rect x="90" y="78" width="20" height="22" rx="8" fill="${skin}"/>`;
-    s+=`<ellipse cx="100" cy="62" rx="24" ry="27" fill="${skin}"/>`;
-    s+=`<path d="M76 56 C78 34 122 34 124 56 C112 44 88 44 76 56Z" fill="#2d2420"/>`;
+    /* hair is part of the head shape: a full cap behind and above the head, never a band across the face */
+    s+=`<path d="M73 66 C68 24 132 24 127 66 C127 52 120 44 100 42 C80 44 73 52 73 66Z" fill="${hair}"/>`;
+    s+=`<ellipse cx="100" cy="66" rx="23" ry="25" fill="${skin}"/>`;
+    s+=`<path d="M75 62 C74 34 126 34 125 62 C121 50 112 44 100 43 C88 44 79 50 75 62Z" fill="${hair}"/>`;
   }
+  s+=`<ellipse cx="100" cy="98" rx="13" ry="4" fill="#0003"/>`;
+  if(hero) return s+gearLayer(f,skin)+`</svg>`;
   if(lvl>=3) s+=`<rect x="${f?62:66}" y="152" width="${f?76:68}" height="9" rx="4" fill="${gold}"/>`;
   if(lvl>=5) s+=`<path d="M70 104 L128 170" stroke="#6b4a2a" stroke-width="4"/><rect x="${f?114:112}" y="162" width="26" height="30" rx="6" fill="#8a5d32"/>`;
   if(lvl>=20) s+=`<path d="M100 112 l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="${gold}"/>`;
@@ -1427,7 +1478,7 @@ function vLoadout(){
   if(GEAR_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
   if(!GEAR){ if(!grLoading){ grLoading=true; loadGear(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
   const eq=state.gear.equipped, eqSet=new Set(Object.values(eq).flat());
-  let h=`<div class="card stage"><h3>${t("gr_equipped")}</h3><div class="doll"><div class="dcol">${DOLL_L.map(dollSlot).join("")}</div><div class="av big">${avatarSVG()}</div><div class="dcol">${DOLL_R.map(dollSlot).join("")}</div></div>
+  let h=`<div class="card stage"><h3>${t("gr_equipped")}</h3><div class="doll"><div class="dcol">${DOLL_L.map(dollSlot).join("")}</div><div class="av big">${avatarSVG("hero")}</div><div class="dcol">${DOLL_R.map(dollSlot).join("")}</div></div>
     <p class="muted" style="text-align:center;margin:8px 0 0">${t("ch_dollHint")}</p></div>`;
   const bag=state.gear.owned.filter(o=>!eqSet.has(o.uid)).sort((a,b)=>GEAR.tierIdx[GEAR.byId[b.item].tier]-GEAR.tierIdx[GEAR.byId[a.item].tier]);
   return h+`<div class="card"><h3>${t("gr_bag")}</h3>${bag.length?`<div class="gslots">${bag.map(o=>grCard(o,`<button class="btn sm" data-a="grEquip" data-id="${o.uid}">${t("gr_equip")}</button>`)).join("")}</div>`:`<p class="muted">${t("gr_bagEmpty")}</p>`}</div>`;
@@ -1707,6 +1758,11 @@ function vChar(){
   return viewTabs("charView",view,[["me",t("ch_me")],["hero",t("ch_hero")]])+(view==="hero"?vHero():vMe());
 }
 function vHero(){ return vLoadout()+vHeroStats()+vAbilities()+vShadows(); }
+const lgArt = l => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">`+({
+  3:'<rect x="3" y="9" width="18" height="6" rx="2"/><rect x="10" y="8" width="4" height="8" rx="1"/>',
+  5:'<path d="M6 9h12l1.5 11h-15z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>',
+  10:'<path d="M8 4h8l4 16H4z"/><path d="M12 4v16"/>',
+  20:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'}[l])+`</svg>`;
 function vMe(){
   const c=state.char, xp=xpTotal(), li=levelInfo(xp), pct=Math.round(li.rem/li.need*100);
   const goods=state.habits.filter(h=>h.type==="good"&&!h.archived), best=Math.max(0,...goods.map(h=>streakOf(h)));
@@ -1716,7 +1772,7 @@ function vMe(){
     <div class="xpbar"><div class="pb"><i style="width:${pct}%"></i></div><small class="muted">${li.rem}/${li.need} ${t("xp")}</small></div>
     <div class="hchips"><span class="chip ac">${ico("flame")}<span>${t("c_best",{n:best})}</span></span><span class="chip ac a-learning">${ico("calendar")}<span>${t("c_days",{n:days})}</span></span></div>
     ${c.quest?`<p class="hquest">${ico("work")} <b>${t("c_goal")}</b> ${esc(c.quest)}</p>`:""}
-    <details class="custom"><summary>${t("c_custom")}</summary>
+    <details class="custom"${ui.custOpen?" open":""}><summary>${t("c_custom")}</summary>
     <label>${t("c_gender")}</label>${seg("gender",c.gender==="f"?"f":"m",[["m",t("c_m")],["f",t("c_f")]])}
     <label>${t("c_skin")}</label><div>${SKIN.map((s,i)=>`<button class="sw ${(c.skin??0)===i?"on":""}" style="background:${s}" data-a="setc" data-k="skin" data-v="${i}" aria-label="${t("c_skin")} ${i+1}"></button>`).join("")}</div>
     <label>${t("c_robe")}</label><div>${ROBE.map((s,i)=>`<button class="sw ${(c.robe??0)===i?"on":""}" style="background:${s}" data-a="setc" data-k="robe" data-v="${i}" aria-label="${t("c_robe")} ${i+1}"></button>`).join("")}</div>
@@ -1728,9 +1784,9 @@ function vMe(){
     ?`<div class="pb" style="margin:10px 0 4px"><i style="width:${Math.round((li.lvl-RANK_AT[tier-1])/(nxt-RANK_AT[tier-1])*100)}%"></i></div><small class="muted">${t("ch_next",{t:t("lt_"+nxt),l:nxt,k:nxt-li.lvl})}</small>`
     :`<p class="muted">${t("ch_maxRank")}</p>`)+`</div>`;
   h+=`<div class="card"><h3>${t("c_titles")}</h3><div class="medals">`+TITLES.map(x=>{const e=state.titles.find(y=>y.id===x.id);
-     return `<div class="medal ${e?"on":"locked"}">${e?ico("lantern"):ico("lock")}<span>${t("ti_"+x.id)}</span></div>`}).join("")+`</div></div>`;
-  h+=`<div class="card"><h3>${t("c_gear")}</h3>`+[3,5,10,20].map(l=>{const n=t("g_"+l);
-     return `<span class="pill ${li.lvl>=l?"":"locked"}">${li.lvl>=l?ico("check")+" "+n:ico("lock")+" "+t("c_gearLock",{n,l})}</span>`}).join("")+`</div>`;
+     return `<button class="medal ${e?"on":"locked"}" data-a="titleOpen" data-id="${x.id}">${e?ico(x.ic):ico("lock")}<span>${t("ti_"+x.id)}</span></button>`}).join("")+`</div></div>`;
+  h+=`<div class="card"><h3>${t("c_gear")}</h3><div class="medals">`+[3,5,10,20].map(l=>{const on=li.lvl>=l;
+     return `<div class="medal ${on?"on":"locked"}">${on?lgArt(l):ico("lock")}<span>${t("g_"+l)}</span><small>${t("c_level",{n:l})}</small></div>`}).join("")+`</div><p class="muted" style="margin-top:10px">${t("c_gearNote")}</p></div>`;
   return h+vCards();
 }
 function vLog(){
@@ -1983,6 +2039,7 @@ document.addEventListener("change",ev=>{
   const gm=ev.target&&ev.target.dataset&&ev.target.dataset.a==="goalMs"?ev.target:null;
   if(gm){ const g=state.goals.find(x=>x.id===gm.dataset.id), m=g&&g.milestones.find(x=>x.id===gm.dataset.m); if(m){ m.done=gm.checked; save(); render(); } return; }
 });
+document.addEventListener("toggle",e=>{ if(e.target.classList&&e.target.classList.contains("custom")) ui.custOpen=e.target.open; },true);   // keep "Customize look" open while choosing
 document.addEventListener("click",ev=>{
   const el=ev.target.closest("[data-a]"); if(!el) return;
   const a=el.dataset.a, id=el.dataset.id;
@@ -2008,6 +2065,7 @@ document.addEventListener("click",ev=>{
     case "grBuy": grBuy(id); break;
     case "grGift": grGift(id); break;
     case "grEquip": closeModal(); grEquip(id); break;
+    case "titleOpen": titleModal(el.dataset.id); break;
     case "slotOpen": slotPicker(el.dataset.v,+el.dataset.i||0); break;
     case "charView": ui.charView=el.dataset.v; render(); window.scrollTo(0,0); break;
     case "shopView": ui.shopView=el.dataset.v; ui.grReveal=null; render(); window.scrollTo(0,0); break;
