@@ -94,20 +94,32 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .hab .nm{font-weight:600;font-size:1.05rem;margin-bottom:2px}
 .hab.done .nm{color:var(--gold2)}
 .btn.gold small{color:#5a4410}.adv-choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}.adv-choice{display:flex;flex-direction:column;gap:4px}.adv-page{padding:10px 0;border-top:1px solid var(--line)}.adv-page p{margin:4px 0 0;line-height:1.8}
-.chip{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-inline-end:5px;margin-top:4px}
-.chip .ic{width:14px;height:14px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;line-height:1;height:26px;box-sizing:border-box;padding:0 10px;vertical-align:middle;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-inline-end:5px;margin-top:4px}
+.chip .ic{width:14px;height:14px;flex:none}
 .chip.fire{color:var(--gold2);border-color:#5a4520}
 .chip.ac{color:var(--ac,#dba84a);border-color:color-mix(in srgb,var(--ac,#dba84a) 45%,transparent);background:color-mix(in srgb,var(--ac,#dba84a) 12%,transparent)}
 .a-health{--ac:#86b79a}.a-learning{--ac:#7fa6d1}.a-relationships{--ac:#d98f9b}.a-spirit{--ac:#a99bd8}.a-work{--ac:#dba84a}.a-service{--ac:#6cb8b0}
-.d-routine{--ac:#b3a98f}.d-moderate{--ac:#c9a063}.d-challenging{--ac:#e08a4a}.d-exceptional{--ac:#f6d38a;box-shadow:0 0 10px #f6d38a40}
-.chip .bars{width:15px;height:13px;flex:none}.round:not(:disabled) .ic{opacity:.5}
+.d-routine{--ac:#b3a98f}.d-moderate{--ac:#c9a063}.d-challenging{--ac:#e08a4a}.d-exceptional{--ac:#f6d38a}.chip.d-exceptional{box-shadow:0 0 10px #f6d38a40}
+.chip .dbars{width:14px;height:14px;flex:none}.round:not(:disabled) .ic{opacity:.5}
+.homehead{align-items:center}
 .top .who .nm{display:flex;align-items:center;gap:8px;min-width:0}.top .who .nm b{display:block;min-width:0}
 .rank{flex:none;font-size:.82rem;padding:1px 10px;border-radius:99px;color:var(--mute);border:1px solid transparent;line-height:1.7}
 .rank.r2{color:#86b79a;background:#86b79a1c;border-color:#86b79a55}
 .rank.r3{color:var(--gold);background:#dba84a1c;border-color:#dba84a66}
 .rank.r4{color:var(--glow,#f6d38a);background:linear-gradient(135deg,#dba84a40,#dba84a12);border-color:#dba84aa8}
+.rank.r6{color:#1a1205;font-weight:600;background:linear-gradient(135deg,#f6d38a,#dba84a);border-color:#fff1c9;box-shadow:0 0 0 2px #dba84a55,0 0 16px #dba84a80}
+.rank.r7{color:#1a1205;font-weight:600;background:linear-gradient(135deg,#f6d38a,#e0a63e 50%,#f6d38a);border-color:#fff1c9;box-shadow:0 0 0 2px #f6d38a55,0 0 20px #dba84aa0}
+.rank.r8{color:#1a1205;font-weight:600;background:linear-gradient(135deg,#fbe3a8,#dba84a 45%,#fbe3a8);border-color:#fff1c9;box-shadow:0 0 0 2px #f6d38a66,0 0 22px #f6d38ab0}
+.rank.r9{color:#1f1005;font-weight:600;background:linear-gradient(135deg,#f3be72,#c9742f);border-color:#ffd9a0;box-shadow:0 0 0 2px #e08a4a55,0 0 20px #e08a4a90}
+.rank.r10{color:#1f1005;font-weight:600;background:linear-gradient(135deg,#ffd08a,#d9803a 50%,#ffd08a);border-color:#ffe3b8;box-shadow:0 0 0 2px #e08a4a66,0 0 24px #e08a4aa8}
+.rank.r11{color:#1a1205;font-weight:700;background:linear-gradient(135deg,#fff6dc,#f6d38a);border-color:#fff;box-shadow:0 0 0 2px #fff1c966,0 0 26px #f6d38ac0}
+.rank.r12{color:#1a1205;font-weight:700;background:linear-gradient(135deg,#fff6dc,#f6d38a 55%,#fff6dc);border-color:#fff;box-shadow:0 0 0 2px #fff1c988,0 0 30px #f6d38ad0}
+.rank.r13{color:#1a1205;font-weight:700;background:linear-gradient(100deg,#fff6dc,#f6d38a,#fff6dc,#f6d38a);background-size:250% 100%;animation:shine 4s linear infinite;border-color:#fff;box-shadow:0 0 0 2px #fff,0 0 34px #f6d38aee}
+.rank.r10::before,.rank.r11::before,.rank.r12::before,.rank.r13::before{content:"✦ ";font-size:.8em}
+@keyframes shine{to{background-position:-250% 0}}
+@media(prefers-reduced-motion:reduce){.rank.r13{animation:none}}
 .rank.r5{color:#1a1205;font-weight:600;background:linear-gradient(135deg,#f6d38a,#dba84a);border-color:#f6d38a;box-shadow:0 0 14px #dba84a66}
-@media(max-width:560px){.homehead{flex-wrap:wrap}.homehead .grow{flex-basis:100%}.datehead{font-size:1.5rem}.hab.bad{flex-wrap:wrap}.hab.bad .grow{flex-basis:100%}.hab.bad .grow+.btn{margin-inline-start:auto}}
+@media(max-width:560px){.datehead{font-size:1.15rem;gap:2px}.datehead .dnav{width:28px}.datehead .dtitle{padding:2px 2px;gap:6px;white-space:nowrap}.homehead .btn{padding:8px 12px;font-size:.9rem}.hab.bad{flex-wrap:wrap}.hab.bad .grow{flex-basis:100%}.hab.bad .grow+.btn{margin-inline-start:auto}}
 .datehead{display:flex;align-items:center;gap:6px;margin:0}.datehead .dtitle{display:inline-flex;align-items:center;gap:8px;font:inherit;color:inherit;padding:2px 6px;border-radius:10px}
 .datehead .dtitle:hover{background:var(--card2)}.datehead .dtitle .ic{width:20px;height:20px;color:var(--gold)}
 .datehead .dnav{width:34px;height:34px;border-radius:50%;font-size:1.3rem;color:var(--mute);display:grid;place-items:center}.datehead .dnav:hover:not(:disabled){background:var(--card2);color:var(--gold)}.datehead .dnav:disabled{opacity:.25;cursor:default}
@@ -191,10 +203,18 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .dcards .opt b{font-weight:600;color:var(--text)}
 .dcards .opt small{color:var(--mute);font-size:.78rem}
 .dcards .opt input:checked+span.o b{color:var(--gold2)}
+.fsec.ctr{text-align:center}.fsec.ctr .stepper{justify-content:center}
 .stepper{direction:ltr;justify-content:flex-start;display:flex;align-items:center;gap:10px}
 .stepper input{width:70px;text-align:center}
 .stepper button{width:44px;height:44px;border-radius:50%;background:var(--card2);border:1px solid var(--line);font-size:1.3rem;color:var(--gold2)}
 .fhint{color:var(--mute);font-size:.8rem;margin-top:4px}
+.factions{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}.factions .fdel{margin-inline-start:auto}
+.typeseg .tg input:checked+span.o{color:#86b79a;border-color:#86b79a;background:#86b79a1a}
+.typeseg .tb input:checked+span.o{color:#c98474;border-color:#c98474;background:#c984741a}
+.fsec .opt.cc span.o{color:color-mix(in srgb,var(--ac) 72%,var(--mute))}
+.fsec .opt.cc input:checked+span.o{color:var(--ac);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,var(--card2))}
+.dcards .opt.cc b,.dcards .opt.cc input:checked+span.o b{color:inherit}
+.dcards .opt .dbars{width:16px;height:16px}
 .fdanger{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:flex-start}
 .fprev{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px;margin-top:12px}
 .fprev .em{font-size:1.6rem;line-height:1}
@@ -296,7 +316,7 @@ ar:{
  tip_health:"امشِ ١٠ دقائق اليوم",tip_learning:"اقرأ أو تعلّم شيئًا لمدة ١٠ دقائق",tip_relationships:"كلّم شخصًا عزيزًا عليك",
  tip_spirit:"خمس دقائق هدوء وتأمّل أو ذكر",tip_work:"ابدأ أصغر مهمة مؤجَّلة لمدة ١٠ دقائق",tip_service:"اعمل معروفًا صغيرًا لأحدهم",
  d_routine:"روتيني",d_moderate:"متوسط",d_challenging:"صعب",d_exceptional:"استثنائي",
- lt_1:"مبتدئ",lt_3:"ساعٍ",lt_5:"مثابر",lt_10:"صاحب همّة",lt_20:"حكيم الطريق",
+ lt_1:"مبتدئ",lt_3:"ساعٍ",lt_5:"مثابر",lt_10:"صاحب همّة",lt_20:"حكيم الطريق",lt_30:"ثابت الخُطى",lt_40:"حارس العزم",lt_50:"سيّد نفسه",lt_60:"نبراس الطريق",lt_70:"حامل الفانوس",lt_80:"صانع الأثر",lt_90:"مُلهِم الرحلة",lt_100:"أسطورة سعي",
  ti_first:"أول خطوة",ti_streak7:"أسبوع ثبات",ti_lvl5:"مثابر (مستوى ٥)",ti_lvl10:"صاحب همّة (مستوى ١٠)",ti_recover:"عائد أقوى",ti_reward:"أول مكافأة حقيقية",ti_balance:"متوازن",
  g_3:"حزام ذهبي",g_5:"حقيبة سفر",g_10:"عباءة سفر خلفية",g_20:"نجمة على الصدر وهالة هادئة",
  s_coffee:"فنجان قهوة بره",s_game:"ساعة ألعاب أو مسلسل",s_meal:"وجبتك المفضلة",s_outing:"خروجة / فسحة",s_gift:"هدية كبيرة (أداة تحبها)",
@@ -308,7 +328,7 @@ ar:{
  tt_undoNeg:"مش هينفع: العملات هتبقى بالسالب (اشتريت حاجة بعدها)",tt_undone:"تم التراجع",tt_notEnough:"العملات مش كفاية لسه — كمّل 💪",
  tt_bought:"مبروك! المكافأة في مخزونك 🎉",tt_used:"بالهنا والشفا 🌟",tt_title:"🏅 لقب جديد: {n}",tt_habitAdded:"أضفت العادة",tt_saved:"اتحفظ 📝",
  b_persist:"⚠️ تعذّر الحفظ في حسابك. تأكد من الاتصال بالإنترنت، وهنحاول تاني مع التغيير الجاي.",
- h_noHabits:"لسه مفيش عادات. ضيف أول عادة كويسة أو عادة عايز تتخلص منها.",h_build:"عادات أبنيها",h_quit:"عادات أتخلص منها",h_edit:"تعديل",h_progress:"{n} من {m} النهاردة",h_add:"عادة جديدة",
+ h_noHabits:"لسه مفيش عادات. ضيف أول عادة كويسة أو عادة عايز تتخلص منها.",h_build:"عادات أبنيها",h_quit:"عادات أتخلص منها",h_edit:"تعديل",h_add:"عادة جديدة",
  h_done:"تم",h_resist:"قاومت اليوم",h_resisted:"قاومت ✓",h_slip:"زلّة",h_slipToday:"سُجّلت زلّة اليوم",
  h_slipNote:"الزلّة بتخصم عملات قليلة بس، من غير ما تنقص خبرتك، والمقاومة بعدها بتدّيك بونص تعافي.",
  h_growth:"فرصة نمو",h_growthTxt:"آخر أسبوعين، أقل جانب اشتغلت عليه هو {a}. اقتراح صغير: {tip}.",h_addTip:"أضفه كعادة",
@@ -328,7 +348,7 @@ ar:{
  ob_title:"أهلًا بك في «سعي»",ob_sub:"حياتك الحقيقية هي اللي بتصنع البطل. جاوب بسرعة، وتقدر تعدّل بعدين.",
  ob_name:"اسم الشخصية",ob_quest:"الهدف الأساسي (اختياري)",ob_good:"عادات تريد بناءها (كل عادة في سطر)",ob_goodPh:"مثال: مشي ٢٠ دقيقة",
  ob_bad:"عادات تريد التخلص منها (كل عادة في سطر)",ob_age:"العمر (اختياري)",ob_gender:"الجنس (للأفاتار فقط)",ob_start:"ابدأ رحلتي",
- dy_prev:"اليوم اللي قبله",dy_next:"اليوم اللي بعده",dy_pick:"اختار يوم",dy_today:"ارجع لليوم",dy_progress:"{n} من {m} في اليوم ده",dy_banner:"بتسجّل ليوم {d}. المكافآت زي بعض، ومفيش أي ضغط.",
+ dy_prev:"اليوم اللي قبله",dy_next:"اليوم اللي بعده",dy_pick:"اختار يوم",dy_today:"ارجع لليوم",dy_banner:"بتسجّل ليوم {d}. المكافآت زي بعض، ومفيش أي ضغط.",
  tab_goals:"الأهداف",gl_add:"هدف جديد",gl_new:"هدف جديد",gl_edit:"تعديل هدف",gl_title:"عايز توصل لإيه؟",gl_titlePh:"مثلاً: أخلّص كورس السباكة",gl_dueL:"موعد (اختياري)",gl_ms:"خطوات في الطريق (كل خطوة في سطر)",gl_msPh:"مثلاً: أسجّل في الكورس",gl_habits:"عادات بتخدم الهدف ده",
  gl_due:"لحد {d}",gl_days:"أيام التزام بالعادات المرتبطة في آخر ١٤ يوم: {n}",gl_passed:"الموعد عدّى. تحب تأجله ولا تكمّل زي ما إنت؟ كله تمام.",gl_finish:"خلّصت الهدف",gl_finished:"اتحقق في {d}",gl_toastDone:"مبروك! هدف اتحقق.",gl_delQ:"تمسح الهدف ده؟",
  gl_empty:"لسه مفيش أهداف. اكتب أول حاجة عايز توصلها، والعادات اللي تخدمها تتربط بيها.",gl_fromQuest:"خلّي «{q}» هدف",gl_overcome:"حاجات بتتغلّب عليها",gl_overcomeNote:"دي العادات اللي بتتخلص منها. تابعها من شاشة اليوم.",gl_doneT:"اللي اتحقق",gl_homeT:"وجهتك",gl_homeEmpty:"اكتب هدف تمشي ناحيته، وكل يوم يقرّبك منه.",
@@ -349,7 +369,7 @@ ar:{
  gr_s_head:"الرأس",gr_s_body:"الجسم",gr_s_main:"اليد الرئيسية",gr_s_off:"اليد التانية",gr_s_legs:"القدمين",gr_s_ring:"خاتم",gr_s_bracelet:"سوار",
  gr_t_common:"عادي",gr_t_uncommon:"غير شائع",gr_t_rare:"نادر",gr_t_epic:"ملحمي",gr_t_legendary:"أسطوري",
  hf_new:"عادة جديدة",hf_edit:"تعديل عادة",hf_name:"الاسم",hf_type:"النوع",hf_typeGood:"عادة أبنيها",hf_typeBad:"عادة أتخلص منها",hf_attr:"الجانب",
- hf_diff:"الصعوبة (تحدد الخبرة والعملات)",hf_times:"مرات في اليوم (للعادات الكويسة)",hf_save:"حفظ",hf_hide:"إخفاء العادة",hf_namePh:"مثلاً: مشي ٢٠ دقيقة",hf_tipGood:"بتتحسب لما تعملها. كل ما تثبت، المستوى يزيد.",hf_tipBad:"بتتحسب لما تقاوم. لو زلّيت، بتخسر شوية عملات بس، والخبرة تفضل زي ما هي.",
+ hf_diff:"الصعوبة (تحدد الخبرة والعملات)",hf_times:"مرات في اليوم (للعادات الكويسة)",hf_save:"حفظ",hf_hide:"مسح العادة",hf_hideQ:"العادة هتتشال من قوايمك. الخبرة اللي كسبتها منها تفضل ليك.",hf_namePh:"مثلاً: مشي ٢٠ دقيقة",hf_tipGood:"بتتحسب لما تعملها. كل ما تثبت، المستوى يزيد.",hf_tipBad:"بتتحسب لما تقاوم. لو زلّيت، بتخسر شوية عملات بس، والخبرة تفضل زي ما هي.",
  sf_new:"مكافأة جديدة",sf_edit:"تعديل مكافأة",sf_price:"السعر بالعملات",sf_icon:"أيقونة (إيموجي)",sf_namePh:"مثلاً: فنجان قهوة برّه",sf_priceTip:"حط السعر اللي يحسسك إنك استاهلتها.",sf_del:"حذف",
  pf_title:"الاسم والهدف",pf_goal:"الهدف الأساسي",
  au_signin:"تسجيل الدخول",au_forgot:"نسيت كلمة المرور؟",au_sendLink:"ابعتلي لينك",au_resetSent:"لو الإيميل ده عليه حساب، هتلاقي رسالة فيها لينك لتغيير كلمة المرور. بص في الـ Spam كمان.",au_back:"رجوع",au_newPass:"كلمة مرور جديدة",au_newPassSave:"حفظ وكمّل",au_passChanged:"اتغيّرت كلمة المرور ✅",au_google:"الدخول بحساب جوجل",au_or:"أو",au_signup:"إنشاء حساب",au_email:"البريد الإلكتروني",au_pass:"كلمة المرور",au_passHint:"٦ أحرف على الأقل",
@@ -366,7 +386,7 @@ en:{
  tip_health:"Walk for 10 minutes today",tip_learning:"Read or learn something for 10 minutes",tip_relationships:"Reach out to someone dear to you",
  tip_spirit:"Five quiet minutes of reflection or remembrance",tip_work:"Start your smallest postponed task for 10 minutes",tip_service:"Do a small kind act for someone",
  d_routine:"Routine",d_moderate:"Moderate",d_challenging:"Challenging",d_exceptional:"Exceptional",
- lt_1:"Beginner",lt_3:"Striver",lt_5:"Persistent",lt_10:"Determined",lt_20:"Sage of the Path",
+ lt_1:"Beginner",lt_3:"Striver",lt_5:"Persistent",lt_10:"Determined",lt_20:"Sage of the Path",lt_30:"Steadfast",lt_40:"Keeper of Resolve",lt_50:"Master of Self",lt_60:"Beacon of the Path",lt_70:"Lantern-Bearer",lt_80:"Maker of Legacy",lt_90:"Inspirer",lt_100:"Saai Legend",
  ti_first:"First Step",ti_streak7:"Week of Consistency",ti_lvl5:"Persistent (Level 5)",ti_lvl10:"Determined (Level 10)",ti_recover:"Back Stronger",ti_reward:"First Real Reward",ti_balance:"Balanced",
  g_3:"Golden sash",g_5:"Travel satchel",g_10:"Traveler's cloak",g_20:"Chest star and a calm glow",
  s_coffee:"Coffee out",s_game:"An hour of games or a show",s_meal:"Your favorite meal",s_outing:"A day out",s_gift:"A big gift (a tool you love)",
@@ -378,7 +398,7 @@ en:{
  tt_undoNeg:"Can't undo: your coins would go negative (you bought something after)",tt_undone:"Undone",tt_notEnough:"Not enough coins yet — keep going 💪",
  tt_bought:"Congrats! The reward is in your inventory 🎉",tt_used:"Enjoy! 🌟",tt_title:"🏅 New title: {n}",tt_habitAdded:"Habit added",tt_saved:"Saved 📝",
  b_persist:"⚠️ Couldn't save to your account. Check your connection — we'll retry on your next change.",
- h_noHabits:"No habits yet. Add your first good habit, or one you want to quit.",h_build:"Habits I'm building",h_quit:"Habits I'm quitting",h_edit:"Edit",h_progress:"{n} of {m} today",h_add:"New habit",
+ h_noHabits:"No habits yet. Add your first good habit, or one you want to quit.",h_build:"Habits I'm building",h_quit:"Habits I'm quitting",h_edit:"Edit",h_add:"New habit",
  h_done:"Done",h_resist:"I resisted today",h_resisted:"Resisted ✓",h_slip:"Slip",h_slipToday:"Slip logged today",
  h_slipNote:"A slip costs a few coins only and never reduces your XP. Resisting afterwards earns a recovery bonus.",
  h_growth:"Growth opportunity",h_growthTxt:"In the last two weeks, the area you worked on least is {a}. A small suggestion: {tip}.",h_addTip:"Add as a habit",
@@ -398,7 +418,7 @@ en:{
  ob_title:"Welcome to “Saai”",ob_sub:"Your real life is what builds the hero. Answer quickly — you can change everything later.",
  ob_name:"Character name",ob_quest:"Main goal (optional)",ob_good:"Habits you want to build (one per line)",ob_goodPh:"e.g. Walk 20 minutes",
  ob_bad:"Habits you want to quit (one per line)",ob_age:"Age (optional)",ob_gender:"Gender (for the avatar only)",ob_start:"Start my journey",
- dy_prev:"Previous day",dy_next:"Next day",dy_pick:"Pick a day",dy_today:"Back to today",dy_progress:"{n} of {m} on this day",dy_banner:"You are logging for {d}. Same rewards, no pressure.",
+ dy_prev:"Previous day",dy_next:"Next day",dy_pick:"Pick a day",dy_today:"Back to today",dy_banner:"You are logging for {d}. Same rewards, no pressure.",
  tab_goals:"Goals",gl_add:"New goal",gl_new:"New goal",gl_edit:"Edit goal",gl_title:"What do you want to reach?",gl_titlePh:"e.g. Finish the plumbing course",gl_dueL:"Date (optional)",gl_ms:"Steps on the way (one per line)",gl_msPh:"e.g. Sign up for the course",gl_habits:"Habits that serve this goal",
  gl_due:"by {d}",gl_days:"Days you kept linked habits in the last 14: {n}",gl_passed:"The date has passed. Move it or keep going as you are. Either is fine.",gl_finish:"I reached it",gl_finished:"Reached on {d}",gl_toastDone:"Well done! Goal reached.",gl_delQ:"Delete this goal?",
  gl_empty:"No goals yet. Write the first thing you want to reach and link the habits that serve it.",gl_fromQuest:"Make «{q}» a goal",gl_overcome:"Things you are overcoming",gl_overcomeNote:"These are the habits you are quitting. Track them from Today.",gl_doneT:"Reached",gl_homeT:"Your direction",gl_homeEmpty:"Write a goal to walk towards, and each day brings you closer.",
@@ -419,7 +439,7 @@ en:{
  gr_s_head:"Head",gr_s_body:"Body",gr_s_main:"Main hand",gr_s_off:"Off hand",gr_s_legs:"Feet",gr_s_ring:"Ring",gr_s_bracelet:"Bracelet",
  gr_t_common:"Common",gr_t_uncommon:"Uncommon",gr_t_rare:"Rare",gr_t_epic:"Epic",gr_t_legendary:"Legendary",
  hf_new:"New habit",hf_edit:"Edit habit",hf_name:"Name",hf_type:"Type",hf_typeGood:"A habit I'm building",hf_typeBad:"A habit I'm quitting",hf_attr:"Area",
- hf_diff:"Difficulty (sets XP and coins)",hf_times:"Times per day (for good habits)",hf_save:"Save",hf_hide:"Hide habit",hf_namePh:"e.g. Walk 20 minutes",hf_tipGood:"Counts when you do it. Staying steady raises your level.",hf_tipBad:"Counts when you resist. A slip costs a few coins only; your XP stays.",
+ hf_diff:"Difficulty (sets XP and coins)",hf_times:"Times per day (for good habits)",hf_save:"Save",hf_hide:"Remove habit",hf_hideQ:"The habit leaves your lists. The XP you earned from it stays yours.",hf_namePh:"e.g. Walk 20 minutes",hf_tipGood:"Counts when you do it. Staying steady raises your level.",hf_tipBad:"Counts when you resist. A slip costs a few coins only; your XP stays.",
  sf_new:"New reward",sf_edit:"Edit reward",sf_price:"Price in coins",sf_icon:"Icon (emoji)",sf_namePh:"e.g. Coffee out",sf_priceTip:"Pick a price that makes it feel earned.",sf_del:"Delete",
  pf_title:"Name and goal",pf_goal:"Main goal",
  au_signin:"Sign in",au_forgot:"Forgot password?",au_sendLink:"Send me a link",au_resetSent:"If that email has an account, you'll get a message with a link to change the password. Check Spam too.",au_back:"Back",au_newPass:"New password",au_newPassSave:"Save and continue",au_passChanged:"Password changed ✅",au_google:"Continue with Google",au_or:"or",au_signup:"Create account",au_email:"Email",au_pass:"Password",au_passHint:"At least 6 characters",
@@ -609,7 +629,9 @@ function levelInfo(xp){
   while(rem>=need){ rem-=need; lvl++; need=100+(lvl-1)*30; }
   return {lvl, rem, need};
 }
-function lifeTitle(l){ return t("lt_"+(l>=20?20:l>=10?10:l>=5?5:l>=3?3:1)); }
+const RANK_AT=[1,3,5,10,20,30,40,50,60,70,80,90,100];
+const rankTier = l => RANK_AT.filter(x=>l>=x).length||1;
+function lifeTitle(l){ return t("lt_"+RANK_AT[rankTier(l)-1]); }
 /* The day being logged: today by default, or an earlier day the player picked (late entries). */
 const viewDay = () => (ui.day && ui.day<today()) ? ui.day : today();
 const todayEntries = (hid,type) => state.log.filter(e=>e.date===viewDay()&&e.habitId===hid&&(!type||e.type===type));
@@ -1014,12 +1036,14 @@ function render(){
   h = `<div class="shell">${nav}<main class="main">${h}${ui.tab==="home"?"":`<h1 class="pagetitle">${t("tab_"+ui.tab)}</h1>`}${view}</main></div>`;
   app.innerHTML=h;
 }
-const rankTier = l => l>=20?5:l>=10?4:l>=5?3:l>=3?2:1;
-const attrChip = id => `<span class="chip ac a-${id}">${attrIcon(id)} ${attrName(id)}</span>`;
+const attrChip = id => `<span class="chip ac a-${id}">${attrIcon(id)}<span>${attrName(id)}</span></span>`;
+function diffBars(k){
+  const n=Object.keys(DIFF).indexOf(k)+1;
+  return `<svg class="dbars" viewBox="0 0 14 14" aria-hidden="true">${[0,1,2,3].map(i=>`<rect x="${i*4}" y="${13-(i+1)*3}" width="3" height="${(i+1)*3}" rx="1" fill="currentColor"${i<n?"":' opacity=".25"'}/>`).join("")}</svg>`;
+}
 function diffChip(diff,withXp){
-  const k=DIFF[diff]?diff:"routine", n=Object.keys(DIFF).indexOf(k)+1;
-  const svg=`<svg class="bars" viewBox="0 0 15 13" aria-hidden="true">${[0,1,2,3].map(i=>`<rect class="${i<n?"":"off"}" x="${i*4}" y="${12-(i+1)*3}" width="3" height="${(i+1)*3+1}" rx="1" fill="currentColor" ${i<n?"":'opacity=".25"'}/>`).join("")}</svg>`;
-  return `<span class="chip ac d-${k}">${svg} ${t("d_"+k)}${withXp?" · "+t("xpShort",{xp:DIFF[k].xp}):""}</span>`;
+  const k=DIFF[diff]?diff:"routine";
+  return `<span class="chip ac d-${k}">${diffBars(k)}<span>${t("d_"+k)}${withXp?" · "+t("xpShort",{xp:DIFF[k].xp}):""}</span></span>`;
 }
 const attrName = id => ATTRS.some(a=>a.id===id) ? t("a_"+id) : "—";
 const attrIcon = id => (ATTRS.find(a=>a.id===id)||{icon:""}).icon;
@@ -1048,7 +1072,7 @@ function dayBar(){
 function dayTitle(){
   const d=viewDay(), late=d!==today();
   if(DATE_UI==="row") return `<h1 class="pagetitle" style="margin:0">${nice(d)}</h1>`;
-  return `<h1 class="pagetitle datehead"><button class="dnav" data-a="dayPrev" aria-label="${t("dy_prev")}">${arrL()}</button><button class="dtitle" data-a="dayOpen" aria-label="${t("dy_pick")}">${nice(d)} ${ico("calendar")}</button><button class="dnav" data-a="dayNext" aria-label="${t("dy_next")}" ${late?"":"disabled"}>${arrR()}</button></h1>`;
+  return `<h1 class="pagetitle datehead"><button class="dnav" data-a="dayPrev" aria-label="${t("dy_prev")}">${arrL()}</button><button class="dtitle" data-a="dayOpen" aria-label="${t("dy_pick")}">${ico("calendar")} ${nice(d)}</button><button class="dnav" data-a="dayNext" aria-label="${t("dy_next")}" ${late?"":"disabled"}>${arrR()}</button></h1>`;
 }
 /* Brand-coloured calendar (replaces the browser's white date picker). Past days only. */
 function calHTML(){
@@ -1072,7 +1096,7 @@ function openCal(){ ui.calM=viewDay().slice(0,7); openModal(calHTML()); }
 function vHome(){
   const good=state.habits.filter(h=>h.type==="good"&&!h.archived), bad=state.habits.filter(h=>h.type==="bad"&&!h.archived);
   const nDone=good.filter(x=>todayEntries(x.id,"done").length>=x.target).length+bad.filter(x=>todayEntries(x.id,"resist").length>0).length, nAll=good.length+bad.length;
-  let h=`<div class="row homehead" style="margin:6px 2px 12px"><div class="grow">${dayTitle()}${nAll?`<div class="muted">${viewDay()===today()?t("h_progress",{n:nDone,m:nAll}):t("dy_progress",{n:nDone,m:nAll})}</div>`:""}</div><button class="btn gold" data-a="habitForm">${ico("plus")} ${t("h_add")}</button></div>`;
+  let h=`<div class="row homehead" style="margin:6px 2px 12px"><div class="grow">${dayTitle()}</div><button class="btn gold" data-a="habitForm">${ico("plus")} ${t("h_add")}</button></div>`;
   h+=dayBar();
   if(viewDay()===today()) h+=goalsCardHome();
   if(!state.habits.length) h+=`<div class="card"><p class="muted">${t("h_noHabits")}</p></div>`;
@@ -1124,7 +1148,7 @@ function vReport(){
   });
   h+=`<p class="muted">${t("rp_honest")}</p></div>`;
   const days=[...Array(7)].map((_,i)=>addDays(d0,i-6)), vals=days.map(d=>state.log.filter(e=>e.date===d).reduce((a,e)=>a+(e.xp||0),0)), mx=Math.max(1,...vals);
-  h+=`<div class="card"><h3>${t("rp_week")}</h3><div class="bars">${days.map((d,i)=>
+  h+=`<div class="card"><h3>${t("rp_week")}</h3><div class="dbars">${days.map((d,i)=>
      `<div><small>${vals[i]}</small><i style="height:${Math.round(vals[i]/mx*80)}%"></i><small>${dateOf(d).toLocaleDateString(locale(),{weekday:"short"})}</small></div>`).join("")}</div></div>`;
   const w=weakestAttr();
   h+=`<div class="card"><h3>${t("rp_refl")}</h3><textarea id="refl" placeholder="${t("rp_reflPh")}">${esc(state.reflections[d0]||"")}</textarea>
@@ -1597,19 +1621,19 @@ function openOnboarding(){
     closeModal(); save(); render();
   };
 }
-function optRadio(name,val,checked,inner){ return `<label class="opt"><input type="radio" name="${name}" value="${val}" ${checked?"checked":""}><span class="o">${inner}</span></label>`; }
+function optRadio(name,val,checked,inner,cls){ return `<label class="opt ${cls||""}"><input type="radio" name="${name}" value="${val}" ${checked?"checked":""}><span class="o">${inner}</span></label>`; }
 function habitForm(id){
   const h=state.habits.find(x=>x.id===id)||{type:"good",attr:"work",diff:"routine",target:1,name:""};
   openModal(`<h2>${id?t("hf_edit"):t("hf_new")}</h2><form id="hf">
     <label for="hf_name">${t("hf_name")}</label><input id="hf_name" name="name" required maxlength="60" value="${esc(h.name)}" placeholder="${t("hf_namePh")}" autocomplete="off">
-    <div class="fsec"><span class="fl">${t("hf_type")}</span><div class="seg" role="radiogroup">${optRadio("type","good",h.type!=="bad",t("hf_typeGood"))}${optRadio("type","bad",h.type==="bad",t("hf_typeBad"))}</div>
+    <div class="fsec"><span class="fl">${t("hf_type")}</span><div class="seg typeseg" role="radiogroup">${optRadio("type","good",h.type!=="bad",t("hf_typeGood"),"tg")}${optRadio("type","bad",h.type==="bad",t("hf_typeBad"),"tb")}</div>
       <p class="fhint" id="hf_tip">${(h.type==="bad"?t("hf_tipBad"):t("hf_tipGood"))}</p></div>
-    <div class="fsec"><span class="fl">${t("hf_attr")}</span><div class="achips" role="radiogroup">${ATTRS.map(a=>optRadio("attr",a.id,h.attr===a.id,`${a.icon}<span>${attrName(a.id)}</span>`)).join("")}</div></div>
-    <div class="fsec"><span class="fl">${t("hf_diff")}</span><div class="dcards" role="radiogroup">${Object.entries(DIFF).map(([k,d])=>optRadio("diff",k,h.diff===k,`<b>${t("d_"+k)}</b><small>${d.xp} ${t("xp")} · ${d.coins} ${t("coinWord")}</small>`)).join("")}</div></div>
-    <div class="fsec" id="hf_times" ${h.type==="bad"?"hidden":""}><label for="hf_target" style="margin-top:0">${t("hf_times")}</label>
+    <div class="fsec"><span class="fl">${t("hf_attr")}</span><div class="achips" role="radiogroup">${ATTRS.map(a=>optRadio("attr",a.id,h.attr===a.id,`${a.icon}<span>${attrName(a.id)}</span>`,"cc a-"+a.id)).join("")}</div></div>
+    <div class="fsec"><span class="fl">${t("hf_diff")}</span><div class="dcards" role="radiogroup">${Object.entries(DIFF).map(([k,d])=>optRadio("diff",k,h.diff===k,`${diffBars(k)}<b>${t("d_"+k)}</b><small>${d.xp} ${t("xp")} · ${d.coins} ${t("coinWord")}</small>`,"cc d-"+k)).join("")}</div></div>
+    <div class="fsec ctr" id="hf_times" ${h.type==="bad"?"hidden":""}><label for="hf_target" style="margin-top:0">${t("hf_times")}</label>
       <div class="stepper"><button type="button" data-step="-1" aria-label="−">−</button><input id="hf_target" name="target" type="number" min="1" max="10" inputmode="numeric" value="${h.target||1}"><button type="button" data-step="1" aria-label="+">+</button></div></div>
-    <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div>
-    ${id?`<div class="fdanger"><button class="btn soft sm" type="button" data-a="archiveHabit" data-id="${id}">${t("hf_hide")}</button></div>`:""}</form>`);
+    <div class="factions"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button>
+    ${id?`<button class="btn soft sm fdel" type="button" data-a="archiveHabit" data-id="${id}">${t("hf_hide")}</button>`:""}</div></form>`);
   const F=$("hf");
   F.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{ const i=$("hf_target"); i.value=Math.min(10,Math.max(1,(+i.value||1)+(+b.dataset.step))); });
   F.querySelectorAll("input[name=type]").forEach(r=>r.onchange=()=>{ const bad=F.elements.type.value==="bad"; $("hf_times").hidden=bad; $("hf_tip").textContent=(bad?t("hf_tipBad"):t("hf_tipGood")); });
@@ -1632,8 +1656,8 @@ function shopForm(id){
     <div class="fsec"><label for="sf_icon" style="margin-top:0">${t("sf_icon")}</label><input id="sf_icon" name="icon" maxlength="4" value="${esc(it.icon)}" style="width:90px;text-align:center;font-size:1.3rem">
       <div class="emojis">${EM.map(e=>`<button type="button" data-e="${e}" aria-label="${e}">${e}</button>`).join("")}</div></div>
     <div class="fprev"><span class="em" id="sf_pe">${esc(it.icon)}</span><span id="sf_pn">${esc(id?shopName(it):"…")}</span><b style="margin-inline-start:auto" id="sf_pp">${it.price}</b></div>
-    <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div>
-    ${id?`<div class="fdanger"><button class="btn soft sm" type="button" data-a="delShop" data-id="${id}">${t("sf_del")}</button></div>`:""}</form>`);
+    <div class="factions"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button>
+    ${id?`<button class="btn soft sm fdel" type="button" data-a="delShop" data-id="${id}">${t("sf_del")}</button>`:""}</div></form>`);
   const F=$("sf"), prev=()=>{ $("sf_pe").textContent=F.elements.icon.value||"🎁"; $("sf_pn").textContent=F.elements.name.value||"…"; $("sf_pp").textContent=F.elements.price.value||"0"; };
   F.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ const i=$("sf_price"); i.value=Math.min(100000,Math.max(1,(+i.value||0)+(+b.dataset.p))); prev(); });
   F.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{ F.elements.icon.value=b.dataset.e; prev(); });
@@ -1840,7 +1864,7 @@ document.addEventListener("click",ev=>{
     case "shopForm": shopForm(id); break;
     case "profileForm": profileForm(); break;
     case "close": closeModal(); break;
-    case "archiveHabit": state.habits.find(x=>x.id===id).archived=true; closeModal(); save(); render(); break;
+    case "archiveHabit": confirmBox(t("hf_hideQ"),()=>{ state.habits.find(x=>x.id===id).archived=true; save(); render(); }); break;
     case "delShop": state.shop=state.shop.filter(x=>x.id!==id); state.tomb.push(id); closeModal(); save(); render(); break;
     case "addTip": { state.habits.push({id:uid(),name:t("tip_"+id),type:"good",attr:id,diff:"routine",target:1}); save(); render(); toast(t("tt_habitAdded")); break; }
     case "setc": { const k=el.dataset.k; let v=el.dataset.v; if(k==="cover") v=v==="1"; else if(k==="skin"||k==="robe") v=+v; state.char[k]=v; save(); render(); break; }

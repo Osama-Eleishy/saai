@@ -1,5 +1,11 @@
 # Changelog
 
+## Habits screen round 2: 13 rank tiers, alignment, form colours
+- Rank badges now continue every 10 levels up to 100 (30 Steadfast ... 100 Saai Legend), each richer than the last; level 100 gently shimmers (not when reduced motion is on).
+- Date icon sits at the start of the title (right in Arabic, left in English); the "x of y today" line is gone, so the title and "New habit" share one line. Chips share one height and centre their icon and text.
+- Habit form: type, area and difficulty options use the same colours as the chips; "times per day" is centred; Save and Cancel sit under the divider with "Remove habit" at the other end of the same row (reward form too). Remove asks first and keeps the XP you earned.
+- How to verify: open Edit habit and see coloured areas/difficulties and one action row; a high-level hero shows a richer badge (try `state.log` with lots of XP on dev).
+
 ## Habits screen polish: rank badge, colours, calendar
 - Level title is now a badge next to the name: Beginner has none; higher levels get a richer gold treatment (5 tiers).
 - Attribute chips have their own colour (spirit lavender, learning blue, health green, relationships rose, work gold, service teal); difficulty chips show signal bars and warm up from ash to bright gold. Same chips on quit-habits.

@@ -19,7 +19,7 @@ module.exports = async (t) => {
   t.check(h && h.attr === 'learning' && h.diff === 'challenging' && h.target === 3 && h.type === 'good', 'saved habit has chosen type, area, difficulty and times');
   await ev(id => habitForm(id), h.id);
   t.check(await p.locator('#hf input[name=attr]:checked').getAttribute('value') === 'learning' && await p.locator('#hf input[name=diff]:checked').getAttribute('value') === 'challenging', 'edit form preselects saved choices');
-  t.check(await p.locator('#hf .fdanger [data-a=archiveHabit]').count() === 1, 'hide action is separated at the bottom');
+  t.check(await p.locator('#hf .factions [data-a=archiveHabit]').count() === 1 && await p.locator('#hf .factions [type=submit]').count() === 1, 'save, cancel and remove sit in one action row under the divider');
   await ev(() => closeModal());
   await ev(() => shopForm());
   await p.fill('#sf_name', 'Coffee'); await p.locator('#sf [data-e="☕"]').click(); await p.locator('#sf [data-p="10"]').click();

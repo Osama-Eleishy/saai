@@ -34,7 +34,7 @@ module.exports = async (t) => {
     t.check(dup.length === 0, `no duplicate keys in the ${lg} dictionary` + (dup.length ? ': ' + dup.join(',') : ''));
   }
   const fam = (prefix, ids) => ids.filter(i => !((prefix + i) in d.ar && (prefix + i) in d.en));
-  const gaps = [['a_', d.attrs], ['tip_', d.attrs], ['d_', d.diff], ['ti_', d.titles], ['s_', d.shop], ['tab_', d.tabs], ['ab_', ['passive', 'active', 'ultimate']], ['lt_', [1, 3, 5, 10, 20]], ['g_', [3, 5, 10, 20]]]
+  const gaps = [['a_', d.attrs], ['tip_', d.attrs], ['d_', d.diff], ['ti_', d.titles], ['s_', d.shop], ['tab_', d.tabs], ['ab_', ['passive', 'active', 'ultimate']], ['lt_', [1, 3, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]], ['g_', [3, 5, 10, 20]]]
     .flatMap(([pre, ids]) => fam(pre, ids).map(i => pre + i));
   t.check(gaps.length === 0, 'dynamic key families are complete' + (gaps.length ? ': ' + gaps.join(',') : ''));
 
