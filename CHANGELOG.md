@@ -1,5 +1,12 @@
 # Changelog
 
+## Habits screen polish: rank badge, colours, calendar
+- Level title is now a badge next to the name: Beginner has none; higher levels get a richer gold treatment (5 tiers).
+- Attribute chips have their own colour (spirit lavender, learning blue, health green, relationships rose, work gold, service teal); difficulty chips show signal bars and warm up from ash to bright gold. Same chips on quit-habits.
+- Tab "Today" is now "My habits"; the "+" button on a habit is now a check mark.
+- Date picker is our own brand-coloured calendar (no browser popup); days after today are disabled, days with entries have a dot. `DATE_UI` in index.html switches the date control between "head" (arrows around the title, default) and "row" (separate row).
+- How to verify: Habits tab shows the badge by your name; tap the date title and a dark gold calendar opens; chips are coloured per attribute; the circles show a check.
+
 ## Login-first page, logo, Terms and Privacy, autofill fix
 - The first screen is now sign-in (no language chooser). Language = saved choice, else the browser language (Arabic browsers get Arabic, everything else English); a small language button stays at the bottom.
 - Saai lantern logo (`assets/logo.svg`, also the favicon) is centered at the top; the hero picture was removed from this page.

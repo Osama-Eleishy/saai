@@ -4,7 +4,7 @@ module.exports = async (t) => {
   const app = await t.freshPlayer(t.browser, be, 'bd@b.co', { name: 'Bd', good: ['Walk'], bad: ['Sugar'] });
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
-  t.check(await p.locator('#dayPick').count() === 1 && await p.locator('[data-a=dayNext]').isDisabled(), 'day bar shows today with "next" disabled');
+  t.check(await p.locator('[data-a=dayOpen]').count() >= 1 && await p.locator('[data-a=dayNext]').isDisabled(), 'day bar shows today with "next" disabled');
   await p.locator('[data-a=dayPrev]').click();
   const d = await ev(() => viewDay());
   t.check(d === await ev(() => addDays(today(), -1)) && await p.locator('.dyn').count() === 1, 'previous day selected with a friendly banner');
@@ -15,11 +15,18 @@ module.exports = async (t) => {
   t.check(await ev(() => xpTotal()) - xp0 === e.xp && await ev(() => todayEntries(state.habits[0].id, 'done').length) === 1, 'the chosen day shows its own progress');
   await p.locator('[data-a=dayToday]').click();
   t.check(await ev(() => todayEntries(state.habits[0].id, 'done').length) === 0, 'today is unaffected by a late entry');
-  // picking a date via the input; the future is refused
-  await ev(() => { const i = document.getElementById('dayPick'); i.value = addDays(today(), -3); i.dispatchEvent(new Event('change', { bubbles: true })); });
-  t.check(await ev(() => viewDay()) === await ev(() => addDays(today(), -3)), 'date picker selects an earlier day');
-  await ev(() => { const i = document.getElementById('dayPick'); i.value = addDays(today(), 2); i.dispatchEvent(new Event('change', { bubbles: true })); });
-  t.check(await ev(() => viewDay()) === await ev(() => today()), 'a future date falls back to today');
+  // picking a date in the brand calendar; future days are disabled
+  await p.locator('[data-a=dayOpen]').first().click();
+  t.check(await p.locator('.cal').count() === 1 && await p.locator('.cal .cd:not([disabled])').count() > 0 && await p.locator('input[type=date]').count() === 0, 'custom calendar opens (no native date input)');
+  const three = await ev(() => addDays(today(), -3));
+  if(await ev(() => addDays(today(), -3).slice(0, 7) !== today().slice(0, 7))) await p.locator('[data-a=calMonth][data-v="-1"]').click();
+  await p.locator('[data-a=calPick][data-v="' + three + '"]').click();
+  t.check(await ev(() => viewDay()) === three && await p.locator('.cal').count() === 0, 'calendar selects an earlier day and closes');
+  await p.locator('[data-a=dayOpen]').first().click();
+  t.check(await p.locator('.cal .cd.sel').count() === 1 && await p.locator('[data-a=calMonth][data-v="1"]').isDisabled(), 'selected day highlighted; cannot browse into the future');
+  t.check(await ev(() => document.querySelectorAll('.cal .cd:disabled').length === (new Date(Number(today().slice(0,4)), Number(today().slice(5,7)), 0).getDate() - Number(today().slice(8)))), 'days after today are disabled');
+  await p.locator('[data-a=calToday]').click();
+  t.check(await ev(() => viewDay()) === await ev(() => today()), 'calendar "today" returns to today');
   // late entries can be undone later; quit-habit flow works for a past day
   await ev(() => { ui.day = addDays(today(), -2); render(); });
   await p.locator('[data-a=resist]').first().click();
