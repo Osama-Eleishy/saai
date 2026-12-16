@@ -106,3 +106,8 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 - `grAttrs(o)`: primary stat by slot (`SLOT_STAT`; rings seeded per item) + (tier index) distinct extra stats seeded by the item id, valued 40% of the primary. Total gear per stat still capped by `GEAR_CAP` (25% of the life part).
 - `shDeb(h)`: a shadow lowers `STAT_OF_ATTR[h.attr]` by 10% (strong) or 5% (fading), max 15% per stat; ally shadows give +`ALLY_PCT`. Adventure stats only.
 - `GEAR_SHAPE` maps weapon/off-hand items to their drawing in `heldArt`.
+
+## Journey map and contests (2026-12-16)
+- Hub choices carry `requires:{seen:<node>}` (place i opens when place i-1's end node was visited), `final:true` marks the Great place. Entering is free; the place's two inner choices cost one step of `node.attr`. `advMap(hub)` draws the map; `advChoiceDone` decides done-ness.
+- `trial.kind:"contest"` marks fights against NPC rivals (`foe.npc`); `trial.scale:true` scales rival hp/atk/def by `clamp(0.7+0.05*level, 0.8, 2)`. `trial.waves` gives opponents in a row. Losing never costs anything; retry is free.
+- Adventure gold has its own icon (ingot) and amber colour, distinct from real-life coins.

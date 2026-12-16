@@ -8,11 +8,11 @@ module.exports = async (t) => {
   t.check(await p.locator('header.top .coins').count() === 0 && await p.locator('.main [data-a=tab][data-v=gear]').count() === 0, 'no coins in the header and no gear link on the adventure page');
   t.check(await p.locator('.advseg button').count() === 2 && await p.locator('.achips2 .chip.ac').count() === 6, 'story / quests switcher and six coloured step chips');
   // stuck in a place with no steps: you can always go back, and coming back in is free
-  await ev(() => { state.adventure.pos = 'n02'; state.adventure.visited = ['n02', 'n11']; state.adventure.spent = []; state.adventure.pos = 'n11'; render(); });
+  await ev(() => { state.adventure.pos = 'n02'; state.adventure.visited = ['n02', 'n10', 'n11']; state.adventure.spent = []; state.adventure.pos = 'n11'; render(); });
   t.check(await p.locator('[data-a=advGo]').first().isDisabled(), 'the place needs a step you do not have');
   await p.locator('[data-a=advHub]').first().click();
   t.check(await ev(() => state.adventure.pos) === 'n02', 'back to places returns to the hub');
-  t.check(await p.locator('[data-c=c_work]').isEnabled(), 're-entering a place you already paid for is free');
+  t.check(await p.locator('[data-c=c_work]').isEnabled(), 'entering a place spends no step');
   await p.click('[data-c=c_work]');
   t.check(await ev(() => state.adventure.pos === 'n11' && state.adventure.spent.length === 0), 'free re-entry spends no step');
   t.check(await p.locator('[data-a=advHub]').count() >= 1, 'the back button shows inside a place');
@@ -25,8 +25,8 @@ module.exports = async (t) => {
   t.check(await p.locator('[data-a=advHub]').count() === 0, 'no back button on the hub itself');
   // quests tab
   await p.click('[data-a=advView][data-v=quests]');
-  t.check(await p.locator('.qrow').count() === 10 && await p.locator('.qrow [data-a=advQuest]:disabled').count() === 9 && await p.locator('[data-a=advQuest][data-id=n11]').isEnabled(), 'seven main and three side quests; all locked except the place you already paid for');
-  t.check(await p.locator('.qgrp').count() === 2 && await p.locator('.qrow .qdesc').count() === 10, 'main and side groups, each quest has a description');
+  t.check(await p.locator('.qrow').count() === 12 && await p.locator('.qrow [data-a=advQuest]:disabled').count() === 9 && await p.locator('[data-a=advQuest][data-id=n11]').isEnabled(), 'seven main and three side quests; all locked except the place you already paid for');
+  t.check(await p.locator('.qgrp').count() === 2 && await p.locator('.qrow .qdesc').count() === 12, 'main and side groups, each quest has a description');
   const spring = p.locator('.qrow').first();
   t.check(await spring.locator('.rw-gold').count() === 1 && await spring.locator('.rw-lamp').count() === 1 && await spring.locator('.qchips .chip.a-health').count() === 1, 'a main quest shows its steps need and its rewards (gold + lantern)');
   const sq = p.locator('.qrow:has([data-id=s1])');

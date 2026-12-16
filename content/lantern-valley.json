@@ -169,6 +169,26 @@
         "ar": "الإتقان مفيهوش اختصار. كل ضربة ثابتة بتقرّبك من الشكل اللي في دماغك.",
         "en": "Craft has no shortcut. Every steady blow brings you closer to the shape in your mind."
       }
+    },
+    "l_s4": {
+      "title": {
+        "ar": "المنافسة الحلوة",
+        "en": "A good contest"
+      },
+      "text": {
+        "ar": "المنافسة الشريفة بتخلّيك أقوى وبتخلّي اللي قدامك أقوى كمان. بعد الرمية الأخيرة بتتصافحوا.",
+        "en": "A fair contest makes you stronger and makes your rival stronger too. After the last throw you shake hands."
+      }
+    },
+    "l_s5": {
+      "title": {
+        "ar": "تمرين بلا ضغينة",
+        "en": "Training without grudge"
+      },
+      "text": {
+        "ar": "اللي بيتدرّب معاك مش عدوك. هو اللي بيخلّيك جاهز للي جاي.",
+        "en": "The one who trains with you is not your enemy. They help you be ready for what comes."
+      }
     }
   },
   "nodes": [
@@ -203,11 +223,7 @@
             "ar": "عين الماء",
             "en": "The Spring"
           },
-          "next": "n03",
-          "cost": {
-            "steps": 1,
-            "attr": "health"
-          }
+          "next": "n03"
         },
         {
           "id": "c_learning",
@@ -216,9 +232,8 @@
             "en": "The Sand Library"
           },
           "next": "n05",
-          "cost": {
-            "steps": 1,
-            "attr": "learning"
+          "requires": {
+            "seen": "n04"
           }
         },
         {
@@ -228,9 +243,8 @@
             "en": "The Caravan Market"
           },
           "next": "n07",
-          "cost": {
-            "steps": 1,
-            "attr": "relationships"
+          "requires": {
+            "seen": "n06"
           }
         },
         {
@@ -240,9 +254,8 @@
             "en": "The Quiet Hill"
           },
           "next": "n09",
-          "cost": {
-            "steps": 1,
-            "attr": "spirit"
+          "requires": {
+            "seen": "n08"
           }
         },
         {
@@ -252,9 +265,8 @@
             "en": "The Smith's Workshop"
           },
           "next": "n11",
-          "cost": {
-            "steps": 1,
-            "attr": "work"
+          "requires": {
+            "seen": "n10"
           }
         },
         {
@@ -264,9 +276,8 @@
             "en": "The Orchard of Hospitality"
           },
           "next": "n13",
-          "cost": {
-            "steps": 1,
-            "attr": "service"
+          "requires": {
+            "seen": "n12"
           }
         },
         {
@@ -309,6 +320,32 @@
           }
         },
         {
+          "id": "c_s4",
+          "label": {
+            "ar": "مهمة جانبية: مسابقة رمي الحجارة",
+            "en": "Side quest: The stone-throw contest"
+          },
+          "next": "s4",
+          "requires": {
+            "stat": {
+              "atk": 10
+            }
+          }
+        },
+        {
+          "id": "c_s5",
+          "label": {
+            "ar": "مهمة جانبية: التدريب مع الحارس",
+            "en": "Side quest: Training with the guard"
+          },
+          "next": "s5",
+          "requires": {
+            "stat": {
+              "def": 12
+            }
+          }
+        },
+        {
           "id": "c_great",
           "label": {
             "ar": "الفانوس الكبير",
@@ -316,8 +353,9 @@
           },
           "next": "n15",
           "requires": {
-            "lanterns": 6
-          }
+            "seen": "n14"
+          },
+          "final": true
         }
       ],
       "reward": {
@@ -342,7 +380,8 @@
           },
           "next": "n04",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "health"
           },
           "reward": {
             "type": "lore",
@@ -357,7 +396,8 @@
           },
           "next": "n04",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "health"
           },
           "reward": {
             "type": "lore",
@@ -413,7 +453,8 @@
           },
           "next": "n06",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "learning"
           },
           "reward": {
             "type": "lore",
@@ -428,7 +469,8 @@
           },
           "next": "n06",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "learning"
           },
           "reward": {
             "type": "lore",
@@ -484,7 +526,8 @@
           },
           "next": "n08",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "relationships"
           },
           "reward": {
             "type": "lore",
@@ -499,7 +542,8 @@
           },
           "next": "n08",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "relationships"
           },
           "reward": {
             "type": "lore",
@@ -555,7 +599,8 @@
           },
           "next": "n10",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "spirit"
           },
           "reward": {
             "type": "lore",
@@ -570,7 +615,8 @@
           },
           "next": "n10",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "spirit"
           },
           "reward": {
             "type": "lore",
@@ -626,7 +672,8 @@
           },
           "next": "n12",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "work"
           },
           "reward": {
             "type": "lore",
@@ -641,7 +688,8 @@
           },
           "next": "n12",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "work"
           },
           "reward": {
             "type": "lore",
@@ -697,7 +745,8 @@
           },
           "next": "n14",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "service"
           },
           "reward": {
             "type": "lore",
@@ -712,7 +761,8 @@
           },
           "next": "n14",
           "cost": {
-            "steps": 1
+            "steps": 1,
+            "attr": "service"
           },
           "reward": {
             "type": "lore",
@@ -936,6 +986,112 @@
             "atk": 9,
             "def": 8,
             "spd": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "side": true,
+      "art": "market",
+      "text": {
+        "ar": "في ساحة السوق مسابقة رمي الحجارة. كل واحد بيرمي ويشوف حجره وصل لفين، وبعدين بيتصافحوا. شاب هادي دعاك تشارك.",
+        "en": "In the market square there is a stone-throwing contest. Everyone throws, sees how far theirs flew, then shakes hands. A calm young man invites you to join."
+      },
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "ar": "أصافحه وأرجع للمفترق",
+            "en": "Shake hands and return to the crossroads"
+          },
+          "next": "n02",
+          "rewards": [
+            {
+              "type": "gold",
+              "id": "s4",
+              "amt": 15
+            },
+            {
+              "type": "gear",
+              "id": "s4",
+              "tier": "common"
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "type": "lore",
+        "id": "l_s4"
+      },
+      "trial": {
+        "kind": "contest",
+        "scale": true,
+        "foes": [
+          {
+            "id": "thrower",
+            "npc": true,
+            "name": {
+              "ar": "منافس رمي الحجارة",
+              "en": "Stone-throw rival"
+            },
+            "hp": 34,
+            "atk": 5,
+            "def": 2,
+            "spd": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "side": true,
+      "art": "hill",
+      "text": {
+        "ar": "حارس الوادي بيتدرّب كل صباح عند البوابة. قالك: \"تعالى نتمرّن سوا، من غير زعل.\"",
+        "en": "The valley guard trains every morning at the gate. He says: \"Come, let us train together, no hard feelings.\""
+      },
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "ar": "أشكره وأرجع للمفترق",
+            "en": "Thank him and return to the crossroads"
+          },
+          "next": "n02",
+          "rewards": [
+            {
+              "type": "gold",
+              "id": "s5",
+              "amt": 20
+            },
+            {
+              "type": "gear",
+              "id": "s5",
+              "tier": "uncommon"
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "type": "lore",
+        "id": "l_s5"
+      },
+      "trial": {
+        "kind": "contest",
+        "scale": true,
+        "foes": [
+          {
+            "id": "guard",
+            "npc": true,
+            "name": {
+              "ar": "حارس الوادي",
+              "en": "Valley guard"
+            },
+            "hp": 52,
+            "atk": 7,
+            "def": 5,
+            "spd": 6
           }
         ]
       }

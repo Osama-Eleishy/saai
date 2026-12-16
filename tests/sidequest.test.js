@@ -7,7 +7,7 @@ module.exports = async (t) => {
   await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && GEAR);
   await ev(() => { state.adventure.pos = 'n02'; render(); });
   const locked = await p.locator('[data-c=c_s1]').isDisabled();
-  t.check(locked && /Vitality|الحيوية/.test(await p.innerText('.adv-choice:has([data-c=c_s1])')), 'a side quest is locked with a friendly hint naming the stat and the life area that raises it');
+  t.check(locked && /Vitality|الحيوية/.test(await p.innerText('[data-c=c_s1]')), 'a side quest is locked with a friendly hint naming the stat and the life area that raises it');
   t.check(await p.locator('[data-c=c_great]').count() === 1, 'the main path is still offered');
   // raise health through real log entries, never by gear alone
   await ev(() => { for (let i = 0; i < 20; i++) state.log.push({ id: 'h' + i, ts: i, date: addDays(today(), -i), type: 'done', habitId: 'h', attr: 'health', label: 'x', xp: 20, coins: 5 }); render(); });

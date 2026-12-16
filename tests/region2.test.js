@@ -13,8 +13,8 @@ module.exports = async (t) => {
     while (q.length) { const n = ADV.byId[q.pop()]; for (const c of n.choices) { if (c.requires && c.requires.stat) continue; if (!seen.has(c.next)) { seen.add(c.next); q.push(c.next); } } }
     o.endReach = seen.has('r2_15'); o.noTrialOnPath = [...seen].every(id => !ADV.byId[id].trial);
     // ember gate
-    state.adventure.items = []; const gate = ADV.byId.r2_02.choices.find(c => c.id === 'c_great'); o.gateClosed = !advCan(gate);
-    ATTRS.forEach(a => state.adventure.items.push({ type: 'ember', id: a.id })); o.gateOpen = advCan(gate);
+    state.adventure.visited = []; const gate = ADV.byId.r2_02.choices.find(c => c.id === 'c_great'); o.gateClosed = !advCan(gate);
+    state.adventure.visited = ['r2_14']; o.gateOpen = advCan(gate);
     // traits
     const mk = (foes) => { ui.fightN = 0; const f = fightInit({ id: 'x', trial: { foes } }); f.st = { hp: { total: 80 }, def: { total: 10 }, atk: { total: 20 }, crit: { total: 0 }, spd: { total: 10 }, sta: { total: 10 } }; f.hero.hp = f.hero.max = 80; return f; };
     let f = mk([{ id: 'w', name: { ar: 'و', en: 'w' }, hp: 50, atk: 1, def: 0, spd: 1, ward: 25 }]); fightAct(f, 'strike'); o.ward = f.foes[0].ward < 25 && f.log.some(e => e.k === 'ward');
@@ -34,7 +34,7 @@ module.exports = async (t) => {
     return o;
   });
   t.check(r.endReach && r.noTrialOnPath, 'the Ember Hills ending is reachable without any stat or trial');
-  t.check(r.gateClosed && r.gateOpen, 'the Great Hearth opens only with six embers');
+  t.check(r.gateClosed && r.gateOpen, 'the Great Hearth opens after the sixth place');
   t.check(r.ward && r.regen && r.wave1 && r.waveWin, 'foe traits work: ward soaks damage, regen heals, waves follow each other');
   t.check(Object.values(r.bal).every(x => x.res === 'win'), 'every Ember Hills trial can be won at its unlock threshold (' + JSON.stringify(r.bal) + ')');
 };

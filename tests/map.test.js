@@ -1,0 +1,35 @@
+/* Journey map: places in order, free movement, contests with NPCs, level scaling, waves. */
+module.exports = async (t) => {
+  const be = new t.Backend();
+  const app = await t.freshPlayer(t.browser, be, 'mp@b.co', { name: 'Mp', good: ['Walk'], bad: [] });
+  const p = app.page, ev = (f, a) => p.evaluate(f, a);
+  await ev(() => { window.toast = () => {}; });
+  await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && GEAR && ABIL);
+  const r = await ev(() => {
+    const o = {};
+    const sc = lvl => { state.log = [{ id: 'x', ts: 1, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: lvl === 1 ? 0 : 5000, coins: 0 }]; return fightInit(ADV.byId.s5).foes[0].hp; };
+    o.lowHp = sc(1); o.highHp = sc(30); o.base = ADV.byId.s5.trial.foes[0].hp;
+    o.waves = ADV.byId.r2_s6.trial.waves.reduce((a, w) => a + w.length, 0);
+    o.kinds = ADV.nodes.filter(n => n.trial && n.trial.kind === 'contest').map(n => n.id).sort().join();
+    o.npc = ADV.nodes.filter(n => n.trial && n.trial.kind === 'contest').every(n => (n.trial.waves || [n.trial.foes]).every(w => w.every(f => f.npc)));
+    o.entryFree = ['c_health', 'c_learning', 'c_service'].every(id => !ADV.byId.n02.choices.find(c => c.id === id).cost);
+    o.stepsInside = ['n03', 'n05', 'n07', 'n09', 'n11', 'n13'].every(id => ADV.byId[id].choices.every(c => c.cost && c.cost.attr === ADV.byId[id].attr));
+    return o;
+  });
+  t.check(r.lowHp < r.base && r.highHp > r.base && r.highHp <= r.base * 2.01, 'a scaled opponent gets weaker for a beginner and stronger for a high level (capped at 2x)');
+  t.check(r.waves === 5, 'the challenge ring is five opponents in a row');
+  t.check(r.kinds === 'r2_s5,r2_s6,s4,s5' && r.npc, 'there are contests with people (NPC rivals) in both regions');
+  t.check(r.entryFree && r.stepsInside, 'entering places is free; the important choice inside costs one step of the area');
+  // play a contest through the UI
+  await ev(() => { state.log = []; state.adventure.pos = 'n02'; state.adventure.visited = ['n02']; render(); });
+  await p.click('[data-c=c_s4]');
+  t.check(/contest|المباراة/i.test(await p.locator('[data-a=trialStart]').innerText()), 'a contest has its own start button');
+  await p.click('[data-a=trialStart]');
+  t.check(/Contest|مباراة/.test(await p.locator('.fight h3').innerText()), 'the fight card is titled as a contest');
+  for (let i = 0; i < 60 && await p.locator('[data-a=trialEnd]').count() === 0; i++) { const b = p.locator('[data-a=fightAct]:not([disabled])').first(); await b.click(); }
+  t.check(await p.locator('[data-a=trialEnd]').count() === 1 && /🤝/.test(await p.locator('.fight .plus').innerText()), 'winning a contest ends with a handshake, not a kill');
+  // the map in English has no Arabic
+  await ev(() => { state.adventure.pos = 'n02'; ui.fight = null; lang = 'en'; render(); });
+  t.check(!/[؀-ۿ]/.test(await p.locator('.amapc').innerText()), 'the map is fully translated');
+  t.noErrors(app, 'no console errors'); await app.ctx.close();
+};

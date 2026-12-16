@@ -14,33 +14,31 @@ module.exports = async (t) => {
   await p.emulateMedia({ reducedMotion: 'no-preference' });
   // free first step, no step needed
   await p.click('[data-a=advGo]'); await p.waitForSelector('[data-c=c_health]');
-  t.check(await p.locator('[data-c=c_health]').isDisabled(), 'a place that needs a Health step is locked until a Health action is logged');
-  t.check(/Health|health/.test(await p.locator('.adv-choice').nth(0).innerText()), 'locked choice explains what is needed (no shaming wording)');
-  t.check(await p.locator('[data-c=c_great]').isDisabled(), 'the Great Lantern is locked until 6 lanterns are lit');
-  // earn a step by a real action
-  const before = await ev(() => ({ xp: xpReal(), coins: coins(), lvl: levelInfo(xpReal()).lvl }));
-  await ev(() => { const h = state.habits.find(x => x.attr === 'health') || state.habits[0]; state.habits.forEach(x => x.attr = 'health'); doGood(state.habits[0].id); });
-  await t.goTab(p, 'adv');
-  t.check(!(await p.locator('[data-c=c_health]').isDisabled()), 'a Health action opens a Health step');
+  t.check(await p.locator('.amap').count() === 1 && await p.locator('.amap .mp.main').count() === 6 && await p.locator('.amap .mp.side').count() === 5, 'the hub is a map: six places in order, five side challenges and the Great place');
+  t.check(!(await p.locator('[data-c=c_health]').isDisabled()), 'the first place is open without any step (moving around is free)');
+  t.check(await p.locator('[data-c=c_learning]').isDisabled() && /previous|قبله/.test(await p.locator('[data-c=c_learning]').innerText()), 'the next place is locked and says to finish the previous one (no shaming wording)');
+  t.check(await p.locator('[data-c=c_great]').isDisabled(), 'the Great place is locked until the six places are finished');
   await p.click('[data-c=c_health]'); await p.waitForSelector('[data-c=a]');
-  const gotLore = await ev(() => { advGo('n03', 'a'); return state.adventure.items.map(i => i.type + ':' + i.id); });
-  // that second move needs a step too; we only had one
-  t.check(!gotLore.some(x => x.startsWith('lantern')), 'a move without a step available does nothing');
-  const after = await ev(() => ({ xp: xpReal(), coins: coins(), lvl: levelInfo(xpReal()).lvl }));
-  t.check(after.xp === before.xp + 10 && after.coins === before.coins + 5, 'story progress never changes XP, coins or level (only the real action did)');
-  // earn more and finish a place
-  await ev(() => { for(let i = 0; i < 3; i++) state.log.push({ id: 'e' + i, ts: 10 + i, date: today(), type: 'done', habitId: state.habits[0].id, attr: 'health', label: 'x', xp: 0, coins: 0 }); render(); });
+  t.check(await p.locator('[data-c=a]').isDisabled(), 'the important decision inside a place needs a step of that area');
+  const before = await ev(() => ({ xp: xpReal(), coins: coins(), lvl: levelInfo(xpReal()).lvl }));
+  await ev(() => { state.habits.forEach(x => x.attr = 'health'); doGood(state.habits[0].id); });
+  await t.goTab(p, 'adv');
+  t.check(!(await p.locator('[data-c=a]').isDisabled()), 'a Health action opens the Health step');
   await ev(() => { advGo('n03', 'a'); });
   t.check(await ev(() => state.adventure.pos) === 'n04' && await ev(() => advHas('lantern', 'health')) && await ev(() => advHas('lore', 'l_health_a')), 'finishing a place gives a lore page and lights its lantern');
+  const after = await ev(() => ({ xp: xpReal(), coins: coins(), lvl: levelInfo(xpReal()).lvl }));
+  t.check(after.xp === before.xp + 10 && after.coins === before.coins + 5, 'story progress never changes XP, coins or level (only the real action did)');
+  await ev(() => { advHub(); });
+  t.check(!(await p.locator('[data-c=c_learning]').isDisabled()), 'finishing a place opens the next one on the map');
   // cap: only the first 5 real actions of a day make steps
   const cap = await ev(() => { state.log = []; state.adventure.spent = []; for(let i = 0; i < 9; i++) state.log.push({ id: 'c' + i, ts: i, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 1, coins: 1 }); return advAvail().work; });
   t.check(cap === 5, 'at most 5 steps are earned per day (got ' + cap + ')');
   // slips and silence cost nothing
   const slip = await ev(() => { state.log = [{ id: 's', ts: 1, date: today(), type: 'slip', habitId: 'h', attr: 'health', label: 'x', xp: 0, coins: 0 }]; state.adventure.spent = []; return advTotal(advAvail()); });
   t.check(slip === 0, 'a slip earns no step and takes none away');
-  // all six lanterns open the Great Lantern; ending shows
-  await ev(() => { state.adventure.items = ATTRS.map(a => ({ type: 'lantern', id: a.id })); state.adventure.pos = 'n02'; state.log = []; for(let i = 0; i < 5; i++) state.log.push({ id: 'g' + i, ts: i, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 1, coins: 1 }); render(); });
-  await t.goTab(p, 'adv'); t.check(!(await p.locator('[data-c=c_great]').isDisabled()), 'with 6 lanterns the Great Lantern opens');
+  // finishing the sixth place opens the Great place; ending shows
+  await ev(() => { state.adventure.items = ATTRS.map(a => ({ type: 'lantern', id: a.id })); state.adventure.visited = ['n02', 'n14']; state.adventure.pos = 'n02'; state.log = []; for(let i = 0; i < 5; i++) state.log.push({ id: 'g' + i, ts: i, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 1, coins: 1 }); render(); });
+  await t.goTab(p, 'adv'); t.check(!(await p.locator('[data-c=c_great]').isDisabled()), 'after the sixth place the Great place opens');
   await p.click('[data-c=c_great]'); await p.waitForSelector('.plus');
   t.check(await ev(() => advHas('lore', 'l_end')), 'the ending gives its journal page');
   // journal

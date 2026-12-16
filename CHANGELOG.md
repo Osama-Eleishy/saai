@@ -1,5 +1,12 @@
 # Changelog
 
+## Journey map, free movement, contests with people
+- The Journey hub is now a map: the six places sit on a dashed path and open in order (finish one to open the next); side challenges sit beside the path; the Great place opens after the sixth place. The "light 6 lanterns" gate is gone (lanterns and embers are now rewards only).
+- Moving around is free. A step (from your real habits) is spent only on the important decision inside a place, and it must be a step of that place's area.
+- New contests against people: a stone-throw contest and training with the valley guard in the Lantern Valley; a jousting match and a five-opponent challenge ring (three waves) in the Ember Hills. They use the turn-based fight (your abilities, shield, health); rivals scale with your level (0.8x to 2x). Winning ends with a handshake; losing is "practice", with free retries.
+- Rewards stay campaign-only (gold, gear, lore); nothing changes XP, coins or level.
+- How to verify: open Journey and see the map (the second place is locked with "Finish the previous place first"); enter the first place for free, make its choice with a Health step and see the next place open; tap the stone-throw contest, start it and win with a handshake; the challenge ring shows three waves.
+
 ## Two currencies, two looks
 - Real-life coins keep the ring icon in pale gold. Adventure gold now has its own ingot icon in warm amber (header chip in the Adventure shop, box progress, quest rewards), so the two are never confused.
 - How to verify: Shop > My rewards shows the ring coin; Shop > Adventure shop shows an amber ingot beside the gold amount and on every box card; a quest reward "15 gold" has the ingot.
