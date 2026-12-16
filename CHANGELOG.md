@@ -1,5 +1,12 @@
 # Changelog
 
+## Undo by tapping, 30-day limit, neutral type picker
+- Tapping a done habit's check again undoes it (XP and coins return). Multi-count habits show a tappable counter that removes one count; "resisted" and "slip" buttons toggle too. A small hint appears once something is done.
+- Logging back is limited to 30 days: the calendar greys out older days and stops month browsing, the previous-day arrow stops, and `viewDay()` clamps anything older. Enforced in the app only (not in the database).
+- Coins are hidden on the habits page (still shown on other pages).
+- Build/quit picker is neutral again (no green/red).
+- How to verify: tick a habit, tick it again and it unticks; open the calendar and see days older than a month greyed; the top bar on Habits has no coin counter.
+
 ## Habits screen round 2: 13 rank tiers, alignment, form colours
 - Rank badges now continue every 10 levels up to 100 (30 Steadfast ... 100 Saai Legend), each richer than the last; level 100 gently shimmers (not when reduced motion is on).
 - Date icon sits at the start of the title (right in Arabic, left in English); the "x of y today" line is gone, so the title and "New habit" share one line. Chips share one height and centre their icon and text.
