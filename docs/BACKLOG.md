@@ -4,7 +4,7 @@
 1. Owner review on real devices (fonts, date picker, cards, trials) and his list of edge cases.
 2. Tune trial balance with real play (trials are intentionally easy at the unlock threshold), add more side quests and a second region.
 3. Optional AI Game Master (Edge Function, key as server secret, per-user quota; never decides outcomes or progression).
-4. Before public launch: custom SMTP, privacy page and data export, preview environment, free-tier keep-alive decision.
+4. Before public launch: custom SMTP, data export (privacy page and terms are done as drafts: owner/lawyer review, governing law, contact email), preview environment, free-tier keep-alive decision.
 Done so far: accounts, sync, password reset, account deletion, Journey, abilities (with real effects), shadows, goals, backdating, gear + boxes + milestone relics, hero stats, trials, cards, brand/UI pass, forms.
 
 ## Adventure / AI Game Master — direction under discussion (owner's idea, 2026-12-15)
@@ -37,7 +37,7 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 - Leaked-password protection (Supabase Auth setting; may need Pro plan).
 - Split `log` into its own table when a player's row grows large (~0.5 MB/year at 10 entries/day).
 - Free-tier project pauses after ~1 week of inactivity — decide on upgrade/keep-alive before public launch.
-- Privacy page / data export (sensitive habits and spiritual practices).
+- Data export (privacy page and terms exist as drafts; owner to review wording, add governing law and a real contact email).
 - Desktop-app packaging (PWA or wrapper) if wanted.
 
 ## MP4 scene clips (prototype done)

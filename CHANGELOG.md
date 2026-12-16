@@ -1,5 +1,12 @@
 # Changelog
 
+## Login-first page, logo, Terms and Privacy, autofill fix
+- The first screen is now sign-in (no language chooser). Language = saved choice, else the browser language (Arabic browsers get Arabic, everything else English); a small language button stays at the bottom.
+- Saai lantern logo (`assets/logo.svg`, also the favicon) is centered at the top; the hero picture was removed from this page.
+- New `terms.html` and `privacy.html` (Arabic/English). Shown only on the sign-up tab as a required tick box (email and Google both gated); also linked in Settings. Consent version/date is saved in the auth user metadata. The legal text is a draft and needs the owner's review.
+- Inputs keep the brand colours on paste/autofill (`color-scheme: dark` + `:-webkit-autofill` rules).
+- How to verify: open the site, you land on sign-in with the logo; switch to Create account and see the tick box with two links; paste an email, the field stays dark; Settings > Legal opens both pages.
+
 ## Unreleased
 - **Region 2, Ember Hills (تلال الجمر):** opens from the end of the Lantern Valley. Six paths (one per life area) light six embers; the Great Hearth opens with all six. Four new side quests with higher stat gates. `content/ember-hills.json` is optional: if it fails to load, region 1 still works. The main path never needs a stat or a trial (tested).
 - **More trials and varied foes:** wards (absorb damage first), regeneration, multi-wave trials, groups of small foes (ember mites), armoured wardens, fast crows. Wording is "defeated". A balance simulation in `tests/region2.test.js` checks every Ember Hills trial can be won at its unlock threshold.

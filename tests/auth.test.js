@@ -4,14 +4,19 @@ module.exports = async (t) => {
   const be = new t.Backend();
 
   // --- first device, Arabic ---
-  let app = await t.openApp(t.browser, be, {}); let p = app.page;
-  await p.waitForSelector('.langbtn'); await p.click('[data-v=ar]');
+  let app = await t.openApp(t.browser, be, { lang: 'ar' }); let p = app.page;
   await p.waitForSelector('#authf');
-  t.check(await p.getAttribute('html', 'dir') === 'rtl', 'language pick -> auth screen, rtl');
+  t.check(await p.getAttribute('html', 'dir') === 'rtl', 'login is the first screen (no language gate), rtl');
+  t.check(await p.locator('.langbtn').count() === 0 && await p.locator('.authlogo').count() === 1, 'logo shown, no language chooser');
+  t.check(await p.locator('.agree').count() === 0 && await p.locator('a[href^="terms.html"]').count() === 0, 'no terms/privacy on the sign-in tab');
   await t.fillAuth(p, 'bad', '123456'); t.check(/صحيح/.test(await p.textContent('#authmsg')), 'invalid email message');
   await t.fillAuth(p, 'a@b.co', 'x'); t.check(/ضعيفة/.test(await p.textContent('#authmsg')), 'short password message (client side)');
   await t.fillAuth(p, 'a@b.co', 'secret1'); await t.settle(250); t.check(/غير صحيحة/.test(await p.textContent('#authmsg')), 'unknown user -> wrong credentials message');
-  await p.click('[data-a=authTab][data-v=signup]'); await t.fillAuth(p, 'a@b.co', 'secret1');
+  await p.click('[data-a=authTab][data-v=signup]');
+  t.check(await p.locator('.agree a[href^="terms.html"]').count() === 1 && await p.locator('.agree a[href^="privacy.html"]').count() === 1, 'sign-up tab shows terms + privacy links');
+  await p.fill('input[name=email]', 'a@b.co'); await p.fill('input[name=password]', 'secret1'); await p.click('#authf button[type=submit]');
+  t.check(/الشروط/.test(await p.textContent('#authmsg')) && be.users['a@b.co'] === undefined, 'sign-up blocked until the box is ticked');
+  await t.fillAuth(p, 'a@b.co', 'secret1');
   await t.createChar(p, { name: 'سالم', good: ['مشي', 'قراءة'], bad: ['سكريات'] });
   await p.locator('.round').nth(0).click(); await t.settle(900);
   const row = be.rows['u1'];
@@ -28,8 +33,8 @@ module.exports = async (t) => {
   t.noErrors(app, 'device 1: no console/page errors'); await app.ctx.close();
 
   // --- second device sees the same data; English auth form ---
-  app = await t.openApp(t.browser, be, {}); p = app.page;
-  await p.waitForSelector('.langbtn'); await p.click('[data-v=en]'); await p.waitForSelector('#authf');
+  app = await t.openApp(t.browser, be, { lang: 'en' }); p = app.page;
+  await p.waitForSelector('#authf');
   t.check(!AR.test(await p.innerText('#authf')), 'English auth form contains no Arabic');
   await t.signIn(p, 'a@b.co'); await p.waitForSelector('.hab');
   t.check((await p.textContent('.who b')) === 'سالم' && (await p.locator('.hab').count()) === 3, 'device 2 loads the same character and habits');

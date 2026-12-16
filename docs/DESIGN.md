@@ -81,3 +81,6 @@ Tokens/type/shape/nav/icon/imagery rules live in `docs/BRAND.md`. Implementation
 ## Region 2 and trial traits (2026-12-15)
 - Regions are separate JSON files; `ADV_MORE` lists optional extra files. A region file may carry `entry:{from,choice}` which the loader appends to the previous region's final node (`endRegion`). Reward type `ember` + `requires.embers` mirrors lanterns.
 - Trial foe traits: `ward` (damage soaked first), `regen` (heal per turn), `count` (expanded to several foes), `trial.waves` (list of waves). Defeat of the hero never costs anything.
+
+## Auth screen
+Sign-in is the first screen. Language defaults to the saved choice, else the browser language. Terms and Privacy (`terms.html`, `privacy.html`) are accepted by a tick box on the sign-up tab only; consent version is stored in auth user metadata, not in player state.

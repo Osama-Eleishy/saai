@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سعي — رحلتك الحقيقية</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="color-scheme" content="dark">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/amiri@5/400.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/amiri@5/700.css" media="print" onload="this.media='all'">
@@ -26,6 +28,21 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 input,select,textarea{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+:root{color-scheme:dark}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,input:-webkit-autofill:active,
+textarea:-webkit-autofill,textarea:-webkit-autofill:hover,textarea:-webkit-autofill:focus,
+select:-webkit-autofill,select:-webkit-autofill:hover,select:-webkit-autofill:focus{
+-webkit-box-shadow:0 0 0 1000px var(--card2) inset!important;box-shadow:0 0 0 1000px var(--card2) inset!important;
+-webkit-text-fill-color:var(--text)!important;caret-color:var(--text);border:1px solid var(--line);transition:background-color 99999s ease-out 0s}
+input::selection,textarea::selection{background:var(--gold);color:var(--bg,#0c0a08)}
+.authlogo{display:flex;flex-direction:column;align-items:center;gap:2px;margin:4px 0 6px}
+.authlogo svg{width:64px;height:80px;filter:drop-shadow(0 0 14px rgba(219,168,74,.35))}
+.authlogo b{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:2.1rem;line-height:1.2;color:var(--glow,#f6d38a)}
+.authlogo span{letter-spacing:.2em;color:var(--mute);font-size:.8rem}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:.88rem;color:var(--mute);line-height:1.6}
+.agree input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:#dba84a;padding:0}
+.agree a{color:var(--gold)}
+.legalrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px;font-size:.85rem}
 textarea{resize:vertical;min-height:84px}
 label{display:block;font-size:.88rem;color:var(--mute);margin:12px 0 5px}
 h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:0}
@@ -112,7 +129,6 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .locked{opacity:.5}
 .pill{display:inline-flex;gap:6px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin:3px;font-size:.88rem}
 .seg{display:flex;gap:6px}.seg button{flex:1;padding:9px;border-radius:var(--r2);background:var(--card2);border:1px solid var(--line)}.seg button.on{border-color:var(--gold);color:var(--gold2)}
-.langbtns{display:flex;gap:12px}.langbtn{flex:1;padding:22px 10px;font-size:1.25rem}
 .morelist{display:flex;flex-direction:column;gap:10px}
 .morelist button{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-align:start;font-size:1.05rem;width:100%}
 .morelist .ic{width:24px;height:24px;color:var(--gold)}
@@ -245,7 +261,7 @@ const LEGACY_SHOP = {"فنجان قهوة بره":"coffee","ساعة ألعاب 
 const I18N = {
 ar:{
  appTitle:"سعي — رحلتك الحقيقية",
- tab_home:"اليوم",coinWord:"عملة",au_tag:"حياتك الحقيقية هي اللي بتصنع البطل.",tab_more:"المزيد",shd_title:"ظلالك",shd_note:"الظل مش حكم عليك ولا عقاب. هو عادة اخترت تشتغل على تخفيفها. كل يوم بتقاوم فيه بيضعف، والزلّة ما بتقوّيهوش. وكل ما يضعف بيبقى سند ليك. اختيارك ده خاص بيك.",shd_pick:"خلّيها ظل",shd_drop:"شيل الظل",shd_none:"لسه مفيش ظلال. اختار لحد 3 من عاداتك اللي بتشتغل عليها.",shd_noBad:"أضف عادة بتحب تبطلها وهتقدر تحوّلها لظل.",shd_strong:"لسه قوي",shd_fading:"بيضعف",shd_weak:"ضعيف وبيساعدك",shd_str:"القوة {n}٪ · قاومت {d} يوم من آخر 14",shd_ally:"ظل مروّض: {n}",ab_title:"قدراتك",ab_passive:"دائمة",ab_active:"نشطة",ab_ultimate:"نهائية",ab_buffs:"التعزيزات الحالية (من أكتر سماتك شغلًا الأسبوع ده)",ab_none:"لسه مفيش — بتظهر مع التقدّم.",ab_offer:"عرض جديد — قدرة {k}",ab_offerHint:"اختار واحدة، أو سيبهم لو مش محتاج دلوقتي.",ab_skip:"مش دلوقتي",ab_replaceQ:"السلوتات مليانة. تبدّل أنهي واحدة؟",ab_cancel:"رجوع",ab_slots:"{n} من {m}",ab_buffsNone:"اشتغل على أي سمة الأسبوع ده وهتظهر.",ab_note:"القدرات هوية لشخصيتك في المغامرة، وبتتعرض عليك حسب السمات اللي اشتغلت عليها فعلًا.",tab_adv:"المغامرة",adv_stepsT:"خطوات الرحلة",adv_todayN:"اتكسب النهاردة {n} من {max} خطوات. كل إنجاز حقيقي بيفتحلك خطوة.",adv_cost:"خطوة {a}",adv_costAny:"خطوة",adv_need:"محتاج خطوة {a} — سجّل إنجاز في {a} وتعالى 🌿",adv_needAny:"محتاج خطوة — سجّل أي إنجاز وتعالى 🌿",adv_gate:"محتاج {n} فوانيس منوّرة",adv_lanterns:"الفوانيس: {n} من {total}",adv_journal:"اليوميات",adv_map:"الرحلة",adv_jEmpty:"لسه مفيش صفحات. كل مكان بتزوره بيدّيك صفحة.",adv_loadErr:"مقدرناش نحمّل الرحلة دلوقتي. جرّب تحدّث الصفحة.",adv_loading:"جاري تحميل الرحلة…",adv_end:"خلصت رحلة وادي الفوانيس 🏮 فيه تلال فوق الوادي لو عايز تكمّل.",adv_end2:"خلصت رحلة تلال الجمر 🔥 المنطقة الجاية قريب بإذن الله.",adv_got:"اتضافت لليوميات: {x}",adv_lit:"فانوس جديد ولّع 🏮",adv_pagesT:"الصفحات",adv_walkWith:"رفيقك: {n}",tab_report:"التقرير",tab_shop:"المتجر",tab_char:"الشخصية",tab_log:"السجل",tab_settings:"الإعدادات",
+ tab_home:"اليوم",coinWord:"عملة",au_tag:"حياتك الحقيقية هي اللي بتصنع البطل.",au_agree:"قرأت {terms} و{privacy} وبوافق عليهم.",au_agreeNeed:"علّم على الموافقة على الشروط وسياسة الخصوصية الأول.",au_terms:"شروط الاستخدام",au_privacy:"سياسة الخصوصية",au_legal:"القانوني",tab_more:"المزيد",shd_title:"ظلالك",shd_note:"الظل مش حكم عليك ولا عقاب. هو عادة اخترت تشتغل على تخفيفها. كل يوم بتقاوم فيه بيضعف، والزلّة ما بتقوّيهوش. وكل ما يضعف بيبقى سند ليك. اختيارك ده خاص بيك.",shd_pick:"خلّيها ظل",shd_drop:"شيل الظل",shd_none:"لسه مفيش ظلال. اختار لحد 3 من عاداتك اللي بتشتغل عليها.",shd_noBad:"أضف عادة بتحب تبطلها وهتقدر تحوّلها لظل.",shd_strong:"لسه قوي",shd_fading:"بيضعف",shd_weak:"ضعيف وبيساعدك",shd_str:"القوة {n}٪ · قاومت {d} يوم من آخر 14",shd_ally:"ظل مروّض: {n}",ab_title:"قدراتك",ab_passive:"دائمة",ab_active:"نشطة",ab_ultimate:"نهائية",ab_buffs:"التعزيزات الحالية (من أكتر سماتك شغلًا الأسبوع ده)",ab_none:"لسه مفيش — بتظهر مع التقدّم.",ab_offer:"عرض جديد — قدرة {k}",ab_offerHint:"اختار واحدة، أو سيبهم لو مش محتاج دلوقتي.",ab_skip:"مش دلوقتي",ab_replaceQ:"السلوتات مليانة. تبدّل أنهي واحدة؟",ab_cancel:"رجوع",ab_slots:"{n} من {m}",ab_buffsNone:"اشتغل على أي سمة الأسبوع ده وهتظهر.",ab_note:"القدرات هوية لشخصيتك في المغامرة، وبتتعرض عليك حسب السمات اللي اشتغلت عليها فعلًا.",tab_adv:"المغامرة",adv_stepsT:"خطوات الرحلة",adv_todayN:"اتكسب النهاردة {n} من {max} خطوات. كل إنجاز حقيقي بيفتحلك خطوة.",adv_cost:"خطوة {a}",adv_costAny:"خطوة",adv_need:"محتاج خطوة {a} — سجّل إنجاز في {a} وتعالى 🌿",adv_needAny:"محتاج خطوة — سجّل أي إنجاز وتعالى 🌿",adv_gate:"محتاج {n} فوانيس منوّرة",adv_lanterns:"الفوانيس: {n} من {total}",adv_journal:"اليوميات",adv_map:"الرحلة",adv_jEmpty:"لسه مفيش صفحات. كل مكان بتزوره بيدّيك صفحة.",adv_loadErr:"مقدرناش نحمّل الرحلة دلوقتي. جرّب تحدّث الصفحة.",adv_loading:"جاري تحميل الرحلة…",adv_end:"خلصت رحلة وادي الفوانيس 🏮 فيه تلال فوق الوادي لو عايز تكمّل.",adv_end2:"خلصت رحلة تلال الجمر 🔥 المنطقة الجاية قريب بإذن الله.",adv_got:"اتضافت لليوميات: {x}",adv_lit:"فانوس جديد ولّع 🏮",adv_pagesT:"الصفحات",adv_walkWith:"رفيقك: {n}",tab_report:"التقرير",tab_shop:"المتجر",tab_char:"الشخصية",tab_log:"السجل",tab_settings:"الإعدادات",
  a_health:"الصحة",a_learning:"العلم",a_relationships:"العلاقات",a_spirit:"الروح",a_work:"العمل والإنجاز",a_service:"الخدمة",
  tip_health:"امشِ ١٠ دقائق اليوم",tip_learning:"اقرأ أو تعلّم شيئًا لمدة ١٠ دقائق",tip_relationships:"كلّم شخصًا عزيزًا عليك",
  tip_spirit:"خمس دقائق هدوء وتأمّل أو ذكر",tip_work:"ابدأ أصغر مهمة مؤجَّلة لمدة ١٠ دقائق",tip_service:"اعمل معروفًا صغيرًا لأحدهم",
@@ -315,7 +331,7 @@ ar:{
 },
 en:{
  appTitle:"Saai — Your Real Journey",
- tab_home:"Today",coinWord:"coins",au_tag:"Your real life builds the hero.",tab_more:"More",shd_title:"Your shadows",shd_note:"A shadow is not a verdict or a punishment. It is a habit you chose to ease. Each day you resist, it fades, and a slip never strengthens it. As it fades it becomes an ally. This choice is private to you.",shd_pick:"Make it a shadow",shd_drop:"Remove shadow",shd_none:"No shadows yet. Pick up to 3 of the habits you are working on.",shd_noBad:"Add a habit you want to quit and you can turn it into a shadow.",shd_strong:"Still strong",shd_fading:"Fading",shd_weak:"Weak and helping you",shd_str:"Strength {n}% · resisted {d} of the last 14 days",shd_ally:"Tamed shadow: {n}",ab_title:"Your abilities",ab_passive:"Passives",ab_active:"Actives",ab_ultimate:"Ultimate",ab_buffs:"Current buffs (from the attributes you worked on most this week)",ab_none:"None yet — they appear as you progress.",ab_offer:"New offer — {k}",ab_offerHint:"Pick one, or leave them if you don't need one now.",ab_skip:"Not now",ab_replaceQ:"Your slots are full. Replace which one?",ab_cancel:"Back",ab_slots:"{n} of {m}",ab_buffsNone:"Work on any attribute this week and they will show up.",ab_note:"Abilities are your character's identity in the journey, offered according to the attributes you really worked on.",tab_adv:"Journey",adv_stepsT:"Journey steps",adv_todayN:"Earned {n} of {max} steps today. Every real action opens a step.",adv_cost:"{a} step",adv_costAny:"Any step",adv_need:"Needs a {a} step — log a {a} action and come back 🌿",adv_needAny:"Needs a step — log any action and come back 🌿",adv_gate:"Needs {n} lit lanterns",adv_lanterns:"Lanterns: {n} of {total}",adv_journal:"Journal",adv_map:"Journey",adv_jEmpty:"No pages yet. Every place you visit gives you one.",adv_loadErr:"Couldn't load the journey right now. Try refreshing.",adv_loading:"Loading the journey…",adv_end:"You finished the Lantern Valley journey 🏮 There are hills above the valley if you wish to continue.",adv_end2:"You finished the Ember Hills journey 🔥 The next region opens soon, God willing.",adv_got:"Added to your journal: {x}",adv_lit:"A new lantern is lit 🏮",adv_pagesT:"Pages",adv_walkWith:"Companion: {n}",tab_report:"Report",tab_shop:"Shop",tab_char:"Character",tab_log:"Log",tab_settings:"Settings",
+ tab_home:"Today",coinWord:"coins",au_tag:"Your real life builds the hero.",au_agree:"I have read and agree to the {terms} and the {privacy}.",au_agreeNeed:"Please tick the box to accept the Terms and Privacy Policy first.",au_terms:"Terms of Use",au_privacy:"Privacy Policy",au_legal:"Legal",tab_more:"More",shd_title:"Your shadows",shd_note:"A shadow is not a verdict or a punishment. It is a habit you chose to ease. Each day you resist, it fades, and a slip never strengthens it. As it fades it becomes an ally. This choice is private to you.",shd_pick:"Make it a shadow",shd_drop:"Remove shadow",shd_none:"No shadows yet. Pick up to 3 of the habits you are working on.",shd_noBad:"Add a habit you want to quit and you can turn it into a shadow.",shd_strong:"Still strong",shd_fading:"Fading",shd_weak:"Weak and helping you",shd_str:"Strength {n}% · resisted {d} of the last 14 days",shd_ally:"Tamed shadow: {n}",ab_title:"Your abilities",ab_passive:"Passives",ab_active:"Actives",ab_ultimate:"Ultimate",ab_buffs:"Current buffs (from the attributes you worked on most this week)",ab_none:"None yet — they appear as you progress.",ab_offer:"New offer — {k}",ab_offerHint:"Pick one, or leave them if you don't need one now.",ab_skip:"Not now",ab_replaceQ:"Your slots are full. Replace which one?",ab_cancel:"Back",ab_slots:"{n} of {m}",ab_buffsNone:"Work on any attribute this week and they will show up.",ab_note:"Abilities are your character's identity in the journey, offered according to the attributes you really worked on.",tab_adv:"Journey",adv_stepsT:"Journey steps",adv_todayN:"Earned {n} of {max} steps today. Every real action opens a step.",adv_cost:"{a} step",adv_costAny:"Any step",adv_need:"Needs a {a} step — log a {a} action and come back 🌿",adv_needAny:"Needs a step — log any action and come back 🌿",adv_gate:"Needs {n} lit lanterns",adv_lanterns:"Lanterns: {n} of {total}",adv_journal:"Journal",adv_map:"Journey",adv_jEmpty:"No pages yet. Every place you visit gives you one.",adv_loadErr:"Couldn't load the journey right now. Try refreshing.",adv_loading:"Loading the journey…",adv_end:"You finished the Lantern Valley journey 🏮 There are hills above the valley if you wish to continue.",adv_end2:"You finished the Ember Hills journey 🔥 The next region opens soon, God willing.",adv_got:"Added to your journal: {x}",adv_lit:"A new lantern is lit 🏮",adv_pagesT:"Pages",adv_walkWith:"Companion: {n}",tab_report:"Report",tab_shop:"Shop",tab_char:"Character",tab_log:"Log",tab_settings:"Settings",
  a_health:"Health",a_learning:"Learning",a_relationships:"Relationships",a_spirit:"Spirit",a_work:"Work & Achievement",a_service:"Service",
  tip_health:"Walk for 10 minutes today",tip_learning:"Read or learn something for 10 minutes",tip_relationships:"Reach out to someone dear to you",
  tip_spirit:"Five quiet minutes of reflection or remembrance",tip_work:"Start your smallest postponed task for 10 minutes",tip_service:"Do a small kind act for someone",
@@ -1480,6 +1496,7 @@ function vSettings(){
   return `<div class="card"><h3>${t("st_lang")}</h3>${seg("lang",lang,[["ar","العربية"],["en","English"]]).replace(/data-a="setc"/g,'data-a="setLang"')}</div>
   <div class="card"><h3>${t("st_account")}</h3><p class="muted">${t("st_signedAs",{e:`<b dir="ltr">${esc(user.email||"")}</b>`})}</p>
     <p class="muted">${t("st_dataTxt")}</p><div class="acts"><button class="btn" data-a="signout">${t("st_signout")}</button></div></div>
+  <div class="card"><h3>${t("au_legal")}</h3><div class="legalrow">${(()=>{const L=legalLinks();return L.terms+L.privacy;})()}</div></div>
   <div class="card"><h3>${t("st_danger")}</h3><p class="muted">${t("st_dangerTxt")}</p>
     <div class="acts"><button class="btn soft" data-a="reset">${t("st_reset")}</button></div>
     <p class="muted" style="margin-top:14px">${t("st_delAccTxt")}</p>
@@ -1494,13 +1511,6 @@ function confirmBox(msg,onYes){
   $("cy").onclick=()=>{ closeModal(); onYes(); };
 }
 function guessAttr(s){ for(const [a,re] of KEYWORDS) if(re.test(s)) return a; return "work"; }
-function openLangScreen(){
-  document.documentElement.dir="rtl"; document.documentElement.lang="ar";
-  openModal(`<h2 style="text-align:center">${ico("lantern")} سعي · Saai</h2>
-    <p class="muted" style="text-align:center;margin:6px 0 16px">اختر لغتك · Choose your language</p>
-    <div class="langbtns"><button class="btn gold langbtn" data-a="pickLang" data-v="ar">العربية</button>
-    <button class="btn langbtn" data-a="pickLang" data-v="en">English</button></div>`);
-}
 function openOnboarding(){
   openModal(`${heroScene()}<h2>${t("ob_title")}</h2><p class="muted">${t("ob_sub")}</p>
   <form id="obf">
@@ -1586,15 +1596,19 @@ function profileForm(){
 
 /* ====================== الحساب ====================== */
 let authMode = "signin";
+const CONSENT_V="2026-12-16";
+const LOGO_SVG=`<svg viewBox="0 0 64 80" fill="none" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d38a"/><stop offset="1" stop-color="#dba84a"/></linearGradient><radialGradient id="lg2" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#fff1c9"/><stop offset="1" stop-color="#f6d38a"/></radialGradient></defs><g stroke="url(#lg1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="9" r="4.5"/><path d="M22 18H42L48 28H16Z" fill="#dba84a" fill-opacity=".18"/><rect x="16" y="28" width="32" height="34" rx="9"/><path d="M25 29V61M39 29V61" stroke-width="1.5" opacity=".35"/><rect x="20" y="62" width="24" height="6" rx="3" fill="#dba84a" fill-opacity=".25"/></g><path d="M32 36C27.5 42 26.5 47.5 32 54C37.5 47.5 36.5 42 32 36Z" fill="url(#lg2)"/></svg>`;
+function legalLinks(){ const q="?lang="+lang; return {terms:`<a href="terms.html${q}" target="_blank" rel="noopener">${t("au_terms")}</a>`, privacy:`<a href="privacy.html${q}" target="_blank" rel="noopener">${t("au_privacy")}</a>`}; }
 function langSwitchHTML(){ return `<div class="acts" style="justify-content:center"><button class="btn sm" data-a="setLang" data-v="${lang==="ar"?"en":"ar"}">${lang==="ar"?"English":"العربية"}</button></div>`; }
 function showAuth(msg,isErr){
   document.documentElement.dir = lang==="ar"?"rtl":"ltr"; $("app").innerHTML="";
   const up = authMode==="signup", fg = authMode==="forgot";
-  openModal(`${heroScene()}<h2 style="text-align:center">${ico("lantern")} ${lang==="ar"?"سعي":"Saai"}</h2><p class="muted" style="text-align:center">${t("au_tag")}</p>
+  openModal(`<div class="authlogo">${LOGO_SVG}<b>${lang==="ar"?"سعي":"Saai"}</b>${lang==="ar"?"<span>SAAI</span>":""}</div><p class="muted" style="text-align:center;margin-top:0">${t("au_tag")}</p>
     ${fg?`<h3 style="text-align:center;margin:10px 0 0">${t("au_forgot")}</h3>`:`<div class="seg" style="margin:12px 0 4px"><button data-a="authTab" data-v="signin" class="${up?"":"on"}">${t("au_signin")}</button><button data-a="authTab" data-v="signup" class="${up?"on":""}">${t("au_signup")}</button></div>`}
     <form id="authf" novalidate>
       <label>${t("au_email")}</label><input name="email" type="email" autocomplete="email" dir="ltr" required>
       ${fg?"":`<label>${t("au_pass")}${up?` <span class="muted">· ${t("au_passHint")}</span>`:""}</label><input name="password" type="password" autocomplete="${up?"new-password":"current-password"}" dir="ltr" required minlength="6">`}
+      ${up?`<label class="agree"><input type="checkbox" name="agree" id="agree"><span>${t("au_agree",legalLinks())}</span></label>`:""}
       <p id="authmsg" class="${isErr?"minus":"muted"}" style="margin-top:10px;min-height:1.4em">${msg?esc(msg):""}</p>
       <div class="acts"><button class="btn gold" type="submit" style="flex:1">${fg?t("au_sendLink"):up?t("au_signup"):t("au_signin")}</button></div>
     </form>
@@ -1647,11 +1661,12 @@ async function submitAuth(ev){
     return;
   }
   if(password.length<6){ msg.className="minus"; msg.textContent=t("au_err_weak"); return; }
+  if(authMode==="signup" && !($("agree")&&$("agree").checked)){ msg.className="minus"; msg.textContent=t("au_agreeNeed"); return; }
   btn.disabled=true; msg.className="muted"; msg.textContent=t("au_loading");
   try{
     let res;
     if(authMode==="signup"){
-      res=await sb.auth.signUp({email,password});
+      res=await sb.auth.signUp({email,password,options:{data:{consent_v:CONSENT_V,consent_at:new Date().toISOString()}}});
       if(!res.error && res.data && res.data.user && res.data.user.identities && res.data.user.identities.length===0) res={error:{code:"user_already_exists"}};
       if(!res.error && !(res.data&&res.data.session)){ btn.disabled=false; showAuth(t("au_confirm"),false); return; }
     } else res=await sb.auth.signInWithPassword({email,password});
@@ -1720,7 +1735,7 @@ document.addEventListener("click",ev=>{
   const el=ev.target.closest("[data-a]"); if(!el) return;
   const a=el.dataset.a, id=el.dataset.id;
   switch(a){
-    case "pickLang": case "setLang": setLang(el.dataset.v); break;
+    case "setLang": setLang(el.dataset.v); break;
     case "dayPrev": ui.day=addDays(viewDay(),-1); render(); break;
     case "dayNext": { const n=addDays(viewDay(),1); ui.day=n>=today()?null:n; render(); break; }
     case "dayToday": ui.day=null; render(); break;
@@ -1749,7 +1764,7 @@ document.addEventListener("click",ev=>{
     case "advGo": advGo(el.dataset.n,el.dataset.c); break;
     case "advJournal": ui.advJournal=!ui.advJournal; render(); break;
     case "forgot": ev.preventDefault(); authMode="forgot"; showAuth(); break;
-    case "google": clearReset(); (async()=>{ try{ const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname+(ENV==="dev"?"?env=dev":"")}}); if(error) throw error; }catch(e){ const m=$("authmsg"); if(m){ m.className="minus"; m.textContent=authError(e); } } })(); break;
+    case "google": if(authMode==="signup" && !($("agree")&&$("agree").checked)){ const m=$("authmsg"); if(m){ m.className="minus"; m.textContent=t("au_agreeNeed"); } break; } clearReset(); (async()=>{ try{ const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname+(ENV==="dev"?"?env=dev":"")}}); if(error) throw error; }catch(e){ const m=$("authmsg"); if(m){ m.className="minus"; m.textContent=authError(e); } } })(); break;
     case "undo": undo(id); break;
     case "buy": buy(id); break;
     case "use": useItem(id); break;
@@ -1776,8 +1791,7 @@ document.addEventListener("click",ev=>{
 
 /* ====================== التشغيل ====================== */
 function boot(){
-  const l=repo.getLang();
-  if(!l){ openLangScreen(); return; }
+  const l=repo.getLang() || (/^ar/i.test(navigator.language||"")?"ar":"en");
   lang = l==="en"?"en":"ar";
   document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr"; document.title=t("appTitle");
   started=true; start();

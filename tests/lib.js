@@ -121,6 +121,7 @@ async function openApp(browser, backend, opts = {}){
 
 const fillAuth = async (page, email, pw) => {
   await page.fill('input[name=email]', email); await page.fill('input[name=password]', pw);
+  if(await page.locator('#agree').count()) await page.check('#agree');
   await page.click('#authf button[type=submit]');
 };
 async function signUp(page, email, pw = 'secret1'){
