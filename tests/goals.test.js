@@ -10,8 +10,15 @@ module.exports = async (t) => {
   await p.click('[data-a=goalForm]');
   await p.fill('#gf_t', 'Run 5k'); await p.locator('#gf .achips .opt').first().click();
   await p.fill('#gf_m', 'Walk 3 times\nRun 2k\nRun 5k'); await p.locator('#gf input[name=hab]').first().check();
+  t.check(await p.locator('#gf input[type=date]').count() === 0 && await p.locator('#gf_cal').isHidden(), 'the goal date is not the browser date input (brand calendar, closed at first)');
+  await p.click('#gf_dbtn'); t.check(await p.locator('#gf_cal .cd:not([disabled])').count() >= 1, 'the goal calendar opens inline with future days enabled');
+  const before = await ev(() => today());
+  t.check(await p.locator('#gf_cal .cd[disabled]').count() > 0 || (await ev(() => new Date().getDate())) === 1, 'past days in the goal calendar are disabled');
+  await p.locator('#gf_cal .cd:not([disabled])').nth(5).click();
+  t.check(await p.locator('#gf_cal').isHidden() && await p.inputValue('#gf_t') === 'Run 5k', 'picking a date closes the calendar and keeps what you typed');
   await p.click('#gf button[type=submit]');
   const g = await ev(() => state.goals.find(x => x.title === 'Run 5k'));
+  t.check(g && /^\d{4}-\d\d-\d\d$/.test(g.due) && g.due >= before, 'the chosen date is saved on the goal');
   t.check(g && g.attr === 'health' && g.milestones.length === 3 && g.habitIds.length === 1, 'goal saved with area, steps and linked habit');
   const xp0 = await ev(() => xpTotal()), c0 = await ev(() => coins());
   await p.locator('input[data-a=goalMs]').first().check();

@@ -1,5 +1,9 @@
 # Changelog
 
+## Goal date uses the brand calendar
+- The goal form's date is now the same brand calendar (black and gold) instead of the browser's date input. It opens inside the form, so what you typed is never lost. Past days are greyed out; "No date" clears it.
+- How to verify: Goals > New goal, tap the date row, pick a day and see it close with the date shown; the title you typed is still there.
+
 ## Shop: coins beside the add button, more icons, box cards per rarity
 - The coin counter left the header on the Shop page; it now sits next to the "+ Reward" button. The reward form offers 50+ icons (scrollable).
 - The Adventure shop looks like the rewards shop: one card per rarity (common, uncommon, rare, epic, legendary), each with a chest in its rarity colour, a soft glow that grows with rarity, a gold progress bar, how much gold you have against the price and how much is missing.

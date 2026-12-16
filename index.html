@@ -137,6 +137,7 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .datehead .dtitle:hover{background:var(--card2)}.datehead .dtitle .ic{width:20px;height:20px;color:var(--gold)}
 .datehead .dnav{width:34px;height:34px;border-radius:50%;font-size:1.3rem;color:var(--mute);display:grid;place-items:center}.datehead .dnav:hover:not(:disabled){background:var(--card2);color:var(--gold)}.datehead .dnav:disabled{opacity:.25;cursor:default}
 .datebtn{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:8px 14px}.datebtn .ic{width:18px;height:18px;color:var(--gold)}
+#gf_dbtn{display:flex;align-items:center;gap:8px;width:100%;position:static;margin:6px 0 8px;padding:12px;border-radius:var(--r2);background:var(--card2);border:1px solid var(--line);color:var(--text);font:inherit}#gf_cal{margin-bottom:10px}#gf .fl{display:block;margin-top:12px}
 .cal{width:100%}.cal .calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.cal .calhead b{font-family:var(--display);font-size:1.15rem}
 .cal .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .wd{font-size:.75rem;color:var(--mute);padding:4px 0}
 .cal .cd{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:.95rem;color:var(--text);border:1px solid transparent}
@@ -393,7 +394,7 @@ ar:{
  ob_name:"اسم الشخصية",ob_quest:"الهدف الأساسي (اختياري)",ob_good:"عادات تريد بناءها (كل عادة في سطر)",ob_goodPh:"مثال: مشي ٢٠ دقيقة",
  ob_bad:"عادات تريد التخلص منها (كل عادة في سطر)",ob_age:"العمر (اختياري)",ob_gender:"الجنس (للأفاتار فقط)",ob_start:"ابدأ رحلتي",
  dy_prev:"اليوم اللي قبله",dy_next:"اليوم اللي بعده",dy_pick:"اختار يوم",dy_today:"ارجع لليوم",dy_banner:"بتسجّل ليوم {d}. المكافآت زي بعض، ومفيش أي ضغط.",
- tab_goals:"الأهداف",gl_add:"هدف جديد",gl_new:"هدف جديد",gl_edit:"تعديل هدف",gl_title:"عايز توصل لإيه؟",gl_titlePh:"مثلاً: أخلّص كورس السباكة",gl_dueL:"موعد (اختياري)",gl_ms:"خطوات في الطريق (كل خطوة في سطر)",gl_msPh:"مثلاً: أسجّل في الكورس",gl_habits:"عادات بتخدم الهدف ده",
+ tab_goals:"الأهداف",gl_add:"هدف جديد",gl_new:"هدف جديد",gl_edit:"تعديل هدف",gl_title:"عايز توصل لإيه؟",gl_titlePh:"مثلاً: أخلّص كورس السباكة",gl_dueL:"موعد (اختياري)",gl_noDue:"من غير موعد",gl_ms:"خطوات في الطريق (كل خطوة في سطر)",gl_msPh:"مثلاً: أسجّل في الكورس",gl_habits:"عادات بتخدم الهدف ده",
  gl_due:"لحد {d}",gl_days:"أيام التزام بالعادات المرتبطة في آخر ١٤ يوم: {n}",gl_passed:"الموعد عدّى. تحب تأجله ولا تكمّل زي ما إنت؟ كله تمام.",gl_finish:"خلّصت الهدف",gl_finished:"اتحقق في {d}",gl_toastDone:"مبروك! هدف اتحقق.",gl_delQ:"تمسح الهدف ده؟",
  gl_empty:"لسه مفيش أهداف. اكتب أول حاجة عايز توصلها، والعادات اللي تخدمها تتربط بيها.",gl_fromQuest:"خلّي «{q}» هدف",gl_overcome:"حاجات بتتغلّب عليها",gl_overcomeNote:"دي العادات اللي بتتخلص منها. تابعها من شاشة اليوم.",gl_doneT:"اللي اتحقق",gl_homeT:"وجهتك",gl_homeEmpty:"اكتب هدف تمشي ناحيته، وكل يوم يقرّبك منه.",
  hs_title:"في الوادي",hs_note:"قوتك في المغامرة بتتحسب من حياتك الحقيقية (أكتر من ٨٠٪ منها) والعتاد بيزوّد شوية. ده للمغامرة بس.",hs_hp:"الحيوية",hs_def:"الدفاع",hs_atk:"الهجوم",hs_crit:"الحدس",hs_spd:"السرعة",hs_sta:"التحمّل",
@@ -463,7 +464,7 @@ en:{
  ob_name:"Character name",ob_quest:"Main goal (optional)",ob_good:"Habits you want to build (one per line)",ob_goodPh:"e.g. Walk 20 minutes",
  ob_bad:"Habits you want to quit (one per line)",ob_age:"Age (optional)",ob_gender:"Gender (for the avatar only)",ob_start:"Start my journey",
  dy_prev:"Previous day",dy_next:"Next day",dy_pick:"Pick a day",dy_today:"Back to today",dy_banner:"You are logging for {d}. Same rewards, no pressure.",
- tab_goals:"Goals",gl_add:"New goal",gl_new:"New goal",gl_edit:"Edit goal",gl_title:"What do you want to reach?",gl_titlePh:"e.g. Finish the plumbing course",gl_dueL:"Date (optional)",gl_ms:"Steps on the way (one per line)",gl_msPh:"e.g. Sign up for the course",gl_habits:"Habits that serve this goal",
+ tab_goals:"Goals",gl_add:"New goal",gl_new:"New goal",gl_edit:"Edit goal",gl_title:"What do you want to reach?",gl_titlePh:"e.g. Finish the plumbing course",gl_dueL:"Date (optional)",gl_noDue:"No date",gl_ms:"Steps on the way (one per line)",gl_msPh:"e.g. Sign up for the course",gl_habits:"Habits that serve this goal",
  gl_due:"by {d}",gl_days:"Days you kept linked habits in the last 14: {n}",gl_passed:"The date has passed. Move it or keep going as you are. Either is fine.",gl_finish:"I reached it",gl_finished:"Reached on {d}",gl_toastDone:"Well done! Goal reached.",gl_delQ:"Delete this goal?",
  gl_empty:"No goals yet. Write the first thing you want to reach and link the habits that serve it.",gl_fromQuest:"Make «{q}» a goal",gl_overcome:"Things you are overcoming",gl_overcomeNote:"These are the habits you are quitting. Track them from Today.",gl_doneT:"Reached",gl_homeT:"Your direction",gl_homeEmpty:"Write a goal to walk towards, and each day brings you closer.",
  hs_title:"In the valley",hs_note:"Your strength in the adventure comes from your real life (more than 80% of it); gear adds a little. This is for the adventure only.",hs_hp:"Vitality",hs_def:"Defense",hs_atk:"Attack",hs_crit:"Insight",hs_spd:"Speed",hs_sta:"Stamina",
@@ -1586,17 +1587,36 @@ function vGoals(){
   if(done.length) h+=`<h3 style="margin:14px 2px 8px">${t("gl_doneT")}</h3>`+done.map(goalCard).join("");
   return h;
 }
+/* inline brand calendar for a goal's date (future days), so the form's typed text is never lost */
+function goalDatePicker(F,initial){
+  let val=initial, m=(val||today()).slice(0,7); const box=$("gf_cal"), btn=$("gf_dbtn"), hid=F.elements.due, td=today(), maxD=addDays(td,730);
+  const show=()=>{ btn.querySelector("span").textContent=val?dateOf(val).toLocaleDateString(locale(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}):t("gl_noDue"); hid.value=val; };
+  const draw=()=>{
+    const [y,mo]=m.split("-").map(Number), ws=lang==="ar"?6:0, first=new Date(y,mo-1,1), dim=new Date(y,mo,0).getDate(), lead=(first.getDay()-ws+7)%7;
+    let cells=""; for(let i=0;i<7;i++) cells+=`<div class="wd">${new Date(2024,0,7+((ws+i)%7)).toLocaleDateString(locale(),{weekday:"short"})}</div>`;
+    for(let i=0;i<lead;i++) cells+=`<span></span>`;
+    for(let d=1;d<=dim;d++){ const ds=`${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+      cells+=`<button type="button" class="cd ${ds===td?"today":""} ${ds===val?"sel":""}" data-d="${ds}" ${ds<td||ds>maxD?"disabled":""}>${d.toLocaleString(locale())}</button>`; }
+    box.innerHTML=`<div class="calhead"><button type="button" class="btn icon" data-m="-1" aria-label="${t("cal_pm")}" ${m<=td.slice(0,7)?"disabled":""}>${arrL()}</button><b>${first.toLocaleDateString(locale(),{month:"long",year:"numeric"})}</b><button type="button" class="btn icon" data-m="1" aria-label="${t("cal_nm")}" ${m>=maxD.slice(0,7)?"disabled":""}>${arrR()}</button></div><div class="calgrid">${cells}</div><div class="acts" style="margin-top:8px"><button type="button" class="btn sm" data-clear="1">${t("gl_noDue")}</button></div>`;
+    box.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ const n=new Date(y,mo-1+Number(b.dataset.m),1); m=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}`; draw(); });
+    box.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{ val=b.dataset.d; show(); box.hidden=true; });
+    box.querySelector("[data-clear]").onclick=()=>{ val=""; show(); box.hidden=true; };
+  };
+  btn.onclick=()=>{ box.hidden=!box.hidden; if(!box.hidden) draw(); };
+  show();
+}
 function goalForm(id){
   const g=state.goals.find(x=>x.id===id)||{title:"",attr:"work",due:"",milestones:[],habitIds:[]};
   const habs=state.habits.filter(x=>!x.archived);
   openModal(`<h2>${id?t("gl_edit"):t("gl_new")}</h2><form id="gf">
     <label for="gf_t">${t("gl_title")}</label><input id="gf_t" name="title" required maxlength="80" value="${esc(g.title)}" placeholder="${t("gl_titlePh")}" autocomplete="off">
     <div class="fsec"><span class="fl">${t("hf_attr")}</span><div class="achips" role="radiogroup">${ATTRS.map(a=>optRadio("attr",a.id,g.attr===a.id,`${a.icon}<span>${attrName(a.id)}</span>`)).join("")}</div></div>
-    <label for="gf_d">${t("gl_dueL")}</label><input id="gf_d" name="due" type="date" value="${esc(g.due||"")}">
+    <span class="fl">${t("gl_dueL")}</span><input type="hidden" name="due" value="${esc(g.due||"")}"><button type="button" class="datebtn" id="gf_dbtn">${ico("calendar")} <span></span></button><div id="gf_cal" class="cal" hidden></div>
     <label for="gf_m">${t("gl_ms")}</label><textarea id="gf_m" name="ms" rows="4" placeholder="${t("gl_msPh")}">${esc((g.milestones||[]).map(x=>x.text).join("\n"))}</textarea>
     ${habs.length?`<div class="fsec"><span class="fl">${t("gl_habits")}</span>${habs.map(x=>`<label class="opt ms"><input type="checkbox" name="hab" value="${x.id}" ${(g.habitIds||[]).includes(x.id)?"checked":""}><span>${esc(x.name)}</span></label>`).join("")}</div>`:""}
     <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div>
     ${id?`<div class="fdanger"><button class="btn soft sm" type="button" data-a="goalDel" data-id="${id}">${t("sf_del")}</button></div>`:""}</form>`);
+  goalDatePicker($("gf"),g.due||"");
   if(!id) $("gf_t").focus();
   $("gf").onsubmit=ev=>{
     ev.preventDefault(); const f=new FormData(ev.target), old=new Map((g.milestones||[]).map(m=>[m.text,m]));
