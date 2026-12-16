@@ -14,7 +14,7 @@ module.exports = async (t) => {
   const r = await ev(async () => {
     if(!GEAR) await loadGear();
     state.log = []; for (let i = 0; i < 30; i++) state.log.push({ id: 'x' + i, ts: i, date: addDays(today(), -(i % 5)), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 40, coins: 5 });
-    const base = heroStats().atk;
+    state.abilities.passive = []; state.abilities.active = []; const base = heroStats().atk;
     state.abilities.passive = ['p_focus']; const withP = heroStats().atk;
     const heal0 = fxText(ABIL.active.find(x => x.id === 'a_stretch'));
     state.abilities.passive = ['p_focus', 'p_curious', 'p_calm']; state.abilities.active = ['a_first'];

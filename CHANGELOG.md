@@ -1,5 +1,10 @@
 # Changelog
 
+## Shop: coins beside the add button, more icons, box cards per rarity
+- The coin counter left the header on the Shop page; it now sits next to the "+ Reward" button. The reward form offers 50+ icons (scrollable).
+- The Adventure shop looks like the rewards shop: one card per rarity (common, uncommon, rare, epic, legendary), each with a chest in its rarity colour, a soft glow that grows with rarity, a gold progress bar, how much gold you have against the price and how much is missing.
+- How to verify: open Shop > My rewards and see the coins beside "+ Reward"; tap it and scroll the icons; open the Adventure tab and see five coloured box cards with progress bars.
+
 ## Gear stats by rarity, shadow debuffs, weapons that look like weapons
 - Every gear piece has one primary stat plus one more, different stat for each step up in rarity: common 1 stat in all, uncommon 2, rare 3, epic 4, legendary 5, mythic 6, unique 7 (primary + all six). The primary is fixed by the slot (weapon = attack, shield = defense, body = health, boots = speed, bracelet = stamina; rings vary). The extras are random but fixed per piece, so every device shows the same. Gear cards list the stats; the total is still capped at 25% of the life part.
 - Each shadow now lowers the stat of its habit's area in the adventure: -10% while strong, -5% while fading; a weak shadow stops and becomes an ally. Shown on the shadow card and in the valley stats. Never touches XP, coins or level.

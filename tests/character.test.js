@@ -17,8 +17,11 @@ module.exports = async (t) => {
   t.check(await p.locator('.morelist [data-v=gear]').count() === 0, 'gear is no longer under More');
   await t.goTab(p, 'shop');
   t.check(await p.locator('.tabseg button').count() === 2 && await p.locator('[data-a=buy]').count() >= 1 && await p.locator('[data-a=grBuy]').count() === 0, 'Shop opens on My rewards');
+  t.check(await p.locator('header.top .coins').count() === 0 && await p.locator('.card .row .coins').count() === 1, 'Shop: the coins moved from the header to sit beside the add-reward button');
+  await p.click('[data-a=shopForm]'); t.check(await p.locator('.emojis button').count() >= 40, 'the reward form offers many icons'); await p.click('.modal [data-a=close]');
   await p.click('[data-a=shopView][data-v=adv]'); await p.waitForSelector('[data-a=grBuy]');
   t.check(await p.locator('[data-a=grBuy]').count() === 5 && await p.locator('[data-a=buy]').count() === 0, 'the Adventure shop sells the boxes');
+  t.check(await p.locator('.item.bx').count() === 5 && await p.locator('.item.bx .pb').count() === 5 && await p.locator('.card .row .coins').count() === 1, 'one box card per rarity, styled like the rewards, with gold progress');
   // --- titles: tap for details; the one-time XP gift is exact and never doubled
   await t.goTab(p, 'char'); await p.click('[data-a=charView][data-v=me]');
   const g0 = await ev(() => ({ x: xpTotal(), w: attrXp('work') }));

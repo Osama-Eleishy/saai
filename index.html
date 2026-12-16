@@ -230,7 +230,7 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .fprev{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px;margin-top:12px}
 .fprev .em{font-size:1.6rem;line-height:1}
 .fprev b{color:var(--gold2)}
-.emojis{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.emojis{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;max-height:182px;overflow:auto}
 .emojis button{width:42px;height:42px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:1.25rem}
 .emojis button:hover,.emojis button:focus-visible{border-color:var(--gold)}
 .fsec{margin-top:16px}
@@ -257,6 +257,7 @@ button.acard{cursor:pointer}.acard .ai{width:34px;height:34px;display:grid;place
 .acard .atag{position:absolute;top:0;inset-inline-end:12px;background:var(--gold);color:#1a1409;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:0 0 8px 8px}
 .acard.empty{border-style:dashed;background:transparent;color:var(--mute);justify-content:center;align-items:center;text-align:center}.acard.empty svg{width:20px;height:20px}.acard.pickc{border-color:var(--gold);color:var(--text)}
 .acard .pb{display:block}.tm .afx{color:var(--gold);font-size:1rem}
+.item.bx{border:1px solid;border-color:color-mix(in srgb,var(--tc) 55%,var(--line));background:linear-gradient(165deg,color-mix(in srgb,var(--tc) 15%,var(--card2)),var(--card2));box-shadow:0 0 var(--gl) color-mix(in srgb,var(--tc) 40%,transparent)}.item.bx .pb i{background:var(--tc)}.item.bx .ic svg{display:block}
 .gattrs{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:.78rem;color:var(--mute)}.gattrs .pr{color:var(--gold);font-weight:700}
 button.medal{font:inherit;font-size:.85rem;color:inherit;cursor:pointer}.tm h3{margin:12px 0 4px}.medal small{color:var(--mute);font-size:.75rem}.medal svg{width:26px;height:26px}.tm{text-align:center}.tm .big{width:68px;height:68px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(160deg,#2a2112,var(--card2));color:var(--glow,#f6d38a)}.tm .big svg{width:32px;height:32px}.tm .rw{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0 12px}.medal.on{border-color:var(--gold);color:var(--glow,#f6d38a);background:linear-gradient(160deg,#2a2112,var(--card2));box-shadow:0 0 14px #dba84a33}.medal.locked{opacity:.5}
 .doll{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.dcol{display:flex;flex-direction:column;gap:8px}
@@ -379,7 +380,7 @@ ar:{
  rp_full:"كامل",rp_part:"جزئي {n}/{m}",rp_unlogged:"لم يُسجَّل بعد",rp_won:"قاومت",rp_slipS:"زلّة — والتعافي ممكن",
  rp_honest:"اللي مش مسجَّل مش بنحسبه إنجاز ولا فشل. الأمانة أهم من الكمال.",rp_week:"خبرة آخر ٧ أيام",
  rp_refl:"تأمّل اليوم",rp_reflPh:"إيه اللي نجح؟ إيه اللي صعب؟ إيه خطوتك الجاية؟",rp_save:"حفظ",rp_next:"خطوة مقترحة بكرة: {tip}.",
- sh_title:"متجر المكافآت الحقيقية",sh_add:"+ مكافأة",sh_balance:"رصيدك: {c} — حدّد الأسعار بنفسك، واشترِ بس لما تستحق.",
+ sh_title:"متجر المكافآت الحقيقية",sh_add:"+ مكافأة",sh_balance:"حدّد الأسعار بنفسك، واشترِ بس لما تستحق.",
  sh_buy:"اشترِ",sh_inv:"مخزونك",sh_empty:"لسه فاضي. أول مكافأة بتشتريها هتظهر هنا.",sh_boughtOn:"اشتريت {d}",sh_usedS:"استُخدمت ✓",sh_use:"استمتعت بيها",
  c_level:"المستوى {n}",c_goal:"الهدف:",c_gender:"الجنس (للأفاتار)",c_m:"ذكر",c_f:"أنثى",
  c_skin:"لون البشرة",c_robe:"لون الثوب",c_editProfile:"تعديل الاسم والهدف",c_note:"الأفاتار بوجه فاضي دايمًا، وبتظهر عليه أشياء بس لما تكسبها بمستواك.",
@@ -449,7 +450,7 @@ en:{
  rp_full:"Complete",rp_part:"Partial {n}/{m}",rp_unlogged:"Not logged yet",rp_won:"Resisted",rp_slipS:"Slip — recovery is possible",
  rp_honest:"What isn't logged counts as neither success nor failure. Honesty matters more than perfection.",rp_week:"XP — last 7 days",
  rp_refl:"Today's reflection",rp_reflPh:"What went well? What was hard? What's your next step?",rp_save:"Save",rp_next:"Suggested step for tomorrow: {tip}.",
- sh_title:"Real-life rewards shop",sh_add:"+ Reward",sh_balance:"Balance: {c} — set the prices yourself, and buy only when you've earned it.",
+ sh_title:"Real-life rewards shop",sh_add:"+ Reward",sh_balance:"Set the prices yourself, and buy only when you've earned it.",
  sh_buy:"Buy",sh_inv:"Your inventory",sh_empty:"Empty for now. Your first reward will show up here.",sh_boughtOn:"bought {d}",sh_usedS:"Used ✓",sh_use:"I enjoyed it",
  c_level:"Level {n}",c_goal:"Goal:",c_gender:"Gender (for the avatar)",c_m:"Male",c_f:"Female",
  c_skin:"Skin tone",c_robe:"Robe color",c_editProfile:"Edit name and goal",c_note:"The avatar always has a blank face, and items appear on it only as you earn them by leveling up.",
@@ -1268,7 +1269,7 @@ function render(){
   let h = `<header class="top">
     <div class="lvl" style="--p:${p}%"><span>${li.lvl}</span></div>
     <div class="who"><div class="nm"><b>${esc(state.char.name)}</b><span class="rank r${rankTier(li.lvl)}">${lifeTitle(li.lvl)}</span></div><small>${li.rem}/${li.need} ${t("xp")}</small></div>
-    ${(ui.tab==="home"||ui.tab==="adv"||ui.tab==="char")?"":`<div class="coins">${ico("coin")} ${coins()}</div>`}</header>`;
+    ${(ui.tab==="home"||ui.tab==="adv"||ui.tab==="char"||ui.tab==="shop")?"":`<div class="coins">${ico("coin")} ${coins()}</div>`}</header>`;
   if(!persistOK) h+=`<div class="banner">${t("b_persist")}</div>`;
   const inMore = MORE_KEYS.includes(ui.tab);
   const nav = `<nav class="nav" aria-label="${t("appTitle")}"><div class="brand">${ico("lantern")}<span>${lang==="ar"?"سعي":"Saai"}</span></div>`+
@@ -1406,8 +1407,8 @@ function vShop(){
 }
 function vTreats(){
   const c=coins();
-  let h=`<div class="card"><div class="row"><h3 class="grow">${t("sh_title")}</h3><button class="btn gold sm" data-a="shopForm">${t("sh_add")}</button></div>
-    <p class="muted">${t("sh_balance",{c:`<b style="color:var(--gold2)">${ico("coin")} ${c}</b>`})}</p><div class="grid" style="margin-top:10px">`;
+  let h=`<div class="card"><div class="row"><h3 class="grow">${t("sh_title")}</h3><span class="coins" aria-label="${t("coinWord")}">${ico("coin")} <b>${c}</b></span><button class="btn gold sm" data-a="shopForm">${t("sh_add")}</button></div>
+    <p class="muted">${t("sh_balance")}</p><div class="grid" style="margin-top:10px">`;
   state.shop.forEach(it=>{
     const p=Math.min(100,Math.round(c/it.price*100));
     h+=`<div class="item"><div class="row"><span class="ic">${esc(it.icon||"🎁")}</span><b class="grow">${esc(shopName(it))}</b><button class="btn icon" data-a="shopForm" data-id="${it.id}" aria-label="${t("h_edit")}">${ico("vdots")}</button></div>
@@ -1514,17 +1515,20 @@ const GEAR_ART = {
 };
 const gearArt = (slot) => `<svg class="gart" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${GEAR_ART[slot]||""}</svg>`;
 const grCard = (o,extra="") => { const it=GEAR.byId[o.item]; return `<div class="gcard t-${it.tier}"><div class="grow2">${gearArt(it.slot)}<div><div class="gsl">${t("gr_s_"+it.slot)}</div><b>${esc(grName(it))}</b></div></div><small>${t("gr_t_"+it.tier)} · ${t("gr_power",{n:grPower(o)})}</small><div class="gattrs">${grAttrs(o).map(a=>`<span class="${a.primary?"pr":""}">+${a.val} ${t("hs_"+a.stat)}</span>`).join("")}</div>${extra}</div>`; };
+const chestArt = c => `<svg viewBox="0 0 48 48" width="36" height="36"><rect x="6" y="21" width="36" height="19" rx="3" fill="${c}" opacity=".85"/><path d="M6 23 C6 10 42 10 42 23Z" fill="${c}"/><path d="M6 23h36" stroke="#0007" stroke-width="2"/><rect x="21" y="23" width="6" height="9" rx="1.5" fill="#1a1409"/></svg>`;
 function vBoxes(){
   if(GEAR_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
   if(!GEAR){ if(!grLoading){ grLoading=true; loadGear(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
   const g=gold(); let h="";
   const rev=(ui.grReveal||[]).map(u=>state.gear.owned.find(o=>o.uid===u)).filter(Boolean);
   if(rev.length) h+=`<div class="card greveal"><h3>${t("gr_got")}</h3>${rev.map(o=>grCard(o)).join("")}</div>`;
-  h+=`<div class="card"><div class="row"><h3 class="grow">${t("gr_gold")}</h3><span class="coins">${ico("coin")} <b>${g}</b></span></div><p class="muted">${t("gr_goldNote")}</p></div>`;
   const pend=state.gear.buys.filter(b=>!b.gift);
   if(pend.length) h+=`<div class="card gift"><h3>${t("gr_giftT")}</h3><p class="muted">${t("gr_giftNote")}</p><div class="acts"><button class="btn gold" data-a="grGift" data-id="${pend[0].id}">${t("gr_giftBtn")}</button></div></div>`;
-  h+=`<div class="card"><h3>${t("gr_boxes")}</h3>`+GEAR.boxes.map(b=>`<div class="item"><div class="row"><div class="grow"><b>${t("gr_box",{tier:t("gr_t_"+b.tier)})}</b><div class="muted">${t("gr_guar",{tier:t("gr_t_"+b.tier)})}</div></div>
-    <button class="btn ${g>=b.price?"gold":""} sm" data-a="grBuy" data-id="${b.id}" ${g>=b.price?"":"disabled"}>${t("gr_open")} · ${b.price}</button></div>${g>=b.price?"":`<div class="muted">${t("gr_need",{n:b.price-g})}</div>`}</div>`).join("")+`<p class="muted" style="margin-top:10px">${t("gr_milestoneNote")}</p><p class="muted">${t("gr_advOnly")}</p></div>`;
+  h+=`<div class="card"><div class="row"><h3 class="grow">${t("gr_boxes")}</h3><span class="coins" aria-label="${t("gr_gold")}">${ico("coin")} <b>${g}</b></span></div><p class="muted">${t("gr_goldNote")}</p><div class="grid" style="margin-top:10px">`
+    +GEAR.boxes.map(b=>{ const col=TIER_COL[b.tier]||"#b3a88f", idx=GEAR.tierIdx[b.tier], pc=Math.min(100,Math.round(g/b.price*100)), ok=g>=b.price;
+      return `<div class="item bx" style="--tc:${col};--gl:${4+idx*5}px"><div class="row"><span class="ic">${chestArt(col)}</span><div class="grow"><b>${t("gr_box",{tier:t("gr_t_"+b.tier)})}</b><div class="muted">${t("gr_guar",{tier:t("gr_t_"+b.tier)})}</div></div></div>
+        <div class="pb"><i style="width:${pc}%"></i></div><div class="row"><span class="muted grow">${g}/${b.price} ${ico("coin")}</span><button class="btn ${ok?"gold":""} sm" data-a="grBuy" data-id="${b.id}" ${ok?"":"disabled"}>${t("gr_open")}</button></div>${ok?"":`<div class="muted">${t("gr_need",{n:b.price-g})}</div>`}</div>`; }).join("")
+    +`</div><p class="muted" style="margin-top:10px">${t("gr_milestoneNote")}</p><p class="muted">${t("gr_advOnly")}</p></div>`;
   return h;
 }
 
@@ -1937,7 +1941,7 @@ function habitForm(id){
 }
 function shopForm(id){
   const it=state.shop.find(x=>x.id===id)||{name:"",price:50,icon:"🎁"};
-  const EM=["🎁","☕","🍰","🍿","🎮","📚","🎬","🛍️","🍔","🧘","🎧","✈️"];
+  const EM=["🎁","☕","🍰","🍿","🎮","📚","🎬","🛍️","🍔","🧘","🎧","✈️","🍕","🍦","🍫","🥤","🍜","🍣","🎂","🥗","🍩","🥐","🍉","🧁","👕","👟","⌚","📱","💻","🎸","🎨","🎲","♟️","⚽","🏊","🚴","🏖️","🏕️","🎡","🎟️","🎤","💆","✂️","🛁","😴","🌹","🧸","🚗","🏨","🛋️","🪴","🖼️"];
   openModal(`<h2>${id?t("sf_edit"):t("sf_new")}</h2><form id="sf">
     <label for="sf_name">${t("hf_name")}</label><input id="sf_name" name="name" required maxlength="60" value="${esc(id?shopName(it):"")}" placeholder="${t("sf_namePh")}" autocomplete="off">
     <div class="fsec"><label for="sf_price" style="margin-top:0">${t("sf_price")}</label>

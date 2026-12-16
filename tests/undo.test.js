@@ -35,7 +35,7 @@ module.exports = async (t) => {
   const min = await ev(() => minDay());
   t.check(open.length > 0 && open.every(d => d >= min), 'no enabled calendar day is older than 30 days');
   await ev(() => closeModal());
-  await ev(() => { ui.tab = 'shop'; render(); });
+  await ev(() => { ui.tab = 'report'; render(); });
   t.check(await p.locator('header.top .coins').count() === 1, 'coins stay visible on other pages');
   t.noErrors(app, 'no console errors'); await app.ctx.close();
 };
