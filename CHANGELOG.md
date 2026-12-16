@@ -5,6 +5,7 @@
 - Saai lantern logo (`assets/logo.svg`, also the favicon) is centered at the top; the hero picture was removed from this page.
 - New `terms.html` and `privacy.html` (Arabic/English). Shown only on the sign-up tab as a required tick box (email and Google both gated); also linked in Settings. Consent version/date is saved in the auth user metadata. The legal text is a draft and needs the owner's review.
 - Inputs keep the brand colours on paste/autofill (`color-scheme: dark` + `:-webkit-autofill` rules).
+- Wordmark: Arabic shows only "سعي"; English shows "Saai" in Poppins with a gold gradient and a flame as the dot of the i. English UI now uses Poppins (Arabic text falls back to IBM Plex Sans Arabic).
 - How to verify: open the site, you land on sign-in with the logo; switch to Create account and see the tick box with two links; paste an email, the field stays dark; Settings > Legal opens both pages.
 
 ## Unreleased

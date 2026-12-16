@@ -9,6 +9,10 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/amiri@5/400.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/amiri@5/700.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/400.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/500.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/600.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/700.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/400.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/500.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/600.css" media="print" onload="this.media='all'">
@@ -38,7 +42,11 @@ input::selection,textarea::selection{background:var(--gold);color:var(--bg,#0c0a
 .authlogo{display:flex;flex-direction:column;align-items:center;gap:2px;margin:4px 0 6px}
 .authlogo svg{width:64px;height:80px;filter:drop-shadow(0 0 14px rgba(219,168,74,.35))}
 .authlogo b{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:2.1rem;line-height:1.2;color:var(--glow,#f6d38a)}
-.authlogo span{letter-spacing:.2em;color:var(--mute);font-size:.8rem}
+html[lang=en]{--ui:"Poppins","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;--display:"Poppins","Amiri",system-ui,sans-serif}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] h4{font-weight:600}
+.authlogo b.en{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:2.5rem;letter-spacing:.04em;line-height:1.15;background:linear-gradient(180deg,#fff1c9 0%,#f6d38a 45%,#c8963a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(219,168,74,.3))}
+.authlogo b.en i{font-style:normal;position:relative;display:inline-block}
+.authlogo b.en i::after{content:"";position:absolute;left:50%;top:.0em;width:.16em;height:.24em;transform:translateX(-50%);background:#f6d38a;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 .35em rgba(246,211,138,.8);-webkit-text-fill-color:initial}
 .agree{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:.88rem;color:var(--mute);line-height:1.6}
 .agree input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:#dba84a;padding:0}
 .agree a{color:var(--gold)}
@@ -1603,7 +1611,7 @@ function langSwitchHTML(){ return `<div class="acts" style="justify-content:cent
 function showAuth(msg,isErr){
   document.documentElement.dir = lang==="ar"?"rtl":"ltr"; $("app").innerHTML="";
   const up = authMode==="signup", fg = authMode==="forgot";
-  openModal(`<div class="authlogo">${LOGO_SVG}<b>${lang==="ar"?"سعي":"Saai"}</b>${lang==="ar"?"<span>SAAI</span>":""}</div><p class="muted" style="text-align:center;margin-top:0">${t("au_tag")}</p>
+  openModal(`<div class="authlogo">${LOGO_SVG}${lang==="ar"?`<b>سعي</b>`:`<b class="en">Saa<i>ı</i></b>`}</div><p class="muted" style="text-align:center;margin-top:0">${t("au_tag")}</p>
     ${fg?`<h3 style="text-align:center;margin:10px 0 0">${t("au_forgot")}</h3>`:`<div class="seg" style="margin:12px 0 4px"><button data-a="authTab" data-v="signin" class="${up?"":"on"}">${t("au_signin")}</button><button data-a="authTab" data-v="signup" class="${up?"on":""}">${t("au_signup")}</button></div>`}
     <form id="authf" novalidate>
       <label>${t("au_email")}</label><input name="email" type="email" autocomplete="email" dir="ltr" required>
