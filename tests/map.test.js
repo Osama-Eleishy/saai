@@ -27,7 +27,7 @@ module.exports = async (t) => {
   await p.click('[data-a=trialStart]');
   t.check(/Contest|مباراة/.test(await p.locator('.fight h3').innerText()), 'the fight card is titled as a contest');
   for (let i = 0; i < 60 && await p.locator('[data-a=trialEnd]').count() === 0; i++) { const b = p.locator('[data-a=fightAct]:not([disabled])').first(); await b.click(); }
-  t.check(await p.locator('[data-a=trialEnd]').count() === 1 && /🤝/.test(await p.locator('.fight .plus').innerText()), 'winning a contest ends with a handshake, not a kill');
+  t.check(await p.locator('[data-a=trialEnd]').count() === 1 && /shook hands/.test(await p.locator('.fight .plus').innerText()), 'winning a contest ends with a handshake, not a kill');
   // the map in English has no Arabic
   await ev(() => { state.adventure.pos = 'n02'; ui.fight = null; lang = 'en'; ui.advView = 'map'; ui.mapRegion = null; render(); });
   t.check(!/[؀-ۿ]/.test(await p.locator('.wmap').innerText()), 'the world map is fully translated');

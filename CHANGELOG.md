@@ -1,5 +1,9 @@
 # Changelog
 
+## No more empty squares in messages
+- Pop-up messages (gains, slips, titles, saved) no longer contain emoji, which some browsers/fonts draw as an empty square. The coin emoji is now the word "coins" / "عملة".
+- How to verify: finish a habit; the pop-up reads "+10 XP  +5 coins" with no square. Same for slip, buy, title and save messages.
+
 ## Friends and invites (Arena step 1)
 - More now has two new pages: **Friends** and **Invites**. Every player has an 8-character invite code (shown as XXXX-XXXX) with Copy and Send buttons.
 - Invites has two tabs: "My code" (progress bar and gifts at 5, 10, 20, 50 and 100 friends) and "Who invited me" (type one friend's code, once only; it counts for them). Gifts are gold and gear only; they never change level or XP.
