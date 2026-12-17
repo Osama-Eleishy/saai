@@ -114,7 +114,6 @@ async function openApp(browser, backend, opts = {}){
   const errors = [];
   page.on('pageerror', e => errors.push('PAGEERR ' + e.message));
   page.on('console', m => { if(m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push('CONSOLE ' + m.text()); });
-  if(!opts.realLib) await page.route('**/vendor/supabase.js', r => r.fulfill({ contentType: 'application/javascript', body: '/* stubbed: tests use an in-page fake */' }));
   await page.route('**/supabase-js@2**', r => r.fulfill({ contentType: 'application/javascript', body: '/* stubbed: tests use an in-page fake */' }));
   await page.goto(APP + (opts.query || ""));
   return { ctx, page, errors };
