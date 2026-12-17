@@ -26,7 +26,7 @@ let fails = 0; const check = (ok, m) => { console.log((ok ? '  PASS ' : '  FAIL 
   await lib.goTab(page, 'referral'); await page.waitForSelector('.codebox .code', { timeout: 15000 });
   check(/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test((await page.textContent('.codebox .code')).trim()), 'real my_profile: invite code is created');
   await page.click('[data-a=refTab][data-v=enter]'); await page.fill('#refCode', 'ZZZZ-ZZZZ'); await page.click('[data-a=refSend]');
-  await page.waitForFunction(() => /doesn't exist/.test((document.getElementById('refMsg') || {}).textContent || ''), null, { timeout: 15000 });
+  await page.waitForFunction(() => /doesn't exist/.test((document.getElementById('refMsg') || {}).textContent || ''), null, { timeout: 15000 }).catch(async e => { console.log('DEBUG refMsg=', await page.evaluate(() => [document.getElementById('refMsg') && document.getElementById('refMsg').textContent, ui.tab, document.querySelector('.main') && document.querySelector('.main').innerText.slice(0, 300)])); throw e; });
   check(true, 'real referral_claim: unknown code is refused');
   check(await page.evaluate(() => profilePush(true).then(() => true)), 'real profile_sync accepts the card');
   // dashboard functions against the real dev database: events are accepted, admin data is closed to non-admins
