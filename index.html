@@ -1367,7 +1367,8 @@ function myCard(){
   const g=state.gear||{owned:[],equipped:{}}, eq={};
   Object.keys(g.equipped||{}).forEach(sl=>{ const ids=(g.equipped[sl]||[]).map(u=>(g.owned.find(o=>o.uid===u)||{}).item).filter(Boolean); if(ids.length) eq[sl]=ids; });
   const ab=state.abilities||{}, abl={}; AB_KINDS.forEach(k=>{ abl[k]=(ab[k]||[]).slice(); });
-  return {v:1,xp:xpTotal(),char:{gender:state.char.gender,skin:state.char.skin||0,robe:state.char.robe||0},eq,ab:abl,sh:shActiveHabits().length};
+  const ax={}; ATTRS.forEach(a=>ax[a.id]=0); state.log.forEach(e=>{ if(e.attr in ax) ax[e.attr]+=(e.xp||0); });
+  return {v:1,xp:xpTotal(),ax,char:{gender:state.char.gender,skin:state.char.skin||0,robe:state.char.robe||0},eq,ab:abl,sh:shActiveHabits().length};
 }
 let lastCardJson=null, cardTimer=null;
 async function profilePush(force){
@@ -1377,16 +1378,17 @@ async function profilePush(force){
   if(!force&&key===lastCardJson) return;
   try{ await rpc("profile_sync",{p_name:state.char.name,p_card:card,p_share:soc.share}); lastCardJson=key; }catch(e){}
 }
-function friendAvatar(card){
-  const keep=state;
-  try{
-    const owned=[], equipped={};
-    Object.keys(card.eq||{}).forEach(sl=>{ equipped[sl]=card.eq[sl].map(id=>{ owned.push({uid:"f:"+id,item:id,lvl:1,ts:0}); return "f:"+id; }); });
-    state={char:Object.assign({},card.char),log:[{id:"f",ts:1,date:today(),type:"done",habitId:"f",attr:"work",label:"f",xp:+card.xp||0,coins:0}],gear:{owned,equipped,buys:[]},adventure:{pos:null,items:[],spent:[],visited:[]},habits:[],shadows:[],titles:[]};
-    return avatarSVG("hero");
-  }catch(e){ return ""; }
-  finally{ state=keep; }
+/* a stand-in state built from a friend's card (ids only), so avatarSVG / heroStats can read it; never saved, never touches the real state */
+function cardState(card){
+  const owned=[], equipped={}, ax=card.ax||{}, log=[];
+  Object.keys(card.eq||{}).forEach(sl=>{ equipped[sl]=card.eq[sl].map(id=>{ owned.push({uid:"f:"+id,item:id,lvl:1,ts:0}); return "f:"+id; }); });
+  const known=ATTRS.filter(a=>ax[a.id]>0);
+  (known.length?known.map(a=>[a.id,ax[a.id]]):[["work",+card.xp||0]]).forEach(([attr,xp])=>log.push({id:"f"+attr,ts:1,date:"2000-01-01",type:"done",habitId:"f",attr,label:"f",xp,coins:0}));
+  const ab=card.ab||{};
+  return {char:Object.assign({},card.char),log,gear:{owned,equipped,buys:[]},adventure:{pos:null,items:[],spent:[],visited:[]},habits:[],shadows:[],titles:[],goals:[],abilities:{passive:(ab.passive||[]).slice(),active:(ab.active||[]).slice(),ultimate:(ab.ultimate||[]).slice(),handled:{}}};
 }
+function withCard(card,fn){ const keep=state; try{ state=cardState(card); return fn(); } finally{ state=keep; } }
+function friendAvatar(card){ try{ return withCard(card,()=>avatarSVG("hero")); }catch(e){ return ""; } }
 function friendCardModal(f){
   const c=f.card; if(!c) return;
   const lvl=levelInfo(+c.xp||0).lvl;
@@ -2022,6 +2024,70 @@ function fightAct(f,id){
   if(h.hp<=0) f.done="lose";
   f.turn++; return true;
 }
+
+/* ====================== الحلبة: مباراة ضد بوت بنسخة صاحبك ======================
+   ما فيش لعب حي: البوت بيستخدم قدرات وعتاد بطاقة صاحبك، والحركات بتتحسب على جهازك، وصاحبك ما بيعرفش.
+   دور ليك ودور للبوت، 30 جولة. لو محدش وقع يبقى تعادل. مفيش مكافآت ولا أي تأثير على الخبرة أو المستوى (قاعدة 1). */
+const DUEL = { ROUNDS:30, ACT_COST:4, ULT_COST:8, REST:0.4, CRIT_CAP:40 };
+const duelUltCd = fx => { const p=(fx.kind==="heal"?1.8:1)*fx.mult; return Math.max(5,Math.min(8,Math.round(2.6+p*2.3))); };
+/* every action a fighter can take: strike, active abilities, ultimate (cooldown 5–8 by power), rest */
+function duelActs(abil){
+  const out=[{id:"strike",kind:"damage",stat:"atk",mult:1,cost:0,cd:0}];
+  if(ABIL){
+    ((abil&&abil.active)||[]).forEach(id=>{ const x=abItem("active",id); if(x&&x.fx) out.push(Object.assign({},x.fx,{id,cost:x.fx.kind==="restore"?0:DUEL.ACT_COST})); });
+    ((abil&&abil.ultimate)||[]).forEach(id=>{ const x=abItem("ultimate",id); if(x&&x.fx) out.push(Object.assign({},x.fx,{id,ult:true,cost:DUEL.ULT_COST,cd:duelUltCd(x.fx)})); });
+  }
+  out.push({id:"rest",kind:"rest",stat:"sta",mult:DUEL.REST,cost:0,cd:0});
+  return out;
+}
+function duelFighter(name,st,abil,lvl){
+  return {name,lvl,st,abil:{active:((abil&&abil.active)||[]).slice(),ultimate:((abil&&abil.ultimate)||[]).slice()},hp:st.hp.total,max:st.hp.total,sta:st.sta.total,maxSta:st.sta.total,shield:0,dodge:0,cd:{}};
+}
+/* me = my real state; foe = a friend's card */
+function duelInit(card,foeName){
+  ui.duelN=(ui.duelN||0)+1;
+  const me=duelFighter(state.char.name,heroStats(),state.abilities,levelInfo(xpTotal()).lvl);
+  const foe=withCard(card,()=>duelFighter(foeName||"",heroStats(),card.ab,levelInfo(+card.xp||0).lvl));
+  return {seed:(state.charId||"c")+":duel:"+ui.duelN,round:1,turn:"me",me,foe,log:[],done:null,max:DUEL.ROUNDS};
+}
+const duelCan = (f,a) => !(f.cd[a.id]>0) && f.sta>=a.cost;
+function duelAct(d,who,id){
+  if(d.done||d.turn!==who) return false;
+  const A=d[who], B=d[who==="me"?"foe":"me"], a=duelActs(A.abil).find(x=>x.id===id); if(!a||!duelCan(A,a)) return false;
+  const rng=seedRng(d.seed+":"+d.round+":"+who), crit=Math.min(DUEL.CRIT_CAP,A.st.crit.total/2)/100, v=Math.max(1,Math.round(A.st[a.stat].total*a.mult)), L=e=>d.log.push(Object.assign({r:d.round,w:who,a:id},e));
+  A.sta-=a.cost;
+  if(a.kind==="damage"){
+    let n=Math.max(1,Math.round(v*10/(10+B.st.def.total))); const c=rng()<crit; if(c) n=Math.round(n*1.5);
+    const ab=Math.min(B.shield,n); if(ab){ B.shield-=ab; n-=ab; L({k:"absorb",n:ab}); }
+    if(B.dodge>0) n=Math.ceil(n/2);
+    if(n>0||!ab){ B.hp=Math.max(0,B.hp-n); L({k:c?"crit":"hit",n}); }
+  } else if(a.kind==="heal"){ const n=Math.min(v,A.max-A.hp); A.hp+=n; L({k:"heal",n}); }
+  else if(a.kind==="shield"){ A.shield+=v; L({k:"shield",n:v}); }
+  else if(a.kind==="restore"){ const n=Math.min(v,A.maxSta-A.sta); A.sta+=n; L({k:"sta",n}); }
+  else if(a.kind==="haste"){ A.dodge=2; L({k:"haste"}); }
+  else if(a.kind==="rest"){ const n=Math.min(Math.ceil(A.maxSta*a.mult),A.maxSta-A.sta); A.sta+=n; L({k:"rest",n}); }
+  if(A.dodge>0&&a.kind!=="haste") A.dodge--;
+  Object.keys(A.cd).forEach(k=>{ if(A.cd[k]>0) A.cd[k]--; });
+  if(a.cd>0) A.cd[a.id]=a.cd;
+  if(B.hp<=0){ d.done=who==="me"?"win":"lose"; return true; }
+  if(who==="me") d.turn="foe"; else { d.turn="me"; d.round++; if(d.round>d.max) d.done="draw"; }
+  return true;
+}
+/* the bot's choice: heal when low, use the ultimate and strong abilities when ready, shield early or when hurt, otherwise strike */
+function duelBotPick(d){
+  const A=d.foe, acts=duelActs(A.abil).filter(a=>duelCan(A,a)), by=k=>acts.filter(a=>a.kind===k).sort((x,y)=>y.mult-x.mult)[0], hpr=A.hp/A.max;
+  const heal=by("heal"), shield=by("shield"), dmg=acts.filter(a=>a.kind==="damage"&&a.id!=="strike").sort((x,y)=>y.mult*A.st[y.stat].total-x.mult*A.st[x.stat].total)[0], rest=acts.find(a=>a.id==="rest"), res=by("restore"), haste=by("haste");
+  const ult=acts.find(a=>a.ult);
+  if(heal&&hpr<0.45&&A.hp<A.max-1) return heal.id;
+  if(ult&&(ult.kind==="damage"||(ult.kind==="heal"&&hpr<0.6)||(ult.kind==="shield"&&A.shield===0&&(d.round<=4||hpr<0.7)))) return ult.id;
+  if(shield&&A.shield===0&&(d.round<=3||(d.round>=10&&d.round<=16)||hpr<0.6)) return shield.id;
+  if(haste&&A.dodge===0&&hpr<0.8) return haste.id;
+  if(dmg) return dmg.id;
+  if(res&&A.sta<DUEL.ACT_COST+1) return res.id;
+  const strike=acts.find(a=>a.id==="strike"); if(strike) return strike.id;
+  return rest?rest.id:"strike";
+}
+function duelBotTurn(d){ if(!d.done&&d.turn==="foe") duelAct(d,"foe",duelBotPick(d)); }
 const fightLine = e => t("tr_log_"+e.k,{n:e.n,foe:esc(e.foe||"")});
 function fightEffectLabel(f,a){
   if(a.kind==="haste") return t("fx_haste",{n:Math.round(a.mult*100)});
