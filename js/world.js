@@ -65,22 +65,30 @@ const W_HOUSE = {
   hut:()=>`<rect x="18" y="46" width="60" height="38" fill="#8a5a2b"/><path d="M10 48 48 16l38 32Z" fill="#6b4a2a" stroke="#e8b04a" stroke-width="2"/><rect x="40" y="58" width="16" height="26" rx="2" fill="#3a2a16"/><rect x="24" y="56" width="10" height="10" fill="#f6d38a"/><rect x="62" y="56" width="10" height="10" fill="#f6d38a"/>`,
   house:()=>`<rect x="10" y="40" width="76" height="46" fill="#cdb98d"/><path d="M4 42 48 8l44 34Z" fill="#8a4a2a" stroke="#e8b04a" stroke-width="2"/><rect x="40" y="56" width="16" height="30" rx="2" fill="#5a3a1c"/><circle cx="52" cy="72" r="1.6" fill="#e8b04a"/><rect x="16" y="52" width="16" height="14" fill="#f6d38a" stroke="#6b4a2a" stroke-width="2"/><rect x="64" y="52" width="16" height="14" fill="#f6d38a" stroke="#6b4a2a" stroke-width="2"/><rect x="66" y="10" width="8" height="16" fill="#6b4a2a"/>`
 };
-function vWorld(){
-  if(!ui.world) ui.world={sel:null};
-  const N=WORLD_N, C=WORLD_CELL, S=N*C, cells=worldCells(), sel=ui.world.sel;
+/* draws a garden from a plain list [[x,y,itemId,stage],...] + house stage; used for your own garden and for a friend's card */
+function worldBox(list,hs,avatarHTML,interactive){
+  const N=WORLD_N, C=WORLD_CELL, S=N*C;
   let g=`<svg class="wgrid" viewBox="0 0 ${S} ${S}" role="img" aria-label="${t("wd_aria")}"><rect width="${S}" height="${S}" rx="14" fill="#1b2a16"/>`;
   for(let y=0;y<N;y++) for(let x=0;x<N;x++) g+=`<rect x="${x*C+1}" y="${y*C+1}" width="${C-2}" height="${C-2}" rx="6" fill="${(x+y)%2?"#223520":"#1f301b"}"/>`;
-  Object.keys(cells).forEach(k=>{ const c=cells[k], it=c.k&&worldItem(c.k); if(!it) return; const [x,y]=k.split(",").map(Number), st=worldStage(c,it);
-    g+=`<g transform="translate(${x*C} ${y*C})">${W_ART[it.id](st)}</g>`; });
-  g+=`<g transform="translate(${3*C} ${3*C})">${W_HOUSE[worldHouseStage()]()}</g>`;
-  for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(!worldBlocked(x,y)) g+=`<rect class="wc" data-a="wcell" data-x="${x}" data-y="${y}" x="${x*C}" y="${y*C}" width="${C}" height="${C}" fill="transparent"/>`;
-  g+=`</svg>`;
-  const av=`<div class="wavatar" aria-hidden="true">${avatarSVG("me")}</div>`;
+  list.forEach(([x,y,k,st])=>{ if(!(x>=0&&x<N&&y>=0&&y<N&&W_ART[k])||worldBlocked(x,y)) return; g+=`<g transform="translate(${x*C} ${y*C})">${W_ART[k](Math.max(0,Math.min(2,st|0)))}</g>`; });
+  g+=`<g transform="translate(${3*C} ${3*C})">${(W_HOUSE[hs]||W_HOUSE.tent)()}</g>`;
+  if(interactive) for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(!worldBlocked(x,y)) g+=`<rect class="wc" data-a="wcell" data-x="${x}" data-y="${y}" x="${x*C}" y="${y*C}" width="${C}" height="${C}" fill="transparent"/>`;
+  return `<div class="wbox">${g}</svg><div class="wavatar" aria-hidden="true">${avatarHTML}</div></div>`;
+}
+/* what a friend may see: ids, squares and growth stage only */
+function worldForCard(){
+  const out=[]; Object.keys(worldCells()).forEach(k=>{ const c=worldCells()[k], it=c.k&&worldItem(c.k); if(it){ const [x,y]=k.split(",").map(Number); out.push([x,y,it.id,worldStage(c,it)]); } });
+  return out;
+}
+function vWorld(){
+  if(!ui.world) ui.world={sel:null};
+  const sel=ui.world.sel;
+  const g=worldBox(worldForCard(),worldHouseStage(),avatarSVG("me"),true);
   const pal=WORLD_ITEMS.map(it=>{ const ok=worldUnlocked(it), on=sel===it.id;
     return `<button class="witem ${on?"on":""}" data-a="wpick" data-k="${it.id}" ${ok?"":"disabled"} aria-pressed="${on}"><svg viewBox="0 0 48 48" aria-hidden="true">${W_ART[it.id](2)}</svg><span>${t("wi_"+it.id)}</span>${ok?"":`<small>${t("wd_locked",{a:attrName(it.area),n:it.need})}</small>`}</button>`; }).join("");
   return `<div class="row" style="margin-bottom:10px"><button class="btn sm" data-a="advHome">${t("adv_toHome")}</button></div>
   <div class="card"><h3>${t("wd_title")}</h3><p class="muted">${t("wd_intro")}</p>
-    <div class="wbox">${g}${av}</div>
+    ${g}
     <div class="acts" style="margin-top:10px"><button class="btn sm ${sel==="erase"?"gold":""}" data-a="wpick" data-k="erase" aria-pressed="${sel==="erase"}">${t("wd_erase")}</button><span class="muted">${sel?(sel==="erase"?t("wd_eraseHint"):t("wd_placeHint")):t("wd_pickHint")}</span></div></div>
   <div class="card"><h3>${t("wd_items")}</h3><div class="witems">${pal}</div><p class="muted">${t("wd_note")}</p></div>`;
 }

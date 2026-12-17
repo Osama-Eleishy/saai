@@ -27,7 +27,7 @@ function myCard(){
   Object.keys(g.equipped||{}).forEach(sl=>{ const ids=(g.equipped[sl]||[]).map(u=>(g.owned.find(o=>o.uid===u)||{}).item).filter(Boolean); if(ids.length) eq[sl]=ids; });
   const ab=state.abilities||{}, abl={}; AB_KINDS.forEach(k=>{ abl[k]=(ab[k]||[]).slice(); });
   const ax={}; ATTRS.forEach(a=>ax[a.id]=0); state.log.forEach(e=>{ if(e.attr in ax) ax[e.attr]+=(e.xp||0); });
-  return {v:1,xp:xpTotal(),ax,char:{gender:state.char.gender,skin:state.char.skin||0,robe:state.char.robe||0},eq,ab:abl,sh:shActiveHabits().length};
+  return {v:1,xp:xpTotal(),ax,char:{gender:state.char.gender,skin:state.char.skin||0,robe:state.char.robe||0},eq,ab:abl,sh:shActiveHabits().length,wd:worldForCard(),hs:worldHouseStage()};
 }
 let lastCardJson=null, cardTimer=null;
 async function profilePush(force){
@@ -57,7 +57,13 @@ function friendCardModal(f){
     <div class="rw"><span class="chip">${t("fr_lvl",{n:lvl})}</span><span class="chip">${ico("shadow")}<span>${t("fr_cardSh",{n:+c.sh||0})}</span></span></div>
     <h3>${t("fr_cardGear")}</h3>${gearList.length?`<div class="rw">${gearList.map(it=>`<span class="chip" style="border-color:${TIER_COL[it.tier]||"var(--line)"}">${esc(grName(it))}</span>`).join("")}</div>`:`<p class="muted">${t("fr_noGear")}</p>`}
     <h3>${t("fr_cardAb")}</h3>${abl.length?`<div class="rw">${abl.map(({k,x})=>`<span class="chip ac a-${x.attr}">${attrIcon(x.attr)}<span>${esc(advTxt(x.name))}</span></span>`).join("")}</div>`:`<p class="muted">${t("fr_noAb")}</p>`}</div>
-    <div class="acts"><button class="btn" data-a="frRemove" data-id="${esc(f.friend_id)}">${t("fr_remove")}</button><button class="btn gold" data-a="close">${t("ab_cancel")}</button></div>`);
+    <div class="acts"><button class="btn gold" data-a="frWorld" data-id="${esc(f.friend_id)}">${t("wd_visit")}</button><button class="btn" data-a="frRemove" data-id="${esc(f.friend_id)}">${t("fr_remove")}</button><button class="btn gold" data-a="close">${t("ab_cancel")}</button></div>`);
+}
+function friendWorldModal(f){
+  const c=f.card; if(!c) return;
+  const list=Array.isArray(c.wd)?c.wd.filter(a=>Array.isArray(a)&&a.length===4):[];
+  openModal(`<div class="tm fcard"><h2>${t("wd_visitT",{n:esc(f.name||"")})}</h2>${worldBox(list,c.hs,friendAvatar(c),false)}${list.length?"":`<p class="muted">${t("wd_visitEmpty")}</p>`}<p class="muted">${t("wd_visitNote")}</p></div>
+    <div class="acts"><button class="btn gold" data-a="close">${t("ab_cancel")}</button></div>`);
 }
 const socWait = () => soc.err?`<div class="card"><p class="muted">${t("soc_err")}</p><div class="acts"><button class="btn gold" data-a="socRetry">${t("au_retry")}</button></div></div>`:`<div class="card"><p class="muted">${t("au_loading")}</p></div>`;
 function codeBox(){

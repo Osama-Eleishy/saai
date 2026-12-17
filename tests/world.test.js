@@ -27,5 +27,12 @@ module.exports = async (t) => {
   t.check(await ev(() => { const h = worldHouseStage(); return ['tent', 'hut', 'house'].includes(h); }) && await ev(() => worldHouseStage()) === 'tent', 'a beginner has a tent');
   await p.waitForSelector('.wavatar svg');
   t.check(await p.locator('.wavatar svg').count() === 1, 'your blank-faced character stands in front of the house');
+  // visiting: the card carries only squares, item ids and growth stages; a friend's garden is read-only and sanitised
+  const card = await ev(() => myCard());
+  t.check(Array.isArray(card.wd) && card.wd.every(a => a.length === 4 && typeof a[2] === 'string') && card.hs === 'tent' && !/ts"/.test(JSON.stringify(card.wd)), 'my card carries the garden as [x, y, item id, stage] only');
+  await ev(() => friendWorldModal({ friend_id: 'f1', name: '<img src=x onerror=window.__x=1>', card: { v: 1, xp: 10, ax: {}, char: { gender: 'm', skin: 0, robe: 0 }, eq: {}, ab: {}, sh: 0, hs: 'house', wd: [[0, 0, 'flower', 1], [9, 9, 'flower', 0], [1, 1, 'nope', 0], [3, 3, 'fruit', 2], [2, 2, 'fountain', 'x'], 'junk'] } }));
+  await p.waitForSelector('.tm .wgrid');
+  t.check(await p.locator('.tm .wgrid .wc').count() === 0 && await ev(() => window.__x === undefined), 'a friend garden has no tap targets and the name is escaped');
+  t.check(await p.locator('.tm .wgrid > g[transform]').count() === 2 + 1, 'bad entries (outside the grid, unknown item, on the house) are ignored; valid ones are drawn');
   t.check(app.errors.length === 0, 'no page errors' + (app.errors[0] ? ': ' + app.errors[0] : ''));
 };

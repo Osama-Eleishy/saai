@@ -1,5 +1,9 @@
 # Changelog
 
+## Friends can visit your garden
+A friend's card now has a "Visit garden" button: his garden opens read-only (no tapping, no changes) with the house, plants at their growth stage and his character in front. Only squares, item ids and growth stages travel; it follows the same "share my card" switch as the rest of the card.
+How to verify: 1) With a friend who has placed a few items, open his card and press "Visit garden". 2) You can look but not place anything. 3) Turn off sharing on his side: the card (and garden) becomes private.
+
 ## Your world (garden, stages 1 and 2)
 A fourth tile on the Journey page, "Your world": an 8x8 garden around your house with your blank-faced character standing in front. Pick an item, tap a square to place it, use "Remove" to clear. Items unlock with the level of their life area (two per area at levels 2 and 4; flowers, bush and path are always open). The house grows from a tent to a hut (level 5) to a house (level 12). Plants grow with the days you were active in their area and never wither. Pure decoration: no XP, no coins, no level.
 How to verify: 1) Journey: four tiles. 2) Open "Your world", place flowers and a path, remove one. 3) Do a service action until level 4 (about 390 XP): the fountain unlocks. 4) Reopen on another device: the garden is the same.
