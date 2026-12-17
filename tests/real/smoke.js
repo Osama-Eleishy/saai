@@ -29,6 +29,11 @@ let fails = 0; const check = (ok, m) => { console.log((ok ? '  PASS ' : '  FAIL 
   await page.waitForFunction(() => /doesn't exist/.test((document.getElementById('refMsg') || {}).textContent || ''), null, { timeout: 15000 });
   check(true, 'real referral_claim: unknown code is refused');
   check(await page.evaluate(() => profilePush(true).then(() => true)), 'real profile_sync accepts the card');
+  // dashboard functions against the real dev database: events are accepted, admin data is closed to non-admins
+  const ev = await page.evaluate(async () => ({ ok: await sb.rpc('log_event', { p_name: 'app_open', p_props: {} }), bad: await sb.rpc('admin_overview', { p_days: 7 }), adm: await sb.rpc('is_admin'), usr: await sb.rpc('admin_users') }));
+  check(!ev.ok.error, 'real log_event accepts an event');
+  check(ev.adm.data === false, 'real is_admin is false for a normal player');
+  check(/forbidden/.test((ev.bad.error || {}).message || '') && /forbidden/.test((ev.usr.error || {}).message || ''), 'real admin_overview and admin_users refuse a non-admin');
   // delete the throw-away account through the real Edge Function, then make sure it can't sign in
   await lib.goTab(page, 'settings'); await page.click('[data-a=delAcc]'); await page.click('#cy');
   await page.waitForSelector('#authf', { timeout: 15000 });

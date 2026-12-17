@@ -18,7 +18,7 @@ async function serve(){
 const stopServe = () => server && server.close();
 
 class Backend {
-  constructor(){ this.users = {}; this.rows = {}; this.uid = 0; this.pub = {}; this.friends = {}; this.refs = {}; this.netDown = false; this.confirmOn = false; }
+  constructor(){ this.users = {}; this.rows = {}; this.uid = 0; this.pub = {}; this.friends = {}; this.refs = {}; this.events = []; this.admins = []; this.netDown = false; this.confirmOn = false; }
   /* in-memory copy of the friends / referral functions in supabase/migrations/20261217_friends_referrals.sql */
   rpc(name, a, u){
     const norm = c => String(c || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
@@ -34,6 +34,10 @@ class Backend {
       case 'friend_list': return { data: F().map(f => ({ friend_id: f, name: this.pub[f].name, card: this.pub[f].share ? this.pub[f].card : null, shared: this.pub[f].share })) };
       case 'referral_claim': { const inv = byCode(a.p_code); if(!inv) return { data: 'not_found' }; if(inv === u) return { data: 'self' }; if(this.refs[u]) return { data: 'already' }; if(this.refs[inv] === u) return { data: 'mutual' }; this.refs[u] = inv; return { data: 'ok' }; }
       case 'referral_stats': { const inv = this.refs[u]; return { data: { count: Object.values(this.refs).filter(x => x === u).length, invitedBy: inv && this.pub[inv] ? this.pub[inv].name : null, claimed: !!inv } }; }
+      case 'log_event': this.events.push({ u, name: a.p_name, props: a.p_props }); return { data: null };
+      case 'is_admin': return { data: this.admins.includes(u) };
+      case 'admin_overview': if(!this.admins.includes(u)) return { error: { message: 'forbidden' } }; return { data: { today: '2026-12-17', totals: { users: 3, with_char: 3, acted_ever: 2, returned: 1, acted_today: 1, acted_7d: 2, opened_7d: 2 }, daily: [{ day: '2026-12-16', new: 1, acted: 1, opened: 2 }, { day: '2026-12-17', new: 2, acted: 1, opened: 2 }], retention: [{ n: 1, eligible: 2, kept: 1 }, { n: 7, eligible: 0, kept: 0 }, { n: 30, eligible: 0, kept: 0 }], features: { with_friend: 1, referrals: 1, duels: 2, notif_off: 0 }, events: { app_open: 4, duel_done: 2 } } };
+      case 'admin_users': if(!this.admins.includes(u)) return { error: { message: 'forbidden' } }; return { data: [{ user_id: 'x1', created: '2026-12-16', last_seen: '2026-12-17', email_masked: 'os***@gmail.com', name: 'Osama', lvl: 3, actions: 12, acted_days: 4, last_acted: '2026-12-17', friends: 1, notif_on: true }] };
     }
     return { error: { message: 'unknown rpc ' + name } };
   }

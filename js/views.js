@@ -10,6 +10,7 @@ function render(){
   if(!lang||!user) return;
   if(!state.char){ app.innerHTML = ""; openOnboarding(); return; }
   if(autoAssign()) save();
+  if(!ui.tracked){ ui.tracked=1; track("app_open"); }
   const xp=xpTotal(), li=levelInfo(xp), p=Math.round(li.rem/li.need*100);
   let h = `<header class="top">
     <div class="lvl" style="--p:${p}%"><span>${li.lvl}</span></div>

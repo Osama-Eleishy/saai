@@ -9,7 +9,7 @@ Rank 10 = do first, 1 = last. MoSCoW: M must, S should, C could, W won't now. Ra
 | — | later | Real push, service worker and mobile apps (App Store / Google Play): parked until the owner says it is time to publish; we stay a mobile-first web app for now |
 | 9 | M | Onboarding: 3 picture screens with short text, skippable, shown once after the first sign-up — **done 2026-12-17** |
 | 9 | M | Pilot with ~5 people the owner knows (2–3 weeks) after the dashboard is ready |
-| 8 | M | Management dashboard v1 (tabs: Stats, Users, Content/Gear to edit, Tasks) + basic usage events |
+| 8 | M | Management dashboard: **v1 done 2026-12-17** (Stats + Users + usage events, at `/admin/`). Later tabs: Content/Gear editing, Tasks. KPI targets (70% / 40% / 20% / 30%) are provisional: recalibrate after the pilot |
 | 8 | M | Split `index.html` into css/ and js/ files (no build step) before the next big feature — **done 2026-12-17** (further tidy-ups: move MAP_GEOM/tile art to data files) |
 | 7 | S | Friend-code guessing limit: 10 wrong tries, then a 5-minute pause (server side) |
 | 6 | S | Goals redesign (a goal works like a habit with levels; no need to link habits) |

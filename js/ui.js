@@ -20,7 +20,7 @@ function openIntro(i){
     <div class="idots" role="img" aria-label="${t("in_dot",{n:i+1,m:n})}">${INTRO_ART.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>
     <div class="acts">${last?"":`<button class="btn" data-a="introSkip">${t("in_skip")}</button>`}<button class="btn gold" data-a="${last?"introSkip":"introNext"}" data-n="${i+1}">${last?t("in_go"):t("in_next")}</button></div></div>`);
 }
-function introDone(){ state.intro=true; save(); closeModal(); openOnboarding(); }
+function introDone(seen){ state.intro=true; save(); track(seen?"intro_done":"intro_skip"); closeModal(); openOnboarding(); }
 function openOnboarding(){
   if(!state.intro){ openIntro(0); return; }
   openModal(`${heroScene()}<h2>${t("ob_title")}</h2><p class="muted">${t("ob_sub")}</p>
@@ -40,7 +40,7 @@ function openOnboarding(){
     split(f.get("good")).forEach(n=>state.habits.push({id:uid(),name:n,type:"good",attr:guessAttr(n),diff:"routine",target:1}));
     split(f.get("bad")).forEach(n=>state.habits.push({id:uid(),name:n,type:"bad",attr:guessAttr(n),diff:"routine",target:1}));
     if(state.char.quest) state.goals.push({id:uid(),title:state.char.quest,attr:guessAttr(state.char.quest),due:"",milestones:[],habitIds:[],done:null,ts:Date.now()});
-    closeModal(); save(); render();
+    closeModal(); save(); render(); track("char_created");
   };
 }
 function optRadio(name,val,checked,inner,cls){ return `<label class="opt ${cls||""}"><input type="radio" name="${name}" value="${val}" ${checked?"checked":""}><span class="o">${inner}</span></label>`; }
@@ -63,7 +63,7 @@ function habitForm(id){
   $("hf").onsubmit=ev=>{
     ev.preventDefault(); const f=new FormData(ev.target);
     const o={name:String(f.get("name")).trim(),type:f.get("type"),attr:f.get("attr"),diff:f.get("diff"),target:Math.max(1,Math.min(10,+f.get("target")||1))};
-    if(id) Object.assign(state.habits.find(x=>x.id===id),o); else state.habits.push(Object.assign({id:uid()},o));
+    if(id) Object.assign(state.habits.find(x=>x.id===id),o); else { state.habits.push(Object.assign({id:uid()},o)); track("habit_added"); }
     closeModal(); save(); render();
   };
 }

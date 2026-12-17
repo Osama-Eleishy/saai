@@ -1,5 +1,9 @@
 # Changelog
 
+## Owner dashboard (`/admin/`) and usage events
+Separate page (not linked from the app, noindex) for the owner only. Stats: players, active today / 7 days, four health lights vs provisional targets (started 70%, back next day 40%, back after 7 days 20%, has a friend 30%), funnel, daily chart, feature counts, event counts. Users tab: name, masked email, level, actions, last active, friends. The app sends a fixed list of anonymous events (`app_open`, `intro_done`, `intro_skip`, `char_created`, `notif_open`, `friend_added`, `referral_claimed`, `duel_done`, `raid_done`, `goal_done`, `habit_added`), never any text a player typed.
+How to verify: 1) open `.../saai/admin/` and sign in with your own account: you see the numbers. 2) Sign in there with any other account: "not allowed", no numbers. 3) Use the app for a minute, press "تحديث": app_open shows in the events table. 4) On a phone the page does not scroll sideways.
+
 ## Intro screens (onboarding)
 - After the first sign-up, three short screens with a picture and a few words explain the idea: your real life builds your hero; no guilt or pressure (coins buy rewards you price yourself); a journey, friends you know, and your privacy. Skip is on every screen except the last (which says "Let's start"). Then the usual character form.
 - They show once per player and never again (even after a reload or on another device).

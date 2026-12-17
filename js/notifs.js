@@ -37,6 +37,7 @@ function notifGo(id){
   if(n.go&&n.go.tab) openTab(n.go.tab); else render();
 }
 function openTab(v){
+  if(v==="notifs") track("notif_open");
   if(v==="gear"){ ui.tab="char"; ui.charView="hero"; render(); return; }
   ui.grReveal=null; ui.day=null; ui.fight=null; ui.tab=v;
   if(ui.tab==="referral"||ui.tab==="friends"||(ui.tab==="adv"&&(ui.advView==="arena"||ui.advView==="raid"))) socLoad(true);

@@ -131,6 +131,7 @@ function duelLine(e,me,foe,who){
 function duelSave(d){
   if(d.saved) return; d.saved=true;
   const lg=d.log.map(e=>({r:e.r,w:e.w==="me"?0:1,a:e.a,k:e.k,n:e.n||0}));
+  track("duel_done",{res:d.done});
   state.duels=[{id:uid(),ts:Date.now(),date:today(),opp:d.foe.name,myLvl:d.me.lvl,oppLvl:d.foe.lvl,res:d.done,rounds:Math.min(d.round,d.max),log:lg}].concat(state.duels||[]).slice(0,DUEL_KEEP);
   save();
 }
@@ -269,7 +270,7 @@ const raidToday = () => { const r=state.raid; return r.day===today()?r.n:0; };
 const raidLeft = () => Math.max(0,RAID_RULES.DAILY-raidToday());
 function raidFinish(r){
   if(r.saved) return; r.saved=true; const b=RAID.byId[r.boss], R=state.raid;
-  if(R.day!==today()){ R.day=today(); R.n=0; } R.n++;
+  if(R.day!==today()){ R.day=today(); R.n=0; } R.n++; track("raid_done",{res:r.done,b:b.id});
   r.reward=null;
   if(r.done==="win"){
     const first=!(R.wins[b.id]>0); R.wins[b.id]=(R.wins[b.id]||0)+1;
