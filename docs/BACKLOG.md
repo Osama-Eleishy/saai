@@ -5,7 +5,7 @@ Rank 10 = do first, 1 = last. MoSCoW: M must, S should, C could, W won't now. Ra
 
 | Rank | MoSCoW | Item |
 |---|---|---|
-| 10 | M | Gentle reminders (the most important ones get priority; kind wording, never guilt) |
+| 10 | M | Real push reminders while the app is closed (service worker + subscription + scheduled sender; generic text only). The in-app notification centre is done 2026-12-17 |
 | 9 | M | Onboarding: 3 picture screens with short text, skippable, shown once after the first sign-up |
 | 9 | M | Pilot with ~5 people the owner knows (2–3 weeks) after the dashboard is ready |
 | 8 | M | Management dashboard v1 (tabs: Stats, Users, Content/Gear to edit, Tasks) + basic usage events |
@@ -129,3 +129,7 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 - **Private good deed ("عملت خير النهارده")**: one tap, no name and no text, a small reward, nothing shared with anyone (not in friend cards, reports or cards). The app never asks what it was and never says anything about acceptance (hard rule 3). Guardrails to confirm with the owner: small daily cap, no streak or counter shown, neutral wording, small coins/XP only.
 - **More page as icon tiles** (instead of stacked rows): a grid of squares with icons (Goals, Friends, Invites, Report, Log, Settings).
 - **Product reality check** (see the critique in chat): pilot with 5–10 real users for 2–3 weeks before more game content; privacy-friendly basic usage counts; reminders/notifications; decide the business model and the "why" (personal tool, community, or business); answer the First Meeting Questions in a short project brief.
+
+## Notifications follow-ups (2026-12-17)
+- Real push: service worker, push subscription per device, a scheduled Edge Function, a per-device permission prompt shown at a kind moment; iPhone needs the app added to the Home Screen.
+- More notification kinds once the pilot shows what people need (friend sent a match? new boss open? backlog of steps?). Keep each one generic and never guilt-based.

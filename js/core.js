@@ -14,6 +14,7 @@ if(ENV==="dev") document.addEventListener("DOMContentLoaded",()=>{ document.titl
 const ICON_PATHS = {
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
   compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  bell:'<path d="M6 17h12l-1.600-2.400V10a4.400 4.400 0 0 0-8.800 0v4.600zM10 20a2 2 0 0 0 4 0"/>',
   gift:'<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7C9 2.5 5.5 4.5 8 7M12 7c3-4.500 6.500-2.500 4 0"/>',
   users:'<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.500 2.700-5 6-5s6 1.500 6 5"/><circle cx="17" cy="9" r="2.400"/><path d="M16 14c3.200-.3 5 1.200 5 4"/>',
   person:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3.2-6 7-6s7 2 7 6"/>',

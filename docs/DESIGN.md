@@ -136,6 +136,10 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 - Limits and prizes: `state.raid = {day,n,wins,g}`; 3 finished tries per day (a try counts when the match ends; leaving mid-match is free). First win per boss: one gear piece of the boss tier (`advCollect`); later wins: `gold` added to `state.raid.g` (counted in `gold()`); a loss or timeout: 2 gold for trying. Campaign-only, never XP/level (hard rule 1; 80/20 life/adventure: at most 3 x 12 gold a day). Merge: max tries for the same day, union of wins, max gold.
 
 ## Code layout (2026-12-17)
-- `index.html` is only the page shell. `css/app.css` has the styles. `js/*.js` are classic scripts loaded in this order: core, i18n, data, actions, avatar, adventure, abilities, social, views, gear, goals, cards, fights, ui, events, main. They share one global scope exactly like the old single script, so nothing changed in behaviour; `tests/syntax-check.js` checks every file and that none is forgotten in `index.html`.
+- `index.html` is only the page shell. `css/app.css` has the styles. `js/*.js` are classic scripts loaded in this order: core, i18n, data, actions, avatar, adventure, abilities, social, notifs, views, gear, goals, cards, fights, ui, events, main. They share one global scope exactly like the old single script, so nothing changed in behaviour; `tests/syntax-check.js` checks every file and that none is forgotten in `index.html`.
 - `node tools/stamp.js` stamps `?v=` on the links so a deploy never mixes old and new files in a browser cache.
 - Next code-health steps (BACKLOG): move big data (MAP_GEOM, tile art) to JSON/files, then group views per feature if a file passes ~500 lines.
+
+## Notifications (2026-12-17)
+- `js/notifs.js`. The list is derived from the state (`notifList`); only `state.notif = {on, read:{id:ts}}` is stored (reads older than 60 days are dropped; merge = union of reads, `on` from this device). Texts are generic: never a habit, goal or practice name, so they are safe on a shared screen. Nothing is inferred from silence: the evening nudge only invites, and disappears once anything is logged.
+- Real push (while the app is closed) needs a service worker, a push subscription table and a scheduled sender; lock-screen text must stay generic. Not built yet.

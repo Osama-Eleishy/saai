@@ -1,6 +1,6 @@
 "use strict";
 /* Tabs, render(), Today, report, shop views (part of Saai; loaded in order by index.html, shared globals, no build step) */
-const TAB_KEYS = ["home","adv","char","shop","more","report","log","settings","referral","friends"];
+const TAB_KEYS = ["home","adv","char","shop","more","report","log","settings","referral","friends","notifs"];
 const NAV_ITEMS = [["home","sun"],["adv","compass"],["char","person"],["shop","bag"],["more","dots"]], MORE_KEYS = ["more","goals","report","log","settings","referral","friends"];
 function vMore(){
   return `<div class="morelist">`+[["goals","compass"],["friends","users"],["referral","gift"],["report","report"],["log","log"],["settings","settings"]].map(([k,ic])=>`<button data-a="tab" data-v="${k}">${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</div>`;
@@ -14,12 +14,12 @@ function render(){
   let h = `<header class="top">
     <div class="lvl" style="--p:${p}%"><span>${li.lvl}</span></div>
     <div class="who"><div class="nm"><b>${esc(state.char.name)}</b><span class="rank r${rankTier(li.lvl)}">${lifeTitle(li.lvl)}</span></div><small>${li.rem}/${li.need} ${t("xp")}</small></div>
-    ${(ui.tab==="home"||ui.tab==="adv"||ui.tab==="char"||ui.tab==="shop")?"":`<div class="coins">${ico("coin")} ${coins()}</div>`}</header>`;
+    ${(ui.tab==="home"||ui.tab==="adv"||ui.tab==="char"||ui.tab==="shop")?"":`<div class="coins">${ico("coin")} ${coins()}</div>`}${bellBtn()}</header>`;
   if(!persistOK) h+=`<div class="banner">${t("b_persist")}</div>`;
   const inMore = MORE_KEYS.includes(ui.tab);
   const nav = `<nav class="nav" aria-label="${t("appTitle")}"><div class="brand">${ico("lantern")}<span>${lang==="ar"?"سعي":"Saai"}</span></div>`+
     NAV_ITEMS.map(([k,ic])=>`<button data-a="tab" data-v="${k}" class="${(ui.tab===k||(k==="more"&&inMore))?"on":""}" ${(ui.tab===k)?'aria-current="page"':""}>${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</nav>`;
-  const view = ({home:vHome,adv:vAdventure,goals:vGoals,more:vMore,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings,referral:vReferral,friends:vFriends}[ui.tab]||vHome)();
+  const view = ({home:vHome,adv:vAdventure,goals:vGoals,more:vMore,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings,referral:vReferral,friends:vFriends,notifs:vNotifs}[ui.tab]||vHome)();
   h = `<div class="shell">${nav}<main class="main">${h}${ui.tab==="home"?"":`<h1 class="pagetitle">${t("tab_"+ui.tab)}</h1>`}${view}</main></div>`;
   app.innerHTML=h;
 }

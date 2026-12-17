@@ -1,5 +1,11 @@
 # Changelog
 
+## Notifications (in-app centre)
+- A gold bell sits in the header (top left in Arabic, top right in English). A small gold count shows how many notifications are new. Tap it to open the Notifications page; tapping a notification takes you to its place and marks it read. "Mark all as read" clears the count.
+- The first notifications: welcome; a gentle evening nudge when nothing was logged today (after 6 pm, never names a habit); journey steps ready; an invite gift ready to claim; a goal date that is close. They are worked out from your data, so they disappear by themselves once they no longer apply.
+- Settings > Notifications has one switch: receive notifications, on or off. Off hides the bell. Notifications show when you open the app; real alerts while the app is closed come in the next step.
+- How to verify: open the app: the bell shows 1 (welcome). After 6 pm with nothing logged it shows 2; tap it, tap the nudge and land on Today; log a habit and a journey-steps notification appears; Settings > Notifications off: the bell disappears.
+
 ## Raid Boss (first two bosses)
 - Journey > Raid Boss: pick a boss and bring one to three friends (a party of 2–4 with you). Your friends play as bots with their real gear and abilities, and are never told. The boss has a normal strike, three abilities and an ultimate, each with its own cooldown; 30 rounds, you move first, then your friends, then the boss.
 - Two bosses so far: the Hollow Lantern (level 5, open from the start) and the Cinder Colossus (level 10, opens with the Ember Hills). More bosses later; the boss gets more health with a bigger party, and a strong friend simply helps more.

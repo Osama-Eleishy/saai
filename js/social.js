@@ -18,7 +18,7 @@ async function socLoad(force){
     const [me,st,fl]=await Promise.all([rpc("my_profile"),rpc("referral_stats"),rpc("friend_list")]);
     soc.code=me.code; soc.share=me.share!==false; soc.count=+st.count||0; soc.invitedBy=st.invitedBy||null; soc.claimed=!!st.claimed; soc.friends=Array.isArray(fl)?fl:[]; soc.loaded=true;
   }catch(e){ soc.err=true; }
-  soc.loading=false; if(socView()) render();
+  soc.loading=false; if(socView()||(state.notif&&state.notif.on&&notifUnread().length!==ui.bellN)) render();
 }
 /* بطاقة المغامر: ids بس، والترجمة والرسم بيحصلوا عند اللي بيشوفها */
 function myCard(){

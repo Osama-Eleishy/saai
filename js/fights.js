@@ -415,6 +415,7 @@ function vSettings(){
   return `<div class="card"><h3>${t("st_lang")}</h3>${seg("lang",lang,[["ar","العربية"],["en","English"]]).replace(/data-a="setc"/g,'data-a="setLang"')}</div>
   <div class="card"><h3>${t("st_account")}</h3><p class="muted">${t("st_signedAs",{e:`<b dir="ltr">${esc(user.email||"")}</b>`})}</p>
     <p class="muted">${t("st_dataTxt")}</p><div class="acts"><button class="btn" data-a="signout">${t("st_signout")}</button></div></div>
+  <div class="card"><h3>${t("tab_notifs")}</h3><p class="muted" style="margin-top:0">${t("nt_setNote")}</p><label class="swt"><input type="checkbox" data-a="notifOn" ${state.notif.on?"checked":""}><span>${t("nt_setSw")}</span></label></div>
   <div class="card"><h3>${t("au_legal")}</h3><div class="legalrow">${(()=>{const L=legalLinks();return L.terms+L.privacy;})()}</div></div>
   <div class="card"><h3>${t("st_danger")}</h3><p class="muted">${t("st_dangerTxt")}</p>
     <div class="acts"><button class="btn soft" data-a="reset">${t("st_reset")}</button></div>

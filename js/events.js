@@ -3,6 +3,7 @@
 /* ====================== الأحداث ====================== */
 document.addEventListener("submit",ev=>{ const f=ev.target; if(f&&(f.id==="refForm"||f.id==="frForm")){ ev.preventDefault(); const b=f.querySelector("[data-a]"); if(b) b.click(); } });
 document.addEventListener("change",ev=>{
+  if(ev.target&&ev.target.dataset&&ev.target.dataset.a==="notifOn"){ state.notif.on=!!ev.target.checked; save(); render(); return; }
   if(ev.target&&ev.target.dataset&&ev.target.dataset.a==="frShare"){ soc.share=!!ev.target.checked; profilePush(true); return; }
   const gm=ev.target&&ev.target.dataset&&ev.target.dataset.a==="goalMs"?ev.target:null;
   if(gm){ const g=state.goals.find(x=>x.id===gm.dataset.id), m=g&&g.milestones.find(x=>x.id===gm.dataset.m); if(m){ m.done=gm.checked; save(); render(); } return; }
@@ -30,7 +31,10 @@ document.addEventListener("click",ev=>{
     case "calMonth": { const [y,m]=(ui.calM||viewDay().slice(0,7)).split("-").map(Number), n=new Date(y,m-1+Number(el.dataset.v),1); ui.calM=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}`; if(ui.calM>today().slice(0,7)) ui.calM=today().slice(0,7); if(ui.calM<minDay().slice(0,7)) ui.calM=minDay().slice(0,7); $("modalRoot").querySelector(".modal").innerHTML=calHTML(); break; }
     case "calPick": { const v=el.dataset.v; ui.day=(/^\d{4}-\d\d-\d\d$/.test(v)&&v<today()&&v>=minDay())?v:null; closeModal(); render(); break; }
     case "calToday": ui.day=null; closeModal(); render(); break;
-    case "tab": if(el.dataset.v==="gear"){ ui.tab="char"; ui.charView="hero"; render(); break; } ui.grReveal=null; ui.day=null; ui.fight=null; ui.tab=el.dataset.v; if(ui.tab==="referral"||ui.tab==="friends"||(ui.tab==="adv"&&(ui.advView==="arena"||ui.advView==="raid"))) socLoad(true); if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
+    case "tab": openTab(el.dataset.v); break;
+    case "notifGo": notifGo(id); break;
+    case "notifAll": notifRead(notifUnread().map(n=>n.id)); render(); break;
+    case "notifOn": break;
     case "goalForm": goalForm(id); break;
     case "goalDone": { const g=state.goals.find(x=>x.id===id); if(g&&!g.done){ g.done=today(); toast(t("gl_toastDone")); relicForGoal(g); save(); render(); } break; }
     case "goalDel": confirmBox(t("gl_delQ"),()=>{ state.goals=state.goals.filter(x=>x.id!==id); state.tomb.push(id); closeModal(); save(); render(); }); break;
