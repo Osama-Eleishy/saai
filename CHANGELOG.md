@@ -1,5 +1,12 @@
 # Changelog
 
+## Friends and invites (Arena step 1)
+- More now has two new pages: **Friends** and **Invites**. Every player has an 8-character invite code (shown as XXXX-XXXX) with Copy and Send buttons.
+- Invites has two tabs: "My code" (progress bar and gifts at 5, 10, 20, 50 and 100 friends) and "Who invited me" (type one friend's code, once only; it counts for them). Gifts are gold and gear only; they never change level or XP.
+- Friends: add by code; tap a friend to see his adventurer card (look, level, gear, abilities, and only the NUMBER of shadows). Habits, journal and shadow names are never shared. A switch in Friends lets you hide your card, and you can make a new code.
+- The Journey home tiles now have pictures. Database: new tables player_public, friends, referrals, reached only through security-definer functions (additive; the old app is unaffected).
+- How to verify: More > Invites shows your code; on a second account, enter it under "Who invited me" and the first account shows "1 friends joined"; More > Friends > add the code and open the card (name, level, gear, "Shadows: n", no habits); switch sharing off and the friend shows "Their card is hidden".
+
 ## Journey home and a better world map
 - The Journey page has no tabs any more. It opens with the steps card on top and three tiles under it: World map, Arena and Raid Boss (the last two say "coming soon"). The story only plays inside a place.
 - The world map reads from the top to the bottom, starting at the top-right (levels 1–5 first) in both languages. Next to 96–100 there is a red Mystery region (not open yet). Level bands keep their digit order in Arabic.

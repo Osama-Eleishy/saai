@@ -117,3 +117,9 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 - Hub choices carry `requires:{seen:<node>}` (place i opens when place i-1's end node was visited), `final:true` marks the Great place. Entering is free; the place's two inner choices cost one step of `node.attr`. `advMap(hub)` draws the map; `advChoiceDone` decides done-ness.
 - `trial.kind:"contest"` marks fights against NPC rivals (`foe.npc`); `trial.scale:true` scales rival hp/atk/def by `clamp(0.7+0.05*level, 0.8, 2)`. `trial.waves` gives opponents in a row. Losing never costs anything; retry is free.
 - Adventure gold has its own icon (ingot) and amber colour, distinct from real-life coins.
+
+## Friends and invites (2026-12-17)
+- Tables `player_public` (code, display name, card jsonb, share flag), `friends` (one-way), `referrals` (one inviter per invitee). RLS on, no policies: all access goes through security-definer RPCs keyed on `auth.uid()` (`my_profile`, `profile_sync`, `profile_new_code`, `friend_add`, `friend_remove`, `friend_list`, `referral_claim`, `referral_stats`). Migration: `supabase/migrations/20261217_friends_referrals.sql`.
+- Card = `{v,xp,char,eq,ab,sh}`: ids only, translated and drawn by the viewer. Only name, level, look, gear, abilities and the shadow count leave the device; never habits, journal, shadow names or spiritual practice. Sharing is on by default and can be switched off.
+- The invite code is the consent to be added as a friend (one-way, max 200). Code guessing is not rate-limited yet (see BACKLOG).
+- Invite gifts (5/10/20/50/100 friends) are campaign rewards (gold + gear, no mythic/unique), claimed once through `advCollect`, and never touch XP or level (hard rule 1).

@@ -18,7 +18,25 @@ async function serve(){
 const stopServe = () => server && server.close();
 
 class Backend {
-  constructor(){ this.users = {}; this.rows = {}; this.uid = 0; this.netDown = false; this.confirmOn = false; }
+  constructor(){ this.users = {}; this.rows = {}; this.uid = 0; this.pub = {}; this.friends = {}; this.refs = {}; this.netDown = false; this.confirmOn = false; }
+  /* in-memory copy of the friends / referral functions in supabase/migrations/20261217_friends_referrals.sql */
+  rpc(name, a, u){
+    const norm = c => String(c || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    const byCode = c => Object.keys(this.pub).find(k => this.pub[k].code === norm(c));
+    const me = () => { if(!this.pub[u]) this.pub[u] = { code: 'T' + String(u).replace(/\D/g, '').padStart(7, '0'), name: '', card: null, share: true }; return this.pub[u]; };
+    const F = () => (this.friends[u] = this.friends[u] || []);
+    switch(name){
+      case 'my_profile': return { data: { code: me().code, share: me().share } };
+      case 'profile_sync': { const m = me(); m.name = String(a.p_name || '').slice(0, 40); m.card = a.p_card; m.share = a.p_share !== false; return { data: null }; }
+      case 'profile_new_code': { const m = me(); m.code = 'N' + (++this.uid).toString().padStart(7, '0'); return { data: m.code }; }
+      case 'friend_add': { const f = byCode(a.p_code); if(!f) return { data: 'not_found' }; if(f === u) return { data: 'self' }; if(F().includes(f)) return { data: 'exists' }; if(F().length >= 200) return { data: 'full' }; F().push(f); return { data: 'ok' }; }
+      case 'friend_remove': this.friends[u] = F().filter(x => x !== a.p_friend); return { data: null };
+      case 'friend_list': return { data: F().map(f => ({ friend_id: f, name: this.pub[f].name, card: this.pub[f].share ? this.pub[f].card : null, shared: this.pub[f].share })) };
+      case 'referral_claim': { const inv = byCode(a.p_code); if(!inv) return { data: 'not_found' }; if(inv === u) return { data: 'self' }; if(this.refs[u]) return { data: 'already' }; if(this.refs[inv] === u) return { data: 'mutual' }; this.refs[u] = inv; return { data: 'ok' }; }
+      case 'referral_stats': { const inv = this.refs[u]; return { data: { count: Object.values(this.refs).filter(x => x === u).length, invitedBy: inv && this.pub[inv] ? this.pub[inv].name : null, claimed: !!inv } }; }
+    }
+    return { error: { message: 'unknown rpc ' + name } };
+  }
   handle(op, p){
     if(this.netDown) return { netErr: true };
     switch(op){
@@ -46,7 +64,8 @@ class Backend {
         r.data = p.data; r.rev = p.rev; return { rows: [{ rev: r.rev }] };
       }
       case 'upsert': { const r = this.rows[p.user_id]; this.rows[p.user_id] = { data: p.data, rev: r ? r.rev : 0 }; return {}; }
-      case 'deleteAccount': { for(const k of Object.keys(this.users)) if(this.users[k].id === p.user_id) delete this.users[k]; delete this.rows[p.user_id]; return {}; }
+      case 'rpc': return this.rpc(p.name, p.args || {}, p.user_id);
+      case 'deleteAccount': { for(const k of Object.keys(this.users)) if(this.users[k].id === p.user_id) delete this.users[k]; delete this.rows[p.user_id]; delete this.pub[p.user_id]; delete this.friends[p.user_id]; delete this.refs[p.user_id]; return {}; }
       case 'del': delete this.rows[p.user_id]; return {};
     }
     return {};
@@ -92,6 +111,7 @@ function mockClientScript(){
       onAuthStateChange(cb){ listeners.push(cb); return { data: { subscription: {} } }; }
     },
     functions: { async invoke(name){ window.__fn = name; const sess = JSON.parse(localStorage.getItem('mock_session') || 'null'); const r = await window.__be('deleteAccount', { user_id: sess && sess.user.id }); if(r.netErr) return { data: null, error: { message: 'Failed to fetch' } }; return { data: { ok: true }, error: null }; } },
+    async rpc(name, args){ const sess = JSON.parse(localStorage.getItem('mock_session') || 'null'); const r = await window.__be('rpc', { name, args, user_id: sess && sess.user && sess.user.id }); if(r.netErr) return { data: null, error: { message: 'Failed to fetch' } }; return { data: r.data === undefined ? null : r.data, error: r.error || null }; },
     from: () => ({
       select: () => builder('select'),
       insert: row => builder('insert', row),

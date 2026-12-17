@@ -83,3 +83,9 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 - **Raid Boss** (tile exists, says "coming soon"): hard boss fights, for the high levels.
 - **Mystery region** (red cell next to 96–100): special content, to be decided with the owner.
 - Optional: show the list beside the map on wide screens instead of the Map / List switch.
+
+## Friends and invites follow-ups (2026-12-17)
+- Arena: the owner will say what it does with friends (next).
+- Rate-limit friend codes / referral_claim guesses (8 chars from 32 symbols, but add a limit).
+- Optional consent step before being added as a friend; mutual friends list; remove-me.
+- Move the invite gift table to server-side validation (count is read from the server but gifts are claimed on the client).
