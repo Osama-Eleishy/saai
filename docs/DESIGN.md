@@ -173,3 +173,10 @@ Migration `20261217_admin_dashboard.sql`. Tables `admins(user_id)` and `events(i
 
 ## Currency parity (owner decision 2026-12-18)
 Every coin earned by a good habit, a goal check-in or finish, a good deed or resisting a bad habit (`realCoinsEarned()`, positive coins of log types done/resist/goal/gfin/khair) adds one point to each balance: treat coins, adventure gold (`gold()`), threads and seeds. Spending in one store never touches the others. Slips (negative coins) only reduce the treat coins. Prices of garden and clothes items were set for the old rate (1 per 5 XP) and are now cheaper in effort: retune after the pilot.
+
+## Price tuning (2026-12-18, provisional until the pilot)
+Assumption: a typical active day earns about 25 to 30 coins (4 to 6 habits, sometimes a goal check-in or a good deed), and every coin counts in every wallet (see Currency parity). Targets: a small piece or item is 3 to 5 days of play, a medium one 6 to 12 days, a big prize 3 to 4 weeks. Adventure boxes stay as they were (15 / 50 / 100 / 175 / 700 gold: common half a day, legendary about 4 weeks).
+- Clothes (threads): beanie, flower pin 100; straw hat, ribbon, round glasses 125; curly hair, bag, boots 150; umbrella 175; vest 200; tiara, dress 300; dark wings 750.
+- Garden and house (seeds): pond 150; oak 200; cherry 250; pavilion 375; windmill 550; clock 250; aquarium 300; piano 500.
+- Cheap decor bought with treat coins stays at 10 to 20 coins.
+Old prices were multiplied by 2.5 because the wallets used to grow at 1 per 5 XP and now grow at 1 per coin (about 2.5 times faster). Already-bought items keep the price paid.

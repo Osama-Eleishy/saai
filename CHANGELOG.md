@@ -254,3 +254,9 @@ How to verify:
 - Do a habit worth 5 coins: Shop shows +5 in treats, gear gold, clothes threads and world seeds.
 - Goals page: card has title, area, "متبقي X أيام", steps, and two buttons; no level text.
 - Today page: the good-deed card shows four sizes; tapping adds one, "Today: n" and undo appear.
+
+## Store prices retuned (2026-12-18)
+Clothes and garden/house seed prices were multiplied by 2.5 to match the new equal-coins rule (a small piece is about 4 days of play, a big prize about 4 weeks).
+How to verify:
+- Shop > Looks: beanie shows 100 threads, dark wings 750.
+- Shop > World: pond 150 seeds, windmill 550.

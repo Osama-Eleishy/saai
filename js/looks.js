@@ -6,14 +6,14 @@
    the same action types that give garden seeds; it is its own wallet). state.looks = {owned:[{id,ts}], worn:{slot:{id,ts}}} ("" = taken off). */
 const LOOK_SLOTS = ["head","face","neck","outfit","back","hand","feet"];
 const LOOKS = [
-  {id:"cap",slot:"head",g:"u",lvl:4},{id:"beanie",slot:"head",g:"u",price:40},{id:"straw",slot:"head",g:"u",price:50},
-  {id:"curly",slot:"head",g:"m",price:60},{id:"flowerpin",slot:"head",g:"f",price:40},{id:"ribbon",slot:"head",g:"f",price:50},{id:"tiara",slot:"head",g:"f",price:120},
-  {id:"glassesRound",slot:"face",g:"u",price:50},{id:"glassesSquare",slot:"face",g:"u",lvl:12},
+  {id:"cap",slot:"head",g:"u",lvl:4},{id:"beanie",slot:"head",g:"u",price:100},{id:"straw",slot:"head",g:"u",price:125},
+  {id:"curly",slot:"head",g:"m",price:150},{id:"flowerpin",slot:"head",g:"f",price:100},{id:"ribbon",slot:"head",g:"f",price:125},{id:"tiara",slot:"head",g:"f",price:300},
+  {id:"glassesRound",slot:"face",g:"u",price:125},{id:"glassesSquare",slot:"face",g:"u",lvl:12},
   {id:"scarf",slot:"neck",g:"u",lvl:8},
-  {id:"vest",slot:"outfit",g:"m",price:80},{id:"dress",slot:"outfit",g:"f",price:120},
-  {id:"bag",slot:"back",g:"u",price:60},{id:"wingsLight",slot:"back",g:"u",lvl:25},{id:"wingsDark",slot:"back",g:"u",price:300},
-  {id:"umbrella",slot:"hand",g:"u",price:70},
-  {id:"sneakers",slot:"feet",g:"u",lvl:3},{id:"boots",slot:"feet",g:"u",price:60}
+  {id:"vest",slot:"outfit",g:"m",price:200},{id:"dress",slot:"outfit",g:"f",price:300},
+  {id:"bag",slot:"back",g:"u",price:150},{id:"wingsLight",slot:"back",g:"u",lvl:25},{id:"wingsDark",slot:"back",g:"u",price:750},
+  {id:"umbrella",slot:"hand",g:"u",price:175},
+  {id:"sneakers",slot:"feet",g:"u",lvl:3},{id:"boots",slot:"feet",g:"u",price:150}
 ];
 const lookById = id => LOOKS.find(x=>x.id===id);
 const looksOwned = () => (state.looks&&state.looks.owned)||[];

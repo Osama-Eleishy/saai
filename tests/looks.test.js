@@ -14,7 +14,7 @@ module.exports = async (t) => {
   await ev(() => { lookBuy('dress'); });
   t.check(await ev(() => looksOwned().length) === 0, 'even with enough threads, a boy still cannot buy the dress');
   const T1 = await ev(() => threads()); await ev(() => { lookBuy('curly'); lookBuy('curly'); lookBuy('glassesRound'); });
-  t.check(await ev(() => threads()) === T1 - 60 - 50 && await ev(() => looksOwned().length) === 2, 'buying costs the price once per piece');
+  t.check(await ev(() => threads()) === T1 - 150 - 125 && await ev(() => looksOwned().length) === 2, 'buying costs the price once per piece');
   await ev(() => { lookWear('curly'); lookWear('glassesRound'); lookWear('sneakers'); });
   t.check(await ev(() => !!lookWorn('head') && !!lookWorn('face') && !!lookWorn('feet')), 'owned and level-opened pieces can be worn (sneakers open at level 3)');
   t.check(await ev(() => { lookWear('wingsLight'); return lookWorn('back') === null; }) || await ev(() => levelInfo(xpTotal()).lvl) >= 25, 'a level-25 piece cannot be worn below level 25');

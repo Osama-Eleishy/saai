@@ -36,7 +36,7 @@ module.exports = async (t) => {
   await ev(() => { state.world.bought = []; });
   await ev(() => { state.log.push({ id: 'sd4', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 1000, coins: 0, date: today(), ts: Date.now() }); });
   const S1 = await ev(() => seeds()); await ev(() => { worldBuy('pond'); worldBuy('pond'); });
-  t.check(await ev(() => seeds()) === S1 - 60 && await ev(() => worldBought().filter(b => b.id === 'pond').length) === 1, 'buying with seeds costs the price once; a second buy does nothing');
+  t.check(await ev(() => seeds()) === S1 - 150 && await ev(() => worldBought().filter(b => b.id === 'pond').length) === 1, 'buying with seeds costs the price once; a second buy does nothing');
   await ev(() => { worldPlace(6, 6, 'pond'); worldPlace(6, 5, 'pond'); });
   t.check(await ev(() => worldCells()['6,6'].k === 'pond' && worldCells()['6,5'].k === 'pond'), 'a bought item can be placed any number of times');
   await ev(() => state.log.push({ id: 'cc1', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 0, coins: 100, date: today(), ts: Date.now() }));

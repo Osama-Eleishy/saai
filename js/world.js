@@ -21,9 +21,9 @@ const WORLD_ITEMS = [
   {id:"desk",in:"home",area:"work",need:2},{id:"lamp",in:"home",area:"spirit",need:2},{id:"counter",in:"home",area:"service",need:2},
   {id:"dining",in:"home",area:"relationships",need:4},{id:"painting",in:"home",area:"learning",need:4},{id:"fireplace",in:"home",area:"spirit",need:4},
   {id:"curtains",in:"home",cur:"coins",price:20},{id:"cushion",in:"home",cur:"coins",price:10},
-  {id:"clock",in:"home",cur:"seeds",price:100},{id:"aquarium",in:"home",cur:"seeds",price:120},{id:"piano",in:"home",cur:"seeds",price:200},
-  {id:"pond",cur:"seeds",price:60},{id:"oak",plant:true,cur:"seeds",price:80},{id:"cherry",plant:true,cur:"seeds",price:100},
-  {id:"pavilion",cur:"seeds",price:150},{id:"windmill",cur:"seeds",price:220}
+  {id:"clock",in:"home",cur:"seeds",price:250},{id:"aquarium",in:"home",cur:"seeds",price:300},{id:"piano",in:"home",cur:"seeds",price:500},
+  {id:"pond",cur:"seeds",price:150},{id:"oak",plant:true,cur:"seeds",price:200},{id:"cherry",plant:true,cur:"seeds",price:250},
+  {id:"pavilion",cur:"seeds",price:375},{id:"windmill",cur:"seeds",price:550}
 ];
 /* Seeds: the garden currency. Earned from 100% real-life actions only (never from Journey, Arena or Raid): 1 seed per coin earned by
    habits, resisting, goal check-ins, goal finishes and good deeds. Derived from the log, so old history counts too. */
