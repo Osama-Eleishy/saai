@@ -43,5 +43,14 @@ module.exports = async (t) => {
   t.check(/prepared|soon/i.test(await ev(() => window.lastToast)), 'a region with no story yet says it is being prepared');
   await p.locator('.wr').nth(1).dispatchEvent('click');
   t.check(await ev(() => ui.advView === 'story' && state.adventure.pos === 'r2_01'), 'the first visit to a region plays its introduction');
+  // region page: the same quests as points or as a list
+  await ev(() => { closeModal(); ui.advView = 'map'; ui.mapRegion = 0; ui.rgList = false; render(); });
+  t.check(await p.locator('.rmap .pt').count() === 12 && await p.locator('.pt .pi svg').count() === 12, 'the region shows its quests as points, each with an icon inside its circle');
+  await p.click('[data-a=rgView][data-v="1"]');
+  t.check(await p.locator('.qrow').count() === 12 && await p.locator('.rmap').count() === 0, 'the list view shows the same quests');
+  await p.click('[data-a=rgView][data-v="0"]'); await p.click('[data-a=mapBack]');
+  t.check(await p.locator('.wmap').count() === 1, 'back from a region returns to the world map');
+  await p.locator('.wr.myst').dispatchEvent('click');
+  t.check(await p.locator('.wmap').count() === 1, 'tapping the Mystery region does nothing yet');
   t.noErrors(app, 'no console errors'); await app.ctx.close();
 };

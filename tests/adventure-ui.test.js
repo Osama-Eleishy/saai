@@ -4,8 +4,11 @@ module.exports = async (t) => {
   const app = await t.freshPlayer(t.browser, be, 'adv@b.co', { name: 'Adv', good: ['Walk 20 minutes', 'Read two pages', 'Call a friend'], bad: ['Sugar'] });
   const p = app.page; const ev = f => p.evaluate(f);
   await ev(() => { window.toast = () => {}; });
-  await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && ADV.byId.r2_02 && document.querySelector('.wmap')); t.check(await p.locator('.wmap path.wr.open').count() === 1 && await p.locator('.wmap path.wr.locked').count() === 1 && await p.locator('.wmap .wl').count() === 20, 'the Journey opens on the world map: 20 regions, only the first open, Ember Hills locked by level');
-  await p.click('[data-a=advView][data-v=story]'); await p.waitForSelector('.adv-story');
+  await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && ADV.byId.r2_02 && document.querySelector('.jhome'));
+  t.check(await p.locator('.jhome .jt').count() === 3 && await p.locator('.advseg').count() === 0 && await p.locator('.achips2').count() === 1, 'the Journey opens on a home page: steps on top, then World map / Arena / Raid Boss, no tabs');
+  t.check(await p.evaluate(() => document.querySelector('.achips2').getBoundingClientRect().y < document.querySelector('.jhome').getBoundingClientRect().y), 'the steps card sits above the choices');
+  await p.click('[data-a=advWorld]'); await p.waitForSelector('.wmap'); t.check(await p.locator('.wmap path.wr.open').count() === 1 && await p.locator('.wmap path.wr.locked').count() === 1 && await p.locator('.wmap .wl').count() === 21 && await p.locator('.wmap .wl.myst').count() === 1, 'the Journey opens on the world map: 20 regions, only the first open, Ember Hills locked by level, and a Mystery region');
+  await p.locator('.wr').nth(0).dispatchEvent('click'); await p.waitForSelector('.adv-story');
   t.check((await p.locator('.adv-story').textContent()).length > 20, 'Journey tab shows the first story node (content loaded over fetch)');
   t.check(await p.locator('.adv-story .scene svg').count() === 1 && await ev(() => ADV.nodes.every(n => typeof ART[n.art] === 'function')), 'every story node has an illustration (inline SVG)');
   t.check(await ev(() => ADV.nodes.every(n => !/<(text|image|use|line|polyline)\b/i.test(advScene(n)))), 'illustrations are plain shapes only (no text/images/face-drawing elements)');
@@ -44,7 +47,7 @@ module.exports = async (t) => {
   await t.ptEnter(p, 'c_great'); await p.waitForSelector('.plus');
   t.check(await ev(() => advHas('lore', 'l_end')), 'the ending gives its journal page');
   // journal
-  await p.click('[data-a=advView][data-v=quests]'); t.check((await p.locator('.qrow.qd .qlore').count()) >= 1, 'finished quests keep their collected pages');
+  await ev(() => { ui.advView = 'map'; ui.mapRegion = 0; ui.rgList = true; render(); }); t.check((await p.locator('.qrow.qd .qlore').count()) >= 1, 'finished quests keep their collected pages');
   // language switch re-renders the story in English
   await ev(() => { lang = 'en'; ui.advView = 'story'; render(); });
   t.check(!/[؀-ۿ]/.test((await p.locator('.adv-story').innerText()).replace(/سِراج/g, '')), 'English mode shows the story in English');

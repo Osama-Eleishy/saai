@@ -6,7 +6,7 @@ module.exports = async (t) => {
   await ev(() => { window.toast = () => {}; });
   await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && GEAR);
   t.check(await p.locator('header.top .coins').count() === 0 && await p.locator('.main [data-a=tab][data-v=gear]').count() === 0, 'no coins in the header and no gear link on the adventure page');
-  t.check(await p.locator('.advseg button').count() === 3 && await p.locator('.achips2 .chip.ac').count() === 6, 'map / story / quests switcher and six coloured step chips');
+  t.check(await p.locator('.jhome .jt').count() === 3 && await p.locator('.achips2 .chip.ac').count() === 6, 'journey home tiles and six coloured step chips');
   // stuck in a place with no steps: you can always go back, and coming back in is free
   await ev(() => { state.adventure.pos = 'n02'; state.adventure.visited = ['n02', 'n10', 'n11']; state.adventure.spent = []; state.adventure.pos = 'n11'; ui.advView = 'story'; render(); });
   t.check(await p.locator('[data-a=advGo]').first().isDisabled(), 'the place needs a step you do not have');
@@ -16,15 +16,13 @@ module.exports = async (t) => {
   await t.ptEnter(p, 'c_work');
   t.check(await ev(() => state.adventure.pos === 'n11' && state.adventure.spent.length === 0), 'free re-entry spends no step');
   t.check(await p.locator('[data-a=advHub]').count() >= 1, 'the back button shows inside a place');
-  await p.click('[data-a=advView][data-v=quests]');
-  t.check(await p.locator('.advbar .places').count() === 1, 'the Places button stays available from the quests view');
-  await p.click('.advbar .places');
-  t.check(await ev(() => state.adventure.pos === 'n02' && ui.advView === 'map') && await p.locator('.rmap').count() === 1, 'Places returns to the first page from any view');
+  await ev(() => { state.adventure.pos = 'n02'; ui.advView = 'home'; ui.mapRegion = null; render(); }); await p.click('[data-a=advWorld]');
+  t.check(await p.locator('.wmap').count() === 1 && await p.locator('[data-a=advHome]').count() === 1, 'World map opens from the home tile and has a way back');
   await ev(() => { state.adventure.pos = 'n11'; ui.advView = 'story'; render(); }); await p.locator('[data-a=advHub]').first().click(); await t.ptEnter(p, 'c_work'); await ev(() => { state.adventure.pos = 'n02'; ui.advView = 'story'; render(); });
   await ev(() => { state.adventure.pos = 'n02'; ui.advView = 'story'; render(); });
   t.check(await p.locator('[data-a=advHub]').count() === 0, 'no back button on the hub itself');
-  // quests tab
-  await p.click('[data-a=advView][data-v=quests]');
+  // the quest list of a region
+  await ev(() => { ui.advView = 'map'; ui.mapRegion = 0; ui.rgList = true; render(); });
   t.check(await p.locator('.qrow').count() === 12 && await p.locator('.qrow [data-a=advQuest]:disabled').count() === 9 && await p.locator('[data-a=advQuest][data-id=n11]').isEnabled(), 'seven main and three side quests; all locked except the place you already paid for');
   t.check(await p.locator('.qgrp').count() === 2 && await p.locator('.qrow .qdesc').count() === 12, 'main and side groups, each quest has a description');
   const spring = p.locator('.qrow').first();
@@ -44,7 +42,7 @@ module.exports = async (t) => {
   t.check(after.xp === before.xp && after.c === before.c && after.lvl === before.lvl, 'quest rewards never change XP, coins or level (campaign only)');
   await ev(() => { state.adventure.pos = 's1'; ui.advView = 'story'; render(); }); await p.click('[data-c=back]');
   t.check(await ev(() => advGoldBonus() === 15 && state.gear.owned.filter(o => o.src === 'quest').length === 1), 'rewards are one-time');
-  await ev(() => { ui.advView = 'quests'; render(); });
+  await ev(() => { ui.advView = 'map'; ui.mapRegion = 0; ui.rgList = true; render(); });
   t.check(await p.locator('.qrow.qd').count() === 1 && await p.locator('.qrow.qd .qlore').count() === 1, 'a finished quest is marked done and keeps its journal page');
   // ability offer from finishing a region
   const ab0 = await ev(() => abOfferCount('active', 1));
@@ -53,7 +51,7 @@ module.exports = async (t) => {
   // merge keeps what was visited
   t.check(await ev(() => mergeStates(normalize({ adventure: { visited: ['a'] } }), { adventure: { pos: null, items: [], spent: [], visited: ['b'] } }).adventure.visited.sort().join()) === 'a,b', 'visited places merge as a union');
   // English
-  await ev(() => { lang = 'en'; ui.advView = 'quests'; render(); });
+  await ev(() => { lang = 'en'; ui.advView = 'map'; ui.mapRegion = 0; ui.rgList = true; render(); });
   t.check(!/[؀-ۿ]/.test(await p.locator('.qrow').first().innerText()), 'quests are fully translated');
   t.noErrors(app, 'no console errors'); await app.ctx.close();
 };

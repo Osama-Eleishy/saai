@@ -110,7 +110,7 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 ## World map (2026-12-17)
 - `ADV_REGIONS` lists regions with content (id, hub, start node, level band); region i covers levels 5i+1..5i+5, 20 regions in total. `MAP_GEOM` holds generated polygon shapes (world view and region view) plus point layouts for regions with content (made once by a Voronoi script; not computed at runtime).
 - A region is open when it has content and (player level >= its first level OR its hub was seen). Gate `requires.level` also guards the Ember Hills entry choice.
-- Default Journey view is the map (Map / Story / Quests). Hub choices are shown only as map points; tapping a point opens a preview and Start runs `advQuestStart`. Arriving at a crossroads returns to its region map.
+- The Journey has no tabs: home (steps card + World map / Arena / Raid Boss tiles) > world map (21 cells: 20 level bands from the top-right, then Mystery) > region (points or list). Story only plays inside a place. Hub choices are shown only as map points; tapping a point opens a preview and Start runs `advQuestStart`. Arriving at a crossroads returns to its region map.
 - Permanent progression is untouched: the map and its rewards are campaign-only.
 
 ## Journey map and contests (2026-12-16)

@@ -77,3 +77,9 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 
 ## Browser support (owner decision, 2026-12-17)
 - Salam Web (Android) cannot load the sign-in library (its filter blocks the CDN). Not supported on purpose: Chrome and Brave work. We tried fallback hosts and a bundled copy, then removed them to keep the code simple.
+
+## Journey home: next steps (owner, 2026-12-17)
+- **Arena** (tile exists, says "coming soon"): player-vs-NPC contests in one place, outside the story.
+- **Raid Boss** (tile exists, says "coming soon"): hard boss fights, for the high levels.
+- **Mystery region** (red cell next to 96–100): special content, to be decided with the owner.
+- Optional: show the list beside the map on wide screens instead of the Map / List switch.

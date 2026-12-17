@@ -1,5 +1,11 @@
 # Changelog
 
+## Journey home and a better world map
+- The Journey page has no tabs any more. It opens with the steps card on top and three tiles under it: World map, Arena and Raid Boss (the last two say "coming soon"). The story only plays inside a place.
+- The world map reads from the top to the bottom, starting at the top-right (levels 1–5 first) in both languages. Next to 96–100 there is a red Mystery region (not open yet). Level bands keep their digit order in Arabic.
+- Inside a region the quests show as points or as a list (a Map / List switch). Icons now sit in the middle of their circles, and the quest preview no longer crops its picture and has full-width buttons.
+- How to verify: Journey > World map > tap 1–5 > switch Map / List; tap a circle: the preview shows the whole picture and a Start button; the Mystery cell is red and does nothing yet.
+
 ## A real world map for the Journey
 - The Journey opens on a world map of 20 polygon regions, one per five levels (1–5, 6–10 … 96–100). Only regions that have a story are open; the rest are dimmed and say when they open or that they are being prepared. Your own level band is marked "you are here".
 - Tap an open region to see its map: gold circles are the main places (numbered, in order, the lantern is the Great place), purple circles are side quests; each circle carries its life-area icon, or a lock / check.
