@@ -12,3 +12,5 @@ Run before every push to `main` (production).
 
 ## Dev environment
 Supabase project `saai-dev` (ref `qkfxbgyjujpzadohljhq`). Open the site with `?env=dev` (e.g. `.../saai/?env=dev`) to use it; a DEV badge shows. `?env=prod` goes back. Apply every migration to dev first, test there, then to prod. Dev accounts are separate from prod accounts.
+
+- Run `node tools/stamp.js` when css/ or js/ changed (cache stamp), then run the full tests.

@@ -17,7 +17,8 @@ module.exports = async (t) => {
   t.check(badPh.length === 0, 'placeholders match between languages' + (badPh.length ? ': ' + badPh.join(',') : ''));
   t.check(!ek.some(k => AR.test(d.en[k])), 'English dictionary has no Arabic characters' + (ek.filter(k => AR.test(d.en[k])).length ? ': ' + ek.filter(k => AR.test(d.en[k])).join(',') : ''));
 
-  const src = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
+  const readApp = () => { const root = path.resolve(__dirname, '..'); return [fs.readFileSync(path.join(root, 'index.html'), 'utf8')].concat(fs.readdirSync(path.join(root, 'js')).sort().map(f => fs.readFileSync(path.join(root, 'js', f), 'utf8'))).join('\n'); };
+  const src = readApp();
   const used = new Set(); for(const m of src.matchAll(/\bt\(\s*["']([A-Za-z0-9_]+)["']\s*[,)]/g)) used.add(m[1]);
   const missing = [...used].filter(k => !(k in d.ar));
   t.check(missing.length === 0, `all ${used.size} statically used keys exist` + (missing.length ? ': ' + missing.join(',') : ''));
@@ -25,9 +26,9 @@ module.exports = async (t) => {
   t.check(unused.length === 0, 'no dead translation keys' + (unused.length ? ': ' + unused.join(',') : ''));
 
   // a key defined twice in the same language silently overrides the first one — catch it
-  const srcAll = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
+  const srcAll = src;
   for(const lg of ['ar', 'en']){
-    const i = srcAll.indexOf('\n' + lg + ':{'), j = lg === 'ar' ? srcAll.indexOf('\nen:{') : srcAll.indexOf('\n};', i), body = srcAll.slice(i, j);
+    const i = srcAll.indexOf('\n' + lg + ':{'), j = lg === 'ar' ? srcAll.indexOf('\nen:{') : srcAll.indexOf('\n}};', i), body = srcAll.slice(i, j);
     t.check(i > 0 && j > i && body.length > 5000, `found the ${lg} dictionary source to scan`);
     const keys = [...body.matchAll(/(?:^|[,{\s])([A-Za-z][A-Za-z0-9_]*):\s*["'`]/g)].map(m => m[1]), seen = new Set(), dup = [];
     keys.forEach(k => { if(seen.has(k)) dup.push(k); seen.add(k); });

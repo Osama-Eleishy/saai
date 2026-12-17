@@ -6,7 +6,7 @@ let APP = process.env.APP_URL || null, server = null;
 /* Serve the repo folder over http (the app fetches content/*.json, which file:// can't do). */
 async function serve(){
   if(APP) return;
-  const root = path.resolve(__dirname, '..'), types = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8' };
+  const root = path.resolve(__dirname, '..'), types = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
   server = http.createServer((req, res) => {
     const f = path.join(root, decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
     if(!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ res.writeHead(404); return res.end(); }

@@ -1,6 +1,6 @@
 # Saai — design reference
 
-## Economy (source of truth: the constants at the top of `index.html`)
+## Economy (source of truth: the constants at the top of `js/core.js`)
 | Difficulty | XP | Coins |
 |---|---|---|
 | Routine | 10 | 5 |
@@ -54,7 +54,7 @@ Multi-device: saves are conditional on `rev` (optimistic concurrency); on confli
 
 
 ## UI system (2026-12-15)
-Tokens/type/shape/nav/icon/imagery rules live in `docs/BRAND.md`. Implementation: CSS variables at the top of `index.html`; `ICON_PATHS` + `ico()` for icons; `NAV_ITEMS`/`MORE_KEYS` for navigation; `ART`/`advScene()` for scene art (data field `art` on each content node). Tests use `goTab()` because Report/Log/Settings are under More.
+Tokens/type/shape/nav/icon/imagery rules live in `docs/BRAND.md`. Implementation: CSS variables at the top of `css/app.css`; `ICON_PATHS` + `ico()` for icons; `NAV_ITEMS`/`MORE_KEYS` for navigation; `ART`/`advScene()` for scene art (data field `art` on each content node). Tests use `goTab()` because Report/Log/Settings are under More.
 
 
 ## Gear and boxes (built 2026-12-15)
@@ -134,3 +134,8 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 - Content: `content/raid-bosses.json` (id, region, lv, art, tier, gold, scale, 3 abilities + ultimate using the same `fx` vocabulary as abilities). A boss has the stats of an average hero of its level (`bossStats`) times its scale; health x1.2 and +55% per extra party member (`RAID_RULES`). Balance check in tests: two level-5 players with only strikes beat the level-5 boss.
 - Party = you (real state) + 1–3 friend cards played by `botPick`; friends are never told. Turn order: you, friends, boss; 30 rounds; win, lose (all fell) or time. Boss picks the ultimate when ready, else a random ready ability (shield only if unshielded), else strike. Single-target boss hits choose a living party member by seeded random.
 - Limits and prizes: `state.raid = {day,n,wins,g}`; 3 finished tries per day (a try counts when the match ends; leaving mid-match is free). First win per boss: one gear piece of the boss tier (`advCollect`); later wins: `gold` added to `state.raid.g` (counted in `gold()`); a loss or timeout: 2 gold for trying. Campaign-only, never XP/level (hard rule 1; 80/20 life/adventure: at most 3 x 12 gold a day). Merge: max tries for the same day, union of wins, max gold.
+
+## Code layout (2026-12-17)
+- `index.html` is only the page shell. `css/app.css` has the styles. `js/*.js` are classic scripts loaded in this order: core, i18n, data, actions, avatar, adventure, abilities, social, views, gear, goals, cards, fights, ui, events, main. They share one global scope exactly like the old single script, so nothing changed in behaviour; `tests/syntax-check.js` checks every file and that none is forgotten in `index.html`.
+- `node tools/stamp.js` stamps `?v=` on the links so a deploy never mixes old and new files in a browser cache.
+- Next code-health steps (BACKLOG): move big data (MAP_GEOM, tile art) to JSON/files, then group views per feature if a file passes ~500 lines.

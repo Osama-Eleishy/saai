@@ -9,7 +9,8 @@ module.exports = async (t) => {
     t.check(!/service_role|sb_secret/i.test(h), f + ' leaks no secrets');
   }
   const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  t.check(/:-webkit-autofill/.test(idx) && /color-scheme:\s*dark/.test(idx), 'autofill + color-scheme dark rules present');
+  const css = fs.readFileSync(path.join(root, 'css', 'app.css'), 'utf8');
+  t.check(/:-webkit-autofill/.test(css) && /color-scheme:\s*dark/.test(css), 'autofill + color-scheme dark rules present');
   const be = new t.Backend();
   const app = await t.openApp(t.browser, be, { lang: 'en' }); const p = app.page;
   await p.waitForSelector('#authf');

@@ -9,7 +9,7 @@ Rank 10 = do first, 1 = last. MoSCoW: M must, S should, C could, W won't now. Ra
 | 9 | M | Onboarding: 3 picture screens with short text, skippable, shown once after the first sign-up |
 | 9 | M | Pilot with ~5 people the owner knows (2–3 weeks) after the dashboard is ready |
 | 8 | M | Management dashboard v1 (tabs: Stats, Users, Content/Gear to edit, Tasks) + basic usage events |
-| 8 | M | Split `index.html` into css/ and js/ files (no build step) before the next big feature |
+| 8 | M | Split `index.html` into css/ and js/ files (no build step) before the next big feature — **done 2026-12-17** (further tidy-ups: move MAP_GEOM/tile art to data files) |
 | 7 | S | Friend-code guessing limit: 10 wrong tries, then a 5-minute pause (server side) |
 | 6 | S | Goals redesign (a goal works like a habit with levels; no need to link habits) |
 | 6 | S | Private good deed (one tap, no name, small reward, shared with nobody) |
