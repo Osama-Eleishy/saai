@@ -1,0 +1,195 @@
+{
+ "version": 1,
+ "bosses": [
+  {
+   "id": "b_lantern",
+   "region": 0,
+   "lv": 5,
+   "art": "lantern",
+   "tier": "uncommon",
+   "gold": 8,
+   "name": {
+    "ar": "الفانوس الأجوف",
+    "en": "The Hollow Lantern"
+   },
+   "desc": {
+    "ar": "فانوس عملاق انطفى من زمان، وبيحاول يطفّي أي نور قدامه.",
+    "en": "A giant lantern that went out long ago and tries to dim every light near it."
+   },
+   "scale": {
+    "hp": 1.0,
+    "atk": 0.9,
+    "def": 0.9
+   },
+   "abilities": [
+    {
+     "id": "bl_gust",
+     "name": {
+      "ar": "هبّة العتمة",
+      "en": "Dimming Gust"
+     },
+     "desc": {
+      "ar": "هواء بارد يضرب واحد منكم.",
+      "en": "A cold gust hits one of you."
+     },
+     "fx": {
+      "kind": "damage",
+      "stat": "atk",
+      "mult": 1.4,
+      "cd": 2,
+      "targets": 1
+     }
+    },
+    {
+     "id": "bl_veil",
+     "name": {
+      "ar": "ستار السناج",
+      "en": "Soot Veil"
+     },
+     "desc": {
+      "ar": "بيتغطّى بسناج يحميه.",
+      "en": "It wraps itself in protective soot."
+     },
+     "fx": {
+      "kind": "shield",
+      "stat": "def",
+      "mult": 1.2,
+      "cd": 4,
+      "targets": 1
+     }
+    },
+    {
+     "id": "bl_flicker",
+     "name": {
+      "ar": "رعشة الضوء",
+      "en": "Flicker"
+     },
+     "desc": {
+      "ar": "ومضات بتلسع الكل لسعة خفيفة.",
+      "en": "Flashes that sting everyone a little."
+     },
+     "fx": {
+      "kind": "damage",
+      "stat": "atk",
+      "mult": 0.7,
+      "cd": 3,
+      "targets": "all"
+     }
+    }
+   ],
+   "ultimate": {
+    "id": "bl_night",
+    "name": {
+     "ar": "الليلة الطويلة",
+     "en": "The Long Night"
+    },
+    "desc": {
+     "ar": "ضلمة بتنزل على الفريق كله.",
+     "en": "Darkness settles on the whole party."
+    },
+    "fx": {
+     "kind": "damage",
+     "stat": "atk",
+     "mult": 1.5,
+     "cd": 7,
+     "targets": "all"
+    }
+   }
+  },
+  {
+   "id": "b_cinder",
+   "region": 1,
+   "lv": 10,
+   "art": "cinder",
+   "tier": "rare",
+   "gold": 12,
+   "name": {
+    "ar": "عملاق الرماد",
+    "en": "The Cinder Colossus"
+   },
+   "desc": {
+    "ar": "عملاق من حمم متجمّدة صاحي من تحت تلال الجمر.",
+    "en": "A giant of cooled lava, awake beneath the Ember Hills."
+   },
+   "scale": {
+    "hp": 0.9,
+    "atk": 1.0,
+    "def": 1.0
+   },
+   "abilities": [
+    {
+     "id": "cc_fist",
+     "name": {
+      "ar": "قبضة الخبث",
+      "en": "Slag Fist"
+     },
+     "desc": {
+      "ar": "لكمة تقيلة لواحد منكم.",
+      "en": "A heavy punch at one of you."
+     },
+     "fx": {
+      "kind": "damage",
+      "stat": "atk",
+      "mult": 1.5,
+      "cd": 2,
+      "targets": 1
+     }
+    },
+    {
+     "id": "cc_plate",
+     "name": {
+      "ar": "درع الحمم",
+      "en": "Molten Plate"
+     },
+     "desc": {
+      "ar": "بيتدرّع بحمم متصلّبة.",
+      "en": "It armours itself in hardened lava."
+     },
+     "fx": {
+      "kind": "shield",
+      "stat": "def",
+      "mult": 1.3,
+      "cd": 4,
+      "targets": 1
+     }
+    },
+    {
+     "id": "cc_rain",
+     "name": {
+      "ar": "مطر الرماد",
+      "en": "Ash Rain"
+     },
+     "desc": {
+      "ar": "رماد ساخن ينزل على الكل.",
+      "en": "Hot ash falls on everyone."
+     },
+     "fx": {
+      "kind": "damage",
+      "stat": "atk",
+      "mult": 0.8,
+      "cd": 3,
+      "targets": "all"
+     }
+    }
+   ],
+   "ultimate": {
+    "id": "cc_erupt",
+    "name": {
+     "ar": "الانفجار",
+     "en": "Eruption"
+    },
+    "desc": {
+     "ar": "انفجار بيهز الفريق كله.",
+     "en": "A blast that shakes the whole party."
+    },
+    "fx": {
+     "kind": "damage",
+     "stat": "atk",
+     "mult": 1.7,
+     "cd": 8,
+     "targets": "all"
+    }
+   }
+  }
+ ]
+}

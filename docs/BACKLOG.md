@@ -94,3 +94,9 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 - Balance pass on real data (bot strength, stamina costs); show the weapon in the avatar swing; sounds (optional).
 - Friend rematch counter / simple stats per friend; Raid Boss next.
 - Replace the remaining emoji used as reward icons with SVG icons if the owner's browser draws squares.
+
+## Raid Boss follow-ups (2026-12-17)
+- Bosses 3–10 (level 15, 20 … 50): 3 abilities + ultimate each; art; per-boss tier and gold.
+- Balance on real players (boss health per party size, ultimate cooldowns); optionally a small consolation prize for a loss (owner to decide).
+- Per-boss history of attempts; first-ever-raid chest (today the first win of each boss gives a gear piece).
+- Chat-style recap of the match for the friends who took part (opt-in).

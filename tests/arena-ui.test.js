@@ -8,7 +8,7 @@ module.exports = async (t) => {
   await t.goTab(b, 'referral'); await b.waitForSelector('.codebox .code');
   const cb = (await b.textContent('.codebox .code')).trim(); await b.evaluate(() => profilePush(true));
   await t.goTab(a, 'adv'); await a.waitForSelector('.jhome .jt');
-  t.check(await a.locator('[data-a=arenaOpen]').count() === 1 && await a.locator('.jt.soon').count() === 1, 'the Arena tile is active; only Raid Boss says coming soon');
+  t.check(await a.locator('[data-a=arenaOpen]').count() === 1 && await a.locator('.jt.soon').count() === 0, 'the Arena tile is active (and Raid Boss too)');
   await a.click('[data-a=arenaOpen]'); await a.waitForFunction(() => /no friends/i.test(document.querySelector('.main').textContent));
   t.check(/no friends/i.test(await a.textContent('.main')), 'with no friends the Arena points to adding one');
   await t.goTab(a, 'friends'); await a.fill('#frCode', cb); await a.click('[data-a=frAdd]'); await a.waitForSelector('.frrow');
