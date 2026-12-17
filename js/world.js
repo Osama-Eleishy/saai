@@ -25,11 +25,14 @@ const WORLD_ITEMS = [
   {id:"pond",cur:"seeds",price:60},{id:"oak",plant:true,cur:"seeds",price:80},{id:"cherry",plant:true,cur:"seeds",price:100},
   {id:"pavilion",cur:"seeds",price:150},{id:"windmill",cur:"seeds",price:220}
 ];
-/* Seeds: the garden currency. Earned from 100% real-life actions only (never from Journey, Arena or Raid): 1 seed per 5 XP of
+/* Seeds: the garden currency. Earned from 100% real-life actions only (never from Journey, Arena or Raid): 1 seed per coin earned by
    habits, resisting, goal check-ins, goal finishes and good deeds. Derived from the log, so old history counts too. */
-const SEED_TYPES=["done","resist","goal","gfin","khair"], SEED_PER_XP=5;
+const SEED_TYPES=["done","resist","goal","gfin","khair"];
+/* Parity (owner, 2026-12-18): every coin earned by a good habit, a goal, a good deed or resisting a bad habit adds one point to EACH balance:
+   treat coins, adventure gold, threads and seeds. Slips (negative coins) are not counted here. */
+const realCoinsEarned = () => state.log.reduce((a,e)=>a+(SEED_TYPES.includes(e.type)&&(e.coins||0)>0?e.coins:0),0);
 const worldBought = () => (state.world&&state.world.bought)||[];
-const seedsEarned = () => Math.floor(state.log.reduce((a,e)=>a+(SEED_TYPES.includes(e.type)?(e.xp||0):0),0)/SEED_PER_XP);
+const seedsEarned = () => realCoinsEarned();
 const seeds = () => Math.max(0, seedsEarned()-worldBought().filter(b=>b.cur==="seeds").reduce((a,b)=>a+(b.price||0),0));
 function worldBuy(id){
   const it=worldItem(id); if(!it||!it.price||worldBought().some(b=>b.id===id)) return;

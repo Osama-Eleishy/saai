@@ -17,9 +17,9 @@ function goalWork(id){
   const day=viewDay(), todays=state.log.filter(e=>e.date===day&&e.type==="goal");
   if(todays.some(e=>e.goalId===id)){ toast(t("gl_workedToday")); return; }
   if(todays.length>=GOAL_DAILY_CAP){ toast(t("gl_cap",{n:GOAL_DAILY_CAP})); return; }
-  const dd=DIFF[g.diff]||DIFF.moderate, before=goalLevel(g).lvl;
+  const dd=DIFF[g.diff]||DIFF.moderate;
   addEntry({type:"goal",goalId:id,attr:g.attr,label:g.title,xp:dd.xp,coins:dd.coins});
-  toast(t("tt_gain",{xp:dd.xp,c:dd.coins})+(goalLevel(g).lvl>before?" "+t("gl_lvlUp",{n:goalLevel(g).lvl}):""));
+  toast(t("tt_gain",{xp:dd.xp,c:dd.coins}));
   afterChange();
 }
 /* one bonus per goal, only after real work on it (so creating and finishing a goal at once earns nothing) */
@@ -31,16 +31,20 @@ function goalFinish(g){
   } else toast(t("gl_toastDone"));
   track("goal_done"); relicForGoal(g); afterChange();
 }
+/* days left until the date (static keys so every string is checked) */
+function goalLeft(due){
+  const n=daysBetween(today(),due);
+  return n<=0?t("gl_left0"):n===1?t("gl_left1"):n===2?t("gl_left2"):n<=10?t("gl_leftFew",{n}):t("gl_leftMany",{n});
+}
 function goalCard(g){
   const m=g.milestones||[], pass=g.due&&!g.done&&g.due<today();
-  return `<div class="card goal ${g.done?"gdone":""}"><div class="row"><div class="grow"><b>${esc(g.title)}</b><div class="muted">${attrIcon(g.attr)} ${attrName(g.attr)}${g.due?` · ${t("gl_due",{d:nice(g.due)})}`:""}</div></div>
+  return `<div class="card goal ${g.done?"gdone":""}"><div class="row"><div class="grow"><b>${esc(g.title)}</b><div class="muted">${attrIcon(g.attr)} ${attrName(g.attr)}</div></div>${g.due&&!g.done&&!pass?`<span class="chip gleft">${goalLeft(g.due)}</span>`:""}
     <button class="btn icon" data-a="goalForm" data-id="${g.id}" aria-label="${t("h_edit")}">${ico("vdots")}</button></div>
-    ${(()=>{ const L=goalLevel(g), pr=L.next===null?100:Math.round((L.days-L.prev)/(L.next-L.prev)*100); return `<div class="row"><b>${t("gl_level",{n:L.lvl})}</b><span class="muted">${L.next===null?t("gl_maxLvl",{d:L.days}):t("gl_toNext",{d:L.days,n:L.next})}</span></div><div class="pb"><i style="width:${pr}%"></i></div>`; })()}
     ${m.length?`<div class="muted">${t("gl_steps",{n:m.filter(x=>x.done).length,m:m.length})}</div><div class="pb"><i style="width:${goalPct(g)}%"></i></div>`:""}
     ${m.map(x=>`<label class="opt ms"><input type="checkbox" data-a="goalMs" data-id="${g.id}" data-m="${x.id}" ${x.done?"checked":""} ${g.done?"disabled":""}><span>${esc(x.text)}</span></label>`).join("")}
     ${pass?`<p class="muted">${t("gl_passed")}</p>`:""}
     <div class="acts">${g.done?`<span class="chip">${ico("check")} ${t("gl_finished",{d:nice(g.done)})}</span>`:`<button class="btn gold sm" data-a="goalWork" data-id="${g.id}">${t("gl_work")}</button> <button class="btn sm" data-a="goalDone" data-id="${g.id}">${t("gl_finish")}</button>`}</div>
-    ${!g.done&&goalDays(g)<GOAL_BONUS_DAYS?`<p class="muted">${t("gl_bonusHint",{n:GOAL_BONUS_DAYS})}</p>`:""}</div>`;
+</div>`;
 }
 function vGoals(){
   const gs=state.goals, open=gs.filter(g=>!g.done), done=gs.filter(g=>g.done);
@@ -49,8 +53,6 @@ function vGoals(){
     h+=`<div class="card"><p class="muted">${t("gl_empty")}</p>${state.char&&state.char.quest?`<div class="acts"><button class="btn sm" data-a="goalFromQuest">${t("gl_fromQuest",{q:esc(state.char.quest)})}</button></div>`:""}</div>`;
   }
   h+=open.map(goalCard).join("");
-  const bad=state.habits.filter(x=>x.type==="bad"&&!x.archived);
-  if(bad.length) h+=`<div class="card"><h3>${t("gl_overcome")}</h3>${bad.map(x=>`<div class="muted">${attrIcon(x.attr)} ${esc(x.name)}</div>`).join("")}<p class="muted">${t("gl_overcomeNote")}</p></div>`;
   if(done.length) h+=`<h3 style="margin:14px 2px 8px">${t("gl_doneT")}</h3>`+done.map(goalCard).join("");
   return h;
 }
@@ -80,8 +82,8 @@ function goalForm(id){
     <span class="fl">${t("gl_dueL")}</span><input type="hidden" name="due" value="${esc(g.due||"")}"><button type="button" class="datebtn" id="gf_dbtn">${ico("calendar")} <span></span></button><div id="gf_cal" class="cal" hidden></div>
     <label for="gf_m">${t("gl_ms")}</label><textarea id="gf_m" name="ms" rows="4" placeholder="${t("gl_msPh")}">${esc((g.milestones||[]).map(x=>x.text).join("\n"))}</textarea>
     <div class="fsec"><span class="fl">${t("gl_diff")}</span><div class="dcards" role="radiogroup">${Object.entries(DIFF).map(([k,d])=>optRadio("diff",k,(g.diff||"moderate")===k,`${diffBars(k)}<b>${t("d_"+k)}</b><small>${d.xp} ${t("xp")} · ${d.coins} ${t("coinWord")}</small>`,"cc d-"+k)).join("")}</div></div>
-    <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div>
-    ${id?`<div class="fdanger"><button class="btn soft sm" type="button" data-a="goalDel" data-id="${id}">${t("sf_del")}</button></div>`:""}</form>`);
+    <div class="factions"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button>
+    ${id?`<button class="btn soft sm fdel" type="button" data-a="goalDel" data-id="${id}">${t("sf_del")}</button>`:""}</div></form>`);
   goalDatePicker($("gf"),g.due||"");
   if(!id) $("gf_t").focus();
   $("gf").onsubmit=ev=>{

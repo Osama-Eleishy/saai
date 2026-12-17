@@ -247,3 +247,10 @@ How to verify:
 - Two accounts, friends, both sharing: A furnishes a room; B opens A's card > Visit garden > tap the house: A's furniture shows.
 - Arrows only go to rooms A's house has; Exit returns to the garden.
 - A turns sharing off: B can no longer open it.
+
+## Owner feedback pass (2026-12-18)
+Same coins in every store: each coin earned from a good habit, goal, good deed or resisting a bad habit adds one point to treat coins, gold, threads and seeds. Intro screens 1 and 2 redone (no figure on the stairs; screen 2 is now about rewards you choose). Goals: cleaner card (no level line, no bonus hint, no "habits you overcome" box), "N days left" label, brand-coloured checkboxes, button row like habits (save and cancel at the start, delete at the end). "10 خبرة" written in full. Number steppers lose the native arrows. Good deed: several a day (max 5) with a size, only today's count.
+How to verify:
+- Do a habit worth 5 coins: Shop shows +5 in treats, gear gold, clothes threads and world seeds.
+- Goals page: card has title, area, "متبقي X أيام", steps, and two buttons; no level text.
+- Today page: the good-deed card shows four sizes; tapping adds one, "Today: n" and undo appear.

@@ -2,10 +2,9 @@
 /* Clothes for the "Me" character (owner naming: "ملابس"). Cosmetic only: never XP, level or progress. The face stays blank: the only
    face item is a glasses FRAME with no eyes behind it. Each item is for boys ("m"), girls ("f") or both ("u"); you can only see,
    buy and wear items for your current gender, but what you own stays saved, so switching back brings it back.
-   Items open by level (free) or are bought with threads, a currency earned from 100% real actions (1 thread per 5 XP of the same
-   action types that give garden seeds; it is its own wallet). state.looks = {owned:[{id,ts}], worn:{slot:{id,ts}}} ("" = taken off). */
+   Items open by level (free) or are bought with threads, a currency earned from 100% real actions (1 thread per coin earned by
+   the same action types that give garden seeds; it is its own wallet). state.looks = {owned:[{id,ts}], worn:{slot:{id,ts}}} ("" = taken off). */
 const LOOK_SLOTS = ["head","face","neck","outfit","back","hand","feet"];
-const THREAD_PER_XP = 5;
 const LOOKS = [
   {id:"cap",slot:"head",g:"u",lvl:4},{id:"beanie",slot:"head",g:"u",price:40},{id:"straw",slot:"head",g:"u",price:50},
   {id:"curly",slot:"head",g:"m",price:60},{id:"flowerpin",slot:"head",g:"f",price:40},{id:"ribbon",slot:"head",g:"f",price:50},{id:"tiara",slot:"head",g:"f",price:120},
@@ -19,7 +18,7 @@ const LOOKS = [
 const lookById = id => LOOKS.find(x=>x.id===id);
 const looksOwned = () => (state.looks&&state.looks.owned)||[];
 const lookGenderOK = (it,g) => it.g==="u"||it.g===(g==="f"?"f":"m");
-const threadsEarned = () => Math.floor(state.log.reduce((a,e)=>a+(SEED_TYPES.includes(e.type)?(e.xp||0):0),0)/THREAD_PER_XP);
+const threadsEarned = () => realCoinsEarned();
 const threads = () => Math.max(0, threadsEarned()-looksOwned().reduce((a,b)=>a+(b.price||0),0));
 function lookHave(it){ return it.lvl?levelInfo(xpTotal()).lvl>=it.lvl:looksOwned().some(b=>b.id===it.id); }
 const lookWorn = slot => { const w=state.looks&&state.looks.worn&&state.looks.worn[slot]; const it=w&&w.id&&lookById(w.id); return it&&it.slot===slot&&lookGenderOK(it,(state.char||{}).gender)?it:null; };

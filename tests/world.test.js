@@ -29,10 +29,11 @@ module.exports = async (t) => {
   t.check(await p.locator('.wavatar svg').count() === 1, 'your blank-faced character stands in front of the house');
   // seeds + garden store
   const S0 = await ev(() => seeds());
-  await ev(() => { state.log.push({ id: 'sd1', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 100, coins: 10, date: today(), ts: Date.now() }, { id: 'sd2', type: 'adv', attr: 'work', label: 'story', xp: 500, coins: 0, date: today(), ts: Date.now() }, { id: 'sd3', type: 'title', label: 'x', titleId: 'x', xp: 500, coins: 0, date: today(), ts: Date.now() }); });
-  t.check(await ev(() => seeds()) === S0 + 20, 'seeds come from real actions only: 100 XP of a habit = 20 seeds; Journey and title XP give none');
-  await ev(() => worldBuy('windmill'));
-  t.check(await ev(() => worldBought().length) === 0, 'not enough seeds: nothing is bought');
+  await ev(() => { state.log.push({ id: 'sd1', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 100, coins: 500, date: today(), ts: Date.now() }, { id: 'sd2', type: 'adv', attr: 'work', label: 'story', xp: 500, coins: 0, date: today(), ts: Date.now() }, { id: 'sd3', type: 'title', label: 'x', titleId: 'x', xp: 500, coins: 0, date: today(), ts: Date.now() }); });
+  t.check(await ev(() => seeds()) === S0 + 500, 'seeds come from real actions only: 500 coins of a habit = 500 seeds; Journey and title XP give none');
+  await ev(() => { state.world.bought.push({ id: 'spent', cur: 'seeds', price: seeds(), ts: 1 }); worldBuy('windmill'); });
+  t.check(await ev(() => worldBought().length) === 1, 'not enough seeds: nothing is bought');
+  await ev(() => { state.world.bought = []; });
   await ev(() => { state.log.push({ id: 'sd4', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 1000, coins: 0, date: today(), ts: Date.now() }); });
   const S1 = await ev(() => seeds()); await ev(() => { worldBuy('pond'); worldBuy('pond'); });
   t.check(await ev(() => seeds()) === S1 - 60 && await ev(() => worldBought().filter(b => b.id === 'pond').length) === 1, 'buying with seeds costs the price once; a second buy does nothing');

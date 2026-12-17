@@ -5,8 +5,8 @@ module.exports = async (t) => {
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
   const T0 = await ev(() => threads());
-  await ev(() => state.log.push({ id: 'l1', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 100, coins: 0, date: today(), ts: Date.now() }, { id: 'l2', type: 'adv', attr: 'work', label: 's', xp: 900, coins: 0, date: today(), ts: Date.now() }));
-  t.check(await ev(() => threads()) === T0 + 20, 'threads come from real actions only (100 XP = 20 threads; Journey XP gives none)');
+  await ev(() => state.log.push({ id: 'l1', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 100, coins: 500, date: today(), ts: Date.now() }, { id: 'l2', type: 'adv', attr: 'work', label: 's', xp: 900, coins: 0, date: today(), ts: Date.now() }));
+  t.check(await ev(() => threads()) === T0 + 500, 'threads come from real actions only (500 coins earned = 500 threads; Journey XP gives none)');
   await ev(() => { state.char.gender = 'm'; });
   await ev(() => { lookBuy('dress'); lookBuy('tiara'); });
   t.check(await ev(() => looksOwned().length) === 0, 'a boy cannot buy girl-only pieces (and could not afford them yet)');

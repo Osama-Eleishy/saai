@@ -342,3 +342,18 @@ button.medal{font:inherit;font-size:.85rem;color:inherit;cursor:pointer}.tm h3{m
 .warrow{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;border-radius:12px;background:var(--card2);border:1px solid var(--gold);color:var(--gold)}
 .warrow svg{width:22px;height:22px}.warrow-exit{background:rgba(194,74,58,.18);border-color:#c24a3a;color:#f0a090;padding:0 12px}
 .wroomav{left:calc(2*100%/6);top:58.33%;width:calc(100%/6)}.whouse{cursor:pointer}.whouse:hover{fill:rgba(232,176,74,.14)}
+/* goals polish (owner, 2026-12-18) */
+.gleft{margin-inline-end:6px;white-space:nowrap}
+.card>.row+.item{margin-top:12px}
+.ms input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin:0;border-radius:6px;border:1.5px solid var(--gold);background:transparent;display:grid;place-content:center;cursor:pointer;padding:0}
+.ms input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold)}
+.ms input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #1a1408;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-1px)}
+.ms input[type=checkbox]:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.ms input[type=checkbox]:disabled{opacity:.6;cursor:default}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.kbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:8px 4px;text-align:center}
+.kbtn b{font-weight:600;font-size:.88rem}.kbtn small{color:var(--mute);font-size:.74rem}.kbtn .dbars{width:16px;height:16px}
+.kfoot{margin-top:12px;align-items:center;gap:10px;justify-content:space-between}
+@media(max-width:380px){.kgrid{grid-template-columns:repeat(2,1fr)}}

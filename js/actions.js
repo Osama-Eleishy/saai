@@ -27,14 +27,17 @@ function doGood(id){
   toast(t("tt_gain",{xp,c:dd.coins})+(back?t("tt_backBonus"):""));
   afterChange();
 }
-/* Private good deed: one tap a day, no name, no text, no counter, never shown to anyone. Small fixed reward in the service area. */
-const KHAIR = {xp:10, coins:5};
-function doKhair(){
-  const day=viewDay(), e=state.log.find(x=>x.type==="khair"&&x.date===day);
-  if(e){ undo(e.id); return; }
-  addEntry({type:"khair",attr:"service",label:"",xp:KHAIR.xp,coins:KHAIR.coins});
-  toast(t("kh_toast",{xp:KHAIR.xp,c:KHAIR.coins})); afterChange();
+/* Private good deeds: as many as you like up to a gentle daily cap, each with a size (same four sizes and rewards as a habit's
+   difficulty). Always the service area, no name, no text, never shown to anyone. Only today's count is shown, with undo of the last one. */
+const KHAIR_CAP = 5;
+const khairToday = () => state.log.filter(x=>x.type==="khair"&&x.date===viewDay());
+function doKhair(size){
+  const d=DIFF[size]; if(!d) return;
+  if(khairToday().length>=KHAIR_CAP){ toast(t("kh_cap",{n:KHAIR_CAP})); return; }
+  addEntry({type:"khair",attr:"service",label:"",diff:size,xp:d.xp,coins:d.coins});
+  toast(t("kh_toast",{xp:d.xp,c:d.coins})); afterChange();
 }
+function undoKhair(){ const l=khairToday().sort((a,b)=>(b.ts||0)-(a.ts||0))[0]; if(l) undo(l.id); }
 function doResist(id){
   const h=state.habits.find(x=>x.id===id); if(!h) return;
   if(todayEntries(id,"resist").length){ toast(t("tt_alreadyResist")); return; }

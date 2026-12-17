@@ -117,8 +117,10 @@ function vHome(){
     });
     h+=`<p class="muted">${t("h_slipNote")}</p></div>`;
   }
-  { const did=state.log.some(x=>x.type==="khair"&&x.date===viewDay());
-    h+=`<div class="card khair"><button class="btn ${did?"":"gold"}" data-a="khair" ${did?`aria-pressed="true"`:""}>${ico("service")} ${did?t("kh_done"):t("kh_btn")}</button><p class="muted">${t("kh_note")}</p></div>`; }
+  { const n=khairToday().length;
+    h+=`<div class="card khair"><h3>${ico("service")} ${t("kh_title")}</h3><p class="muted" style="margin-top:0">${t("kh_note")}</p>
+      <div class="kgrid" role="group" aria-label="${t("kh_sizeL")}">${Object.keys(DIFF).map(k=>`<button class="btn kbtn d-${k}" data-a="khair" data-s="${k}" ${n>=KHAIR_CAP?"disabled":""}>${diffBars(k)}<b>${t("kh_s_"+k)}</b><small>${DIFF[k].xp} ${t("xp")}</small></button>`).join("")}</div>
+      ${n?`<div class="row kfoot"><span class="chip">${ico("check")} <span>${t("kh_today",{n})}</span></span><button class="btn soft sm" data-a="khairUndo">${t("kh_undo")}</button></div>`:""}</div>`; }
   const w=weakestAttr();
   if(state.log.length>3&&w) h+=`<div class="card"><h3>${t("h_growth")}</h3><p class="muted">${t("h_growthTxt",{a:`<b style="color:var(--gold2)">${w.icon} ${attrName(w.id)}</b>`,tip:t("tip_"+w.id)})}</p>
     <div class="acts"><button class="btn gold sm" data-a="addTip" data-id="${w.id}">${t("h_addTip")}</button></div></div>`;

@@ -40,7 +40,8 @@ document.addEventListener("click",ev=>{
     case "goalForm": goalForm(id); break;
     case "goalDone": { const g=state.goals.find(x=>x.id===id); if(g&&!g.done) goalFinish(g); break; }
     case "goalWork": goalWork(id); break;
-    case "khair": doKhair(); break;
+    case "khair": doKhair(el.dataset.s); break;
+    case "khairUndo": undoKhair(); break;
     case "goalDel": confirmBox(t("gl_delQ"),()=>{ state.goals=state.goals.filter(x=>x.id!==id); state.tomb.push(id); closeModal(); save(); render(); }); break;
     case "goalFromQuest": state.goals.push({id:uid(),title:state.char.quest,attr:guessAttr(state.char.quest),due:"",milestones:[],habitIds:[],done:null,ts:Date.now()}); save(); render(); break;
     case "trialStart": { const n=ADV&&ADV.byId[id]; if(n&&n.trial){ ui.fight=fightInit(n); render(); } break; }
