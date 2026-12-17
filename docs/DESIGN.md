@@ -144,6 +144,9 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 - `js/notifs.js`. The list is derived from the state (`notifList`); only `state.notif = {on, read:{id:ts}}` is stored (reads older than 60 days are dropped; merge = union of reads, `on` from this device). Texts are generic: never a habit, goal or practice name, so they are safe on a shared screen. Nothing is inferred from silence: the evening nudge only invites, and disappears once anything is logged.
 - Real push (while the app is closed) needs a service worker, a push subscription table and a scheduled sender; lock-screen text must stay generic. Not built yet.
 
+## Goals (2026-12-17)
+`state.goals[{id,title,attr,diff,due,milestones[],done,ts}]` (old `habitIds` kept in data but unused). Log types `goal` (check-in: `goalId, attr, label, xp, coins`) and `gfin` (one-time finish bonus). Rules: one check-in per goal per day, 3 goals per day; XP = difficulty XP; goal level = work days thresholds `GOAL_LVL`; bonus = 3x difficulty only if work days >= 3 and never twice (checked in the log). Steps give nothing (no farming). Check-ins are real logged actions (hard rule 1). Dashboard "active day" includes type `goal` (migration `20261217_admin_goal_activity.sql`).
+
 ## Code-guess limit (2026-12-17)
 Migration `20261217_code_guess_limit.sql`: table `code_guesses(user_id, fails, locked_until)` (RLS on, no policies). `friend_add` and `referral_claim` call `_guess_open` first (returns `locked` during a pause) and `_guess_fail` on an unknown code; 10 fails set a 5-minute pause, then the count resets. Never raises (a raise would roll the count back).
 

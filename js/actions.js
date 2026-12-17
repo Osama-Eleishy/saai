@@ -50,7 +50,7 @@ function doSlip(id){
 }
 function undo(entryId){
   const e=state.log.find(x=>x.id===entryId); if(!e) return;
-  if((e.date!==today()&&!e.late) || !["done","resist","slip"].includes(e.type)){ toast(t("tt_undoToday")); return; }
+  if((e.date!==today()&&!e.late) || !["done","resist","slip","goal"].includes(e.type)){ toast(t("tt_undoToday")); return; }
   if(coins()-(e.coins||0)<0){ toast(t("tt_undoNeg")); return; }
   state.log = state.log.filter(x=>x.id!==entryId); state.tomb.push(entryId);
   afterChange(); toast(t("tt_undone"));

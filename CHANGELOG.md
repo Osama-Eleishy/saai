@@ -1,5 +1,9 @@
 # Changelog
 
+## Goals work like habits with levels
+A goal now has a difficulty (like a habit: 10/20/35/60 XP) and a button "I worked on it today": once per day per goal, at most 3 goals a day, XP and coins go to the goal's area, and it can be undone the same day. The goal has a level (1 to 7) that grows with the days you worked on it (3, 7, 14, 30, 60, 100). Reaching a goal after at least 3 work days gives a one-time bonus of 3 times its difficulty XP and coins; reaching it with no work gives nothing. Goals no longer ask for linked habits (old links are ignored). Dashboard counts a goal check-in as an active day.
+How to verify: 1) Goals: a goal card shows "Level 1" and the button. 2) Tap the button: you get XP, the card says 1 work day. 3) Tap again the same day: "already logged". 4) The log shows the check-in with an undo button.
+
 ## Friend-code guessing limit
 After 10 wrong codes (friend code and invite code count together) the server pauses code entry for 5 minutes and the app says "Too many wrong codes. Wait 5 minutes." A right code never counts; after the pause the count starts again.
 How to verify: 1) on Friends type 10 made-up codes: the 10th answers with the wait message. 2) An 11th try (even a real code) gets the same message. 3) After 5 minutes a real code works again.

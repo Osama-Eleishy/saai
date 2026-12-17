@@ -408,7 +408,7 @@ function vLog(){
     h+=`<div class="logd">${nice(d)}</div>`;
     by[d].forEach(e=>{
       h+=`<div class="ent"><span class="grow">${esc(entLabel(e))}</span>${e.xp?`<span class="plus">+${t("xpShort",{xp:e.xp})}</span>`:""}${e.coins?`<span class="${e.coins>0?"plus":"minus"}">${e.coins>0?"+":""}${e.coins} ${ico("coin")}</span>`:""}
-        ${(e.date===today()||e.late)&&["done","resist","slip"].includes(e.type)?`<button class="btn sm" data-a="undo" data-id="${e.id}">${t("lo_undo")}</button>`:""}</div>`; });
+        ${(e.date===today()||e.late)&&["done","resist","slip","goal"].includes(e.type)?`<button class="btn sm" data-a="undo" data-id="${e.id}">${t("lo_undo")}</button>`:""}</div>`; });
   });
   return h;
 }
