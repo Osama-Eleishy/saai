@@ -143,3 +143,6 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 ## Notifications (2026-12-17)
 - `js/notifs.js`. The list is derived from the state (`notifList`); only `state.notif = {on, read:{id:ts}}` is stored (reads older than 60 days are dropped; merge = union of reads, `on` from this device). Texts are generic: never a habit, goal or practice name, so they are safe on a shared screen. Nothing is inferred from silence: the evening nudge only invites, and disappears once anything is logged.
 - Real push (while the app is closed) needs a service worker, a push subscription table and a scheduled sender; lock-screen text must stay generic. Not built yet.
+
+## Intro screens (2026-12-17)
+- `state.intro` (boolean, merged with OR). Shown by `openOnboarding` only while there is no character and `intro` is false; finishing or skipping sets it. Pictures are plain SVG shapes (no faces; figures are blank). Texts are in `in_*` keys. Responsive: mobile-first, same layout on wide screens (most players will use a phone).

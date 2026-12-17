@@ -150,12 +150,16 @@ async function signUp(page, email, pw = 'secret1'){
 }
 async function signIn(page, email, pw = 'secret1'){ await page.waitForSelector('#authf'); await fillAuth(page, email, pw); }
 async function createChar(page, { name = 'Tester', good = [], bad = [], gender = 'm', quest = '' } = {}){
+  await page.waitForSelector('#obf, .intro');
+  if(await page.locator('.intro').count()) await page.click('.intro [data-a=introSkip]');   // the 3 intro screens are skippable
   await page.waitForSelector('#obf');
   await page.fill('input[name=name]', name); if(quest) await page.fill('input[name=quest]', quest);
   await page.fill('textarea[name=good]', good.join('\n')); await page.fill('textarea[name=bad]', bad.join('\n'));
   await page.selectOption('select[name=gender]', gender);
   await page.click('#obf button[type=submit]'); await page.waitForSelector('.top');
 }
+/* wait for the character form, skipping the intro screens when they show */
+async function toCharForm(page){ await page.waitForSelector('#obf, .intro'); if(await page.locator('.intro').count()) await page.click('.intro [data-a=introSkip]'); await page.waitForSelector('#obf'); }
 /* sign up a brand-new user in a fresh page and create a character; returns what openApp returns */
 async function freshPlayer(browser, backend, email, charOpts = {}, appOpts = {}){
   const app = await openApp(browser, backend, { lang: 'en', ...appOpts });
@@ -176,4 +180,4 @@ const settle = ms => new Promise(r => setTimeout(r, ms));
 const showMap = (page, region = 0) => page.evaluate(r => { ui.advView = 'map'; ui.mapRegion = r; render(); }, region);
 const ptLocked = (page, c) => page.locator('.pt[data-c=' + c + ']').evaluate(e => e.classList.contains('locked'));
 const ptEnter = async (page, c) => { await page.click('.pt[data-c=' + c + ']'); await page.click('.ptm [data-a=advQuest]'); };
-module.exports = { showMap, ptLocked, ptEnter, goTab, serve, stopServe, appUrl: () => APP, Backend, launch, openApp, signUp, signIn, fillAuth, createChar, freshPlayer, settle };
+module.exports = { showMap, ptLocked, ptEnter, goTab, serve, stopServe, appUrl: () => APP, Backend, launch, openApp, signUp, signIn, fillAuth, createChar, freshPlayer, settle, toCharForm };

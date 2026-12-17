@@ -319,3 +319,7 @@ button.medal{font:inherit;font-size:.85rem;color:inherit;cursor:pointer}.tm h3{m
 .bell .ic{width:22px;height:22px}.bell.has{border-color:var(--gold)}.bell b{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--gold);color:#1a1408;font-size:.72rem;line-height:18px;text-align:center}
 .coins+.bell{margin-inline-start:0}
 .nlist{display:flex;flex-direction:column;gap:8px;margin-top:10px}.nrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r2);background:var(--card2);border:1px solid var(--line);text-align:start;opacity:.75}.nrow.new{opacity:1;border-color:var(--gold)}.nrow .ni{color:var(--gold2);display:inline-flex}.nrow .nt{flex:1}
+
+.intro{text-align:center}.intro .iart{border-radius:var(--r2);background:radial-gradient(ellipse at 50% 100%,rgba(212,168,75,.14),transparent 70%),var(--card2);border:1px solid var(--line);padding:10px;margin-bottom:12px}.intro .iart svg{display:block;width:100%;height:auto;max-height:190px}
+.intro h2{margin:6px 0}.intro p{line-height:1.9}.idots{display:flex;justify-content:center;gap:8px;margin:12px 0}.idots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.idots i.on{background:var(--gold);width:22px;border-radius:5px}
+.intro .acts{justify-content:center}

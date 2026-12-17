@@ -22,7 +22,7 @@ module.exports = async (t) => {
   t.check(/tick/i.test(await p.textContent('#authmsg')), 'Google sign-up is also gated on consent');
   await p.click('[data-a=authTab][data-v=signin]');
   t.check(await p.locator('.agree').count() === 0, 'sign-in tab has no consent box');
-  await t.signUp(p, 'l@b.co'); await p.waitForSelector('#obf');
+  await t.signUp(p, 'l@b.co'); await t.toCharForm(p);
   t.check(be.users['l@b.co'] !== undefined, 'sign-up succeeds once ticked');
   t.noErrors(app, 'no console errors on the auth flow'); await app.ctx.close();
 };

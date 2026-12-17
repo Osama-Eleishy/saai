@@ -49,7 +49,7 @@ module.exports = async (t) => {
   // --- reset deletes the backend row ---
   await p.reload(); await p.waitForSelector('.hab');
   await t.goTab(p, 'settings'); await p.click('[data-a=reset]'); await p.click('#cy');
-  await p.waitForSelector('#obf'); t.check(!be.rows['u1'], 'reset deletes the backend row');
+  await t.toCharForm(p); t.check(!be.rows['u1'], 'reset deletes the backend row');
   await app.ctx.close();
 
   // --- legacy browser-only data is adopted on first sign-in ---

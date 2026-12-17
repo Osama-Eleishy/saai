@@ -5,8 +5,9 @@ Rank 10 = do first, 1 = last. MoSCoW: M must, S should, C could, W won't now. Ra
 
 | Rank | MoSCoW | Item |
 |---|---|---|
-| 10 | M | Real push reminders while the app is closed (service worker + subscription + scheduled sender; generic text only). The in-app notification centre is done 2026-12-17 |
-| 9 | M | Onboarding: 3 picture screens with short text, skippable, shown once after the first sign-up |
+| 10 | M | Gentle reminders: the in-app notification centre is **done 2026-12-17** |
+| — | later | Real push, service worker and mobile apps (App Store / Google Play): parked until the owner says it is time to publish; we stay a mobile-first web app for now |
+| 9 | M | Onboarding: 3 picture screens with short text, skippable, shown once after the first sign-up — **done 2026-12-17** |
 | 9 | M | Pilot with ~5 people the owner knows (2–3 weeks) after the dashboard is ready |
 | 8 | M | Management dashboard v1 (tabs: Stats, Users, Content/Gear to edit, Tasks) + basic usage events |
 | 8 | M | Split `index.html` into css/ and js/ files (no build step) before the next big feature — **done 2026-12-17** (further tidy-ups: move MAP_GEOM/tile art to data files) |
@@ -133,3 +134,6 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 ## Notifications follow-ups (2026-12-17)
 - Real push: service worker, push subscription per device, a scheduled Edge Function, a per-device permission prompt shown at a kind moment; iPhone needs the app added to the Home Screen.
 - More notification kinds once the pilot shows what people need (friend sent a match? new boss open? backlog of steps?). Keep each one generic and never guilt-based.
+
+## Platform decision (owner, 2026-12-17)
+- We stay a **mobile-first responsive web app** (most players will open it on a phone; desktop works the same). Real push notifications, a service worker, subscriptions and store apps (App Store / Google Play) wait until the owner says "now we publish". Nothing in the code should block that later (keep notification texts generic, keep the web app installable-friendly).

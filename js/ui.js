@@ -8,7 +8,21 @@ function confirmBox(msg,onYes){
   $("cy").onclick=()=>{ closeModal(); onYes(); };
 }
 function guessAttr(s){ for(const [a,re] of KEYWORDS) if(re.test(s)) return a; return "work"; }
+/* three short intro screens, shown once after the first sign-up (skippable); then the character form */
+const INTRO_ART = [
+  ()=>`<svg viewBox="0 0 240 140" aria-hidden="true"><path d="M20 126h50v-22h46v-24h46v-24h46v-24h-6v20h-46v24h-46v24H80v22H20z" fill="#2a2010" stroke="#6d5a2e" stroke-width="2"/><circle cx="196" cy="22" r="11" fill="#e8b04a" opacity=".85"/><circle cx="196" cy="22" r="20" fill="#e8b04a" opacity=".14"/><circle cx="122" cy="48" r="9" fill="#d9b48a"/><path d="M110 80l5-24h14l5 24z" fill="#456b8c"/><rect x="113" y="80" width="6" height="14" rx="2" fill="#2f4a63"/><rect x="125" y="80" width="6" height="14" rx="2" fill="#2f4a63"/></svg>`,
+  ()=>`<svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="120" cy="58" r="52" fill="#e8b04a" opacity=".10"/><circle cx="120" cy="58" r="34" fill="#e8b04a" opacity=".14"/><path d="M120 12v12M104 26h32l6 14h-44zM98 40h44l-5 50h-34z" fill="#1d1a14" stroke="#8a7440" stroke-width="2.500"/><path d="M107 48h26l-3 36h-20z" fill="#5a4a22"/><circle cx="120" cy="66" r="8" fill="#e8b04a" opacity=".9"/><path d="M96 90h48l6 12H90z" fill="#1d1a14" stroke="#8a7440" stroke-width="2.500"/><circle cx="64" cy="112" r="12" fill="none" stroke="#e8b04a" stroke-width="3"/><circle cx="64" cy="112" r="6" fill="none" stroke="#e8b04a" stroke-width="2.500"/><circle cx="176" cy="112" r="12" fill="none" stroke="#e8b04a" stroke-width="3"/><circle cx="176" cy="112" r="6" fill="none" stroke="#e8b04a" stroke-width="2.500"/></svg>`,
+  ()=>`<svg viewBox="0 0 240 140" aria-hidden="true"><g fill="#2a2010" stroke="#6d5a2e" stroke-width="2"><path d="M18 40l34-10 30 8-4 34-36 8z"/><path d="M92 36l40-8 26 16-8 32-44 4z"/><path d="M164 50l38-14 20 24-16 30-44-6z"/></g><path d="M50 62Q90 100 126 66T196 72" fill="none" stroke="#e8b04a" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/><g><circle cx="50" cy="96" r="7" fill="#d9b48a"/><path d="M42 124l3-20h10l3 20z" fill="#456b8c"/><circle cx="120" cy="104" r="7" fill="#d9b48a"/><path d="M112 132l3-20h10l3 20z" fill="#8a5a6b"/><circle cx="190" cy="98" r="7" fill="#d9b48a"/><path d="M182 126l3-20h10l3 20z" fill="#5c7a56"/></g></svg>`
+];
+function openIntro(i){
+  const n=INTRO_ART.length, last=i>=n-1, T=[[t("in_t1"),t("in_b1")],[t("in_t2"),t("in_b2")],[t("in_t3"),t("in_b3")]][i];
+  openModal(`<div class="intro"><div class="iart">${INTRO_ART[i]()}</div><h2>${T[0]}</h2><p class="muted">${T[1]}</p>
+    <div class="idots" role="img" aria-label="${t("in_dot",{n:i+1,m:n})}">${INTRO_ART.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>
+    <div class="acts">${last?"":`<button class="btn" data-a="introSkip">${t("in_skip")}</button>`}<button class="btn gold" data-a="${last?"introSkip":"introNext"}" data-n="${i+1}">${last?t("in_go"):t("in_next")}</button></div></div>`);
+}
+function introDone(){ state.intro=true; save(); closeModal(); openOnboarding(); }
 function openOnboarding(){
+  if(!state.intro){ openIntro(0); return; }
   openModal(`${heroScene()}<h2>${t("ob_title")}</h2><p class="muted">${t("ob_sub")}</p>
   <form id="obf">
     <label>${t("ob_name")}</label><input name="name" required maxlength="30">

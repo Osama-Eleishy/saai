@@ -1,5 +1,10 @@
 # Changelog
 
+## Intro screens (onboarding)
+- After the first sign-up, three short screens with a picture and a few words explain the idea: your real life builds your hero; no guilt or pressure (coins buy rewards you price yourself); a journey, friends you know, and your privacy. Skip is on every screen except the last (which says "Let's start"). Then the usual character form.
+- They show once per player and never again (even after a reload or on another device).
+- How to verify: sign up with a new email: you see the first intro screen with three dots; Next goes through them; Skip or Let's start opens the character form; after creating the character, sign out and in: no intro.
+
 ## Notifications (in-app centre)
 - A gold bell sits in the header (top left in Arabic, top right in English). A small gold count shows how many notifications are new. Tap it to open the Notifications page; tapping a notification takes you to its place and marks it read. "Mark all as read" clears the count.
 - The first notifications: welcome; a gentle evening nudge when nothing was logged today (after 6 pm, never names a habit); journey steps ready; an invite gift ready to claim; a goal date that is close. They are worked out from your data, so they disappear by themselves once they no longer apply.

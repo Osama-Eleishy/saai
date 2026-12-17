@@ -41,7 +41,7 @@ module.exports = async (t) => {
 
   // fresh sign-up race: row created elsewhere between load and first save => merged, not lost
   const be2 = new t.Backend();
-  const C = await t.openApp(t.browser, be2, { lang: 'en' }); await t.signUp(C.page, 'r@b.co'); await C.page.waitForSelector('#obf');
+  const C = await t.openApp(t.browser, be2, { lang: 'en' }); await t.signUp(C.page, 'r@b.co'); await t.toCharForm(C.page);
   be2.rows['u1'] = { data: { char: { name: 'Other' }, habits: [], log: [{ id: 'remote1', ts: 1, date: '2020-01-01', type: 'done', label: 'x', xp: 10, coins: 5 }], shop: [], inventory: [], titles: [], reflections: {} }, rev: 3 };
   await t.createChar(C.page, { name: 'Mine', good: ['Walk'] }); await t.settle(1200);
   const d = be2.rows['u1'].data;

@@ -32,6 +32,8 @@ document.addEventListener("click",ev=>{
     case "calPick": { const v=el.dataset.v; ui.day=(/^\d{4}-\d\d-\d\d$/.test(v)&&v<today()&&v>=minDay())?v:null; closeModal(); render(); break; }
     case "calToday": ui.day=null; closeModal(); render(); break;
     case "tab": openTab(el.dataset.v); break;
+    case "introNext": openIntro(Math.min(INTRO_ART.length-1,+el.dataset.n||0)); break;
+    case "introSkip": introDone(); break;
     case "notifGo": notifGo(id); break;
     case "notifAll": notifRead(notifUnread().map(n=>n.id)); render(); break;
     case "notifOn": break;
