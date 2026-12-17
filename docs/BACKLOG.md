@@ -76,4 +76,4 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 - Mirror the world map in RTL if the owner wants it; real-phone check of point sizes.
 
 ## Sign-in library blocked on some browsers (owner, 2026-12-17)
-- Salam Web on Android showed "Couldn't load the sign-in library" although the internet works: the browser probably blocks cdn.jsdelivr.net. Short-term: fallback hosts (unpkg, fastly/gcore jsdelivr). Proper fix: vendor `supabase.js` into the repo (e.g. `vendor/supabase.js`) and load it first, so no CDN is needed; also vendor the fonts. Needs a machine with network access to download the file.
+- Salam Web on Android showed "Couldn't load the sign-in library" although the internet works: the browser probably blocks cdn.jsdelivr.net. Short-term: fallback hosts (unpkg, fastly/gcore jsdelivr). DONE 2026-12-17: `vendor/supabase.js` is loaded first. Still open: vendor the fonts (they only fall back to system fonts when blocked) and update the vendored file when supabase-js changes.

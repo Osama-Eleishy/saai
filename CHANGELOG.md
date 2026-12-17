@@ -1,5 +1,9 @@
 # Changelog
 
+## Sign-in library bundled with the site
+- The sign-in library (supabase-js 2.120.1) now lives in the repo as `vendor/supabase.js` and loads from the site itself first, so browsers or filters that block CDNs (Salam Web) no longer break sign-in. The CDN hosts stay as a fallback.
+- How to verify: open the site in Salam Web: the sign-in screen appears. In dev tools the first script request is `vendor/supabase.js` (200).
+
 ## Sign-in library fallback hosts
 - If the first host of the sign-in library (jsdelivr) is blocked by a browser or filter, the app now tries unpkg and two other jsdelivr hosts before showing "Couldn't load the sign-in library".
 - How to verify: open the site in the Salam Web browser: the sign-in screen appears instead of the error. (If it still fails, the browser blocks all CDNs and the library must be bundled into the repo: see the backlog.)
