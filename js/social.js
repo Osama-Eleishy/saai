@@ -29,7 +29,7 @@ function myCard(){
   Object.keys(g.equipped||{}).forEach(sl=>{ const ids=(g.equipped[sl]||[]).map(u=>(g.owned.find(o=>o.uid===u)||{}).item).filter(Boolean); if(ids.length) eq[sl]=ids; });
   const ab=state.abilities||{}, abl={}; AB_KINDS.forEach(k=>{ abl[k]=(ab[k]||[]).slice(); });
   const ax={}; ATTRS.forEach(a=>ax[a.id]=0); state.log.forEach(e=>{ if(e.attr in ax) ax[e.attr]+=(e.xp||0); });
-  return {v:1,xp:xpTotal(),ax,char:{gender:state.char.gender,skin:state.char.skin||0,robe:state.char.robe||0},eq,ab:abl,sh:shActiveHabits().length,wd:worldForCard(),hs:worldHouseStage(),lk:lookCard()};
+  return {v:1,xp:xpTotal(),ax,char:{gender:state.char.gender,skin:state.char.skin||0,robe:state.char.robe||0},eq,ab:abl,sh:shActiveHabits().length,wd:worldForCard(),hs:worldHouseStage(),wr:worldRoomsForCard().slice(0,120),lk:lookCard()};
 }
 let lastCardJson=null, cardTimer=null;
 async function profilePush(force){
@@ -63,10 +63,18 @@ function friendCardModal(f){
     <h3>${t("fr_cardAb")}</h3>${abl.length?`<div class="rw">${abl.map(({k,x})=>`<span class="chip ac a-${x.attr}">${attrIcon(x.attr)}<span>${esc(advTxt(x.name))}</span></span>`).join("")}</div>`:`<p class="muted">${t("fr_noAb")}</p>`}</div>
     <div class="acts"><button class="btn gold" data-a="frWorld" data-id="${esc(f.friend_id)}">${t("wd_visit")}</button><button class="btn" data-a="frRemove" data-id="${esc(f.friend_id)}">${t("fr_remove")}</button><button class="btn gold" data-a="close">${t("ab_cancel")}</button></div>`);
 }
-function friendWorldModal(f){
+function friendWorldModal(f,room){
   const c=f.card; if(!c) return;
+  if(room){
+    const rooms=(ROOMS_BY_STAGE[c.hs]||ROOMS_BY_STAGE.tent), idx=ROOM_KEYS.indexOf(room);
+    const rl=(Array.isArray(c.wr)?c.wr:[]).filter(a=>Array.isArray(a)&&a.length===4&&a[0]===idx).map(a=>[a[1],a[2],a[3]]);
+    openModal(`<div class="tm fcard"><h2>${t("wd_visitRoomT",{n:esc(f.name||""),r:t("wd_room_"+ROOM_NAME[room])})}</h2>${roomNav(room,rooms,rl,friendMeAvatar(c),false,"frRoomGo","frRoomExit")}${rl.length?"":`<p class="muted">${t("wd_visitRoomEmpty")}</p>`}<p class="muted">${t("wd_visitNote")}</p></div>
+    <div class="acts"><button class="btn gold" data-a="close">${t("ab_cancel")}</button></div>`);
+    ui.visit={id:f.friend_id,room}; return;
+  }
+  ui.visit={id:f.friend_id,room:null};
   const list=Array.isArray(c.wd)?c.wd.filter(a=>Array.isArray(a)&&a.length===4):[];
-  openModal(`<div class="tm fcard"><h2>${t("wd_visitT",{n:esc(f.name||"")})}</h2>${worldBox(list,c.hs,friendMeAvatar(c),false)}${list.length?"":`<p class="muted">${t("wd_visitEmpty")}</p>`}<p class="muted">${t("wd_visitNote")}</p></div>
+  openModal(`<div class="tm fcard"><h2>${t("wd_visitT",{n:esc(f.name||"")})}</h2>${worldBox(list,c.hs,friendMeAvatar(c),false,"frRoomGo")}${list.length?"":`<p class="muted">${t("wd_visitEmpty")}</p>`}<p class="muted">${t("wd_visitNote")}</p></div>
     <div class="acts"><button class="btn gold" data-a="close">${t("ab_cancel")}</button></div>`);
 }
 const socWait = () => soc.err?`<div class="card"><p class="muted">${t("soc_err")}</p><div class="acts"><button class="btn gold" data-a="socRetry">${t("au_retry")}</button></div></div>`:`<div class="card"><p class="muted">${t("au_loading")}</p></div>`;

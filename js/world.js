@@ -124,13 +124,13 @@ const W_HOUSE = {
   house:()=>`<rect x="10" y="40" width="76" height="46" fill="#cdb98d"/><path d="M4 42 48 8l44 34Z" fill="#8a4a2a" stroke="#e8b04a" stroke-width="2"/><rect x="40" y="56" width="16" height="30" rx="2" fill="#5a3a1c"/><circle cx="52" cy="72" r="1.6" fill="#e8b04a"/><rect x="16" y="52" width="16" height="14" fill="#f6d38a" stroke="#6b4a2a" stroke-width="2"/><rect x="64" y="52" width="16" height="14" fill="#f6d38a" stroke="#6b4a2a" stroke-width="2"/><rect x="66" y="10" width="8" height="16" fill="#6b4a2a"/>`
 };
 /* draws a garden from a plain list [[x,y,itemId,stage],...] + house stage; used for your own garden and for a friend's card */
-function worldBox(list,hs,avatarHTML,interactive){
+function worldBox(list,hs,avatarHTML,interactive,enterAct){
   const N=WORLD_N, C=WORLD_CELL, S=N*C;
   let g=`<svg class="wgrid" viewBox="0 0 ${S} ${S}" role="img" aria-label="${t("wd_aria")}"><rect width="${S}" height="${S}" rx="14" fill="#1b2a16"/>`;
   for(let y=0;y<N;y++) for(let x=0;x<N;x++) g+=`<rect x="${x*C+1}" y="${y*C+1}" width="${C-2}" height="${C-2}" rx="6" fill="${(x+y)%2?"#223520":"#1f301b"}"/>`;
   list.forEach(([x,y,k,st])=>{ if(!(x>=0&&x<N&&y>=0&&y<N&&W_ART[k])||worldBlocked(x,y)) return; g+=`<g transform="translate(${x*C} ${y*C})">${W_ART[k](Math.max(0,Math.min(2,st|0)))}</g>`; });
   g+=`<g transform="translate(${3*C} ${3*C})">${(W_HOUSE[hs]||W_HOUSE.tent)()}</g>`;
-  if(interactive) g+=`<rect class="whouse" data-a="houseOpen" x="${3*C}" y="${3*C}" width="${2*C}" height="${2*C}" fill="transparent" role="button" aria-label="${t("wd_enter")}"/>`;
+  if(interactive||enterAct) g+=`<rect class="whouse" data-a="${enterAct||"houseOpen"}" x="${3*C}" y="${3*C}" width="${2*C}" height="${2*C}" fill="transparent" role="button" aria-label="${t("wd_enter")}"/>`;
   if(interactive) for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(!worldBlocked(x,y)) g+=`<rect class="wc" data-a="wcell" data-x="${x}" data-y="${y}" x="${x*C}" y="${y*C}" width="${C}" height="${C}" fill="transparent"/>`;
   return `<div class="wbox">${g}</svg><div class="wavatar" aria-hidden="true">${avatarHTML}</div></div>`;
 }
@@ -146,26 +146,40 @@ function worldPalette(home,sel){
 function worldTools(sel){
   return `<div class="acts" style="margin-top:10px"><button class="btn sm ${sel==="erase"?"gold":""}" data-a="wpick" data-k="erase" aria-pressed="${sel==="erase"}">${t("wd_erase")}</button><span class="muted">${sel?(sel==="erase"?t("wd_eraseHint"):t("wd_placeHint")):t("wd_pickHint")}</span></div>`;
 }
-/* one room: a 6x6 floor; arrows go to the neighbouring rooms that exist; the exit arrow (other colour) is in the entrance room */
-function roomBox(room,interactive){
-  const N=ROOM_N, C=WORLD_CELL, S=N*C, rooms=worldRooms(), cells=worldCells();
+/* one room: a 6x6 floor. list = [[x,y,itemId]...]; arrows go to rooms that exist; the exit arrow (other colour) is in the entrance room */
+const ROOM_KEYS = ["0_0","1_0","0_1","1_1"];
+function roomList(room){
+  const out=[], cells=worldCells(); Object.keys(cells).forEach(k=>{ const m=k.match(/^R([0-9]+_[0-9]+):(\d+),(\d+)$/); if(!m||m[1]!==room) return; const c=cells[k], it=c.k&&worldItem(c.k); if(it&&it.in==="home") out.push([+m[2],+m[3],it.id]); });
+  return out;
+}
+/* what a friend may see of the inside: [roomIndex,x,y,itemId] */
+function worldRoomsForCard(){
+  const out=[]; worldRooms().forEach(r=>{ const key=r.join("_"); roomList(key).forEach(([x,y,k])=>out.push([ROOM_KEYS.indexOf(key),x,y,k])); });
+  return out;
+}
+function roomBox(room,interactive,list,avatarHTML){
+  const N=ROOM_N, C=WORLD_CELL, S=N*C;
   let g=`<svg class="wgrid wroom" viewBox="0 0 ${S} ${S}" role="img" aria-label="${t("wd_room_"+ROOM_NAME[room])}"><rect width="${S}" height="${S}" rx="10" fill="#2a1f14" stroke="#e8b04a" stroke-opacity=".5" stroke-width="3"/>`;
   for(let y=0;y<N;y++) for(let x=0;x<N;x++) g+=`<rect x="${x*C+1}" y="${y*C+1}" width="${C-2}" height="${C-2}" rx="4" fill="${(x+y)%2?"#3a2a18":"#35271a"}"/>`;
-  Object.keys(cells).forEach(k=>{ const m=k.match(/^R([0-9]+_[0-9]+):(\d+),(\d+)$/); if(!m||m[1]!==room) return; const c=cells[k], it=c.k&&worldItem(c.k); if(!it||it.in!=="home") return;
-    g+=`<g transform="translate(${m[2]*C} ${m[3]*C})">${W_ART[it.id](2)}</g>`; });
+  list.forEach(([x,y,k])=>{ const it=worldItem(k); if(!(x>=0&&x<N&&y>=0&&y<N)||!it||it.in!=="home"||!W_ART[k]||worldBlocked(x,y,room)) return; g+=`<g transform="translate(${x*C} ${y*C})">${W_ART[k](2)}</g>`; });
   if(interactive) for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(!worldBlocked(x,y,room)) g+=`<rect class="wc" data-a="wcell" data-x="${x}" data-y="${y}" x="${x*C}" y="${y*C}" width="${C}" height="${C}" fill="transparent"/>`;
   g+=`</svg>`;
-  return `<div class="wbox wroombox">${g}<div class="wavatar wroomav" aria-hidden="true">${avatarSVG("me")}</div></div>`;
+  return `<div class="wbox wroombox">${g}<div class="wavatar wroomav" aria-hidden="true">${avatarHTML}</div></div>`;
+}
+/* room + arrows; goAct / exitAct = event names (mine: roomGo/houseExit, visiting: frRoomGo/frRoomExit) */
+function roomNav(room,rooms,list,avatarHTML,interactive,goAct,exitAct){
+  const [rx,ry]=room.split("_").map(Number);
+  const has=(a,b)=>rooms.some(r=>r[0]===a&&r[1]===b);
+  const arrow=(dir,a,b,label)=>has(a,b)?`<button class="warrow warrow-${dir}" data-a="${goAct}" data-r="${a}_${b}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${{up:"M12 5 4 15h16Z",down:"M12 19 4 9h16Z",left:"M5 12 15 4v16Z",right:"M19 12 9 4v16Z"}[dir]}" fill="currentColor"/></svg></button>`:"";
+  const exit=room==="0_0"?`<button class="warrow warrow-exit" data-a="${exitAct}" aria-label="${t("wd_exit")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h8v3H8v10h5v3Zm9-4 4-4-4-4v3H9v2h5Z" fill="currentColor"/></svg><span>${t("wd_exit")}</span></button>`:"";
+  return `<div class="wnav"><div class="wnav-up">${arrow("up",rx,ry+1,t("wd_up"))}</div>
+      <div class="wnav-mid"><div class="wnav-l">${arrow("left",rx-1,ry,t("wd_left"))}</div>${roomBox(room,interactive,list,avatarHTML)}<div class="wnav-r">${arrow("right",rx+1,ry,t("wd_right"))}</div></div>
+      <div class="wnav-down">${arrow("down",rx,ry-1,t("wd_down"))}${exit}</div></div>`;
 }
 function vRoom(){
-  const sel=ui.world.sel, room=ui.world.room, [rx,ry]=room.split("_").map(Number), rooms=worldRooms();
-  const has=(a,b)=>rooms.some(r=>r[0]===a&&r[1]===b), go=(a,b)=>a+"_"+b;
-  const arrow=(dir,a,b,label)=>has(a,b)?`<button class="warrow warrow-${dir}" data-a="roomGo" data-r="${go(a,b)}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${{up:"M12 5 4 15h16Z",down:"M12 19 4 9h16Z",left:"M5 12 15 4v16Z",right:"M19 12 9 4v16Z"}[dir]}" fill="currentColor"/></svg></button>`:"";
-  const exit=room==="0_0"?`<button class="warrow warrow-exit" data-a="houseExit" aria-label="${t("wd_exit")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h8v3H8v10h5v3Zm9-4 4-4-4-4v3H9v2h5Z" fill="currentColor"/></svg><span>${t("wd_exit")}</span></button>`:"";
+  const sel=ui.world.sel, room=ui.world.room;
   return `<div class="card"><div class="row"><h3 class="grow">${t("wd_room_"+ROOM_NAME[room])}</h3><span class="muted">${t("wd_seedsHave",{n:seeds()})}</span></div>
-    <div class="wnav"><div class="wnav-up">${arrow("up",rx,ry+1,t("wd_up"))}</div>
-      <div class="wnav-mid"><div class="wnav-l">${arrow("left",rx-1,ry,t("wd_left"))}</div>${roomBox(room,true)}<div class="wnav-r">${arrow("right",rx+1,ry,t("wd_right"))}</div></div>
-      <div class="wnav-down">${arrow("down",rx,ry-1,t("wd_down"))}${exit}</div></div>
+    ${roomNav(room,worldRooms(),roomList(room),avatarSVG("me"),true,"roomGo","houseExit")}
     ${worldTools(sel)}</div>
   <div class="card"><h3>${t("wd_furniture")}</h3><div class="witems">${worldPalette(true,sel)}</div><p class="muted">${t("wd_note")}</p></div>`;
 }

@@ -75,6 +75,8 @@ document.addEventListener("click",ev=>{
     case "ptOpen": ptModal(el.dataset.n,el.dataset.c); break;
     case "mapBack": ui.mapRegion=null; render(); break;
     case "advHome": ui.advView="home"; ui.mapRegion=null; render(); break;
+    case "frRoomGo": { const f=ui.visit&&soc.friends.find(x=>x.friend_id===ui.visit.id); if(f&&f.card) friendWorldModal(f,el.dataset.r||"0_0"); break; }
+    case "frRoomExit": { const f=ui.visit&&soc.friends.find(x=>x.friend_id===ui.visit.id); if(f&&f.card) friendWorldModal(f); break; }
     case "frWorld": { const f=soc.friends.find(x=>x.friend_id===id); if(f&&f.card) friendWorldModal(f); break; }
     case "wbuy": worldBuy(id); break;
     case "lkBuy": lookBuy(id); break;

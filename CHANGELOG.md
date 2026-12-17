@@ -240,3 +240,10 @@ How to verify:
 - Pick Rug, tap a square: it appears; leave and re-enter: still there.
 - A hut shows one arrow (right); a level-12 house shows up/right arrows and four rooms.
 - Shop > World tab lists "For the garden" and "For the house".
+
+## Visiting a friend's rooms
+On a friend's garden (Visit garden) tap their house to go inside; same arrows between rooms, red exit arrow back to the garden. View only, follows the share switch.
+How to verify:
+- Two accounts, friends, both sharing: A furnishes a room; B opens A's card > Visit garden > tap the house: A's furniture shows.
+- Arrows only go to rooms A's house has; Exit returns to the garden.
+- A turns sharing off: B can no longer open it.

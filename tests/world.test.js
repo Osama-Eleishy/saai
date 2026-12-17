@@ -73,5 +73,15 @@ module.exports = async (t) => {
   await p.waitForSelector('.tm .wgrid');
   t.check(await p.locator('.tm .wgrid .wc').count() === 0 && await ev(() => window.__x === undefined), 'a friend garden has no tap targets and the name is escaped');
   t.check(await p.locator('.tm .wgrid > g[transform]').count() === 2 + 1, 'bad entries (outside the grid, unknown item, on the house) are ignored; valid ones are drawn');
+  // visiting rooms
+  t.check(Array.isArray(card.wr) && card.wr.every(a => a.length === 4), 'my card carries the rooms as [room, x, y, item id]');
+  await ev(() => { const f = { friend_id: 'f2', name: 'Sam', card: { v: 1, xp: 10, ax: {}, char: { gender: 'm', skin: 0, robe: 0 }, eq: {}, ab: {}, sh: 0, hs: 'hut', wd: [], wr: [[0, 1, 1, 'rug'], [0, 2, 4, 'rug'], [0, 3, 3, 'flower'], [1, 0, 0, 'bed'], [2, 0, 0, 'bed'], [0, 9, 9, 'rug'], [0, 0, 0, 'nope']] } }; soc.friends = [f]; friendWorldModal(f); });
+  await p.waitForSelector('.tm .whouse'); await p.click('.tm .whouse'); await p.waitForSelector('.tm .wroom');
+  t.check(await p.locator('.tm .wroom .wc').count() === 0 && await p.locator('.tm .wroom > g[transform]').count() === 1, 'a friend room has no tap targets; bad entries (avatar square, garden item, outside, unknown) are ignored');
+  t.check(await p.locator('.tm .warrow-exit').count() === 1 && await p.locator('.tm [data-a=frRoomGo]').count() === 1, 'a hut visit shows the exit arrow and one arrow right');
+  await p.click('.tm .warrow-right'); await p.waitForSelector('.tm .wroom');
+  t.check(await p.locator('.tm .wroom > g[transform]').count() === 1 && await p.locator('.tm .warrow-exit').count() === 0, 'the kitchen shows the friend bed and has no exit');
+  await p.click('.tm .warrow-left'); await p.click('.tm .warrow-exit'); await p.waitForSelector('.tm .wgrid:not(.wroom)');
+  t.check(await p.locator('.tm .wroom').count() === 0, 'the exit arrow returns to the friend garden');
   t.check(app.errors.length === 0, 'no page errors' + (app.errors[0] ? ': ' + app.errors[0] : ''));
 };
