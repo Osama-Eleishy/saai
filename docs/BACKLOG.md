@@ -21,7 +21,7 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 - Real-device check of fonts (Amiri / IBM Plex Sans Arabic load from CDN; my screenshots used fallbacks).
 - Done: hero scene on auth/onboarding. Still to polish: forms (habit/shop/character) spacing and field grouping.
 - Richer animated art (optional, later): if painterly motion is wanted, use short WebM/MP4 loops (a few tens of KB each) instead of GIF; keep SVG for everything that can be vector.
-- Shop item icons are emoji chosen by the player (kept on purpose). Toasts/log keep warm emoji.
+- Shop item icons are emoji chosen by the player (kept on purpose). Messages no longer use emoji (some browsers draw squares).
 - Add illustrations to the journal pages and the character screen; add a lantern-lighting micro-moment when a lantern is earned.
 - Accessibility pass: contrast audit with a tool, focus order, screen-reader labels for the scenes.
 
@@ -79,8 +79,7 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 - Salam Web (Android) cannot load the sign-in library (its filter blocks the CDN). Not supported on purpose: Chrome and Brave work. We tried fallback hosts and a bundled copy, then removed them to keep the code simple.
 
 ## Journey home: next steps (owner, 2026-12-17)
-- **Arena** (tile exists, says "coming soon"): player-vs-NPC contests in one place, outside the story.
-- **Raid Boss** (tile exists, says "coming soon"): hard boss fights, for the high levels.
+- Done 2026-12-17: **Arena** (friend bot matches) and **Raid Boss** (first two bosses). See their follow-ups below.
 - **Mystery region** (red cell next to 96–100): special content, to be decided with the owner.
 - Optional: show the list beside the map on wide screens instead of the Map / List switch.
 
@@ -97,6 +96,6 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 
 ## Raid Boss follow-ups (2026-12-17)
 - Bosses 3–10 (level 15, 20 … 50): 3 abilities + ultimate each; art; per-boss tier and gold.
-- Balance on real players (boss health per party size, ultimate cooldowns); optionally a small consolation prize for a loss (owner to decide).
+- Balance on real players (boss health per party size, ultimate cooldowns).
 - Per-boss history of attempts; first-ever-raid chest (today the first win of each boss gives a gear piece).
 - Chat-style recap of the match for the friends who took part (opt-in).

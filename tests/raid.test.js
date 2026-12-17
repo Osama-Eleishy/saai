@@ -38,10 +38,10 @@ module.exports = async (t) => {
     const g0 = gold(), o0 = state.gear.owned.length; const w1 = mk('win'); raidFinish(w1); const o1 = state.gear.owned.length, gg1 = gold();
     const w2 = mk('win'); raidFinish(w2); const gg2 = gold(); const l = mk('lose'); raidFinish(l); const gg3 = gold();
     return { firstGear: o1 - o0, firstGold: gg1 - g0, again: gg2 - gg1, loss: gg3 - gg2, n: R.n }; });
-  t.check(rw.firstGear === 1 && rw.firstGold === 0 && rw.again === 8 && rw.loss === 0, 'first win: a gear piece; later wins: 8 gold; a loss gives nothing');
+  t.check(rw.firstGear === 1 && rw.firstGold === 0 && rw.again === 8 && rw.loss === 2, 'first win: a gear piece; later wins: 8 gold; a loss gives 2 gold for trying');
   // daily limit
   await ev(() => { state.raid.day = today(); state.raid.n = RAID_RULES.DAILY; ui.advView = 'raid'; ui.raidBoss = 'b_lantern'; ui.raidPick = [soc.friends[0].friend_id]; render(); });
-  t.check(await a.locator('[data-a=raidStart]').isDisabled() && /today's tries/i.test(await a.textContent('.main')), 'after 5 tries a day the start button is off and says so kindly');
+  t.check(await a.locator('[data-a=raidStart]').isDisabled() && /today's tries/i.test(await a.textContent('.main')), 'after 3 tries a day the start button is off and says so kindly');
   await ev(() => { state.raid.day = addDays(today(), -1); render(); });
   t.check(await a.locator('[data-a=raidStart]').isDisabled() === false, 'the limit resets on a new day');
   // 4 players: friend limit

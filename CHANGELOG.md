@@ -3,8 +3,8 @@
 ## Raid Boss (first two bosses)
 - Journey > Raid Boss: pick a boss and bring one to three friends (a party of 2–4 with you). Your friends play as bots with their real gear and abilities, and are never told. The boss has a normal strike, three abilities and an ultimate, each with its own cooldown; 30 rounds, you move first, then your friends, then the boss.
 - Two bosses so far: the Hollow Lantern (level 5, open from the start) and the Cinder Colossus (level 10, opens with the Ember Hills). More bosses later; the boss gets more health with a bigger party, and a strong friend simply helps more.
-- Small prizes, campaign-only: your first win over each boss gives a gear piece (uncommon / rare); later wins give a little gold (8 / 12). Losses give nothing but are never shamed. Up to 5 tries per day in total. Nothing changes XP or level.
-- How to verify: add a friend, Journey > Raid Boss > choose the Lantern > add a friend > Start; play a few moves and watch your friend and the boss answer; win once to get a gear piece; after 5 tries in a day the Start button turns off with a kind note.
+- Small prizes, campaign-only: your first win over each boss gives a gear piece (uncommon / rare); later wins give a little gold (8 / 12). A finished match that you did not win gives 2 gold for trying, and is never shamed. Up to 3 tries per day in total. Nothing changes XP or level.
+- How to verify: add a friend, Journey > Raid Boss > choose the Lantern > add a friend > Start; play a few moves and watch your friend and the boss answer; win once to get a gear piece; after 3 tries in a day the Start button turns off with a kind note.
 
 ## Arena: compete with a friend (bot match)
 - Journey > Arena: pick a friend and press Challenge. You are on the right, your friend on the left. He is a bot that plays with his real gear and abilities (from his card); he is never told and nothing changes for him.
