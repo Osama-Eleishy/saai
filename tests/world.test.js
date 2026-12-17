@@ -44,6 +44,28 @@ module.exports = async (t) => {
   t.check(await ev(() => mergeStates({ world: { cells: {}, bought: [{ id: 'oak' }] } }, { world: { cells: {}, bought: [{ id: 'pond' }] } }).world.bought.length) === 2, 'two devices merge their bought items');
   await t.goTab(p, 'shop'); await p.click('[data-a=shopView][data-v=world]'); await p.waitForSelector('[data-a=wbuy]');
   t.check(await p.locator('[data-a=wbuy]').count() >= 5 && /تقدر|Owned|عندك/.test(await p.textContent('.main')), 'the Shop has a garden tab listing items to buy and what you own');
+  // inside the house: rooms, arrows, exit, furniture
+  await t.goTab(p, 'adv'); await ev(() => { ui.advView = 'home'; render(); }); await p.click('[data-a=worldOpen]'); await p.waitForSelector('.whouse');
+  await ev(() => { state.log = state.log.filter(e => e.id !== 'big'); render(); });
+  await p.click('.whouse'); await p.waitForSelector('.wroom');
+  t.check(await p.locator('.wroom .wc').count() === 36 - 1 && await p.locator('.warrow-exit').count() === 1 && await p.locator('[data-a=roomGo]').count() === 1, 'tapping the house opens a 6x6 room; a hut has two rooms (one arrow right, and the exit arrow)');
+  t.check(await p.locator('.witem').count() === 16 && await p.locator('.witem:not([disabled])').count() >= 2, 'the room palette lists house furniture only; a beginner can use rug and plant pot');
+  await p.click('.witem[data-k=rug]'); await p.click('.wroom .wc[data-x="1"][data-y="1"]');
+  t.check(await ev(() => worldCells()['R0_0:1,1'].k) === 'rug' && await ev(() => !worldCells()['1,1'] || worldCells()['1,1'].k !== 'rug'), 'furniture is stored per room and does not touch the garden squares');
+  t.check(await ev(() => { worldPlace(2, 2, 'flower', '0_0'); worldPlace(2, 2, 'rug'); worldPlace(2, 4, 'rug', '0_0'); worldPlace(0, 0, 'rug', '0_1'); return !worldCells()['R0_0:2,2'] && !(worldCells()['2,2'] && worldCells()['2,2'].k === 'rug') && !worldCells()['R0_0:2,4'] && !worldCells()['R0_1:0,0']; }), 'garden items cannot go in rooms, house items cannot go in the garden, the avatar square and missing rooms are refused');
+  t.check(await ev(() => (JSON.stringify(worldForCard()).includes('rug'))) === false, 'the friend card never includes the inside of your house');
+  await p.click('.warrow-exit'); await p.waitForSelector('.whouse');
+  t.check(await p.locator('.wroom').count() === 0, 'the exit arrow brings you back to the garden');
+  await ev(() => { state.log.push({ id: 'big', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 20000, coins: 0, date: today(), ts: Date.now() }); render(); });
+  await p.click('.whouse'); await p.waitForSelector('.wroom');
+  t.check(await ev(() => worldRooms().length) === 4 && await p.locator('[data-a=roomGo]').count() === 2, 'a full house has four rooms; the living room shows arrows right and up');
+  await p.click('.warrow-up'); await p.waitForSelector('.wroom');
+  t.check(await ev(() => ui.world.room) === '0_1' && await p.locator('.warrow-exit').count() === 0 && await p.locator('[data-a=roomGo]').count() === 2, 'the upstairs bedroom has arrows right and down, and no exit');
+  const col = await p.evaluate(() => [getComputedStyle(document.querySelector('.warrow-down')).color, getComputedStyle(document.querySelector('.warrow-right')).color]);
+  await p.click('.warrow-down'); await p.waitForSelector('.warrow-exit');
+  const exitCol = await p.evaluate(() => getComputedStyle(document.querySelector('.warrow-exit')).color);
+  t.check(exitCol !== col[0], 'the exit arrow has a different colour from the room arrows');
+  await ev(() => { ui.world.room = null; render(); });
   // visiting: the card carries only squares, item ids and growth stages; a friend's garden is read-only and sanitised
   const card = await ev(() => myCard());
   t.check(Array.isArray(card.wd) && card.wd.every(a => a.length === 4 && typeof a[2] === 'string') && ['tent', 'hut', 'house'].includes(card.hs) && !/ts"/.test(JSON.stringify(card.wd)), 'my card carries the garden as [x, y, item id, stage] only');

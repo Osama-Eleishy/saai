@@ -232,3 +232,11 @@ How to verify: 1) open `.../saai/admin/` and sign in with your own account: you 
 ## 0.1 — First version
 - Habits (build / quit), XP, coins, levels, streaks with grace day, recovery bonus.
 - Real-life rewards shop and inventory, character card with blank-face avatar, titles, daily report.
+
+## House interior (inside "Your world")
+Tap the house in the garden to go in. Rooms are 6x6 squares: tent = living room only, hut = + kitchen to the right, house = + bedroom upstairs and study. Arrows (right/left/up/down) go to the neighbouring rooms; the red exit arrow (living room only) goes back to the garden. 16 furniture items (free, level-unlock, shop with coins/seeds). Decoration only: no XP, level or progress. Friends still see only the garden.
+How to verify:
+- Garden > tap the house: a room with arrows and a red Exit button opens.
+- Pick Rug, tap a square: it appears; leave and re-enter: still there.
+- A hut shows one arrow (right); a level-12 house shows up/right arrows and four rooms.
+- Shop > World tab lists "For the garden" and "For the house".

@@ -167,3 +167,6 @@ Migration `20261217_admin_dashboard.sql`. Tables `admins(user_id)` and `events(i
 
 ## Intro screens (2026-12-17)
 - `state.intro` (boolean, merged with OR). Shown by `openOnboarding` only while there is no character and `intro` is false; finishing or skipping sets it. Pictures are plain SVG shapes (no faces; figures are blank). Texts are in `in_*` keys. Responsive: mobile-first, same layout on wide screens (most players will use a phone).
+
+## House interior
+`state.world.cells` also holds room cells under keys `R{rx}_{ry}:x,y` (same merge: newest ts per cell). Rooms by house stage: tent [0_0], hut + [1_0], house + [0_1],[1_1]. Items with `in:"home"` only go in rooms, others only in the garden. The friend card (`worldForCard`) ignores room keys, so interiors stay private. Pure decoration; same economy as garden items.

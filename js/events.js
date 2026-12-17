@@ -80,9 +80,12 @@ document.addEventListener("click",ev=>{
     case "lkBuy": lookBuy(id); break;
     case "lkWear": lookWear(id); break;
     case "lkShop": ui.shopView="looks"; ui.tab="shop"; render(); window.scrollTo(0,0); break;
-    case "worldOpen": ui.advView="world"; render(); window.scrollTo(0,0); break;
+    case "worldOpen": ui.advView="world"; if(ui.world) ui.world.room=null; render(); window.scrollTo(0,0); break;
     case "wpick": ui.world=ui.world||{sel:null}; ui.world.sel=ui.world.sel===el.dataset.k?null:el.dataset.k; render(); break;
-    case "wcell": { const k=ui.world&&ui.world.sel; if(k) worldPlace(+el.dataset.x,+el.dataset.y,k==="erase"?"":k); break; }
+    case "wcell": { const k=ui.world&&ui.world.sel; if(k) worldPlace(+el.dataset.x,+el.dataset.y,k==="erase"?"":k,ui.world.room||undefined); break; }
+    case "houseOpen": ui.world=ui.world||{sel:null}; ui.world.room="0_0"; ui.world.sel=null; render(); window.scrollTo(0,0); break;
+    case "houseExit": ui.world.room=null; ui.world.sel=null; render(); window.scrollTo(0,0); break;
+    case "roomGo": ui.world.room=el.dataset.r; ui.world.sel=null; render(); break;
     case "advWorld": ui.advView="map"; ui.mapRegion=null; render(); break;
     case "advSoon": toast(t("adv_soon")); break;
     case "raidOpen": ui.advView="raid"; ui.raid=null; ui.raidFx=null; socLoad(); render(); window.scrollTo(0,0); break;

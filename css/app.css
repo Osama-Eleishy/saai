@@ -336,3 +336,9 @@ button.medal{font:inherit;font-size:.85rem;color:inherit;cursor:pointer}.tm h3{m
 .witem.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.witem:disabled{opacity:.55}
 .lkrow{margin:10px 0}.lkrow>b{display:block;margin-bottom:6px}
 .lkrow .chip{cursor:pointer;background:var(--card2)}.lkrow .chip.on{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 1px var(--gold) inset}
+.wnav{display:flex;flex-direction:column;align-items:center;gap:8px;direction:ltr;margin-top:10px}
+.wnav-mid{display:flex;align-items:center;gap:8px;width:100%;justify-content:center}.wnav-mid .wbox{flex:1;margin:0}
+.wnav-l,.wnav-r{width:44px;display:flex;justify-content:center}.wnav-up,.wnav-down{display:flex;gap:10px;min-height:44px;justify-content:center}
+.warrow{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;border-radius:12px;background:var(--card2);border:1px solid var(--gold);color:var(--gold)}
+.warrow svg{width:22px;height:22px}.warrow-exit{background:rgba(194,74,58,.18);border-color:#c24a3a;color:#f0a090;padding:0 12px}
+.wroomav{left:calc(2*100%/6);top:58.33%;width:calc(100%/6)}.whouse{cursor:pointer}.whouse:hover{fill:rgba(232,176,74,.14)}

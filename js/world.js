@@ -15,6 +15,13 @@ const WORLD_ITEMS = [
   {id:"well",area:"service",need:2},{id:"fountain",area:"service",need:4},
   /* shop items: bought once (with normal coins or with seeds), then placeable without limit */
   {id:"tulip",plant:true,cur:"coins",price:15},{id:"hedge",plant:true,cur:"coins",price:20},{id:"fence",cur:"coins",price:15},{id:"rocks",cur:"coins",price:10},
+  /* inside the house (in:"home"): same rules, placed in rooms */
+  {id:"rug",in:"home",area:null,need:1},{id:"plantpot",in:"home",area:null,need:1},
+  {id:"bed",in:"home",area:"health",need:2},{id:"bookshelf",in:"home",area:"learning",need:2},{id:"sofa",in:"home",area:"relationships",need:2},
+  {id:"desk",in:"home",area:"work",need:2},{id:"lamp",in:"home",area:"spirit",need:2},{id:"counter",in:"home",area:"service",need:2},
+  {id:"dining",in:"home",area:"relationships",need:4},{id:"painting",in:"home",area:"learning",need:4},{id:"fireplace",in:"home",area:"spirit",need:4},
+  {id:"curtains",in:"home",cur:"coins",price:20},{id:"cushion",in:"home",cur:"coins",price:10},
+  {id:"clock",in:"home",cur:"seeds",price:100},{id:"aquarium",in:"home",cur:"seeds",price:120},{id:"piano",in:"home",cur:"seeds",price:200},
   {id:"pond",cur:"seeds",price:60},{id:"oak",plant:true,cur:"seeds",price:80},{id:"cherry",plant:true,cur:"seeds",price:100},
   {id:"pavilion",cur:"seeds",price:150},{id:"windmill",cur:"seeds",price:220}
 ];
@@ -33,8 +40,13 @@ function worldBuy(id){
 }
 const worldItem = k => WORLD_ITEMS.find(i=>i.id===k);
 const worldCells = () => (state.world&&state.world.cells)||{};
+const ROOM_N = 6, ROOM_AVATAR = "2,4", GARDEN_KEY = /^\d+,\d+$/;
+/* rooms by house stage: [rx,ry] (x to the right, y upward = the floor above) */
+const ROOMS_BY_STAGE = {tent:[[0,0]],hut:[[0,0],[1,0]],house:[[0,0],[1,0],[0,1],[1,1]]};
+const ROOM_NAME = {"0_0":"living","1_0":"kitchen","0_1":"bedroom","1_1":"study"};
+const worldRooms = () => ROOMS_BY_STAGE[worldHouseStage()];
 const worldKey = (x,y) => x+","+y;
-const worldBlocked = (x,y) => WORLD_HOUSE.some(h=>h[0]===x&&h[1]===y) || worldKey(x,y)===WORLD_AVATAR;
+const worldBlocked = (x,y,room) => room ? worldKey(x,y)===ROOM_AVATAR : WORLD_HOUSE.some(h=>h[0]===x&&h[1]===y) || worldKey(x,y)===WORLD_AVATAR;
 function worldAreaLvl(area){
   if(!area) return 1;
   let xp=0; state.log.forEach(e=>{ if(e.attr===area) xp+=(e.xp||0); });
@@ -49,11 +61,13 @@ function worldStage(cell,it){
   const days=new Set(state.log.filter(e=>e.date>=d0&&e.xp>0&&(!it.area||e.attr===it.area)&&e.type!=="khair").map(e=>e.date)).size;
   let s=0; WORLD_GROW.forEach((n,i)=>{ if(days>=n) s=i; }); return s;
 }
-function worldPlace(x,y,k){
-  if(worldBlocked(x,y)) return;
+function worldPlace(x,y,k,room){
+  if(worldBlocked(x,y,room)) return;
+  if(room&&!worldRooms().some(r=>r.join("_")===room)) return;
+  if(k&&worldItem(k)&&(worldItem(k).in==="home")!==!!room) return;
   if(!state.world) state.world={cells:{}};
   const it=k?worldItem(k):null; if(k&&(!it||!worldUnlocked(it))) return;
-  const key=worldKey(x,y), cur=worldCells()[key];
+  const key=room?"R"+room+":"+worldKey(x,y):worldKey(x,y), cur=worldCells()[key];
   if(!k&&!(cur&&cur.k)) return;
   if(k&&cur&&cur.k===k) return;
   state.world.cells[key]={k:k||"",ts:Date.now()};
@@ -86,6 +100,24 @@ const W_ART = {
   windmill:()=>`<path d="M16 44 20 20h8l4 24Z" fill="#cdb98d"/><path d="M18 20 24 14l6 6Z" fill="#8a4a2a"/><g stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"><path d="M24 20 8 6M24 20 40 6M24 20 8 34M24 20 40 34"/></g><circle cx="24" cy="20" r="3" fill="#e8b04a"/>`,
   fountain:()=>`<ellipse cx="24" cy="36" rx="19" ry="8" fill="#8a8576"/><ellipse cx="24" cy="34" rx="15" ry="6" fill="#4a8fb3"/><rect x="22" y="16" width="4" height="18" fill="#9a9586"/><path d="M24 16c-8-2-10 6-10 10M24 16c8-2 10 6 10 10" stroke="#9ccbe3" stroke-width="2" fill="none"/>`
 };
+Object.assign(W_ART,{
+  rug:()=>`<rect x="5" y="12" width="38" height="26" rx="6" fill="#8a3a4a"/><rect x="9" y="16" width="30" height="18" rx="4" fill="none" stroke="#e8b04a" stroke-width="2"/><circle cx="24" cy="25" r="4" fill="#e8b04a"/>`,
+  plantpot:()=>`<path d="M16 30h16l-3 14H19Z" fill="#a0603a"/><path d="M24 30c-10-2-12-12-6-18 2 6 6 8 6 18Zm0 0c10-2 12-12 6-18-2 6-6 8-6 18Z" fill="#3f8a45"/>`,
+  bed:()=>`<rect x="5" y="20" width="38" height="20" rx="4" fill="#6b4a2a"/><rect x="8" y="22" width="32" height="14" rx="3" fill="#cdd6e8"/><rect x="9" y="23" width="12" height="8" rx="3" fill="#f2efe6"/><rect x="5" y="14" width="5" height="26" fill="#5a3a1c"/>`,
+  bookshelf:()=>`<rect x="8" y="6" width="32" height="38" rx="2" fill="#6b4a2a"/><g><rect x="11" y="9" width="5" height="12" fill="#c24a3a"/><rect x="17" y="11" width="5" height="10" fill="#3f86ab"/><rect x="23" y="9" width="5" height="12" fill="#e8b04a"/><rect x="30" y="12" width="6" height="9" fill="#52964a"/><rect x="11" y="26" width="6" height="14" fill="#8a6ab0"/><rect x="18" y="28" width="5" height="12" fill="#c24a3a"/><rect x="25" y="26" width="10" height="14" fill="#f2efe6"/></g><path d="M8 23h32" stroke="#3a2a16" stroke-width="2"/>`,
+  sofa:()=>`<rect x="5" y="16" width="38" height="14" rx="6" fill="#4a6a8a"/><rect x="2" y="22" width="9" height="18" rx="4" fill="#3a5a7a"/><rect x="37" y="22" width="9" height="18" rx="4" fill="#3a5a7a"/><rect x="9" y="28" width="30" height="12" rx="4" fill="#5a7a9a"/>`,
+  desk:()=>`<rect x="4" y="20" width="40" height="6" rx="2" fill="#a06a35"/><rect x="7" y="26" width="4" height="16" fill="#6b4a2a"/><rect x="37" y="26" width="4" height="16" fill="#6b4a2a"/><rect x="14" y="8" width="20" height="12" rx="2" fill="#1b2230" stroke="#8a8576" stroke-width="2"/><rect x="18" y="12" width="12" height="4" fill="#3f86ab"/>`,
+  lamp:()=>`<path d="M24 20v22M16 44h16" stroke="#6b4a2a" stroke-width="3"/><circle cx="24" cy="16" r="14" fill="#e8b04a" opacity=".22"/><path d="M14 22 18 8h12l4 14Z" fill="#f6d38a" stroke="#e8b04a" stroke-width="2"/>`,
+  counter:()=>`<rect x="4" y="18" width="40" height="22" rx="3" fill="#8a7a62"/><rect x="4" y="14" width="40" height="6" rx="2" fill="#cdb98d"/><circle cx="14" cy="10" r="4" fill="#8a8576"/><path d="M12 30h10M28 30h10" stroke="#5a4a32" stroke-width="2"/>`,
+  dining:()=>`<ellipse cx="24" cy="26" rx="20" ry="9" fill="#a06a35"/><rect x="21" y="28" width="6" height="14" fill="#6b4a2a"/><circle cx="14" cy="25" r="3" fill="#f2efe6"/><circle cx="34" cy="25" r="3" fill="#f2efe6"/><circle cx="24" cy="24" r="3" fill="#e8b04a"/>`,
+  painting:()=>`<rect x="6" y="8" width="36" height="28" rx="2" fill="#8a5a2b"/><rect x="10" y="12" width="28" height="20" fill="#2f4a6a"/><circle cx="31" cy="19" r="4" fill="#f6d38a"/><path d="M10 32 20 22l8 7 4-4 6 7Z" fill="#3f7a3a"/>`,
+  fireplace:()=>`<rect x="6" y="10" width="36" height="32" rx="3" fill="#6a5a4a"/><rect x="12" y="20" width="24" height="22" rx="8" fill="#1a1410"/><path d="M24 40c-8-2-8-10-2-14 0 4 4 4 4 8 2-2 4-4 2-8 6 4 6 12-4 14Z" fill="#e8923a"/><rect x="4" y="8" width="40" height="5" rx="2" fill="#8a7a62"/>`,
+  curtains:()=>`<rect x="4" y="6" width="40" height="4" fill="#8a5a2b"/><path d="M6 10h14l-2 30H8Z" fill="#8a4a6a"/><path d="M28 10h14l-2 30H30Z" fill="#8a4a6a"/><rect x="20" y="12" width="8" height="22" fill="#9ccbe3" opacity=".5"/>`,
+  cushion:()=>`<rect x="10" y="16" width="28" height="22" rx="8" fill="#c24a5a"/><circle cx="24" cy="27" r="3" fill="#e8b04a"/>`,
+  clock:()=>`<rect x="14" y="4" width="20" height="40" rx="4" fill="#6b4a2a"/><circle cx="24" cy="15" r="7" fill="#f2efe6"/><path d="M24 15V10M24 15l4 2" stroke="#2b2b2b" stroke-width="1.6"/><rect x="18" y="26" width="12" height="14" rx="2" fill="#3a2a16"/><circle cx="24" cy="33" r="3" fill="#e8b04a"/>`,
+  aquarium:()=>`<rect x="5" y="12" width="38" height="26" rx="3" fill="#2f6a8a" stroke="#9ccbe3" stroke-width="2"/><path d="M12 24c4-4 8-4 10 0-2 4-6 4-10 0Z" fill="#e8923a"/><path d="M28 30c3-3 6-3 8 0-2 3-5 3-8 0Z" fill="#e8b04a"/><path d="M10 38c0-6 2-8 2-12M38 38c0-6-2-8-2-10" stroke="#52964a" stroke-width="2" fill="none"/><rect x="4" y="38" width="40" height="5" rx="2" fill="#5a3a1c"/>`,
+  piano:()=>`<rect x="4" y="16" width="40" height="24" rx="3" fill="#1b1b22"/><rect x="7" y="26" width="34" height="11" fill="#f2efe6"/><path d="M13 26v7M19 26v7M25 26v7M31 26v7M37 26v7" stroke="#1b1b22" stroke-width="2"/><rect x="8" y="10" width="32" height="6" rx="2" fill="#2a2a34"/>`
+});
 const W_HOUSE = {
   tent:()=>`<path d="M16 84 48 22l32 62Z" fill="#b99a5a" stroke="#e8b04a" stroke-width="2"/><path d="M48 22v62M32 84l16-30 16 30" stroke="#6b4a2a" stroke-width="2" fill="none"/><path d="M40 84l8-20 8 20Z" fill="#3a2a16"/>`,
   hut:()=>`<rect x="18" y="46" width="60" height="38" fill="#8a5a2b"/><path d="M10 48 48 16l38 32Z" fill="#6b4a2a" stroke="#e8b04a" stroke-width="2"/><rect x="40" y="58" width="16" height="26" rx="2" fill="#3a2a16"/><rect x="24" y="56" width="10" height="10" fill="#f6d38a"/><rect x="62" y="56" width="10" height="10" fill="#f6d38a"/>`,
@@ -98,28 +130,55 @@ function worldBox(list,hs,avatarHTML,interactive){
   for(let y=0;y<N;y++) for(let x=0;x<N;x++) g+=`<rect x="${x*C+1}" y="${y*C+1}" width="${C-2}" height="${C-2}" rx="6" fill="${(x+y)%2?"#223520":"#1f301b"}"/>`;
   list.forEach(([x,y,k,st])=>{ if(!(x>=0&&x<N&&y>=0&&y<N&&W_ART[k])||worldBlocked(x,y)) return; g+=`<g transform="translate(${x*C} ${y*C})">${W_ART[k](Math.max(0,Math.min(2,st|0)))}</g>`; });
   g+=`<g transform="translate(${3*C} ${3*C})">${(W_HOUSE[hs]||W_HOUSE.tent)()}</g>`;
+  if(interactive) g+=`<rect class="whouse" data-a="houseOpen" x="${3*C}" y="${3*C}" width="${2*C}" height="${2*C}" fill="transparent" role="button" aria-label="${t("wd_enter")}"/>`;
   if(interactive) for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(!worldBlocked(x,y)) g+=`<rect class="wc" data-a="wcell" data-x="${x}" data-y="${y}" x="${x*C}" y="${y*C}" width="${C}" height="${C}" fill="transparent"/>`;
   return `<div class="wbox">${g}</svg><div class="wavatar" aria-hidden="true">${avatarHTML}</div></div>`;
 }
 /* what a friend may see: ids, squares and growth stage only */
 function worldForCard(){
-  const out=[]; Object.keys(worldCells()).forEach(k=>{ const c=worldCells()[k], it=c.k&&worldItem(c.k); if(it){ const [x,y]=k.split(",").map(Number); out.push([x,y,it.id,worldStage(c,it)]); } });
+  const out=[]; Object.keys(worldCells()).filter(k=>GARDEN_KEY.test(k)).forEach(k=>{ const c=worldCells()[k], it=c.k&&worldItem(c.k); if(it){ const [x,y]=k.split(",").map(Number); out.push([x,y,it.id,worldStage(c,it)]); } });
   return out;
 }
+function worldPalette(home,sel){
+  return WORLD_ITEMS.filter(i=>(i.in==="home")===home).map(it=>{ const ok=worldUnlocked(it), on=sel===it.id;
+    return `<button class="witem ${on?"on":""}" data-a="wpick" data-k="${it.id}" ${ok?"":"disabled"} aria-pressed="${on}"><svg viewBox="0 0 48 48" aria-hidden="true">${W_ART[it.id](2)}</svg><span>${t("wi_"+it.id)}</span>${ok?"":`<small>${it.price?t("wd_inShop"):t("wd_locked",{a:attrName(it.area),n:it.need})}</small>`}</button>`; }).join("");
+}
+function worldTools(sel){
+  return `<div class="acts" style="margin-top:10px"><button class="btn sm ${sel==="erase"?"gold":""}" data-a="wpick" data-k="erase" aria-pressed="${sel==="erase"}">${t("wd_erase")}</button><span class="muted">${sel?(sel==="erase"?t("wd_eraseHint"):t("wd_placeHint")):t("wd_pickHint")}</span></div>`;
+}
+/* one room: a 6x6 floor; arrows go to the neighbouring rooms that exist; the exit arrow (other colour) is in the entrance room */
+function roomBox(room,interactive){
+  const N=ROOM_N, C=WORLD_CELL, S=N*C, rooms=worldRooms(), cells=worldCells();
+  let g=`<svg class="wgrid wroom" viewBox="0 0 ${S} ${S}" role="img" aria-label="${t("wd_room_"+ROOM_NAME[room])}"><rect width="${S}" height="${S}" rx="10" fill="#2a1f14" stroke="#e8b04a" stroke-opacity=".5" stroke-width="3"/>`;
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++) g+=`<rect x="${x*C+1}" y="${y*C+1}" width="${C-2}" height="${C-2}" rx="4" fill="${(x+y)%2?"#3a2a18":"#35271a"}"/>`;
+  Object.keys(cells).forEach(k=>{ const m=k.match(/^R([0-9]+_[0-9]+):(\d+),(\d+)$/); if(!m||m[1]!==room) return; const c=cells[k], it=c.k&&worldItem(c.k); if(!it||it.in!=="home") return;
+    g+=`<g transform="translate(${m[2]*C} ${m[3]*C})">${W_ART[it.id](2)}</g>`; });
+  if(interactive) for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(!worldBlocked(x,y,room)) g+=`<rect class="wc" data-a="wcell" data-x="${x}" data-y="${y}" x="${x*C}" y="${y*C}" width="${C}" height="${C}" fill="transparent"/>`;
+  g+=`</svg>`;
+  return `<div class="wbox wroombox">${g}<div class="wavatar wroomav" aria-hidden="true">${avatarSVG("me")}</div></div>`;
+}
+function vRoom(){
+  const sel=ui.world.sel, room=ui.world.room, [rx,ry]=room.split("_").map(Number), rooms=worldRooms();
+  const has=(a,b)=>rooms.some(r=>r[0]===a&&r[1]===b), go=(a,b)=>a+"_"+b;
+  const arrow=(dir,a,b,label)=>has(a,b)?`<button class="warrow warrow-${dir}" data-a="roomGo" data-r="${go(a,b)}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${{up:"M12 5 4 15h16Z",down:"M12 19 4 9h16Z",left:"M5 12 15 4v16Z",right:"M19 12 9 4v16Z"}[dir]}" fill="currentColor"/></svg></button>`:"";
+  const exit=room==="0_0"?`<button class="warrow warrow-exit" data-a="houseExit" aria-label="${t("wd_exit")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h8v3H8v10h5v3Zm9-4 4-4-4-4v3H9v2h5Z" fill="currentColor"/></svg><span>${t("wd_exit")}</span></button>`:"";
+  return `<div class="card"><div class="row"><h3 class="grow">${t("wd_room_"+ROOM_NAME[room])}</h3><span class="muted">${t("wd_seedsHave",{n:seeds()})}</span></div>
+    <div class="wnav"><div class="wnav-up">${arrow("up",rx,ry+1,t("wd_up"))}</div>
+      <div class="wnav-mid"><div class="wnav-l">${arrow("left",rx-1,ry,t("wd_left"))}</div>${roomBox(room,true)}<div class="wnav-r">${arrow("right",rx+1,ry,t("wd_right"))}</div></div>
+      <div class="wnav-down">${arrow("down",rx,ry-1,t("wd_down"))}${exit}</div></div>
+    ${worldTools(sel)}</div>
+  <div class="card"><h3>${t("wd_furniture")}</h3><div class="witems">${worldPalette(true,sel)}</div><p class="muted">${t("wd_note")}</p></div>`;
+}
 function vWorld(){
-  if(!ui.world) ui.world={sel:null};
+  if(!ui.world) ui.world={sel:null,room:null};
+  if(ui.world.room) return `<div class="row" style="margin-bottom:10px"><button class="btn sm" data-a="advHome">${t("adv_toHome")}</button></div>`+vRoom();
   const sel=ui.world.sel;
   const g=worldBox(worldForCard(),worldHouseStage(),avatarSVG("me"),true);
-  const pal=WORLD_ITEMS.map(it=>{ const ok=worldUnlocked(it), on=sel===it.id;
-    return `<button class="witem ${on?"on":""}" data-a="wpick" data-k="${it.id}" ${ok?"":"disabled"} aria-pressed="${on}"><svg viewBox="0 0 48 48" aria-hidden="true">${W_ART[it.id](2)}</svg><span>${t("wi_"+it.id)}</span>${ok?"":`<small>${it.price?t("wd_inShop"):t("wd_locked",{a:attrName(it.area),n:it.need})}</small>`}</button>`; }).join("");
   return `<div class="row" style="margin-bottom:10px"><button class="btn sm" data-a="advHome">${t("adv_toHome")}</button></div>
   <div class="card"><h3>${t("wd_title")}</h3><p class="muted">${t("wd_intro")}</p><p class="muted">${t("wd_seedsHave",{n:seeds()})}</p>
-    ${g}
-    <div class="acts" style="margin-top:10px"><button class="btn sm ${sel==="erase"?"gold":""}" data-a="wpick" data-k="erase" aria-pressed="${sel==="erase"}">${t("wd_erase")}</button><span class="muted">${sel?(sel==="erase"?t("wd_eraseHint"):t("wd_placeHint")):t("wd_pickHint")}</span></div></div>
-  <div class="card"><h3>${t("wd_items")}</h3><div class="witems">${pal}</div><p class="muted">${t("wd_note")}</p></div>`;
+    ${g}${worldTools(sel)}</div>
+  <div class="card"><h3>${t("wd_items")}</h3><div class="witems">${worldPalette(false,sel)}</div><p class="muted">${t("wd_note")}</p></div>`;
 }
-
-/* the garden store (a tab in Shop): items bought once, then placeable anywhere in the garden */
 function vWorldShop(){
   const items=WORLD_ITEMS.filter(i=>i.price), own=new Set(worldBought().map(b=>b.id));
   const cell=it=>{ const has=own.has(it.id), ok=it.cur==="seeds"?seeds()>=it.price:coins()>=it.price;
@@ -127,6 +186,5 @@ function vWorldShop(){
       <div class="row"><span class="muted grow">${has?t("wd_owned"):`${it.price} ${it.cur==="seeds"?t("wd_seedWord"):t("coinWord")}`}</span>${has?"":`<button class="btn gold sm" data-a="wbuy" data-id="${it.id}" ${ok?"":"disabled"}>${t("sh_buy")}</button>`}</div></div>`; };
   return `<div class="card"><div class="row"><h3 class="grow">${t("wd_shopT")}</h3><span class="coins" aria-label="${t("wd_seedWord")}">${ico("service")} <b>${seeds()}</b></span><span class="coins" aria-label="${t("coinWord")}">${ico("coin")} <b>${coins()}</b></span></div>
     <p class="muted">${t("wd_shopNote")}</p>
-    <h4>${t("wd_withSeeds")}</h4><div class="grid">${items.filter(i=>i.cur==="seeds").map(cell).join("")}</div>
-    <h4 style="margin-top:14px">${t("wd_withCoins")}</h4><div class="grid">${items.filter(i=>i.cur==="coins").map(cell).join("")}</div></div>`;
+    ${[["garden",t("wd_forGarden")],["home",t("wd_forHome")]].map(([w,l])=>`<h4 style="margin-top:14px">${l}</h4><div class="grid">${items.filter(i=>(i.in==="home")===(w==="home")).map(cell).join("")}</div>`).join("")}</div>`;
 }
