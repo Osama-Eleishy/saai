@@ -1,5 +1,29 @@
 # Backlog & ideas (single place to park things — review at each milestone)
 
+## Priority board (owner + Claude, 2026-12-17)
+Rank 10 = do first, 1 = last. MoSCoW: M must, S should, C could, W won't now. Ranks are a simple start; when the list grows we can switch to a weighted score (see "How we rank" below).
+
+| Rank | MoSCoW | Item |
+|---|---|---|
+| 10 | M | Gentle reminders (the most important ones get priority; kind wording, never guilt) |
+| 9 | M | Onboarding: 3 picture screens with short text, skippable, shown once after the first sign-up |
+| 9 | M | Pilot with ~5 people the owner knows (2–3 weeks) after the dashboard is ready |
+| 8 | M | Management dashboard v1 (tabs: Stats, Users, Content/Gear to edit, Tasks) + basic usage events |
+| 8 | M | Split `index.html` into css/ and js/ files (no build step) before the next big feature |
+| 7 | S | Friend-code guessing limit: 10 wrong tries, then a 5-minute pause (server side) |
+| 6 | S | Goals redesign (a goal works like a habit with levels; no need to link habits) |
+| 6 | S | Private good deed (one tap, no name, small reward, shared with nobody) |
+| 6 | S | Check invite gifts on the server (today the app grants them) |
+| 5 | S | More page as icon tiles |
+| 5 | C | Avatar look shop: clothes/colours for the "me" character (the only revenue idea for now) |
+| 4 | C | Tiny garden: a few plants you water, a small house built from what you earn (also for players who skip raids) |
+| 3 | W | Regions 3+ and bosses 3–10: frozen until the pilot shows people come back |
+| 2 | W | AI features: not needed now; if ever, never for XP |
+
+### How we rank
+- Now: a number 1–10 plus MoSCoW, decided together.
+- Later (optional weighted score): Priority 1–5, Business value 1–5, User interest 1–5, each times a weight (weights add up to 10), so the maximum is 50. Higher = earlier. Start using it when the board has 30+ items.
+
 ## Next, in order (refreshed 2026-12-15 after the integration build)
 1. Owner review on real devices (fonts, date picker, cards, trials) and his list of edge cases.
 2. Tune trial balance with real play (trials are intentionally easy at the unlock threshold), add more side quests and a second region.
