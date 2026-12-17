@@ -76,6 +76,7 @@ document.addEventListener("click",ev=>{
     case "mapBack": ui.mapRegion=null; render(); break;
     case "advHome": ui.advView="home"; ui.mapRegion=null; render(); break;
     case "frWorld": { const f=soc.friends.find(x=>x.friend_id===id); if(f&&f.card) friendWorldModal(f); break; }
+    case "wbuy": worldBuy(id); break;
     case "worldOpen": ui.advView="world"; render(); window.scrollTo(0,0); break;
     case "wpick": ui.world=ui.world||{sel:null}; ui.world.sel=ui.world.sel===el.dataset.k?null:el.dataset.k; render(); break;
     case "wcell": { const k=ui.world&&ui.world.sel; if(k) worldPlace(+el.dataset.x,+el.dataset.y,k==="erase"?"":k); break; }

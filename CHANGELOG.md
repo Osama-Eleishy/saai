@@ -1,5 +1,9 @@
 # Changelog
 
+## Garden store and seeds
+The Shop has a third tab, "Your world". Seeds are the garden currency: 1 seed per 5 XP from real actions only (habits, resisting, goal check-ins, goal finishes, good deeds); Journey, Arena, Raid and titles give none, and old history counts too. With seeds you buy pond, oak, cherry tree, pavilion and windmill; with normal coins tulips, hedge, wooden fence and rocks. An item is bought once and can be placed any number of times. No real-money items yet.
+How to verify: 1) Shop > Your world: seed and coin balances on top. 2) Do a habit: seeds go up. 3) Buy the pond: seeds drop by its price, button changes to "Owned". 4) Your world: the pond is now available to place.
+
 ## Friends can visit your garden
 A friend's card now has a "Visit garden" button: his garden opens read-only (no tapping, no changes) with the house, plants at their growth stage and his character in front. Only squares, item ids and growth stages travel; it follows the same "share my card" switch as the rest of the card.
 How to verify: 1) With a friend who has placed a few items, open his card and press "Visit garden". 2) You can look but not place anything. 3) Turn off sharing on his side: the card (and garden) becomes private.

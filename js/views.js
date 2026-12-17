@@ -149,9 +149,9 @@ function vReport(){
   return h;
 }
 function vShop(){
-  const view=ui.shopView==="adv"?"adv":"treats";
-  const tabs=viewTabs("shopView",view,[["treats",t("sh_treats")],["adv",t("sh_adv")]]);
-  return tabs+(view==="adv"?vBoxes():vTreats());
+  const view=ui.shopView==="adv"||ui.shopView==="world"?ui.shopView:"treats";
+  const tabs=viewTabs("shopView",view,[["treats",t("sh_treats")],["adv",t("sh_adv")],["world",t("wd_tile")]]);
+  return tabs+(view==="adv"?vBoxes():view==="world"?vWorldShop():vTreats());
 }
 function vTreats(){
   const c=coins();

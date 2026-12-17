@@ -27,9 +27,26 @@ module.exports = async (t) => {
   t.check(await ev(() => { const h = worldHouseStage(); return ['tent', 'hut', 'house'].includes(h); }) && await ev(() => worldHouseStage()) === 'tent', 'a beginner has a tent');
   await p.waitForSelector('.wavatar svg');
   t.check(await p.locator('.wavatar svg').count() === 1, 'your blank-faced character stands in front of the house');
+  // seeds + garden store
+  const S0 = await ev(() => seeds());
+  await ev(() => { state.log.push({ id: 'sd1', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 100, coins: 10, date: today(), ts: Date.now() }, { id: 'sd2', type: 'adv', attr: 'work', label: 'story', xp: 500, coins: 0, date: today(), ts: Date.now() }, { id: 'sd3', type: 'title', label: 'x', titleId: 'x', xp: 500, coins: 0, date: today(), ts: Date.now() }); });
+  t.check(await ev(() => seeds()) === S0 + 20, 'seeds come from real actions only: 100 XP of a habit = 20 seeds; Journey and title XP give none');
+  await ev(() => worldBuy('windmill'));
+  t.check(await ev(() => worldBought().length) === 0, 'not enough seeds: nothing is bought');
+  await ev(() => { state.log.push({ id: 'sd4', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 1000, coins: 0, date: today(), ts: Date.now() }); });
+  const S1 = await ev(() => seeds()); await ev(() => { worldBuy('pond'); worldBuy('pond'); });
+  t.check(await ev(() => seeds()) === S1 - 60 && await ev(() => worldBought().filter(b => b.id === 'pond').length) === 1, 'buying with seeds costs the price once; a second buy does nothing');
+  await ev(() => { worldPlace(6, 6, 'pond'); worldPlace(6, 5, 'pond'); });
+  t.check(await ev(() => worldCells()['6,6'].k === 'pond' && worldCells()['6,5'].k === 'pond'), 'a bought item can be placed any number of times');
+  await ev(() => state.log.push({ id: 'cc1', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 0, coins: 100, date: today(), ts: Date.now() }));
+  const C1 = await ev(() => coins()); await ev(() => worldBuy('tulip'));
+  t.check(await ev(() => coins()) === C1 - 15 && await ev(() => state.log.some(e => e.type === 'wbuy' && e.coins === -15 && e.xp === 0)), 'coin items cost normal coins and are logged as a purchase with no XP');
+  t.check(await ev(() => mergeStates({ world: { cells: {}, bought: [{ id: 'oak' }] } }, { world: { cells: {}, bought: [{ id: 'pond' }] } }).world.bought.length) === 2, 'two devices merge their bought items');
+  await t.goTab(p, 'shop'); await p.click('[data-a=shopView][data-v=world]'); await p.waitForSelector('[data-a=wbuy]');
+  t.check(await p.locator('[data-a=wbuy]').count() >= 5 && /تقدر|Owned|عندك/.test(await p.textContent('.main')), 'the Shop has a garden tab listing items to buy and what you own');
   // visiting: the card carries only squares, item ids and growth stages; a friend's garden is read-only and sanitised
   const card = await ev(() => myCard());
-  t.check(Array.isArray(card.wd) && card.wd.every(a => a.length === 4 && typeof a[2] === 'string') && card.hs === 'tent' && !/ts"/.test(JSON.stringify(card.wd)), 'my card carries the garden as [x, y, item id, stage] only');
+  t.check(Array.isArray(card.wd) && card.wd.every(a => a.length === 4 && typeof a[2] === 'string') && ['tent', 'hut', 'house'].includes(card.hs) && !/ts"/.test(JSON.stringify(card.wd)), 'my card carries the garden as [x, y, item id, stage] only');
   await ev(() => friendWorldModal({ friend_id: 'f1', name: '<img src=x onerror=window.__x=1>', card: { v: 1, xp: 10, ax: {}, char: { gender: 'm', skin: 0, robe: 0 }, eq: {}, ab: {}, sh: 0, hs: 'house', wd: [[0, 0, 'flower', 1], [9, 9, 'flower', 0], [1, 1, 'nope', 0], [3, 3, 'fruit', 2], [2, 2, 'fountain', 'x'], 'junk'] } }));
   await p.waitForSelector('.tm .wgrid');
   t.check(await p.locator('.tm .wgrid .wc').count() === 0 && await ev(() => window.__x === undefined), 'a friend garden has no tap targets and the name is escaped');

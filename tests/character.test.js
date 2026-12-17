@@ -16,7 +16,7 @@ module.exports = async (t) => {
   await t.goTab(p, 'more');
   t.check(await p.locator('.morelist [data-v=gear]').count() === 0, 'gear is no longer under More');
   await t.goTab(p, 'shop');
-  t.check(await p.locator('.tabseg button').count() === 2 && await p.locator('[data-a=buy]').count() >= 1 && await p.locator('[data-a=grBuy]').count() === 0, 'Shop opens on My rewards');
+  t.check(await p.locator('.tabseg button').count() === 3 && await p.locator('[data-a=buy]').count() >= 1 && await p.locator('[data-a=grBuy]').count() === 0, 'Shop opens on My rewards');
   t.check(await p.locator('header.top .coins').count() === 0 && await p.locator('.card .row .coins').count() === 1, 'Shop: the coins moved from the header to sit beside the add-reward button');
   await p.click('[data-a=shopForm]'); t.check(await p.locator('.emojis button').count() >= 40, 'the reward form offers many icons'); await p.click('.modal [data-a=close]');
   await p.click('[data-a=shopView][data-v=adv]'); await p.waitForSelector('[data-a=grBuy]');

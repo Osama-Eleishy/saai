@@ -12,8 +12,25 @@ const WORLD_ITEMS = [
   {id:"bench",area:"relationships",need:2},{id:"table",area:"relationships",need:4},
   {id:"lantern",area:"spirit",need:2},{id:"starlamp",area:"spirit",need:4},
   {id:"workbench",area:"work",need:2},{id:"shed",area:"work",need:4},
-  {id:"well",area:"service",need:2},{id:"fountain",area:"service",need:4}
+  {id:"well",area:"service",need:2},{id:"fountain",area:"service",need:4},
+  /* shop items: bought once (with normal coins or with seeds), then placeable without limit */
+  {id:"tulip",plant:true,cur:"coins",price:15},{id:"hedge",plant:true,cur:"coins",price:20},{id:"fence",cur:"coins",price:15},{id:"rocks",cur:"coins",price:10},
+  {id:"pond",cur:"seeds",price:60},{id:"oak",plant:true,cur:"seeds",price:80},{id:"cherry",plant:true,cur:"seeds",price:100},
+  {id:"pavilion",cur:"seeds",price:150},{id:"windmill",cur:"seeds",price:220}
 ];
+/* Seeds: the garden currency. Earned from 100% real-life actions only (never from Journey, Arena or Raid): 1 seed per 5 XP of
+   habits, resisting, goal check-ins, goal finishes and good deeds. Derived from the log, so old history counts too. */
+const SEED_TYPES=["done","resist","goal","gfin","khair"], SEED_PER_XP=5;
+const worldBought = () => (state.world&&state.world.bought)||[];
+const seedsEarned = () => Math.floor(state.log.reduce((a,e)=>a+(SEED_TYPES.includes(e.type)?(e.xp||0):0),0)/SEED_PER_XP);
+const seeds = () => Math.max(0, seedsEarned()-worldBought().filter(b=>b.cur==="seeds").reduce((a,b)=>a+(b.price||0),0));
+function worldBuy(id){
+  const it=worldItem(id); if(!it||!it.price||worldBought().some(b=>b.id===id)) return;
+  if(it.cur==="seeds"?seeds()<it.price:coins()<it.price){ if(it.cur==="seeds") toast(t("wd_noSeeds")); else toast(t("tt_notEnough")); return; }
+  if(it.cur==="coins") addEntry({type:"wbuy",item:id,label:id,xp:0,coins:-it.price});
+  state.world.bought=worldBought().concat([{id,cur:it.cur,price:it.price,ts:Date.now()}]);
+  toast(t("wd_bought",{n:t("wi_"+id)})); afterChange();
+}
 const worldItem = k => WORLD_ITEMS.find(i=>i.id===k);
 const worldCells = () => (state.world&&state.world.cells)||{};
 const worldKey = (x,y) => x+","+y;
@@ -23,7 +40,7 @@ function worldAreaLvl(area){
   let xp=0; state.log.forEach(e=>{ if(e.attr===area) xp+=(e.xp||0); });
   return levelInfo(xp).lvl;
 }
-const worldUnlocked = it => worldAreaLvl(it.area)>=it.need;
+const worldUnlocked = it => it.price?worldBought().some(b=>b.id===it.id):worldAreaLvl(it.area)>=it.need;
 function worldHouseStage(){ const l=levelInfo(xpTotal()).lvl; let s="tent"; WORLD_HOUSE_AT.forEach(([n,k])=>{ if(l>=n) s=k; }); return s; }
 /* growth: distinct days with a logged action in the item's area (any area for generic plants) since it was planted */
 function worldStage(cell,it){
@@ -58,6 +75,15 @@ const W_ART = {
   workbench:()=>`<rect x="5" y="22" width="38" height="7" rx="2" fill="#a06a35"/><rect x="8" y="29" width="4" height="13" fill="#6b4a2a"/><rect x="36" y="29" width="4" height="13" fill="#6b4a2a"/><path d="M14 22l5-9 5 9" fill="none" stroke="#8a8576" stroke-width="3"/><rect x="28" y="16" width="10" height="6" fill="#8a8576"/>`,
   shed:()=>`<rect x="8" y="22" width="32" height="20" fill="#8a5a2b"/><path d="M5 24 24 8l19 16Z" fill="#6b4a2a"/><rect x="19" y="28" width="10" height="14" fill="#3a2a16"/><rect x="31" y="27" width="6" height="6" fill="#e8b04a" opacity=".7"/>`,
   well:()=>`<ellipse cx="24" cy="36" rx="14" ry="6" fill="#8a8576"/><rect x="10" y="26" width="28" height="10" fill="#9a9586"/><ellipse cx="24" cy="26" rx="14" ry="5" fill="#4a8fb3"/><path d="M12 26V12M36 26V12M10 12h28" stroke="#6b4a2a" stroke-width="3" fill="none"/>`,
+  tulip:s=>`<g stroke="#4f8a3f" stroke-width="2">${[[12,36],[24,32],[36,36]].slice(0,s+1).map(p=>`<path d="M${p[0]} 44V${p[1]}"/>`).join("")}</g>${[[12,36],[24,32],[36,36]].slice(0,s+1).map(p=>`<path d="M${p[0]-4} ${p[1]-1}q4 8 8 0l-2-7-2 3-2-3Z" fill="#c24a5a"/>`).join("")}`,
+  hedge:s=>`<rect x="4" y="${30-s*4}" width="40" height="${14+s*4}" rx="7" fill="#2f6a34"/><rect x="8" y="${32-s*4}" width="32" height="6" rx="3" fill="#3f8a45"/>`,
+  fence:()=>`<g fill="#a06a35"><rect x="6" y="16" width="5" height="26"/><rect x="21" y="16" width="5" height="26"/><rect x="36" y="16" width="5" height="26"/><rect x="4" y="22" width="40" height="4"/><rect x="4" y="32" width="40" height="4"/></g>`,
+  rocks:()=>`<ellipse cx="18" cy="34" rx="11" ry="8" fill="#8a8576"/><ellipse cx="33" cy="36" rx="8" ry="6" fill="#9a9586"/><ellipse cx="16" cy="31" rx="5" ry="3" fill="#a9a595"/>`,
+  pond:()=>`<ellipse cx="24" cy="30" rx="21" ry="13" fill="#6b5a3a"/><ellipse cx="24" cy="30" rx="18" ry="10" fill="#3f86ab"/><ellipse cx="18" cy="28" rx="6" ry="2.5" fill="#9ccbe3" opacity=".6"/><ellipse cx="33" cy="33" rx="4" ry="2" fill="#52964a"/>`,
+  oak:s=>`<rect x="21" y="26" width="6" height="18" fill="#5a3a1c"/><circle cx="24" cy="${22-s}" r="${[10,15,19][s]}" fill="#2f6a34"/><circle cx="${18-s}" cy="${18-s}" r="${[5,8,10][s]}" fill="#3f8a45"/>`,
+  cherry:s=>`<rect x="22" y="28" width="4" height="16" fill="#6b4a2a"/><circle cx="24" cy="${24-s}" r="${[9,14,18][s]}" fill="#e8a0b8"/>${s>0?`<circle cx="${17}" cy="20" r="${3+s}" fill="#f4c5d3"/><circle cx="31" cy="18" r="${3+s}" fill="#f4c5d3"/>`:""}`,
+  pavilion:()=>`<path d="M6 20 24 6l18 14Z" fill="#8a4a2a" stroke="#e8b04a" stroke-width="2"/><g fill="#d8c79a"><rect x="9" y="20" width="4" height="22"/><rect x="35" y="20" width="4" height="22"/></g><rect x="6" y="40" width="36" height="4" fill="#8a8576"/>`,
+  windmill:()=>`<path d="M16 44 20 20h8l4 24Z" fill="#cdb98d"/><path d="M18 20 24 14l6 6Z" fill="#8a4a2a"/><g stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"><path d="M24 20 8 6M24 20 40 6M24 20 8 34M24 20 40 34"/></g><circle cx="24" cy="20" r="3" fill="#e8b04a"/>`,
   fountain:()=>`<ellipse cx="24" cy="36" rx="19" ry="8" fill="#8a8576"/><ellipse cx="24" cy="34" rx="15" ry="6" fill="#4a8fb3"/><rect x="22" y="16" width="4" height="18" fill="#9a9586"/><path d="M24 16c-8-2-10 6-10 10M24 16c8-2 10 6 10 10" stroke="#9ccbe3" stroke-width="2" fill="none"/>`
 };
 const W_HOUSE = {
@@ -85,10 +111,22 @@ function vWorld(){
   const sel=ui.world.sel;
   const g=worldBox(worldForCard(),worldHouseStage(),avatarSVG("me"),true);
   const pal=WORLD_ITEMS.map(it=>{ const ok=worldUnlocked(it), on=sel===it.id;
-    return `<button class="witem ${on?"on":""}" data-a="wpick" data-k="${it.id}" ${ok?"":"disabled"} aria-pressed="${on}"><svg viewBox="0 0 48 48" aria-hidden="true">${W_ART[it.id](2)}</svg><span>${t("wi_"+it.id)}</span>${ok?"":`<small>${t("wd_locked",{a:attrName(it.area),n:it.need})}</small>`}</button>`; }).join("");
+    return `<button class="witem ${on?"on":""}" data-a="wpick" data-k="${it.id}" ${ok?"":"disabled"} aria-pressed="${on}"><svg viewBox="0 0 48 48" aria-hidden="true">${W_ART[it.id](2)}</svg><span>${t("wi_"+it.id)}</span>${ok?"":`<small>${it.price?t("wd_inShop"):t("wd_locked",{a:attrName(it.area),n:it.need})}</small>`}</button>`; }).join("");
   return `<div class="row" style="margin-bottom:10px"><button class="btn sm" data-a="advHome">${t("adv_toHome")}</button></div>
-  <div class="card"><h3>${t("wd_title")}</h3><p class="muted">${t("wd_intro")}</p>
+  <div class="card"><h3>${t("wd_title")}</h3><p class="muted">${t("wd_intro")}</p><p class="muted">${t("wd_seedsHave",{n:seeds()})}</p>
     ${g}
     <div class="acts" style="margin-top:10px"><button class="btn sm ${sel==="erase"?"gold":""}" data-a="wpick" data-k="erase" aria-pressed="${sel==="erase"}">${t("wd_erase")}</button><span class="muted">${sel?(sel==="erase"?t("wd_eraseHint"):t("wd_placeHint")):t("wd_pickHint")}</span></div></div>
   <div class="card"><h3>${t("wd_items")}</h3><div class="witems">${pal}</div><p class="muted">${t("wd_note")}</p></div>`;
+}
+
+/* the garden store (a tab in Shop): items bought once, then placeable anywhere in the garden */
+function vWorldShop(){
+  const items=WORLD_ITEMS.filter(i=>i.price), own=new Set(worldBought().map(b=>b.id));
+  const cell=it=>{ const has=own.has(it.id), ok=it.cur==="seeds"?seeds()>=it.price:coins()>=it.price;
+    return `<div class="item"><div class="row"><svg viewBox="0 0 48 48" style="width:48px;height:48px" aria-hidden="true">${W_ART[it.id](2)}</svg><b class="grow">${t("wi_"+it.id)}</b></div>
+      <div class="row"><span class="muted grow">${has?t("wd_owned"):`${it.price} ${t(it.cur==="seeds"?"wd_seedWord":"coinWord")}`}</span>${has?"":`<button class="btn gold sm" data-a="wbuy" data-id="${it.id}" ${ok?"":"disabled"}>${t("sh_buy")}</button>`}</div></div>`; };
+  return `<div class="card"><div class="row"><h3 class="grow">${t("wd_shopT")}</h3><span class="coins" aria-label="${t("wd_seedWord")}">${ico("service")} <b>${seeds()}</b></span><span class="coins" aria-label="${t("coinWord")}">${ico("coin")} <b>${coins()}</b></span></div>
+    <p class="muted">${t("wd_shopNote")}</p>
+    <h4>${t("wd_withSeeds")}</h4><div class="grid">${items.filter(i=>i.cur==="seeds").map(cell).join("")}</div>
+    <h4 style="margin-top:14px">${t("wd_withCoins")}</h4><div class="grid">${items.filter(i=>i.cur==="coins").map(cell).join("")}</div></div>`;
 }
