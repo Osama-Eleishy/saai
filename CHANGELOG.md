@@ -1,5 +1,9 @@
 # Changelog
 
+## More page as icon tiles
+The More page is now a grid of big icon tiles (2 columns on a phone, 3 on a wide screen) instead of a list of rows; Goals has its own target icon instead of the Journey compass.
+How to verify: 1) More: six tiles with icons. 2) Tap each: it opens the right page. 3) Arabic and English both look balanced.
+
 ## Private good deed
 A quiet button on Today: "I did a good deed today". One tap a day gives 10 XP and 5 coins in the service area; tapping again the same day takes it back. It stores no name or text, shows no counter or streak, never appears in friend cards, share cards or usage events, and the app says nothing about acceptance.
 How to verify: 1) Today: the button sits under your habits with the line "just between you and yourself". 2) Tap: reward, button changes to "Recorded today". 3) Tap again: it is taken back. 4) Open a friend card of yours: nothing about it.

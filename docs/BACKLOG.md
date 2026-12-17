@@ -16,7 +16,7 @@ Rank 10 = do first, 1 = last. MoSCoW: M must, S should, C could, W won't now. Ra
 | 6 | S | Private good deed: **v1 done 2026-12-17** (one tap a day, 10 XP + 5 coins in the service area, no text, no counter, not shared) |
 | 6 | C | Invite gifts check on the server: **assessed 2026-12-17, parked** (see the note under Friends follow-ups) |
 | 6 | S | Check invite gifts on the server (today the app grants them) |
-| 5 | S | More page as icon tiles |
+| 5 | S | More page as icon tiles: **done 2026-12-17** |
 | 5 | C | Avatar look shop: clothes/colours for the "me" character (the only revenue idea for now) |
 | 4 | C | Tiny garden: a few plants you water, a small house built from what you earn (also for players who skip raids) |
 | 3 | W | Regions 3+ and bosses 3–10: frozen until the pilot shows people come back |

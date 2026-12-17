@@ -3,7 +3,7 @@
 const TAB_KEYS = ["home","adv","char","shop","more","report","log","settings","referral","friends","notifs"];
 const NAV_ITEMS = [["home","sun"],["adv","compass"],["char","person"],["shop","bag"],["more","dots"]], MORE_KEYS = ["more","goals","report","log","settings","referral","friends"];
 function vMore(){
-  return `<div class="morelist">`+[["goals","compass"],["friends","users"],["referral","gift"],["report","report"],["log","log"],["settings","settings"]].map(([k,ic])=>`<button data-a="tab" data-v="${k}">${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</div>`;
+  return `<div class="morelist">`+[["goals","work"],["friends","users"],["referral","gift"],["report","report"],["log","log"],["settings","settings"]].map(([k,ic])=>`<button data-a="tab" data-v="${k}">${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</div>`;
 }
 function render(){
   const app=$("app");
