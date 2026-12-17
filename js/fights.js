@@ -388,6 +388,7 @@ function vMe(){
     <label>${t("c_skin")}</label><div>${SKIN.map((s,i)=>`<button class="sw ${(c.skin??0)===i?"on":""}" style="background:${s}" data-a="setc" data-k="skin" data-v="${i}" aria-label="${t("c_skin")} ${i+1}"></button>`).join("")}</div>
     <label>${t("c_robe")}</label><div>${ROBE.map((s,i)=>`<button class="sw ${(c.robe??0)===i?"on":""}" style="background:${s}" data-a="setc" data-k="robe" data-v="${i}" aria-label="${t("c_robe")} ${i+1}"></button>`).join("")}</div>
     <div class="acts"><button class="btn sm" data-a="profileForm">${t("c_editProfile")}</button></div><p class="muted" style="margin-top:6px">${t("c_note")}</p></details></div>`;
+  h+=vWardrobe();
   h+=`<div class="card"><h3>${t("c_attrs")}</h3><div class="atiles">`+ATTRS.map(a=>{ const v=attrXp(a.id), lv=1+Math.floor(v/100), r=v%100;
     return `<div class="atile a-${a.id}"><div class="ring" style="--p:${r}%"><span>${a.icon}</span></div><b>${attrName(a.id)}</b><small>${t("c_attrLv",{n:lv,x:v})}</small></div>`; }).join("")+`</div></div>`;
   const tier=rankTier(li.lvl), nxt=RANK_AT[tier]; 

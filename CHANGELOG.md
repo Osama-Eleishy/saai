@@ -1,5 +1,9 @@
 # Changelog
 
+## Clothes for the "Me" character
+A "Clothes" tab in the Shop and a "My clothes" card in Character > Me. 18 pieces in 7 places (head, glasses, neck, outfit, back, hand, shoes), each for boys, girls or both. Some open by level (cap 4, sneakers 3, scarf 8, square glasses 12, light wings 25), the rest are bought with threads: its own currency, 1 thread per 5 XP of real actions (habits, resisting, goals, good deeds; never Journey). You only see and wear pieces for your character's current gender; what you own stays saved, so switching boy/girl and back brings pieces back. Glasses are an empty frame (no eyes). Friends see what you wear on your card. Cosmetic only.
+How to verify: 1) Shop > Clothes: thread balance on top; a boy does not see the dress or tiara. 2) Buy a piece: it appears under "My clothes" and on the character after tapping it. 3) Switch the character to girl and back: boy-only pieces disappear and come back, nothing is lost. 4) Face stays blank.
+
 ## Garden store and seeds
 The Shop has a third tab, "Your world". Seeds are the garden currency: 1 seed per 5 XP from real actions only (habits, resisting, goal check-ins, goal finishes, good deeds); Journey, Arena, Raid and titles give none, and old history counts too. With seeds you buy pond, oak, cherry tree, pavilion and windmill; with normal coins tulips, hedge, wooden fence and rocks. An item is bought once and can be placed any number of times. No real-money items yet.
 How to verify: 1) Shop > Your world: seed and coin balances on top. 2) Do a habit: seeds go up. 3) Buy the pond: seeds drop by its price, button changes to "Owned". 4) Your world: the pond is now available to place.

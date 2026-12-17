@@ -21,13 +21,15 @@ async function socLoad(force){
   soc.loading=false; if(socView()||(state.notif&&state.notif.on&&notifUnread().length!==ui.bellN)) render();
 }
 /* بطاقة المغامر: ids بس، والترجمة والرسم بيحصلوا عند اللي بيشوفها */
+/* only ids of what is worn (and valid for the current gender); nothing about what is owned or its price */
+function lookCard(){ const o={}; LOOK_SLOTS.forEach(sl=>{ const it=lookWorn(sl); if(it) o[sl]=it.id; }); return o; }
 function myCard(){
   if(!state.char) return null;
   const g=state.gear||{owned:[],equipped:{}}, eq={};
   Object.keys(g.equipped||{}).forEach(sl=>{ const ids=(g.equipped[sl]||[]).map(u=>(g.owned.find(o=>o.uid===u)||{}).item).filter(Boolean); if(ids.length) eq[sl]=ids; });
   const ab=state.abilities||{}, abl={}; AB_KINDS.forEach(k=>{ abl[k]=(ab[k]||[]).slice(); });
   const ax={}; ATTRS.forEach(a=>ax[a.id]=0); state.log.forEach(e=>{ if(e.attr in ax) ax[e.attr]+=(e.xp||0); });
-  return {v:1,xp:xpTotal(),ax,char:{gender:state.char.gender,skin:state.char.skin||0,robe:state.char.robe||0},eq,ab:abl,sh:shActiveHabits().length,wd:worldForCard(),hs:worldHouseStage()};
+  return {v:1,xp:xpTotal(),ax,char:{gender:state.char.gender,skin:state.char.skin||0,robe:state.char.robe||0},eq,ab:abl,sh:shActiveHabits().length,wd:worldForCard(),hs:worldHouseStage(),lk:lookCard()};
 }
 let lastCardJson=null, cardTimer=null;
 async function profilePush(force){
@@ -44,9 +46,11 @@ function cardState(card){
   const known=ATTRS.filter(a=>ax[a.id]>0);
   (known.length?known.map(a=>[a.id,ax[a.id]]):[["work",+card.xp||0]]).forEach(([attr,xp])=>log.push({id:"f"+attr,ts:1,date:"2000-01-01",type:"done",habitId:"f",attr,label:"f",xp,coins:0}));
   const ab=card.ab||{};
-  return {char:Object.assign({},card.char),log,gear:{owned,equipped,buys:[]},adventure:{pos:null,items:[],spent:[],visited:[]},habits:[],shadows:[],titles:[],goals:[],abilities:{passive:(ab.passive||[]).slice(),active:(ab.active||[]).slice(),ultimate:(ab.ultimate||[]).slice(),handled:{}}};
+  const worn={}; Object.keys(card.lk||{}).forEach(sl=>{ if(typeof card.lk[sl]==="string") worn[sl]={id:card.lk[sl],ts:1}; });
+  return {looks:{owned:[],worn},world:{cells:{},bought:[]},char:Object.assign({},card.char),log,gear:{owned,equipped,buys:[]},adventure:{pos:null,items:[],spent:[],visited:[]},habits:[],shadows:[],titles:[],goals:[],abilities:{passive:(ab.passive||[]).slice(),active:(ab.active||[]).slice(),ultimate:(ab.ultimate||[]).slice(),handled:{}}};
 }
 function withCard(card,fn){ const keep=state; try{ state=cardState(card); return fn(); } finally{ state=keep; } }
+function friendMeAvatar(card){ try{ return withCard(card,()=>avatarSVG("me")); }catch(e){ return ""; } }
 function friendAvatar(card){ try{ return withCard(card,()=>avatarSVG("hero")); }catch(e){ return ""; } }
 function friendCardModal(f){
   const c=f.card; if(!c) return;
@@ -62,7 +66,7 @@ function friendCardModal(f){
 function friendWorldModal(f){
   const c=f.card; if(!c) return;
   const list=Array.isArray(c.wd)?c.wd.filter(a=>Array.isArray(a)&&a.length===4):[];
-  openModal(`<div class="tm fcard"><h2>${t("wd_visitT",{n:esc(f.name||"")})}</h2>${worldBox(list,c.hs,friendAvatar(c),false)}${list.length?"":`<p class="muted">${t("wd_visitEmpty")}</p>`}<p class="muted">${t("wd_visitNote")}</p></div>
+  openModal(`<div class="tm fcard"><h2>${t("wd_visitT",{n:esc(f.name||"")})}</h2>${worldBox(list,c.hs,friendMeAvatar(c),false)}${list.length?"":`<p class="muted">${t("wd_visitEmpty")}</p>`}<p class="muted">${t("wd_visitNote")}</p></div>
     <div class="acts"><button class="btn gold" data-a="close">${t("ab_cancel")}</button></div>`);
 }
 const socWait = () => soc.err?`<div class="card"><p class="muted">${t("soc_err")}</p><div class="acts"><button class="btn gold" data-a="socRetry">${t("au_retry")}</button></div></div>`:`<div class="card"><p class="muted">${t("au_loading")}</p></div>`;

@@ -64,6 +64,7 @@ function avatarSVG(mode){
   let s = `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${t('c_aria')}"><defs><linearGradient id="avsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>`;
   if(!hero&&lvl>=20) s+=`<circle cx="100" cy="150" r="118" fill="#e8b04a" opacity=".07"/>`;
   if(!hero&&lvl>=10) s+=`<path d="M62 92 Q100 82 138 92 L150 262 Q100 276 50 262 Z" fill="${robe}" opacity=".55"/><path d="M62 92 Q100 82 138 92 L150 262 Q100 276 50 262 Z" fill="${dark}"/>`;
+  if(!hero) s+=lookLayers("back",f);
   s+=`<ellipse cx="100" cy="284" rx="52" ry="8" fill="#0006"/>`;
   if(f){
     /* loose, full-length, opaque robe with long sleeves; the head covering is always on (owner decision) */
@@ -88,6 +89,7 @@ function avatarSVG(mode){
     s+=`<path d="M75 62 C74 34 126 34 125 62 C121 50 112 44 100 43 C88 44 79 50 75 62Z" fill="${hair}"/>`;
   }
   s+=`<ellipse cx="100" cy="98" rx="13" ry="4" fill="#0003"/>`;
+  if(!hero) s+=lookLayers("front",f);
   if(hero) return s+gearLayer(f,skin)+`</svg>`;
   if(lvl>=3) s+=`<rect x="${f?62:66}" y="152" width="${f?76:68}" height="9" rx="4" fill="${gold}"/>`;
   if(lvl>=5) s+=`<path d="M70 104 L128 170" stroke="#6b4a2a" stroke-width="4"/><rect x="${f?114:112}" y="162" width="26" height="30" rx="6" fill="#8a5d32"/>`;

@@ -334,3 +334,5 @@ button.medal{font:inherit;font-size:.85rem;color:inherit;cursor:pointer}.tm h3{m
 .witem{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:var(--r);background:var(--card2);border:1px solid var(--line);font-size:.9rem;text-align:center}
 .witem svg{width:48px;height:48px}.witem small{color:var(--mute);font-size:.75rem;line-height:1.3}
 .witem.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.witem:disabled{opacity:.55}
+.lkrow{margin:10px 0}.lkrow>b{display:block;margin-bottom:6px}
+.lkrow .chip{cursor:pointer;background:var(--card2)}.lkrow .chip.on{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 1px var(--gold) inset}

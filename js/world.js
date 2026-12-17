@@ -124,7 +124,7 @@ function vWorldShop(){
   const items=WORLD_ITEMS.filter(i=>i.price), own=new Set(worldBought().map(b=>b.id));
   const cell=it=>{ const has=own.has(it.id), ok=it.cur==="seeds"?seeds()>=it.price:coins()>=it.price;
     return `<div class="item"><div class="row"><svg viewBox="0 0 48 48" style="width:48px;height:48px" aria-hidden="true">${W_ART[it.id](2)}</svg><b class="grow">${t("wi_"+it.id)}</b></div>
-      <div class="row"><span class="muted grow">${has?t("wd_owned"):`${it.price} ${t(it.cur==="seeds"?"wd_seedWord":"coinWord")}`}</span>${has?"":`<button class="btn gold sm" data-a="wbuy" data-id="${it.id}" ${ok?"":"disabled"}>${t("sh_buy")}</button>`}</div></div>`; };
+      <div class="row"><span class="muted grow">${has?t("wd_owned"):`${it.price} ${it.cur==="seeds"?t("wd_seedWord"):t("coinWord")}`}</span>${has?"":`<button class="btn gold sm" data-a="wbuy" data-id="${it.id}" ${ok?"":"disabled"}>${t("sh_buy")}</button>`}</div></div>`; };
   return `<div class="card"><div class="row"><h3 class="grow">${t("wd_shopT")}</h3><span class="coins" aria-label="${t("wd_seedWord")}">${ico("service")} <b>${seeds()}</b></span><span class="coins" aria-label="${t("coinWord")}">${ico("coin")} <b>${coins()}</b></span></div>
     <p class="muted">${t("wd_shopNote")}</p>
     <h4>${t("wd_withSeeds")}</h4><div class="grid">${items.filter(i=>i.cur==="seeds").map(cell).join("")}</div>
