@@ -5,7 +5,7 @@ module.exports = async (t) => {
   const p = app.page; const ev = f => p.evaluate(f);
   await ev(() => { window.toast = () => {}; });
   await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && ADV.byId.r2_02 && document.querySelector('.jhome'));
-  t.check(await p.locator('.jhome .jt').count() === 3 && await p.locator('.advseg').count() === 0 && await p.locator('.achips2').count() === 1, 'the Journey opens on a home page: steps on top, then World map / Arena / Raid Boss, no tabs');
+  t.check(await p.locator('.jhome .jt').count() === 4 && await p.locator('.advseg').count() === 0 && await p.locator('.achips2').count() === 1, 'the Journey opens on a home page: steps on top, then World map / Arena / Raid Boss, no tabs');
   t.check(await p.evaluate(() => document.querySelector('.achips2').getBoundingClientRect().y < document.querySelector('.jhome').getBoundingClientRect().y), 'the steps card sits above the choices');
   await p.click('[data-a=advWorld]'); await p.waitForSelector('.wmap'); t.check(await p.locator('.wmap path.wr.open').count() === 1 && await p.locator('.wmap path.wr.locked').count() === 1 && await p.locator('.wmap .wl').count() === 21 && await p.locator('.wmap .wl.myst').count() === 1, 'the Journey opens on the world map: 20 regions, only the first open, Ember Hills locked by level, and a Mystery region');
   await p.locator('.wr').nth(0).dispatchEvent('click'); await p.waitForSelector('.adv-story');

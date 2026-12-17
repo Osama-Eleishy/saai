@@ -59,7 +59,7 @@ const repo = {
 function freshState(){
   return {
     format:"saai-save", version:2, charId:uid(),
-    char:null, habits:[], log:[], shop:defaultShop(), inventory:[], titles:[], reflections:{}, tomb:[], adventure:{pos:null,items:[],spent:[],visited:[]}, gear:{owned:[],equipped:{},buys:[]}, goals:[], duels:[], notif:{on:true,read:{}}, intro:false, raid:{day:"",n:0,wins:{},g:0}, abilities:{passive:[],active:[],ultimate:[],handled:{passive:0,active:0,ultimate:0}}, shadows:[]
+    char:null, habits:[], log:[], shop:defaultShop(), inventory:[], titles:[], reflections:{}, tomb:[], adventure:{pos:null,items:[],spent:[],visited:[]}, gear:{owned:[],equipped:{},buys:[]}, goals:[], duels:[], world:{cells:{}}, notif:{on:true,read:{}}, intro:false, raid:{day:"",n:0,wins:{},g:0}, abilities:{passive:[],active:[],ultimate:[],handled:{passive:0,active:0,ultimate:0}}, shadows:[]
   };
 }
 function defaultShop(){ return DEFAULT_SHOP.map(([k,price,icon])=>({id:uid(),k,price,icon})); }
@@ -88,6 +88,7 @@ function mergeStates(L,R){
     out.raid={day:nl.day,n:a.day===b.day?Math.max(a.n,b.n):nl.n,wins,g:Math.max(a.g||0,b.g||0)}; }
   out.notif={on:(normalize(L).notif.on),read:Object.assign({},normalize(R).notif.read,normalize(L).notif.read)};
   out.intro=!!(L.intro||R.intro);
+  { const a=normalize(L).world.cells, b=normalize(R).world.cells, cells={}; [...Object.keys(a),...Object.keys(b)].forEach(k=>{ const x=a[k], y=b[k]; cells[k]=!x?y:!y?x:((x.ts||0)>=(y.ts||0)?x:y); }); out.world={cells}; }
   out.duels=uni(L.duels||[],R.duels||[]).sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,DUEL_KEEP);
   out.habits=uni(L.habits||[],R.habits||[],(p,x)=>Object.assign({},x,{archived:!!(p.archived||x.archived)||undefined}));
   out.shop=uni(L.shop||[],R.shop||[]);
@@ -145,6 +146,7 @@ function normalize(s){
   ["items","spent","visited"].forEach(k=>{ if(!Array.isArray(o.adventure[k])) o.adventure[k]=[]; });
   if(!Array.isArray(o.goals)) o.goals=[];
   if(!Array.isArray(o.duels)) o.duels=[];
+  if(!o.world||typeof o.world!=="object") o.world={}; if(!o.world.cells||typeof o.world.cells!=="object") o.world.cells={};
   o.intro=!!o.intro;
   if(!o.notif||typeof o.notif!=="object") o.notif={}; o.notif=Object.assign({on:true,read:{}},o.notif); if(!o.notif.read||typeof o.notif.read!=="object") o.notif.read={};
   if(!o.raid||typeof o.raid!=="object") o.raid={}; o.raid=Object.assign({day:"",n:0,wins:{},g:0},o.raid); if(!o.raid.wins||typeof o.raid.wins!=="object") o.raid.wins={};

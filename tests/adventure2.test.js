@@ -6,7 +6,7 @@ module.exports = async (t) => {
   await ev(() => { window.toast = () => {}; });
   await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && GEAR);
   t.check(await p.locator('header.top .coins').count() === 0 && await p.locator('.main [data-a=tab][data-v=gear]').count() === 0, 'no coins in the header and no gear link on the adventure page');
-  t.check(await p.locator('.jhome .jt').count() === 3 && await p.locator('.achips2 .chip.ac').count() === 6, 'journey home tiles and six coloured step chips');
+  t.check(await p.locator('.jhome .jt').count() === 4 && await p.locator('.achips2 .chip.ac').count() === 6, 'journey home tiles and six coloured step chips');
   // stuck in a place with no steps: you can always go back, and coming back in is free
   await ev(() => { state.adventure.pos = 'n02'; state.adventure.visited = ['n02', 'n10', 'n11']; state.adventure.spent = []; state.adventure.pos = 'n11'; ui.advView = 'story'; render(); });
   t.check(await p.locator('[data-a=advGo]').first().isDisabled(), 'the place needs a step you do not have');

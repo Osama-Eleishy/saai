@@ -1,5 +1,9 @@
 # Changelog
 
+## Your world (garden, stages 1 and 2)
+A fourth tile on the Journey page, "Your world": an 8x8 garden around your house with your blank-faced character standing in front. Pick an item, tap a square to place it, use "Remove" to clear. Items unlock with the level of their life area (two per area at levels 2 and 4; flowers, bush and path are always open). The house grows from a tent to a hut (level 5) to a house (level 12). Plants grow with the days you were active in their area and never wither. Pure decoration: no XP, no coins, no level.
+How to verify: 1) Journey: four tiles. 2) Open "Your world", place flowers and a path, remove one. 3) Do a service action until level 4 (about 390 XP): the fountain unlocks. 4) Reopen on another device: the garden is the same.
+
 ## More page as icon tiles
 The More page is now a grid of big icon tiles (2 columns on a phone, 3 on a wide screen) instead of a list of rows; Goals has its own target icon instead of the Journey compass.
 How to verify: 1) More: six tiles with icons. 2) Tap each: it opens the right page. 3) Arabic and English both look balanced.

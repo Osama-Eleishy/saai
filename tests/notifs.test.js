@@ -3,7 +3,7 @@ module.exports = async (t) => {
   const be = new t.Backend();
   const A = await t.freshPlayer(t.browser, be, 'nt@b.co', { name: 'Nt', quest: 'Q', good: ['Walk'], bad: ['Sugar'] });
   const p = A.page, ev = (f, a) => p.evaluate(f, a);
-  await ev(() => { window.toast = () => {}; });
+  await ev(() => { window.toast = () => {}; Date.prototype.getHours = () => 10; render(); });
   t.check(await p.locator('header.top .bell').count() === 1, 'the header has a bell');
   t.check(/^1$/.test((await p.textContent('header.top .bell b')).trim()), 'a new player has one notification (welcome) shown as a count on the bell');
   const col = await p.evaluate(() => getComputedStyle(document.querySelector('.bell')).color);

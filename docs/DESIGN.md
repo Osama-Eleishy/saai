@@ -144,6 +144,9 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 - `js/notifs.js`. The list is derived from the state (`notifList`); only `state.notif = {on, read:{id:ts}}` is stored (reads older than 60 days are dropped; merge = union of reads, `on` from this device). Texts are generic: never a habit, goal or practice name, so they are safe on a shared screen. Nothing is inferred from silence: the evening nudge only invites, and disappears once anything is logged.
 - Real push (while the app is closed) needs a service worker, a push subscription table and a scheduled sender; lock-screen text must stay generic. Not built yet.
 
+## Your world (2026-12-17)
+`js/world.js`. `state.world.cells["x,y"] = {k:itemId|"", ts}`; "" marks a removed square so two devices merge per square by newest `ts`. Grid 8x8; the house covers (3..4,3..4) and the avatar stands on (4,5), neither can be built on. Items (`WORLD_ITEMS`) belong to a life area (or none) and unlock at area level `need` (area level = level curve over the XP of that area in the log). Plant stage (0..2) = distinct active days in the area since `ts` (3 and 10 days), never decreases below what days allow and never withers. House stage by player level (1 tent, 5 hut, 12 house). No XP, coins or level come from the garden (hard rule 5). Planned: friends visit read-only through the friend card, a garden currency, a third store "World", interior room.
+
 ## Private good deed (2026-12-17)
 Log type `khair`: `{type, attr:"service", label:"", xp:10, coins:5}`, at most one per day (second tap undoes). Not in `myCard`, cards, reports' text, usage events or the dashboard. XP and coins still count toward the totals, so the per-area XP in a friend card moves slightly (accepted: it reveals nothing specific). Hard rule 3: no wording about acceptance or reward from God.
 

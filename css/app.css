@@ -45,7 +45,7 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 14px;background
 .top .who{flex:1;min-width:0}
 .top .who b{display:block;font-family:var(--display);font-size:1.3rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .who small{color:var(--mute)}
-.jhome{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr}.jt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;min-height:120px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-align:start;direction:inherit}.jt:nth-child(1){grid-column:2;grid-row:1}.jt:nth-child(2){grid-column:1;grid-row:1}.jt:nth-child(3){grid-column:1;grid-row:2}.jt{padding:0;overflow:hidden;gap:0}.jt b,.jt small{padding:0 14px}.jt b{padding-top:10px}.jt small{padding-bottom:14px}.jt .jart{display:block;width:100%}.jt .jart svg{display:block;width:100%;height:auto}.jt{min-height:0}.jt .ji{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}.jt .ji svg{width:22px;height:22px}.jt b{font-family:var(--display);font-size:1.15rem}.jt small{color:var(--mute)}.jt:not(.soon){border-color:var(--gold)}.jt.soon{opacity:.6}
+.jhome{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr}.jt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;min-height:120px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-align:start;direction:inherit}.jt:nth-child(1){grid-column:2;grid-row:1}.jt:nth-child(2){grid-column:1;grid-row:1}.jt:nth-child(3){grid-column:2;grid-row:2}.jt:nth-child(4){grid-column:1;grid-row:2}.jt{padding:0;overflow:hidden;gap:0}.jt b,.jt small{padding:0 14px}.jt b{padding-top:10px}.jt small{padding-bottom:14px}.jt .jart{display:block;width:100%}.jt .jart svg{display:block;width:100%;height:auto}.jt{min-height:0}.jt .ji{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}.jt .ji svg{width:22px;height:22px}.jt b{font-family:var(--display);font-size:1.15rem}.jt small{color:var(--mute)}.jt:not(.soon){border-color:var(--gold)}.jt.soon{opacity:.6}
 .rgseg{margin:10px 0;grid-template-columns:1fr 1fr}
 .fgt .fav2{position:relative;width:96px;margin:0 auto 4px}.fgt .fav2 svg{display:block;width:100%;height:auto}
 .stage{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:end;direction:ltr;margin:12px 0;padding:12px 6px;border-radius:var(--r2);background:radial-gradient(ellipse at 50% 100%,rgba(212,168,75,.14),transparent 70%),var(--card2);border:1px solid var(--line);overflow:hidden}
@@ -325,3 +325,12 @@ button.medal{font:inherit;font-size:.85rem;color:inherit;cursor:pointer}.tm h3{m
 .intro{text-align:center}.intro .iart{border-radius:var(--r2);background:radial-gradient(ellipse at 50% 100%,rgba(212,168,75,.14),transparent 70%),var(--card2);border:1px solid var(--line);padding:10px;margin-bottom:12px}.intro .iart svg{display:block;width:100%;height:auto;max-height:190px}
 .intro h2{margin:6px 0}.intro p{line-height:1.9}.idots{display:flex;justify-content:center;gap:8px;margin:12px 0}.idots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.idots i.on{background:var(--gold);width:22px;border-radius:5px}
 .intro .acts{justify-content:center}
+
+.wbox{position:relative;direction:ltr;max-width:520px;margin:10px auto 0}
+.wgrid{display:block;width:100%;height:auto;touch-action:manipulation}
+.wc{cursor:pointer}.wc:hover{fill:rgba(232,176,74,.12)}
+.wavatar{position:absolute;left:50%;top:56.25%;width:12.5%;pointer-events:none}.wavatar svg{display:block;width:100%;height:auto}
+.witems{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.witem{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:var(--r);background:var(--card2);border:1px solid var(--line);font-size:.9rem;text-align:center}
+.witem svg{width:48px;height:48px}.witem small{color:var(--mute);font-size:.75rem;line-height:1.3}
+.witem.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.witem:disabled{opacity:.55}
