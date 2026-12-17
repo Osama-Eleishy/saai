@@ -99,3 +99,9 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 - Balance on real players (boss health per party size, ultimate cooldowns).
 - Per-boss history of attempts; first-ever-raid chest (today the first win of each boss gives a gear piece).
 - Chat-style recap of the match for the friends who took part (opt-in).
+
+## Owner ideas to design before building (2026-12-17)
+- **Goals, simpler and richer**: a goal works like a habit with levels (no need to pick supporting habits). It feeds XP in its area, has its own level/progress, and finishing it gives a reward. Decide: levels per goal, what a finished goal unlocks, how it differs from a habit.
+- **Private good deed ("عملت خير النهارده")**: one tap, no name and no text, a small reward, nothing shared with anyone (not in friend cards, reports or cards). The app never asks what it was and never says anything about acceptance (hard rule 3). Guardrails to confirm with the owner: small daily cap, no streak or counter shown, neutral wording, small coins/XP only.
+- **More page as icon tiles** (instead of stacked rows): a grid of squares with icons (Goals, Friends, Invites, Report, Log, Settings).
+- **Product reality check** (see the critique in chat): pilot with 5–10 real users for 2–3 weeks before more game content; privacy-friendly basic usage counts; reminders/notifications; decide the business model and the "why" (personal tool, community, or business); answer the First Meeting Questions in a short project brief.
