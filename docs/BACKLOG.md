@@ -89,3 +89,8 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 - Rate-limit friend codes / referral_claim guesses (8 chars from 32 symbols, but add a limit).
 - Optional consent step before being added as a friend; mutual friends list; remove-me.
 - Move the invite gift table to server-side validation (count is read from the server but gifts are claimed on the client).
+
+## Arena follow-ups (2026-12-17)
+- Balance pass on real data (bot strength, stamina costs); show the weapon in the avatar swing; sounds (optional).
+- Friend rematch counter / simple stats per friend; Raid Boss next.
+- Replace the remaining emoji used as reward icons with SVG icons if the owner's browser draws squares.

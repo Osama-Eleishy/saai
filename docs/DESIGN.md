@@ -123,3 +123,9 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 - Card = `{v,xp,char,eq,ab,sh}`: ids only, translated and drawn by the viewer. Only name, level, look, gear, abilities and the shadow count leave the device; never habits, journal, shadow names or spiritual practice. Sharing is on by default and can be switched off.
 - The invite code is the consent to be added as a friend (one-way, max 200). Code guessing is not rate-limited yet (see BACKLOG).
 - Invite gifts (5/10/20/50/100 friends) are campaign rewards (gold + gear, no mythic/unique), claimed once through `advCollect`, and never touch XP or level (hard rule 1).
+
+## Arena (2026-12-17)
+- A match is you against a bot built from a friend's card (`cardState` makes a stand-in state; `heroStats` gives his stats from his per-area XP, without shadow debuffs or weekly buffs). Computed on your device; the friend learns nothing. No rewards, no XP/level/gold effect (hard rule 1).
+- Rules: 30 rounds, you first, then the bot; draw if nobody falls. Actions: strike, active abilities (cost 4 stamina, own cooldown), one ultimate (cost 8, cooldown 5–8 by strength via `duelUltCd`), rest. Damage = value*10/(10+defence), crit and shield/dodge as in trials. Bot (`duelBotPick`): heal when low, ultimate and strongest damage when ready, shield early or when hurt.
+- History: `state.duels` (max 20, newest first, merged by id): `{id,ts,date,opp,myLvl,oppLvl,res,rounds,log:[{r,w,a,k,n}]}`.
+- Loss wording is gentle ("this one went to your friend").

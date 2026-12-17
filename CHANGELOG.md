@@ -1,5 +1,12 @@
 # Changelog
 
+## Arena: compete with a friend (bot match)
+- Journey > Arena: pick a friend and press Challenge. You are on the right, your friend on the left. He is a bot that plays with his real gear and abilities (from his card); he is never told and nothing changes for him.
+- 30 rounds, you move first, then the bot. Strike, your abilities, your ultimate (cooldown 5–8 turns by its strength, not once per match) and Rest. Small 2D moves: a lunge with a spark for hits, a green glow for healing, a blue ring for shields. If nobody falls in 30 rounds it is a draw. Matches give no rewards and never change XP, level or gold.
+- Every match is saved in your Match history (date, levels, result, and every round's moves). The result messages are gentle: a loss reads "this one went to your friend".
+- Cards now carry XP per area, so the bot has the friend's real stats.
+- How to verify: add a friend, Journey > Arena > Challenge; play a few moves and watch the log and the glows; finish the match, open Match history and tap the match to see the rounds.
+
 ## No more empty squares in messages
 - Pop-up messages (gains, slips, titles, saved) no longer contain emoji, which some browsers/fonts draw as an empty square. The coin emoji is now the word "coins" / "عملة".
 - How to verify: finish a habit; the pop-up reads "+10 XP  +5 coins" with no square. Same for slip, buy, title and save messages.
