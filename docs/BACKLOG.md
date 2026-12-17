@@ -144,3 +144,6 @@ Today the app grants the gift from the invite count the server reports. A player
 
 ## Supabase 2026 updates check (2026-12-17)
 Both projects run Postgres 17 (Postgres 14 end of support does not touch us). We use the publishable key in the browser, so the legacy `anon` key deprecation does not affect the app. One thing to do before the legacy keys are removed (docs say early 2027, exact date not given): the `delete-account` edge function reads `SUPABASE_SERVICE_ROLE_KEY`; change it to prefer `JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS"))["default"]` and fall back to the legacy variable, after the owner checks the new variable exists under Edge Functions > Secrets, then deploy to dev first and run the real smoke test. Not affected: OpenAPI spec via anon key (we never fetch it), extension version pinning (our migrations create no extensions), `@supabase/server` adapters (not used), Management API logs.all (not used).
+
+## Owner decision 2026-12-17: money and the garden
+The garden has its own currency. Some garden items can be bought with normal coins, others with real money. Avatar looks (clothes) can also be bought with real money. All of it is cosmetic only (hard rule 5 in CLAUDE.md was updated). Real-money payments need a payment provider and store rules, so nothing is built before the owner says "publish".
