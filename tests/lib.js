@@ -29,7 +29,7 @@ class Backend {
       case 'my_profile': return { data: { code: me().code, share: me().share } };
       case 'profile_sync': { const m = me(); m.name = String(a.p_name || '').slice(0, 40); m.card = a.p_card; m.share = a.p_share !== false; return { data: null }; }
       case 'profile_new_code': { const m = me(); m.code = 'N' + (++this.uid).toString().padStart(7, '0'); return { data: m.code }; }
-      case 'friend_add': { const f = byCode(a.p_code); if(!f) return { data: 'not_found' }; if(f === u) return { data: 'self' }; if(F().includes(f)) return { data: 'exists' }; if(F().length >= 200) return { data: 'full' }; F().push(f); return { data: 'ok' }; }
+      case 'friend_add': { const G = (this.guess = this.guess || {}); G[u] = G[u] || 0; if(G[u] >= 10) return { data: 'locked' }; const f = byCode(a.p_code); if(!f){ G[u]++; return { data: 'not_found' }; } if(f === u) return { data: 'self' }; if(F().includes(f)) return { data: 'exists' }; if(F().length >= 200) return { data: 'full' }; F().push(f); return { data: 'ok' }; }
       case 'friend_remove': this.friends[u] = F().filter(x => x !== a.p_friend); return { data: null };
       case 'friend_list': return { data: F().map(f => ({ friend_id: f, name: this.pub[f].name, card: this.pub[f].share ? this.pub[f].card : null, shared: this.pub[f].share })) };
       case 'referral_claim': { const inv = byCode(a.p_code); if(!inv) return { data: 'not_found' }; if(inv === u) return { data: 'self' }; if(this.refs[u]) return { data: 'already' }; if(this.refs[inv] === u) return { data: 'mutual' }; this.refs[u] = inv; return { data: 'ok' }; }

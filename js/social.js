@@ -102,7 +102,7 @@ async function socCodeAction(inputId,msgId,fn,pre,after){
   try{
     const r=await rpc(fn,{p_code:code});
     const key=r==="ok"&&fn==="friend_add"?"added":r;
-    msg.textContent=t(pre+(["ok","added","not_found","self","already","mutual","exists","full"].includes(key)?key:"err"));
+    msg.textContent=t(pre+(["ok","added","not_found","self","already","mutual","exists","full","locked"].includes(key)?key:"err"));
     if(r==="ok"){ inp.value=""; track(fn==="friend_add"?"friend_added":"referral_claimed"); if(after) await after(); }
   }catch(e){ msg.textContent=t(pre+"err"); }
 }

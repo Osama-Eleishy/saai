@@ -1,5 +1,9 @@
 # Changelog
 
+## Friend-code guessing limit
+After 10 wrong codes (friend code and invite code count together) the server pauses code entry for 5 minutes and the app says "Too many wrong codes. Wait 5 minutes." A right code never counts; after the pause the count starts again.
+How to verify: 1) on Friends type 10 made-up codes: the 10th answers with the wait message. 2) An 11th try (even a real code) gets the same message. 3) After 5 minutes a real code works again.
+
 ## Owner dashboard (`/admin/`) and usage events
 Separate page (not linked from the app, noindex) for the owner only. Stats: players, active today / 7 days, four health lights vs provisional targets (started 70%, back next day 40%, back after 7 days 20%, has a friend 30%), funnel, daily chart, feature counts, event counts. Users tab: name, masked email, level, actions, last active, friends. The app sends a fixed list of anonymous events (`app_open`, `intro_done`, `intro_skip`, `char_created`, `notif_open`, `friend_added`, `referral_claimed`, `duel_done`, `raid_done`, `goal_done`, `habit_added`), never any text a player typed.
 How to verify: 1) open `.../saai/admin/` and sign in with your own account: you see the numbers. 2) Sign in there with any other account: "not allowed", no numbers. 3) Use the app for a minute, press "تحديث": app_open shows in the events table. 4) On a phone the page does not scroll sideways.

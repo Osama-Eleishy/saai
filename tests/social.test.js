@@ -57,5 +57,10 @@ module.exports = async (t) => {
   await t.goTab(a, 'friends'); await a.fill('#frCode', 'ZZZZ-ZZZZ'); await a.click('[data-a=frAdd]');
   await a.waitForFunction(() => /doesn't exist/.test(document.getElementById('frMsg')?.textContent || ''));
   t.check(true, 'an unknown code gets a clear message');
+  // guessing limit: after 10 wrong codes the server answers "locked", and the message is calm
+  for(let i = 0; i < 9; i++){ await a.fill('#frCode', 'ZZZZ-ZZZ' + i); await a.click('[data-a=frAdd]'); await a.waitForTimeout(60); }
+  await a.fill('#frCode', 'ZZZZ-ZZZZ'); await a.click('[data-a=frAdd]');
+  await a.waitForFunction(() => /Too many wrong codes/.test(document.getElementById('frMsg')?.textContent || ''));
+  t.check(!/hack|attack|ban|blocked/i.test(await a.textContent('#frMsg')), 'after 10 wrong codes the player is asked to wait 5 minutes (no scary wording)');
   await A.ctx?.close?.(); await B.ctx?.close?.();
 };

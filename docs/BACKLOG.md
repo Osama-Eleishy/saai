@@ -11,7 +11,7 @@ Rank 10 = do first, 1 = last. MoSCoW: M must, S should, C could, W won't now. Ra
 | 9 | M | Pilot with ~5 people the owner knows (2–3 weeks) after the dashboard is ready |
 | 8 | M | Management dashboard: **v1 done 2026-12-17** (Stats + Users + usage events, at `/admin/`). Later tabs: Content/Gear editing, Tasks. KPI targets (70% / 40% / 20% / 30%) are provisional: recalibrate after the pilot |
 | 8 | M | Split `index.html` into css/ and js/ files (no build step) before the next big feature — **done 2026-12-17** (further tidy-ups: move MAP_GEOM/tile art to data files) |
-| 7 | S | Friend-code guessing limit: 10 wrong tries, then a 5-minute pause (server side) |
+| 7 | S | Friend-code guessing limit: **done 2026-12-17** (10 wrong tries, then a 5-minute pause, server side) |
 | 6 | S | Goals redesign (a goal works like a habit with levels; no need to link habits) |
 | 6 | S | Private good deed (one tap, no name, small reward, shared with nobody) |
 | 6 | S | Check invite gifts on the server (today the app grants them) |
