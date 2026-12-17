@@ -1,5 +1,9 @@
 # Changelog
 
+## Sign-in library fallback hosts
+- If the first host of the sign-in library (jsdelivr) is blocked by a browser or filter, the app now tries unpkg and two other jsdelivr hosts before showing "Couldn't load the sign-in library".
+- How to verify: open the site in the Salam Web browser: the sign-in screen appears instead of the error. (If it still fails, the browser blocks all CDNs and the library must be bundled into the repo: see the backlog.)
+
 ## A real world map for the Journey
 - The Journey opens on a world map of 20 polygon regions, one per five levels (1–5, 6–10 … 96–100). Only regions that have a story are open; the rest are dimmed and say when they open or that they are being prepared. Your own level band is marked "you are here".
 - Tap an open region to see its map: gold circles are the main places (numbered, in order, the lantern is the Great place), purple circles are side quests; each circle carries its life-area icon, or a lock / check.

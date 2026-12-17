@@ -69,3 +69,11 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 - Region 2 reuses region-1 scene art; give the Ember Hills its own illustrations.
 - More foes/traits (thorns, stun-free effects only), companion help in fights, region 3.
 - Owner tests with friends: collect feedback on balance, wording and edge cases here.
+
+## World map follow-ups (owner, 2026-12-17)
+- Region 3 (levels 11–15) and every later region (up to 96–100): story, places, side quests, contests, art. Add each to `ADV_REGIONS`, give it point layouts in `MAP_GEOM.layout` (the generator is not in the repo yet: keep `geom.py` next to the content), and an i18n region name.
+- Decide how level bands scale foes, rewards and gear tiers as regions go up.
+- Mirror the world map in RTL if the owner wants it; real-phone check of point sizes.
+
+## Sign-in library blocked on some browsers (owner, 2026-12-17)
+- Salam Web on Android showed "Couldn't load the sign-in library" although the internet works: the browser probably blocks cdn.jsdelivr.net. Short-term: fallback hosts (unpkg, fastly/gcore jsdelivr). Proper fix: vendor `supabase.js` into the repo (e.g. `vendor/supabase.js`) and load it first, so no CDN is needed; also vendor the fonts. Needs a machine with network access to download the file.
