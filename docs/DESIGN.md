@@ -107,6 +107,12 @@ Side quests and region endings may grant adventure gold, a gear piece (box tiers
 - `shDeb(h)`: a shadow lowers `STAT_OF_ATTR[h.attr]` by 10% (strong) or 5% (fading), max 15% per stat; ally shadows give +`ALLY_PCT`. Adventure stats only.
 - `GEAR_SHAPE` maps weapon/off-hand items to their drawing in `heldArt`.
 
+## World map (2026-12-17)
+- `ADV_REGIONS` lists regions with content (id, hub, start node, level band); region i covers levels 5i+1..5i+5, 20 regions in total. `MAP_GEOM` holds generated polygon shapes (world view and region view) plus point layouts for regions with content (made once by a Voronoi script; not computed at runtime).
+- A region is open when it has content and (player level >= its first level OR its hub was seen). Gate `requires.level` also guards the Ember Hills entry choice.
+- Default Journey view is the map (Map / Story / Quests). Hub choices are shown only as map points; tapping a point opens a preview and Start runs `advQuestStart`. Arriving at a crossroads returns to its region map.
+- Permanent progression is untouched: the map and its rewards are campaign-only.
+
 ## Journey map and contests (2026-12-16)
 - Hub choices carry `requires:{seen:<node>}` (place i opens when place i-1's end node was visited), `final:true` marks the Great place. Entering is free; the place's two inner choices cost one step of `node.attr`. `advMap(hub)` draws the map; `advChoiceDone` decides done-ness.
 - `trial.kind:"contest"` marks fights against NPC rivals (`foe.npc`); `trial.scale:true` scales rival hp/atk/def by `clamp(0.7+0.05*level, 0.8, 2)`. `trial.waves` gives opponents in a row. Losing never costs anything; retry is free.

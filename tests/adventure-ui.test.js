@@ -4,7 +4,8 @@ module.exports = async (t) => {
   const app = await t.freshPlayer(t.browser, be, 'adv@b.co', { name: 'Adv', good: ['Walk 20 minutes', 'Read two pages', 'Call a friend'], bad: ['Sugar'] });
   const p = app.page; const ev = f => p.evaluate(f);
   await ev(() => { window.toast = () => {}; });
-  await t.goTab(p, 'adv'); await p.waitForSelector('.adv-story');
+  await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && ADV.byId.r2_02 && document.querySelector('.wmap')); t.check(await p.locator('.wmap path.wr.open').count() === 1 && await p.locator('.wmap path.wr.locked').count() === 1 && await p.locator('.wmap .wl').count() === 20, 'the Journey opens on the world map: 20 regions, only the first open, Ember Hills locked by level');
+  await p.click('[data-a=advView][data-v=story]'); await p.waitForSelector('.adv-story');
   t.check((await p.locator('.adv-story').textContent()).length > 20, 'Journey tab shows the first story node (content loaded over fetch)');
   t.check(await p.locator('.adv-story .scene svg').count() === 1 && await ev(() => ADV.nodes.every(n => typeof ART[n.art] === 'function')), 'every story node has an illustration (inline SVG)');
   t.check(await ev(() => ADV.nodes.every(n => !/<(text|image|use|line|polyline)\b/i.test(advScene(n)))), 'illustrations are plain shapes only (no text/images/face-drawing elements)');
@@ -13,12 +14,13 @@ module.exports = async (t) => {
   t.check(await p.evaluate(() => { const e = document.querySelector('.scene.play .gl, .scene.play .sway'); return !e || getComputedStyle(e).animationName === 'none'; }), 'reduced-motion users get a still image');
   await p.emulateMedia({ reducedMotion: 'no-preference' });
   // free first step, no step needed
-  await p.click('[data-a=advGo]'); await p.waitForSelector('[data-c=c_health]');
-  t.check(await p.locator('.amap').count() === 1 && await p.locator('.amap .mp.main').count() === 6 && await p.locator('.amap .mp.side').count() === 5, 'the hub is a map: six places in order, five side challenges and the Great place');
-  t.check(!(await p.locator('[data-c=c_health]').isDisabled()), 'the first place is open without any step (moving around is free)');
-  t.check(await p.locator('[data-c=c_learning]').isDisabled() && /previous|قبله/.test(await p.locator('[data-c=c_learning]').innerText()), 'the next place is locked and says to finish the previous one (no shaming wording)');
-  t.check(await p.locator('[data-c=c_great]').isDisabled(), 'the Great place is locked until the six places are finished');
-  await p.click('[data-c=c_health]'); await p.waitForSelector('[data-c=a]');
+  await p.click('[data-a=advGo]'); await p.waitForSelector('.pt[data-c=c_health]');
+  t.check(await p.locator('.rmap').count() === 1 && await p.locator('.rmap .pt.main').count() === 6 && await p.locator('.rmap .pt.side').count() === 5 && await p.locator('.rmap .pt.final').count() === 1, 'arriving at the crossroads shows the region map: six places, five side challenges and the Great place');
+  t.check(!(await t.ptLocked(p, 'c_health')), 'the first place is open without any step (moving around is free)');
+  t.check(await t.ptLocked(p, 'c_learning'), 'the next place is locked on the map');
+  await p.click('.pt[data-c=c_learning]'); t.check(/previous|قبله/.test(await p.locator('.ptm').innerText()) && await p.locator('.ptm [data-a=advQuest]').count() === 0, 'its preview says to finish the previous one (no shaming wording) and has no Start button'); await p.click('.ptm [data-a=close]');
+  t.check(await t.ptLocked(p, 'c_great'), 'the Great place is locked until the six places are finished');
+  await p.click('.pt[data-c=c_health]'); t.check(await p.locator('.ptm .pscene svg').count() === 1 && await p.locator('.ptm h2').count() === 1 && await p.locator('.adv-story').count() === 0, 'tapping a point opens a preview (picture, title, what to do, reward) and does not enter yet'); await p.click('.ptm [data-a=advQuest]'); await p.waitForSelector('[data-c=a]');
   t.check(await p.locator('[data-c=a]').isDisabled(), 'the important decision inside a place needs a step of that area');
   const before = await ev(() => ({ xp: xpReal(), coins: coins(), lvl: levelInfo(xpReal()).lvl }));
   await ev(() => { state.habits.forEach(x => x.attr = 'health'); doGood(state.habits[0].id); });
@@ -29,7 +31,7 @@ module.exports = async (t) => {
   const after = await ev(() => ({ xp: xpReal(), coins: coins(), lvl: levelInfo(xpReal()).lvl }));
   t.check(after.xp === before.xp + 10 && after.coins === before.coins + 5, 'story progress never changes XP, coins or level (only the real action did)');
   await ev(() => { advHub(); });
-  t.check(!(await p.locator('[data-c=c_learning]').isDisabled()), 'finishing a place opens the next one on the map');
+  await t.showMap(p); t.check(!(await t.ptLocked(p, 'c_learning')), 'finishing a place opens the next one on the map');
   // cap: only the first 5 real actions of a day make steps
   const cap = await ev(() => { state.log = []; state.adventure.spent = []; for(let i = 0; i < 9; i++) state.log.push({ id: 'c' + i, ts: i, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 1, coins: 1 }); return advAvail().work; });
   t.check(cap === 5, 'at most 5 steps are earned per day (got ' + cap + ')');
@@ -38,8 +40,8 @@ module.exports = async (t) => {
   t.check(slip === 0, 'a slip earns no step and takes none away');
   // finishing the sixth place opens the Great place; ending shows
   await ev(() => { state.adventure.items = ATTRS.map(a => ({ type: 'lantern', id: a.id })); state.adventure.visited = ['n02', 'n14']; state.adventure.pos = 'n02'; state.log = []; for(let i = 0; i < 5; i++) state.log.push({ id: 'g' + i, ts: i, date: today(), type: 'done', habitId: 'h', attr: 'work', label: 'x', xp: 1, coins: 1 }); render(); });
-  await t.goTab(p, 'adv'); t.check(!(await p.locator('[data-c=c_great]').isDisabled()), 'after the sixth place the Great place opens');
-  await p.click('[data-c=c_great]'); await p.waitForSelector('.plus');
+  await t.goTab(p, 'adv'); await t.showMap(p); t.check(!(await t.ptLocked(p, 'c_great')), 'after the sixth place the Great place opens');
+  await t.ptEnter(p, 'c_great'); await p.waitForSelector('.plus');
   t.check(await ev(() => advHas('lore', 'l_end')), 'the ending gives its journal page');
   // journal
   await p.click('[data-a=advView][data-v=quests]'); t.check((await p.locator('.qrow.qd .qlore').count()) >= 1, 'finished quests keep their collected pages');

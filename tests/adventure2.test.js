@@ -6,22 +6,22 @@ module.exports = async (t) => {
   await ev(() => { window.toast = () => {}; });
   await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && GEAR);
   t.check(await p.locator('header.top .coins').count() === 0 && await p.locator('.main [data-a=tab][data-v=gear]').count() === 0, 'no coins in the header and no gear link on the adventure page');
-  t.check(await p.locator('.advseg button').count() === 2 && await p.locator('.achips2 .chip.ac').count() === 6, 'story / quests switcher and six coloured step chips');
+  t.check(await p.locator('.advseg button').count() === 3 && await p.locator('.achips2 .chip.ac').count() === 6, 'map / story / quests switcher and six coloured step chips');
   // stuck in a place with no steps: you can always go back, and coming back in is free
-  await ev(() => { state.adventure.pos = 'n02'; state.adventure.visited = ['n02', 'n10', 'n11']; state.adventure.spent = []; state.adventure.pos = 'n11'; render(); });
+  await ev(() => { state.adventure.pos = 'n02'; state.adventure.visited = ['n02', 'n10', 'n11']; state.adventure.spent = []; state.adventure.pos = 'n11'; ui.advView = 'story'; render(); });
   t.check(await p.locator('[data-a=advGo]').first().isDisabled(), 'the place needs a step you do not have');
   await p.locator('[data-a=advHub]').first().click();
   t.check(await ev(() => state.adventure.pos) === 'n02', 'back to places returns to the hub');
-  t.check(await p.locator('[data-c=c_work]').isEnabled(), 'entering a place spends no step');
-  await p.click('[data-c=c_work]');
+  t.check(!(await t.ptLocked(p, 'c_work')), 'entering a place spends no step');
+  await t.ptEnter(p, 'c_work');
   t.check(await ev(() => state.adventure.pos === 'n11' && state.adventure.spent.length === 0), 'free re-entry spends no step');
   t.check(await p.locator('[data-a=advHub]').count() >= 1, 'the back button shows inside a place');
   await p.click('[data-a=advView][data-v=quests]');
   t.check(await p.locator('.advbar .places').count() === 1, 'the Places button stays available from the quests view');
   await p.click('.advbar .places');
-  t.check(await ev(() => state.adventure.pos === 'n02' && ui.advView === 'story') && await p.locator('.adv-story').count() === 1, 'Places returns to the first page from any view');
-  await ev(() => { state.adventure.pos = 'n11'; render(); }); await p.locator('[data-a=advHub]').first().click(); await p.locator('[data-c=c_work]').click(); await ev(() => { state.adventure.pos = 'n02'; render(); });
-  await ev(() => { state.adventure.pos = 'n02'; render(); });
+  t.check(await ev(() => state.adventure.pos === 'n02' && ui.advView === 'map') && await p.locator('.rmap').count() === 1, 'Places returns to the first page from any view');
+  await ev(() => { state.adventure.pos = 'n11'; ui.advView = 'story'; render(); }); await p.locator('[data-a=advHub]').first().click(); await t.ptEnter(p, 'c_work'); await ev(() => { state.adventure.pos = 'n02'; ui.advView = 'story'; render(); });
+  await ev(() => { state.adventure.pos = 'n02'; ui.advView = 'story'; render(); });
   t.check(await p.locator('[data-a=advHub]').count() === 0, 'no back button on the hub itself');
   // quests tab
   await p.click('[data-a=advView][data-v=quests]');
@@ -42,7 +42,7 @@ module.exports = async (t) => {
   const after = await ev(() => ({ xp: xpTotal(), c: coins(), g: gold(), own: state.gear.owned.filter(o => o.src === 'quest').length, lvl: levelInfo(xpTotal()).lvl, pos: state.adventure.pos }));
   t.check(after.g - before.g === 15 && after.own === 1 && after.pos === 'n02', 'a won quest gives gold and a gear piece');
   t.check(after.xp === before.xp && after.c === before.c && after.lvl === before.lvl, 'quest rewards never change XP, coins or level (campaign only)');
-  await ev(() => { state.adventure.pos = 's1'; render(); }); await p.click('[data-c=back]');
+  await ev(() => { state.adventure.pos = 's1'; ui.advView = 'story'; render(); }); await p.click('[data-c=back]');
   t.check(await ev(() => advGoldBonus() === 15 && state.gear.owned.filter(o => o.src === 'quest').length === 1), 'rewards are one-time');
   await ev(() => { ui.advView = 'quests'; render(); });
   t.check(await p.locator('.qrow.qd').count() === 1 && await p.locator('.qrow.qd .qlore').count() === 1, 'a finished quest is marked done and keeps its journal page');

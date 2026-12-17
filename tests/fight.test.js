@@ -35,9 +35,9 @@ module.exports = async (t) => {
   t.check(r.win, 'a trial can be won with plain strikes');
   t.check(r.lose, 'defeat is a calm outcome (state "lose"), not a penalty');
   t.check(r.safe, 'fighting never changes XP or coins');
-  await ev(() => { state.adventure.pos = 'n02'; render(); });
+  await ev(() => { state.adventure.pos = 'n02'; state.adventure.visited = ['n02']; render(); });
   await ev(() => { state.log = []; for (let i = 0; i < 20; i++) state.log.push({ id: 'z' + i, ts: i, date: addDays(today(), -i), type: 'done', habitId: 'h', attr: 'health', label: 'x', xp: 40, coins: 1 }); render(); });
-  await p.click('[data-c=c_s1]'); await p.click('[data-a=trialStart]');
+  await t.showMap(p); await t.ptEnter(p, 'c_s1'); await p.click('[data-a=trialStart]');
   t.check(await p.locator('.fight .facts .btn').count() >= 2 && /Strike|ضربة/.test(await p.innerText('.fight')), 'the trial screen shows the hero, the foe and the actions');
   await p.click('[data-a=trialLeave]');
   t.check(await p.locator('.fight').count() === 0 && await ev(() => !advHas('trial', 's1')), 'stepping back leaves nothing lost and the trial still open');

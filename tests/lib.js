@@ -152,4 +152,8 @@ async function goTab(page, name){
   await page.click(`${['home', 'adv', 'char', 'shop', 'more'].includes(name) ? 'nav ' : ''}[data-a=tab][data-v=${name}]`);
 }
 const settle = ms => new Promise(r => setTimeout(r, ms));
-module.exports = { goTab, serve, stopServe, appUrl: () => APP, Backend, launch, openApp, signUp, signIn, fillAuth, createChar, freshPlayer, settle };
+/* the Journey map: show the region around the current crossroads, check a point, open it and start it */
+const showMap = (page, region = 0) => page.evaluate(r => { ui.advView = 'map'; ui.mapRegion = r; render(); }, region);
+const ptLocked = (page, c) => page.locator('.pt[data-c=' + c + ']').evaluate(e => e.classList.contains('locked'));
+const ptEnter = async (page, c) => { await page.click('.pt[data-c=' + c + ']'); await page.click('.ptm [data-a=advQuest]'); };
+module.exports = { showMap, ptLocked, ptEnter, goTab, serve, stopServe, appUrl: () => APP, Backend, launch, openApp, signUp, signIn, fillAuth, createChar, freshPlayer, settle };

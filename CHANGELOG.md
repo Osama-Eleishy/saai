@@ -1,5 +1,12 @@
 # Changelog
 
+## A real world map for the Journey
+- The Journey opens on a world map of 20 polygon regions, one per five levels (1–5, 6–10 … 96–100). Only regions that have a story are open; the rest are dimmed and say when they open or that they are being prepared. Your own level band is marked "you are here".
+- Tap an open region to see its map: gold circles are the main places (numbered, in order, the lantern is the Great place), purple circles are side quests; each circle carries its life-area icon, or a lock / check.
+- Tap a circle for a preview (small picture, what it is, what it needs, the exact reward) and press Start; nothing is entered until then.
+- The Ember Hills open at level 6 (or once you have been there). The Journey page has three tabs: Map / Story / Quests.
+- How to verify: Journey > Map shows the regions; tap 1–5 > the valley map; tap a gold circle > a preview card with Start; the Ember Hills region is locked at level 1 and says "Opens at level 6".
+
 ## Journey map, free movement, contests with people
 - The Journey hub is now a map: the six places sit on a dashed path and open in order (finish one to open the next); side challenges sit beside the path; the Great place opens after the sixth place. The "light 6 lanterns" gate is gone (lanterns and embers are now rewards only).
 - Moving around is free. A step (from your real habits) is spent only on the important decision inside a place, and it must be a step of that place's area.
