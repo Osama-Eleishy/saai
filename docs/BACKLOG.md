@@ -13,7 +13,8 @@ Rank 10 = do first, 1 = last. MoSCoW: M must, S should, C could, W won't now. Ra
 | 8 | M | Split `index.html` into css/ and js/ files (no build step) before the next big feature — **done 2026-12-17** (further tidy-ups: move MAP_GEOM/tile art to data files) |
 | 7 | S | Friend-code guessing limit: **done 2026-12-17** (10 wrong tries, then a 5-minute pause, server side) |
 | 6 | S | Goals redesign: **v1 done 2026-12-17** (check-in, 7 goal levels, finish bonus). Later: goal rewards beyond XP, goal art per level, retiring the old `habitIds` field |
-| 6 | S | Private good deed (one tap, no name, small reward, shared with nobody) |
+| 6 | S | Private good deed: **v1 done 2026-12-17** (one tap a day, 10 XP + 5 coins in the service area, no text, no counter, not shared) |
+| 6 | C | Invite gifts check on the server: **assessed 2026-12-17, parked** (see the note under Friends follow-ups) |
 | 6 | S | Check invite gifts on the server (today the app grants them) |
 | 5 | S | More page as icon tiles |
 | 5 | C | Avatar look shop: clothes/colours for the "me" character (the only revenue idea for now) |
@@ -137,3 +138,6 @@ Done so far: accounts, sync, password reset, account deletion, Journey, abilitie
 
 ## Platform decision (owner, 2026-12-17)
 - We stay a **mobile-first responsive web app** (most players will open it on a phone; desktop works the same). Real push notifications, a service worker, subscriptions and store apps (App Store / Google Play) wait until the owner says "now we publish". Nothing in the code should block that later (keep notification texts generic, keep the web app installable-friendly).
+
+## Invite gifts: assessment (2026-12-17)
+Today the app grants the gift from the invite count the server reports. A player who edits his own saved data could add the gift himself, but the same is true of XP, coins and everything else in `player_state` (the whole state is written by the client), so checking only gifts on the server would protect almost nothing. A server trigger that strips gifts when the invite count is lower would also hurt honest players (if a friend deletes his account the count drops after the gift was earned legitimately). Because there are no prizes or rankings between players (hard rule 5) and gifts are adventure-only, cheating mostly harms the cheater. The real gap is fake accounts: sign-up needs no email confirmation, so one person can invite himself with throw-away accounts. Cheap hardening if it ever matters: count an invitee only after he created a character and logged an action (computed in `referral_stats`), and rate-limit sign-ups. Decision: park it; revisit before the public launch.

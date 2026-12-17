@@ -117,6 +117,8 @@ function vHome(){
     });
     h+=`<p class="muted">${t("h_slipNote")}</p></div>`;
   }
+  { const did=state.log.some(x=>x.type==="khair"&&x.date===viewDay());
+    h+=`<div class="card khair"><button class="btn ${did?"":"gold"}" data-a="khair" ${did?`aria-pressed="true"`:""}>${ico("service")} ${did?t("kh_done"):t("kh_btn")}</button><p class="muted">${t("kh_note")}</p></div>`; }
   const w=weakestAttr();
   if(state.log.length>3&&w) h+=`<div class="card"><h3>${t("h_growth")}</h3><p class="muted">${t("h_growthTxt",{a:`<b style="color:var(--gold2)">${w.icon} ${attrName(w.id)}</b>`,tip:t("tip_"+w.id)})}</p>
     <div class="acts"><button class="btn gold sm" data-a="addTip" data-id="${w.id}">${t("h_addTip")}</button></div></div>`;

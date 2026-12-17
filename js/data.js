@@ -170,6 +170,7 @@ function normalize(s){
 }
 const entLabel = e => ({
   recovery: ()=>t("lg_return"),
+  khair: ()=>t("lg_khair"),
   title: ()=>t("lg_title")+t("ti_"+e.titleId),
   buy: ()=>t("lg_bought")+e.label,
   use: ()=>t("lg_used")+e.label,

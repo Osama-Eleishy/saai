@@ -27,6 +27,14 @@ function doGood(id){
   toast(t("tt_gain",{xp,c:dd.coins})+(back?t("tt_backBonus"):""));
   afterChange();
 }
+/* Private good deed: one tap a day, no name, no text, no counter, never shown to anyone. Small fixed reward in the service area. */
+const KHAIR = {xp:10, coins:5};
+function doKhair(){
+  const day=viewDay(), e=state.log.find(x=>x.type==="khair"&&x.date===day);
+  if(e){ undo(e.id); return; }
+  addEntry({type:"khair",attr:"service",label:"",xp:KHAIR.xp,coins:KHAIR.coins});
+  toast(t("kh_toast",{xp:KHAIR.xp,c:KHAIR.coins})); afterChange();
+}
 function doResist(id){
   const h=state.habits.find(x=>x.id===id); if(!h) return;
   if(todayEntries(id,"resist").length){ toast(t("tt_alreadyResist")); return; }
@@ -50,7 +58,7 @@ function doSlip(id){
 }
 function undo(entryId){
   const e=state.log.find(x=>x.id===entryId); if(!e) return;
-  if((e.date!==today()&&!e.late) || !["done","resist","slip","goal"].includes(e.type)){ toast(t("tt_undoToday")); return; }
+  if((e.date!==today()&&!e.late) || !["done","resist","slip","goal","khair"].includes(e.type)){ toast(t("tt_undoToday")); return; }
   if(coins()-(e.coins||0)<0){ toast(t("tt_undoNeg")); return; }
   state.log = state.log.filter(x=>x.id!==entryId); state.tomb.push(entryId);
   afterChange(); toast(t("tt_undone"));
