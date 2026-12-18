@@ -397,3 +397,8 @@ html[dir=rtl] .backbtn .ic{transform:scaleX(-1)}
 @keyframes fall{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--x),110px)}}
 .scene .replay{position:absolute;top:8px;inset-inline-end:8px;display:inline-flex;align-items:center;gap:5px;font-size:.72rem;padding:4px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);background:#0d0b08cc;color:var(--gold2);cursor:pointer}.scene .replay .ic{width:13px;height:13px}
 @media(prefers-reduced-motion:reduce){.scene .fx .pa,.scene.play .actor,.scene.play .actor .step,.scene.play .siraj-in{animation:none!important}.scene .fx .pa{opacity:0}}
+
+.pt .pi{display:grid;place-items:center;line-height:0}.pt .pi .ic{display:block}
+.bhead{margin-bottom:10px}.maphint{margin:0 0 4px;font-size:.8rem;line-height:1.6}
+.rmap{margin-top:4px}
+.bhead h3{white-space:nowrap;font-size:1.05rem}.bhead .chip{white-space:nowrap;font-size:.72rem;padding:2px 8px}.bhead .backbtn{font-size:.82rem;padding:6px 10px}

@@ -236,18 +236,24 @@ function advStepsCard(){
 }
 /* deterministic scatter of the quests inside a region's shape (no order, no route) */
 function rgRand(seed){ let x=(seed*2654435761)>>>0||1; return ()=>{ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; return x/4294967296; }; }
-function shapePoly(d){ const n=(d.match(/-?\d+\.?\d*/g)||[]).map(Number), p=[]; for(let k=0;k+1<n.length;k+=2) p.push([n[k],n[k+1]]); return p.filter((_,k)=>k%2===0||k===0); }
+function shapePoly(d){   // samples the M/Q path into a polygon so the inside test follows the real outline
+  const tok=(d.match(/[MQLZ]|-?\d+\.?\d*/g)||[]), P=[]; let k=0, cur=null;
+  while(k<tok.length){ const c=tok[k++];
+    if(c==="M"||c==="L"){ cur=[+tok[k++],+tok[k++]]; P.push(cur); }
+    else if(c==="Q"){ const cx=+tok[k++], cy=+tok[k++], x=+tok[k++], y=+tok[k++]; if(cur) [.25,.5,.75,1].forEach(t=>{ const u=1-t; P.push([u*u*cur[0]+2*u*t*cx+t*t*x, u*u*cur[1]+2*u*t*cy+t*t*y]); }); cur=[x,y]; } }
+  return P;
+}
 function inPoly(x,y,P){ let c=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [xi,yi]=P[i],[xj,yj]=P[j]; if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) c=!c; } return c; }
 const rgCache = {};
 function rgLayout(i,nMain,nSide){
   const key=i+"_"+nMain+"_"+nSide; if(rgCache[key]) return rgCache[key];
   const P=shapePoly(MAP_GEOM.shapes[i]||""), rnd=rgRand(97+i*31), out={main:[],side:[],deco:[]}, all=[];
   const xs=P.map(p=>p[0]), ys=P.map(p=>p[1]), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
-  const cx=(x0+x1)/2, cy=(y0+y1)/2, ok=(x,y,k)=>inPoly(cx+(x-cx)/0.93,cy+(y-cy)/0.93,P)&&all.every(q=>Math.hypot(q[0]-x,(q[1]-y)*0.8)>k);
+  const cx=(x0+x1)/2, cy=(y0+y1)/2, ok=(x,y,k)=>inPoly(cx+(x-cx)/0.86,cy+(y-cy)/0.86,P)&&all.every(q=>Math.hypot(q[0]-x,(q[1]-y)*0.8)>k);
   const place=(n,list,gap)=>{ for(let a=0;a<n;a++){ let g=gap,pt=null; for(let tries=0;tries<400&&!pt;tries++){ const x=x0+rnd()*(x1-x0), y=y0+rnd()*(y1-y0); if(ok(x,y,g)) pt=[+x.toFixed(1),+y.toFixed(1)]; if(tries%100===99) g*=.85; } pt=pt||[cx,cy+a*6]; list.push(pt); all.push(pt); } };
-  place(nMain,out.main,19); place(nSide,out.side,15);
+  const sc=Math.max(.62,Math.min(1,Math.sqrt((x1-x0)*(y1-y0)/8400))); place(nMain,out.main,19*sc); place(nSide,out.side,15*sc);
   const decoKinds=["tree","rock","ruin","hill"]; let tries=0;
-  while(out.deco.length<9&&tries++<300){ const x=x0+rnd()*(x1-x0), y=y0+rnd()*(y1-y0); if(inPoly(x,y,P)&&all.every(q=>Math.hypot(q[0]-x,(q[1]-y)*.8)>11)){ const pt=[+x.toFixed(1),+y.toFixed(1),decoKinds[out.deco.length%4]]; out.deco.push(pt); all.push(pt); } }
+  while(out.deco.length<9&&tries++<300){ const x=x0+rnd()*(x1-x0), y=y0+rnd()*(y1-y0); if(inPoly(cx+(x-cx)/0.78,cy+(y-cy)/0.78,P)&&all.every(q=>Math.hypot(q[0]-x,(q[1]-y)*.8)>11)){ const pt=[+x.toFixed(1),+y.toFixed(1),decoKinds[out.deco.length%4]]; out.deco.push(pt); all.push(pt); } }
   return rgCache[key]=out;
 }
 const DECO_ART = {
@@ -288,7 +294,7 @@ function vRegionMap(i){
   if(ui.rgList){   // test-only hook: the list is no longer offered to players
     const rows=advQuestList().filter(x=>x.hub.id===hub.id), main=rows.filter(x=>!x.side), side=rows.filter(x=>x.side);
     body=`<p class="muted" style="margin-top:0">${t("adv_qNote")}</p><div class="qgrp">${t("adv_qMain")}</div>`+main.map(questRow).join("")+(side.length?`<div class="qgrp">${t("adv_qSide")}</div>`+side.map(questRow).join(""):"");
-  } else body=`<p class="muted" style="margin-top:0">${t("adv_mapNote")}</p><div class="rmap"><svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path class="rshape" d="${MAP_GEOM.shapes[i]}"/>${deco}</svg>${btns}</div>
+  } else body=`<p class="muted maphint">${t("adv_mapNote")}</p><div class="rmap"><svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path class="rshape" d="${MAP_GEOM.shapes[i]}"/>${deco}</svg>${btns}</div>
     <div class="dzkey"><span class="dz1"><i></i>${t("adv_dz1")}</span><span class="dz2"><i></i>${t("adv_dz2")}</span><span class="dz3"><i></i>${t("adv_dz3")}</span></div>`;
   return `<div class="card">${bhead("mapBack",t("adv_toWorld"),r.id==="ember"?t("adv_rg_ember"):t("adv_rg_valley"),`<span class="chip">${t("adv_lvRange",{r:bandTxt(i)})}</span>`)}
     ${body}</div>`;
