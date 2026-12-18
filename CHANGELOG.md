@@ -279,3 +279,9 @@ How to verify:
 Valley: the lit lanterns glow one after another. Spring: ripples and swaying reeds. Library: pages float up from the shelves. Market: swinging lamps and breathing awnings. Hill: drifting clouds and twinkling stars. Workshop: chimney smoke and sparks. Orchard: swaying crowns and a falling fruit. Great place: slowly turning rays. Your hero now stands at the start side so he does not cover the picture.
 How to verify:
 - Open each of the six places and the Great place from the map: each has its own movement; Replay plays it again.
+
+## Journey tiles and the hero entrance (2026-12-18)
+World map and Your world tiles are on the start side (right in Arabic, left in English). In scenes your hero now fades in at the entrance edge and stops in the first quarter, so the place itself stays in focus; the lantern glow follows sooner.
+How to verify:
+- Arabic Journey: World map top right, Your world under it; English: both on the left.
+- Open any place: the hero fades in at the edge, never in the middle.

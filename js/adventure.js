@@ -141,7 +141,7 @@ function heroScene(){
 }
 /* a short animation of its own for each kind of place (drawn over the picture; CSS only) */
 const ART_FX = {
-  valley:c=>[0,1,2,3,4,5].map(i=>c.lanterns>i?`<circle class="af lanwave" cx="${40+i*44}" cy="${92-(i%2)*6+(i>2?-4:0)-14}" r="20" fill="url(#gl)" style="--d:${(3.4+i*.35).toFixed(2)}s"/>`:"").join(""),
+  valley:c=>[0,1,2,3,4,5].map(i=>c.lanterns>i?`<circle class="af lanwave" cx="${40+i*44}" cy="${92-(i%2)*6+(i>2?-4:0)-14}" r="20" fill="url(#gl)" style="--d:${(1.8+i*.35).toFixed(2)}s"/>`:"").join(""),
   spring:c=>`<g class="af">${[0,1,2].map(i=>`<ellipse class="ripl" cx="160" cy="108" rx="30" ry="4" fill="none" stroke="#9fd0c4" stroke-opacity=".55" style="--d:${i*1.2}s"/>`).join("")}<g class="reed"><path d="M226 104v-26M232 106v-20M220 106v-16" stroke="#3f6a54" stroke-width="2" stroke-linecap="round"/></g></g>`,
   library:c=>`<g class="af">${[0,1,2,3].map(i=>`<rect class="page" x="${130+i*16}" y="96" width="6" height="8" rx="1" fill="#e9dcb8" style="--d:${i*.9}s;--x:${(i%2?1:-1)*(8+i*3)}px"/>`).join("")}<circle class="gl" cx="160" cy="92" r="36" fill="url(#gl)" opacity=".35"/></g>`,
   market:c=>`<g class="af">${[[110,68],[210,68],[160,62]].map(([x,y],i)=>`<g class="swing" style="transform-origin:${x}px ${y-12}px;--d:${i*.4}s"><circle cx="${x}" cy="${y}" r="3" fill="#f6d38a" opacity=".5"/></g>`).join("")}${[78,160,242].map((x,i)=>`<path class="awn" d="M${x-34} 112 L${x} 76 L${x+34} 112z" fill="none" stroke="#dba84a" stroke-opacity=".35" style="--d:${i*.5}s"/>`).join("")}</g>`,
