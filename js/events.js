@@ -53,6 +53,8 @@ document.addEventListener("click",ev=>{
     case "grBuy": grBuy(id); break;
     case "grGift": grGift(id); break;
     case "grEquip": closeModal(); grEquip(id); break;
+    case "meSec": ui.meSec=ui.meSec===id?null:id; render(); break;
+    case "titleEq": state.char.title=state.char.title===id?"":id; closeModal(); save(); render(); break;
     case "titleOpen": titleModal(el.dataset.id); break;
     case "slotOpen": slotPicker(el.dataset.v,+el.dataset.i||0); break;
     case "charView": ui.charView=el.dataset.v; render(); window.scrollTo(0,0); break;
@@ -70,10 +72,10 @@ document.addEventListener("click",ev=>{
     case "abReplace": closeModal(); abPick(el.dataset.k,el.dataset.id,el.dataset.r); break;
     case "abSkip": abSkip(el.dataset.k); break;
     case "advGo": advGo(el.dataset.n,el.dataset.c); break;
-    case "advView": ui.advView=el.dataset.v; render(); window.scrollTo(0,0); break;
+    case "advView": ui.advView=el.dataset.v; if(ui.advView==="story") ui.playNode=state.adventure.pos||ADV.start; render(); window.scrollTo(0,0); break;
     case "advHub": advHub(); break;
     case "advQuest": closeModal(); advQuestStart(id); break;
-    case "ptGo": closeModal(); ui.advView="story"; render(); break;
+    case "ptGo": closeModal(); ui.advView="story"; ui.playNode=state.adventure.pos||ADV.start; render(); break;
     case "ptOpen": ptModal(el.dataset.n,el.dataset.c); break;
     case "mapBack": ui.mapRegion=null; render(); break;
     case "advHome": ui.advView="home"; ui.mapRegion=null; render(); break;

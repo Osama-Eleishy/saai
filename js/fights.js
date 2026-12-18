@@ -373,7 +373,7 @@ function vChar(){
   if(!view) return vCharHub();
   return hubHead("charBack",t("tab_char"),view==="hero"?t("ch_hero"):t("ch_me"))+(view==="hero"?vHero():vMe());
 }
-function vHero(){ return vLoadout()+vHeroStats()+vAbilities()+vShadows(); }
+function vHero(){ return `<div class="cardline"><button class="btn sm gold" data-a="card" data-id="hero">${ico("report")} ${t("cd_heroT")}</button></div>`+vLoadout()+vHeroStats()+vAbilities()+vShadows(); }
 const lgArt = l => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">`+({
   3:'<rect x="3" y="9" width="18" height="6" rx="2"/><rect x="10" y="8" width="4" height="8" rx="1"/>',
   5:'<path d="M6 9h12l1.5 11h-15z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>',
@@ -383,8 +383,9 @@ function vMe(){
   const c=state.char, xp=xpTotal(), li=levelInfo(xp), pct=Math.round(li.rem/li.need*100);
   const goods=state.habits.filter(h=>h.type==="good"&&!h.archived), best=Math.max(0,...goods.map(h=>streakOf(h)));
   const days=new Set(state.log.filter(e=>e.type==="done"||e.type==="resist").map(e=>e.date)).size;
-  let h=`<div class="card stage"><div class="av big">${avatarSVG()}</div><h2 class="hname">${esc(c.name)}</h2>
-    <div class="hmeta"><span class="rank r${rankTier(li.lvl)}">${lifeTitle(li.lvl)}</span><span class="lvbadge">${t("c_level",{n:li.lvl})}</span></div>
+  const mt=c.title&&state.titles.some(y=>y.id===c.title)?c.title:"";
+  let h=`<div class="card stage"><button class="cardbtn" data-a="card" data-id="life" aria-label="${t("cd_lifeT")}" title="${t("cd_lifeT")}">${ico("report")}<span>${t("cd_lifeT")}</span></button><div class="av big">${avatarSVG()}</div><h2 class="hname">${esc(c.name)}</h2>
+    <div class="hmeta"><span class="rank r${rankTier(li.lvl)}">${lifeTitle(li.lvl)}</span><span class="lvbadge">${t("c_level",{n:li.lvl})}</span></div>${mt?`<div class="mytitle">${ico("star")}<span>${t("ti_"+mt)}</span></div>`:""}
     <div class="xpbar"><div class="pb"><i style="width:${pct}%"></i></div><small class="muted">${li.rem}/${li.need} ${t("xp")}</small></div>
     <div class="hchips"><span class="chip ac">${ico("flame")}<span>${t("c_best",{n:best})}</span></span><span class="chip ac a-learning">${ico("calendar")}<span>${t("c_days",{n:days})}</span></span></div>
     ${c.quest?`<p class="hquest">${ico("work")} <b>${t("c_goal")}</b> ${esc(c.quest)}</p>`:""}
@@ -396,15 +397,11 @@ function vMe(){
   h+=vWardrobe();
   h+=`<div class="card"><h3>${ico("chart")} ${t("c_attrs")}</h3><div class="atiles">`+ATTRS.map(a=>{ const v=attrXp(a.id), lv=1+Math.floor(v/100), r=v%100;
     return `<div class="atile a-${a.id}"><div class="ring" style="--p:${r}%"><span>${a.icon}</span></div><b>${attrName(a.id)}</b><small>${t("c_attrLv",{n:lv,x:v})}</small></div>`; }).join("")+`</div></div>`;
-  const tier=rankTier(li.lvl), nxt=RANK_AT[tier]; 
-  h+=`<div class="card"><h3>${ico("star")} ${t("ch_rank")}</h3><div class="hmeta" style="justify-content:flex-start"><span class="rank r${tier}">${lifeTitle(li.lvl)}</span></div>`+(nxt
-    ?`<div class="pb" style="margin:10px 0 4px"><i style="width:${Math.round((li.lvl-RANK_AT[tier-1])/(nxt-RANK_AT[tier-1])*100)}%"></i></div><small class="muted">${t("ch_next",{t:t("lt_"+nxt),l:nxt,k:nxt-li.lvl})}</small>`
-    :`<p class="muted">${t("ch_maxRank")}</p>`)+`</div>`;
-  h+=`<div class="card"><h3>${ico("star")} ${t("c_titles")}</h3><div class="medals">`+TITLES.map(x=>{const e=state.titles.find(y=>y.id===x.id);
-     return `<button class="medal ${e?"on":"locked"}" data-a="titleOpen" data-id="${x.id}">${e?ico(x.ic):ico("lock")}<span>${t("ti_"+x.id)}</span></button>`}).join("")+`</div></div>`;
-  h+=`<div class="card"><h3>${ico("shield")} ${t("c_gear")}</h3><div class="medals">`+[3,5,10,20].map(l=>{const on=li.lvl>=l;
-     return `<div class="medal ${on?"on":"locked"}">${on?lgArt(l):ico("lock")}<span>${t("g_"+l)}</span><small>${t("c_level",{n:l})}</small></div>`}).join("")+`</div><p class="muted" style="margin-top:10px">${t("c_gearNote")}</p></div>`;
-  return h+vCards();
+  const tOpen=ui.meSec==="titles", earned=state.titles.length;
+  const tHead=`<button class="secbtn ${tOpen?"open":""}" data-a="meSec" data-id="titles" aria-expanded="${tOpen}"><span class="sbi">${ico("star")}</span><span class="sbt"><b>${t("c_titles")}</b><small>${t("me_titlesN",{n:earned,m:TITLES.length})}</small></span><span class="sbw">${mt?`<span class="chip on">${t("ti_"+mt)}</span>`:""}</span><span class="sbc" aria-hidden="true"></span></button>`;
+  h+=`<div class="card secc">${tHead}${tOpen?`<div class="secbody"><p class="muted" style="margin-top:0">${t("me_titlesNote")}</p><div class="medals">`+TITLES.map(x=>{const e=state.titles.find(y=>y.id===x.id);
+     return `<button class="medal ${e?"on":"locked"} ${mt===x.id?"worn":""}" data-a="titleOpen" data-id="${x.id}">${e?ico(x.ic):ico("lock")}<span>${t("ti_"+x.id)}</span></button>`}).join("")+`</div></div>`:""}</div>`;
+  return h;
 }
 function vLog(){
   if(!state.log.length) return `<div class="card"><p class="muted">${t("lo_empty")}</p></div>`;

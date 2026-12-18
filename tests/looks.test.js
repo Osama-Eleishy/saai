@@ -30,7 +30,7 @@ module.exports = async (t) => {
   t.check(await ev(() => xpTotal() === xpTotal()) && await ev(() => { const x = xpTotal(), c = coins(); lookBuy('boots'); lookWear('boots'); return xpTotal() === x && coins() === c; }), 'clothes never change XP or coins');
   // faces: with everything on, the base face area (skin ellipse) is still drawn first, the only face item is a frame with no fill
   t.check(await ev(() => { state.looks.worn.face = { id: 'glassesRound', ts: 9 }; const s = avatarSVG('me'); const m = s.match(/<g class="lk lk-glassesRound">(.*?)<\/g>/); return !!m && /fill="none"/.test(m[1]) && !/<ellipse|<circle[^>]*fill="#/.test(m[1].replace(/fill="none"/g, '')); }), 'glasses are an empty frame: no eyes, no filled shapes');
-  await t.sec(p, 'me'); await p.waitForSelector('[data-a=lkWear]');
+  await t.sec(p, 'me'); await p.locator('[data-a=lkWear]').count() === 0 && await p.click('[data-a=meSec][data-id=clothes]'); await p.waitForSelector('[data-a=lkWear]');
   t.check(await p.locator('[data-a=lkWear]').count() >= 2, 'Character > Me lists your pieces to wear');
   await t.goTab(p, 'shop'); await p.click('[data-a=shopView][data-v=looks]'); await p.waitForSelector('.item');
   t.check(!/تاج صغير|Small tiara|Loose dress|فستان/.test(await p.textContent('.main')), 'the boy store does not list girl-only pieces');

@@ -67,10 +67,22 @@ function vLooksShop(){
   return `<div class="card"><div class="row"><h3 class="grow">${ico("bag")} ${t("lk_shopT")}</h3><span class="coins" aria-label="${t("lk_threadWord")}">${ico("spark")} <b>${threads()}</b></span></div>
     <p class="muted">${t("lk_shopNote")}</p><div class="grid">${mine.map(cell).join("")}</div></div>`;
 }
+const LK_VB = {head:"46 8 108 60",face:"62 48 76 34",neck:"64 88 72 56",outfit:"36 94 128 196",back:"0 56 200 164",hand:"104 66 96 176",feet:"56 242 88 52"};
+/* a small picture of the piece, drawn from the same art that goes on the avatar (so you see it before you wear it) */
+function lookThumb(it){
+  const f=(state.char||{}).gender==="f", art=LK_ART[it.id]; if(!art) return "";
+  return `<svg class="lkth" viewBox="${LK_VB[it.slot]}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${art(f)}</svg>`;
+}
+/* "My clothes": a tile that opens the wardrobe. Level gear (sash, satchel, cloak, star) lives here too. */
 function vWardrobe(){
-  const g=state.char.gender;
+  const g=state.char.gender, open=ui.meSec==="clothes", lvl=levelInfo(xpTotal()).lvl;
+  const owned=LOOKS.filter(i=>lookGenderOK(i,g)&&lookHave(i)), worn=LOOK_SLOTS.map(sl=>lookWorn(sl)).filter(Boolean);
+  const head=`<button class="secbtn ${open?"open":""}" data-a="meSec" data-id="clothes" aria-expanded="${open}"><span class="sbi">${ico("person")}</span><span class="sbt"><b>${t("lk_mine")}</b><small>${t("me_clothesN",{n:owned.length+[3,5,10,20].filter(l=>lvl>=l).length})}</small></span><span class="sbw">${worn.slice(0,3).map(lookThumb).join("")}</span><span class="sbc" aria-hidden="true"></span></button>`;
+  if(!open) return `<div class="card secc">${head}</div>`;
   const rows=LOOK_SLOTS.map(sl=>{ const list=LOOKS.filter(i=>i.slot===sl&&lookGenderOK(i,g)&&lookHave(i)); if(!list.length) return "";
     const cur=lookWorn(sl);
-    return `<div class="lkrow"><b>${t("lk_slot_"+sl)}</b><div class="rw">${list.map(i=>`<button class="chip ${cur&&cur.id===i.id?"on":""}" data-a="lkWear" data-id="${i.id}" aria-pressed="${!!(cur&&cur.id===i.id)}">${t("lk_"+i.id)}</button>`).join("")}</div></div>`; }).join("");
-  return `<div class="card"><div class="row"><h3 class="grow">${ico("person")} ${t("lk_mine")}</h3><button class="btn sm" data-a="lkShop">${t("lk_toShop")}</button></div>${rows||`<p class="muted">${t("lk_none")}</p>`}<p class="muted">${t("lk_note")}</p></div>`;
+    return `<div class="lkrow"><b>${t("lk_slot_"+sl)}</b><div class="lkgrid">${list.map(i=>`<button class="lkitem ${cur&&cur.id===i.id?"on":""}" data-a="lkWear" data-id="${i.id}" aria-pressed="${!!(cur&&cur.id===i.id)}">${lookThumb(i)}<span>${t("lk_"+i.id)}</span></button>`).join("")}</div></div>`; }).join("");
+  const gear=`<div class="lkrow"><b>${t("c_gear")}</b><div class="lkgrid">`+[3,5,10,20].map(l=>{const on=lvl>=l;
+    return `<div class="lkitem gear ${on?"on":"locked"}">${on?lgArt(l):ico("lock")}<span>${t("g_"+l)}</span><small>${t("c_level",{n:l})}</small></div>`}).join("")+`</div><p class="muted" style="margin:8px 0 0">${t("c_gearNote")}</p></div>`;
+  return `<div class="card secc">${head}<div class="secbody">${rows||`<p class="muted">${t("lk_none")}</p>`}${gear}<div class="acts"><button class="btn sm" data-a="lkShop">${t("lk_toShop")}</button></div><p class="muted">${t("lk_note")}</p></div></div>`;
 }

@@ -5,7 +5,9 @@ module.exports = async (t) => {
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
   await t.sec(p, 'me');
-  t.check(await p.locator('[data-a=card]').count() === 2, 'two card buttons: life and hero');
+  t.check(await p.locator('[data-a=card][data-id=life]').count() === 1 && await p.locator('.cardbtn').count() === 1, 'the life card button is at the top of Me');
+  await p.click('[data-a=charBack]'); await t.sec(p, 'hero');
+  t.check(await p.locator('[data-a=card][data-id=hero]').count() === 1, 'the hero card button is on the Hero page');
   const r = await ev(async () => {
     const texts = []; const orig = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, ...a) { texts.push(String(s)); return orig.call(this, s, ...a); };
     state.shadows = [state.habits.find(h => h.type === 'bad').id];

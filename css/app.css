@@ -496,3 +496,32 @@ h3 .ic{width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px;color:va
 @keyframes jnd{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(30deg)}}
 @keyframes jcb{0%,10%{transform:translate(0,0)}25%,35%{transform:translate(33px,-16px)}50%,60%{transform:translate(63px,-32px)}75%,88%{transform:translate(95px,-48px)}100%{transform:translate(0,0);opacity:0}}
 @media(prefers-reduced-motion:reduce){.jart svg *{animation:none!important}}
+/* Me page (2026-12-18): tidy stack, clothes/titles behind tiles */
+.stage{display:block;direction:inherit;padding:16px 14px;margin:0 0 12px}
+.stage .hname{overflow-wrap:anywhere}
+.cardbtn{position:absolute;top:10px;inset-inline-end:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:#0d0b08cc;color:var(--gold2);font:inherit;font-size:.82rem;cursor:pointer;z-index:2}
+.cardbtn svg{width:16px;height:16px}
+.mytitle{display:inline-flex;align-items:center;gap:6px;margin:2px auto 6px;padding:3px 12px;border-radius:999px;color:var(--gold2);font-size:.9rem;background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.mytitle svg{width:15px;height:15px}
+.cardline{display:flex;justify-content:flex-end;margin:0 0 10px}
+.secc{padding:0;overflow:hidden}
+.secbtn{display:flex;align-items:center;gap:12px;width:100%;padding:14px;background:none;border:0;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.secbtn .sbi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
+.secbtn .sbi svg{width:22px;height:22px}
+.secbtn .sbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.secbtn .sbt b{font-family:var(--display);font-size:1.1rem}.secbtn .sbt small{color:var(--mute)}
+.secbtn .sbw{display:flex;gap:4px;align-items:center}.secbtn .sbw .lkth{width:34px;height:34px;background:var(--card2);border-radius:8px;padding:2px}
+.secbtn .sbc{width:9px;height:9px;border-inline-end:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin:0 6px;flex:none;transition:transform .2s}
+.secbtn.open .sbc{transform:rotate(-135deg)}
+.secbody{padding:0 14px 14px;border-top:1px solid var(--line)}
+.lkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.lkitem{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:var(--r2);background:var(--card2);border:1px solid var(--line);color:inherit;font:inherit;font-size:.82rem;text-align:center;cursor:pointer}
+.lkitem .lkth{width:100%;height:58px}
+.lkitem.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;color:var(--gold2)}
+.lkitem.gear{cursor:default}.lkitem.gear svg{width:34px;height:34px;color:var(--gold)}.lkitem.gear.locked{opacity:.55}.lkitem small{color:var(--mute);font-size:.72rem}
+.medal.worn{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+
+.jart .in1{animation:jin 3.4s ease-in infinite}.jart .in2{animation:jin2 3.4s ease-in infinite}
+.jart .gl2{animation:jgl 3.2s ease-in-out infinite}
+@keyframes jin{0%{transform:translateX(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(26px);opacity:0}}
+@keyframes jin2{0%{transform:translateX(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(-26px);opacity:0}}
+@keyframes jgl{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:translateY(44px);opacity:0}}

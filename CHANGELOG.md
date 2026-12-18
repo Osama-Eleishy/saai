@@ -1,5 +1,12 @@
 # Changelog
 
+## Owner round 2026-12-18 (Me page, habit form, map, scenes, tile art)
+- Habit form: opened from a section (Build/Quit) or when editing, the type is fixed by the section (no type chooser), title says "New habit to build / to quit".
+- Region map: no "you are here" label and no easy/medium/hard key (the colours stay). Story scenes start by themselves when you enter a quest; the replay button is an icon only.
+- Me page: layout fixed (name, rank, level in a tidy stack). "My clothes" is a tile that opens the wardrobe (each piece has a picture; level gear lives there too). "Titles" is a tile too; tap an earned title and choose "Wear title" and it shows under your name. Rank card and the bottom "My cards" card are gone: "Life card" sits at the top of Me, "Hero card" at the top of Hero. New field `state.char.title` (additive).
+- Tile art: quit (shield with a calm ring, blue dots drift in and fade), hero (one glowing sword), clothes (bright pink shirt with floating cap and shoe).
+- How to verify: Build > New habit has no type switch; Quit > New habit too. Open a quest: the scene plays at once. Me > My clothes opens pieces with small pictures; Titles > earned title > Wear title.
+
 ## Each tile picture has its own motion (2026-12-18)
 - Every tile (Habits 4, Character 2, Shop 4, Journey 4) moves in its own way, endlessly and calmly: a climber walks the stairs, the shield check redraws, the flag waves, the heart beats, swords clash, the gift lid lifts, coins flip, the chest glows, the shirt swings, the route flows, trees sway. CSS only; off with reduced motion.
 - How to verify: open the four tile pages; each picture should move differently, none should flicker or jump.

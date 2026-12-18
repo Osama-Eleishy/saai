@@ -8,7 +8,7 @@ module.exports = async (t) => {
   t.check(await p.locator('.jt').count() === 2 && await p.locator('.stage .av').count() === 0, 'Character opens on two tiles: Me and Hero');
   await t.sec(p, 'me');
   t.check(await p.locator('.stage .av').count() === 1 && await p.locator('.backbtn').count() === 1, 'Me opens with the hero stage and a back button');
-  t.check(await p.locator('.atile').count() === 6 && await p.locator('.medal').count() >= 4 && await p.locator('.rank').count() >= 2, 'six area tiles, a medal shelf and the rank card');
+  t.check(await p.locator('.atile').count() === 6 && await p.locator('.secbtn').count() === 2 && await p.locator('.medal').count() === 0 && await p.locator('.cardbtn').count() === 1, 'six area tiles; clothes and titles sit behind two tiles; the life card button is on top');
   t.check(await p.locator('.doll').count() === 0 && await p.locator('.hstats').count() === 0, 'game stuff (equipment, stats) is not on the Me tab');
   t.check(await p.locator('[data-k=cover]').count() === 0, 'there is no head-covering yes/no option any more');
   const cov = await ev(() => ['m', 'f'].map(g => { state.char.gender = g; state.char.cover = false; return /M100 28 C66 28/.test(avatarSVG()); }));
@@ -34,10 +34,11 @@ module.exports = async (t) => {
   t.check(g1.n === 1 && g1.x - g0.x === 10 + 20, 'first real action earns the "First Step" title with a one-time +20 XP gift');
   await ev(() => { checkTitles(); checkTitles(); });
   t.check(await ev(() => state.log.filter(e => e.type === 'title').length) === 1, 'a title gift is never granted twice');
-  await p.click('[data-a=titleOpen][data-id=first]');
+  await p.click('[data-a=meSec][data-id=titles]'); await p.click('[data-a=titleOpen][data-id=first]');
   const tmTxt = await p.locator('.modal .tm').innerText();
   t.check(await p.locator('.modal .tm .rw .chip').count() === 1 && /20/.test(tmTxt), 'tapping a title shows its icon, description and reward');
-  await p.click('.modal [data-a=close]');
+  await p.click('.modal [data-a=titleEq]'); t.check(await ev(() => state.char.title) === 'first' && await p.locator('.mytitle').count() === 1, 'a title you earned can be worn and shows under your name');
+  await p.click('[data-a=titleOpen][data-id=first]'); await p.click('.modal [data-a=close]');
   await p.click('[data-a=titleOpen][data-id=streak7]');
   t.check(await p.locator('.modal .tm .big svg').count() === 1 && await p.locator('.modal .tm .rw .chip').count() === 1, 'a locked title still explains what it takes and what it gives');
   await p.click('.modal [data-a=close]');

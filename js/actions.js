@@ -111,6 +111,6 @@ function titleModal(id){
   const x=TITLES.find(y=>y.id===id); if(!x) return; const e=state.titles.find(y=>y.id===id);
   openModal(`<div class="tm"><div class="big">${e?ico(x.ic):ico("lock")}</div><h2>${t("ti_"+id)}</h2><p>${t("td_"+id)}</p>
     <h3>${ico("gold")} ${t("tm_reward")}</h3><div class="rw">${x.rw.map(([a,v])=>`<span class="chip ac a-${a}">${ico(a)}<span>+${v} ${t("xp")} · ${attrName(a)}</span></span>`).join("")}</div>
-    <p class="muted">${e?t("tm_earned",{d:nice(e.date)}):t("tm_locked")}</p></div><div class="acts"><button class="btn" data-a="close">${t("m_cancel")}</button></div>`);
+    <p class="muted">${e?t("tm_earned",{d:nice(e.date)}):t("tm_locked")}</p></div><div class="acts">${e?`<button class="btn gold" data-a="titleEq" data-id="${id}">${state.char.title===id?t("ti_unwear"):t("ti_wear")}</button>`:""}<button class="btn" data-a="close">${t("m_cancel")}</button></div>`);
 }
 function afterChange(){ checkTitles(); checkRelics(); save(); render(); }

@@ -46,9 +46,10 @@ function openOnboarding(){
 function optRadio(name,val,checked,inner,cls){ return `<label class="opt ${cls||""}"><input type="radio" name="${name}" value="${val}" ${checked?"checked":""}><span class="o">${inner}</span></label>`; }
 function habitForm(id,type){
   const h=state.habits.find(x=>x.id===id)||{type:type==="bad"?"bad":"good",attr:"work",diff:"routine",target:1,name:""};
-  openModal(`<h2>${id?t("hf_edit"):t("hf_new")}</h2><form id="hf">
+  const locked=!!id||!!type, bad0=h.type==="bad";
+  openModal(`<h2>${id?t("hf_edit"):locked?(bad0?t("hf_newBad"):t("hf_newGood")):t("hf_new")}</h2><form id="hf">
     <label for="hf_name">${t("hf_name")}</label><input id="hf_name" name="name" required maxlength="60" value="${esc(h.name)}" placeholder="${t("hf_namePh")}" autocomplete="off">
-    <div class="fsec"><span class="fl">${t("hf_type")}</span><div class="seg" role="radiogroup">${optRadio("type","good",h.type!=="bad",t("hf_typeGood"))}${optRadio("type","bad",h.type==="bad",t("hf_typeBad"))}</div>
+    <div class="fsec">${locked?`<input type="hidden" name="type" value="${bad0?"bad":"good"}">`:`<span class="fl">${t("hf_type")}</span><div class="seg" role="radiogroup">${optRadio("type","good",h.type!=="bad",t("hf_typeGood"))}${optRadio("type","bad",h.type==="bad",t("hf_typeBad"))}</div>`}
       <p class="fhint" id="hf_tip">${(h.type==="bad"?t("hf_tipBad"):t("hf_tipGood"))}</p></div>
     <div class="fsec"><span class="fl">${t("hf_attr")}</span><div class="achips" role="radiogroup">${ATTRS.map(a=>optRadio("attr",a.id,h.attr===a.id,`${a.icon}<span>${attrName(a.id)}</span>`,"cc a-"+a.id)).join("")}</div></div>
     <div class="fsec"><span class="fl">${t("hf_diff")}</span><div class="dcards" role="radiogroup">${Object.entries(DIFF).map(([k,d])=>optRadio("diff",k,h.diff===k,`${diffBars(k)}<b>${t("d_"+k)}</b><small>${d.xp} ${t("xp")} · ${d.coins} ${t("coinWord")}</small>`,"cc d-"+k)).join("")}</div></div>
@@ -58,7 +59,7 @@ function habitForm(id,type){
     ${id?`<button class="btn soft sm fdel" type="button" data-a="archiveHabit" data-id="${id}">${t("hf_hide")}</button>`:""}</div></form>`);
   const F=$("hf");
   F.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{ const i=$("hf_target"); i.value=Math.min(10,Math.max(1,(+i.value||1)+(+b.dataset.step))); });
-  F.querySelectorAll("input[name=type]").forEach(r=>r.onchange=()=>{ const bad=F.elements.type.value==="bad"; $("hf_times").hidden=bad; $("hf_tip").textContent=(bad?t("hf_tipBad"):t("hf_tipGood")); });
+  F.querySelectorAll("input[type=radio][name=type]").forEach(r=>r.onchange=()=>{ const bad=F.elements.type.value==="bad"; $("hf_times").hidden=bad; $("hf_tip").textContent=(bad?t("hf_tipBad"):t("hf_tipGood")); });
   if(!id) $("hf_name").focus();
   $("hf").onsubmit=ev=>{
     ev.preventDefault(); const f=new FormData(ev.target);

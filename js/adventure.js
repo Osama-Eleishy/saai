@@ -98,7 +98,7 @@ function advStep(c){
   }
   advCollect(c.reward); advCollect(c.rewards);
   const nx=ADV.byId[c.next]||{};
-  state.adventure.pos=c.next; advMark(c.next); advCollect(nx.reward); advCollect(nx.bonus);
+  state.adventure.pos=c.next; ui.playNode=c.next; advMark(c.next); advCollect(nx.reward); advCollect(nx.bonus);
   if(nx.hub){ ui.advView="map"; ui.mapRegion=advRegionIdxOfNode(nx); }   // arriving at a crossroads shows its map
   save(); render(); window.scrollTo(0,0);
 }
@@ -166,7 +166,7 @@ function advScene(node,withHero){
   const foe=node.trial?`<g class="foe-in"><ellipse cx="${lang==="ar"?52:268}" cy="112" rx="30" ry="9" fill="#000" opacity=".35"/><path d="M${lang==="ar"?36:252} 112c-4-26 6-44 16-44s20 18 16 44z" fill="#2a1612" stroke="#c2432f" stroke-width="1.6" stroke-opacity=".7"/></g>`:"";
   const first=node.art==="valley"&&node.id==="n01"?`<g class="siraj-in">${artSiraj(lang==="ar"?52:268,100,.9)}</g>`:"";
   const sec=node.art==="valley"&&node.id==="n02"?artSiraj(lang==="ar"?40:280,106,.9):"";
-  return `<div class="scene ${ui.playNode===node.id?"play":""}" aria-hidden="${withHero?"false":"true"}"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${body}${first}${sec}${sir}${foe}${(ART_FX[node.art]||(()=>""))({lit,lanterns:node.region==="ember"?advEmbers():advLanterns()})}${sceneFx(node.art)}</svg>${withHero?`<div class="actor" aria-hidden="true"><div class="step">${avatarSVG("me")}</div></div><div class="cap" aria-hidden="true">${esc(advFirst(node.text))}</div><button class="replay" data-a="scenePlay" aria-label="${t("adv_replay")}">${ico("undo")}<span>${t("adv_replay")}</span></button>`:""}</div>`;
+  return `<div class="scene ${ui.playNode===node.id?"play":""}" aria-hidden="${withHero?"false":"true"}"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${body}${first}${sec}${sir}${foe}${(ART_FX[node.art]||(()=>""))({lit,lanterns:node.region==="ember"?advEmbers():advLanterns()})}${sceneFx(node.art)}</svg>${withHero?`<div class="actor" aria-hidden="true"><div class="step">${avatarSVG("me")}</div></div><div class="cap" aria-hidden="true">${esc(advFirst(node.text))}</div><button class="replay" data-a="scenePlay" aria-label="${t("adv_replay")}">${ico("undo")}</button>`:""}</div>`;
 }
 const advAttrOfStat = st => Object.keys(STAT_OF_ATTR).find(k=>STAT_OF_ATTR[k]===st);
 const advFirst = o => { const x=advTxt(o); const m=x.split(/(?<=[.!؟?])\s/)[0]; return m||x; };
@@ -290,7 +290,7 @@ function vWorldMap(){
   const paths=MAP_GEOM.world.map((c,i)=>`<path class="wr ${st(i)} ${i===cur?"cur":""}" d="${c.d}" data-a="mapRegion" data-id="${i}"/>`).join("");
   const labels=MAP_GEOM.world.map((c,i)=>{ const s=st(i), pos=`left:${(c.x/3.6).toFixed(1)}%;top:${(c.y/7.8).toFixed(1)}%`;
     if(i===20) return `<div class="wl myst" style="${pos}">${ico("spark")}<b>${t("adv_mystery")}</b></div>`;
-    return `<div class="wl ${s} ${i===cur?"cur":""}" style="${pos}">${i===cur?`<span class="here">${t("adv_here")}</span>`:""}${s==="open"?ico("compass"):ico("lock")}<b>${bandTxt(i)}</b>${advRegionHas(i)?`<small>${ADV_REGIONS[i].id==="ember"?t("adv_rg_ember"):t("adv_rg_valley")}</small>`:""}</div>`; }).join("");
+    return `<div class="wl ${s} ${i===cur?"cur":""}" style="${pos}">${s==="open"?ico("compass"):ico("lock")}<b>${bandTxt(i)}</b>${advRegionHas(i)?`<small>${ADV_REGIONS[i].id==="ember"?t("adv_rg_ember"):t("adv_rg_valley")}</small>`:""}</div>`; }).join("");
   return advStepsCard()+`<div class="card">${bhead("advHome",t("adv_toHome"),t("adv_worldT"))}<p class="muted">${t("adv_worldNote")}</p><div class="wmap"><svg viewBox="0 0 360 780" xmlns="http://www.w3.org/2000/svg">${paths}</svg>${labels}</div></div>`;
 }
 function vRegionMap(i){
@@ -307,8 +307,7 @@ function vRegionMap(i){
   if(ui.rgList){   // test-only hook: the list is no longer offered to players
     const rows=advQuestList().filter(x=>x.hub.id===hub.id), main=rows.filter(x=>!x.side), side=rows.filter(x=>x.side);
     body=`<p class="muted" style="margin-top:0">${t("adv_qNote")}</p><div class="qgrp">${t("adv_qMain")}</div>`+main.map(questRow).join("")+(side.length?`<div class="qgrp">${t("adv_qSide")}</div>`+side.map(questRow).join(""):"");
-  } else body=`<p class="muted maphint">${t("adv_mapNote")}</p><div class="rmap"><svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path class="rshape" d="${MAP_GEOM.shapes[i]}"/>${deco}</svg>${btns}</div>
-    <div class="dzkey"><span class="dz1"><i></i>${t("adv_dz1")}</span><span class="dz2"><i></i>${t("adv_dz2")}</span><span class="dz3"><i></i>${t("adv_dz3")}</span></div>`;
+  } else body=`<p class="muted maphint">${t("adv_mapNote")}</p><div class="rmap"><svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path class="rshape" d="${MAP_GEOM.shapes[i]}"/>${deco}</svg>${btns}</div>`;
   return `<div class="card">${bhead("mapBack",t("adv_toWorld"),r.id==="ember"?t("adv_rg_ember"):t("adv_rg_valley"),`<span class="chip">${t("adv_lvRange",{r:bandTxt(i)})}</span>`)}
     ${body}</div>`;
 }
