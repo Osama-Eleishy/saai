@@ -5,21 +5,25 @@ module.exports = async (t) => {
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
   await t.goTab(p, 'char');
-  t.check(await p.locator('.tabseg button').count() === 2 && await p.locator('.stage .av').count() === 1, 'Character opens on "Me" with the hero stage');
+  t.check(await p.locator('.jt').count() === 2 && await p.locator('.stage .av').count() === 0, 'Character opens on two tiles: Me and Hero');
+  await t.sec(p, 'me');
+  t.check(await p.locator('.stage .av').count() === 1 && await p.locator('.backbtn').count() === 1, 'Me opens with the hero stage and a back button');
   t.check(await p.locator('.atile').count() === 6 && await p.locator('.medal').count() >= 4 && await p.locator('.rank').count() >= 2, 'six area tiles, a medal shelf and the rank card');
   t.check(await p.locator('.doll').count() === 0 && await p.locator('.hstats').count() === 0, 'game stuff (equipment, stats) is not on the Me tab');
   t.check(await p.locator('[data-k=cover]').count() === 0, 'there is no head-covering yes/no option any more');
   const cov = await ev(() => ['m', 'f'].map(g => { state.char.gender = g; state.char.cover = false; return /M100 28 C66 28/.test(avatarSVG()); }));
   t.check(cov[0] === false && cov[1] === true, 'female avatar always wears the head covering, male never');
-  await p.click('[data-a=charView][data-v=hero]'); await p.waitForSelector('.doll .dslot'); await p.waitForSelector('.hstats');
+  await p.click('[data-a=charBack]'); await p.click('[data-a=charView][data-v=hero]'); await p.waitForSelector('.doll .dslot'); await p.waitForSelector('.hstats');
   t.check(await p.locator('.atile').count() === 0 && await p.locator('.hstats').count() === 1, 'Hero tab holds equipment, hero stats, abilities and shadows');
   await t.goTab(p, 'more');
   t.check(await p.locator('.morelist [data-v=gear]').count() === 0, 'gear is no longer under More');
   await t.goTab(p, 'shop');
-  t.check(await p.locator('.tabseg button').count() === 4 && await p.locator('[data-a=buy]').count() >= 1 && await p.locator('[data-a=grBuy]').count() === 0, 'Shop opens on My rewards');
+  t.check(await p.locator('.jt').count() === 4 && await p.locator('[data-a=buy]').count() === 0, 'Shop opens on four store tiles');
+  await t.sec(p, 'treats');
+  t.check(await p.locator('.backbtn').count() === 1 && await p.locator('[data-a=buy]').count() >= 1 && await p.locator('[data-a=grBuy]').count() === 0, 'Shop opens on My rewards');
   t.check(await p.locator('header.top .coins').count() === 0 && await p.locator('.card .row .coins').count() === 1, 'Shop: the coins moved from the header to sit beside the add-reward button');
   await p.click('[data-a=shopForm]'); t.check(await p.locator('.emojis button').count() >= 40, 'the reward form offers many icons'); await p.click('.modal [data-a=close]');
-  await p.click('[data-a=shopView][data-v=adv]'); await p.waitForSelector('[data-a=grBuy]');
+  await p.click('[data-a=shopBack]'); await p.click('[data-a=shopView][data-v=adv]'); await p.waitForSelector('[data-a=grBuy]');
   t.check(await p.locator('[data-a=grBuy]').count() === 5 && await p.locator('[data-a=buy]').count() === 0, 'the Adventure shop sells the boxes');
   t.check(await p.locator('.item.bx').count() === 5 && await p.locator('.item.bx .pb').count() === 5 && await p.locator('.card .row .coins').count() === 1, 'one box card per rarity, styled like the rewards, with gold progress');
   // --- titles: tap for details; the one-time XP gift is exact and never doubled
@@ -45,7 +49,7 @@ module.exports = async (t) => {
   // --- avatar: no band across the male face; hero avatar shows equipped adventure gear
   const male = await ev(() => { state.char.gender = 'm'; return avatarSVG(); });
   t.check(!/C121 50 112 44/.test(male.replace(/\s+/g, ' ')) || /<ellipse cx="100" cy="66"/.test(male), 'male hair is part of the head shape');
-  await p.click('[data-a=charView][data-v=hero]'); await p.waitForSelector('.doll .dslot');
+  await t.sec(p, 'hero'); await p.waitForSelector('.doll .dslot');
   const base = await ev(() => avatarSVG('hero').length);
   const geared = await ev(async () => { const it = GEAR.items.find(x => x.slot === 'main'); state.gear.owned.push({ uid: 'tm1', item: it.id, lvl: 1 }); state.gear.equipped.main = ['tm1']; return avatarSVG('hero').length; });
   t.check(geared > base, 'an equipped piece is drawn on the hero avatar');

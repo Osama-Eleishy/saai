@@ -44,8 +44,8 @@ function openOnboarding(){
   };
 }
 function optRadio(name,val,checked,inner,cls){ return `<label class="opt ${cls||""}"><input type="radio" name="${name}" value="${val}" ${checked?"checked":""}><span class="o">${inner}</span></label>`; }
-function habitForm(id){
-  const h=state.habits.find(x=>x.id===id)||{type:"good",attr:"work",diff:"routine",target:1,name:""};
+function habitForm(id,type){
+  const h=state.habits.find(x=>x.id===id)||{type:type==="bad"?"bad":"good",attr:"work",diff:"routine",target:1,name:""};
   openModal(`<h2>${id?t("hf_edit"):t("hf_new")}</h2><form id="hf">
     <label for="hf_name">${t("hf_name")}</label><input id="hf_name" name="name" required maxlength="60" value="${esc(h.name)}" placeholder="${t("hf_namePh")}" autocomplete="off">
     <div class="fsec"><span class="fl">${t("hf_type")}</span><div class="seg" role="radiogroup">${optRadio("type","good",h.type!=="bad",t("hf_typeGood"))}${optRadio("type","bad",h.type==="bad",t("hf_typeBad"))}</div>

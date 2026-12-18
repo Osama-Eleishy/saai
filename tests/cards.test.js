@@ -4,7 +4,7 @@ module.exports = async (t) => {
   const app = await t.freshPlayer(t.browser, be, 'cd@b.co', { name: 'Cd', quest: 'ZZ-secret-goal', good: ['ZZ-secret-habit'], bad: ['ZZ-secret-bad'] });
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
-  await t.goTab(p, 'char');
+  await t.sec(p, 'me');
   t.check(await p.locator('[data-a=card]').count() === 2, 'two card buttons: life and hero');
   const r = await ev(async () => {
     const texts = []; const orig = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, ...a) { texts.push(String(s)); return orig.call(this, s, ...a); };

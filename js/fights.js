@@ -369,8 +369,9 @@ function vFight(f){
 }
 const viewTabs=(a,cur,items)=>`<div class="seg tabseg" role="tablist">${items.map(([k,l])=>`<button data-a="${a}" data-v="${k}" class="${cur===k?"on":""}" role="tab" aria-selected="${cur===k}">${l}</button>`).join("")}</div>`;
 function vChar(){
-  const view=ui.charView==="hero"?"hero":"me";
-  return viewTabs("charView",view,[["me",t("ch_me")],["hero",t("ch_hero")]])+(view==="hero"?vHero():vMe());
+  const view=ui.charView==="hero"?"hero":ui.charView==="me"?"me":null;
+  if(!view) return vCharHub();
+  return hubHead("charBack",t("tab_char"),view==="hero"?t("ch_hero"):t("ch_me"))+(view==="hero"?vHero():vMe());
 }
 function vHero(){ return vLoadout()+vHeroStats()+vAbilities()+vShadows(); }
 const lgArt = l => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">`+({

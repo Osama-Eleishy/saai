@@ -17,7 +17,7 @@ module.exports = async (t) => {
   await p.locator('.nrow', { hasText: /small step/i }).click();
   t.check(await ev(() => ui.tab) === 'home' && await ev(() => Object.keys(state.notif.read).some(k => k.startsWith('nudge:'))), 'tapping the nudge opens Today and marks it read');
   // acting removes the nudge (nothing is inferred from silence)
-  await p.locator('.round').nth(0).click();
+  await t.sec(p, 'build'); await p.locator('.round').nth(0).click();
   t.check(await ev(() => !notifList().some(n => n.id.startsWith('nudge:'))), 'after you log something the nudge is gone');
   t.check(await ev(() => notifList().some(n => n.id.startsWith('steps:'))), 'a real action gives a journey-steps notification');
   await ev(() => { openTab('notifs'); });

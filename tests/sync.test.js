@@ -4,7 +4,7 @@ module.exports = async (t) => {
   const A = await t.freshPlayer(t.browser, be, 's@b.co', { name: 'Syn', good: ['Walk', 'Read'], bad: ['Sugar'] });
   await t.settle(900);
   const B = await t.openApp(t.browser, be, { lang: 'en' });
-  await t.signIn(B.page, 's@b.co'); await B.page.waitForSelector('.hab');
+  await t.signIn(B.page, 's@b.co'); await B.page.waitForSelector('.jt');
   const rev0 = be.rows['u1'].rev;
   t.check(rev0 >= 1, 'row has a revision number');
 

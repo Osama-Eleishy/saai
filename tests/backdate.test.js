@@ -4,6 +4,7 @@ module.exports = async (t) => {
   const app = await t.freshPlayer(t.browser, be, 'bd@b.co', { name: 'Bd', good: ['Walk'], bad: ['Sugar'] });
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
+  await t.sec(p, 'build');
   t.check(await p.locator('[data-a=dayOpen]').count() >= 1 && await p.locator('[data-a=dayNext]').isDisabled(), 'day bar shows today with "next" disabled');
   await p.locator('[data-a=dayPrev]').click();
   const d = await ev(() => viewDay());
@@ -28,6 +29,7 @@ module.exports = async (t) => {
   await p.locator('[data-a=calToday]').click();
   t.check(await ev(() => viewDay()) === await ev(() => today()), 'calendar "today" returns to today');
   // late entries can be undone later; quit-habit flow works for a past day
+  await t.sec(p, 'quit');
   await ev(() => { ui.day = addDays(today(), -2); render(); });
   await p.locator('[data-a=resist]').first().click();
   const r = await ev(() => state.log.find(x => x.type === 'resist'));

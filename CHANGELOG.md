@@ -1,5 +1,9 @@
 # Changelog
 
+## Hub pages: My habits, Character, Shop open on picture tiles (2026-12-18)
+- My habits shows 4 tiles (build, quit, goals, good deed); Character shows Me / Hero; Shop shows 4 stores. Each tile has a picture, a line and a live stat. Inside a section the title sits at the start with the gold back button at the far end; the date row lives inside the habits sections. New file `js/hubs.js`.
+- How to verify: open My habits: four tiles; tap "Build": the day bar, your good habits and "New habit"; back returns to the tiles. Character: Me / Hero tiles. Shop: four tiles with coins/gold/threads/seeds. Tapping the bottom tab always returns to the tiles.
+
 ## Clothes for the "Me" character
 A "Clothes" tab in the Shop and a "My clothes" card in Character > Me. 18 pieces in 7 places (head, glasses, neck, outfit, back, hand, shoes), each for boys, girls or both. Some open by level (cap 4, sneakers 3, scarf 8, square glasses 12, light wings 25), the rest are bought with threads: its own currency, 1 thread per 5 XP of real actions (habits, resisting, goals, good deeds; never Journey). You only see and wear pieces for your character's current gender; what you own stays saved, so switching boy/girl and back brings pieces back. Glasses are an empty frame (no eyes). Friends see what you wear on your card. Cosmetic only.
 How to verify: 1) Shop > Clothes: thread balance on top; a boy does not see the dress or tiara. 2) Buy a piece: it appears under "My clothes" and on the character after tapping it. 3) Switch the character to girl and back: boy-only pieces disappear and come back, nothing is lost. 4) Face stays blank.

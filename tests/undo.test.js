@@ -6,7 +6,7 @@ module.exports = async (t) => {
   await ev(() => { window.toast = () => {}; state.habits[1].target = 3; render(); });
   t.check(await p.locator('header.top .coins').count() === 0, 'coins are not shown on the habits page');
   const xp0 = await ev(() => xpReal());
-  await p.locator('.hab').nth(0).locator('.round').click();
+  await t.sec(p, 'build'); await p.locator('.hab').nth(0).locator('.round').click();
   t.check(await ev(() => xpReal()) > xp0 && await p.locator('.hab.done').count() === 1, 'tap marks the habit done');
   await p.locator('.hab').nth(0).locator('.round').click();
   t.check(await ev(() => xpReal()) === xp0 && await p.locator('.hab.done').count() === 0 && await ev(() => state.log.filter(e => e.type !== "title").length) === 0, 'tapping the check again undoes it (xp and coins back)');
@@ -14,7 +14,7 @@ module.exports = async (t) => {
   t.check(await ev(() => state.log.filter(e => e.type !== "title").length) === 2 && await p.locator('.chip.cnt').count() === 1, 'multi-count habit shows a tappable counter');
   await p.locator('.chip.cnt').click();
   t.check(await ev(() => state.log.filter(e => e.type !== "title").length) === 1, 'tapping the counter removes one count');
-  await p.locator('[data-a=resist]').click();
+  await t.sec(p, 'quit'); await p.locator('[data-a=resist]').click();
   t.check(await ev(() => state.log.filter(x => x.type === 'resist').length) === 1, 'resist recorded');
   await p.locator('[data-t=resist]').click();
   t.check(await ev(() => state.log.filter(x => x.type === 'resist').length) === 0, 'tapping "resisted" again undoes it');

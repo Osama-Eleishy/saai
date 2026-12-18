@@ -179,9 +179,17 @@ async function goTab(page, name){
   }
   await page.click(`${['home', 'adv', 'char', 'shop', 'more'].includes(name) ? 'nav ' : ''}[data-a=tab][data-v=${name}]`);
 }
+/* open a section from the hub tiles: build/quit/goals/khair (habits), me/hero (character), treats/adv/looks/world (shop) */
+async function sec(page, v){
+  const kind = ['build','quit','goals','khair'].includes(v) ? ['home','homeOpen'] : ['me','hero'].includes(v) ? ['char','charView'] : ['shop','shopView'];
+  const sel = `[data-a=${kind[1]}][data-v=${v}]`;
+  if(!(await page.locator(sel).count())) await goTab(page, kind[0]);
+  if(!(await page.locator(sel).count())) await page.evaluate(k => { ui.homeView = null; ui.charView = null; ui.shopView = null; render(); }, 0);
+  await page.click(sel);
+}
 const settle = ms => new Promise(r => setTimeout(r, ms));
 /* the Journey map: show the region around the current crossroads, check a point, open it and start it */
 const showMap = (page, region = 0) => page.evaluate(r => { ui.advView = 'map'; ui.mapRegion = r; render(); }, region);
 const ptLocked = (page, c) => page.locator('.pt[data-c=' + c + ']').evaluate(e => e.classList.contains('locked'));
 const ptEnter = async (page, c) => { await page.click('.pt[data-c=' + c + ']'); await page.click('.ptm [data-a=advQuest]'); };
-module.exports = { showMap, ptLocked, ptEnter, goTab, serve, stopServe, appUrl: () => APP, Backend, launch, openApp, signUp, signIn, fillAuth, createChar, freshPlayer, settle, toCharForm };
+module.exports = { sec, showMap, ptLocked, ptEnter, goTab, serve, stopServe, appUrl: () => APP, Backend, launch, openApp, signUp, signIn, fillAuth, createChar, freshPlayer, settle, toCharForm };

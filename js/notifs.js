@@ -39,7 +39,9 @@ function notifGo(id){
 function openTab(v){
   if(v==="notifs") track("notif_open");
   if(v==="gear"){ ui.tab="char"; ui.charView="hero"; render(); return; }
+  if(v==="goals"){ ui.tab="home"; ui.homeView="goals"; ui.day=null; render(); window.scrollTo(0,0); return; }
   ui.grReveal=null; ui.day=null; ui.fight=null; ui.tab=v;
+  if(v==="home") ui.homeView=null; if(v==="char") ui.charView=null; if(v==="shop") ui.shopView=null;
   if(ui.tab==="referral"||ui.tab==="friends"||(ui.tab==="adv"&&(ui.advView==="arena"||ui.advView==="raid"))) socLoad(true);
   if(ui.tab==="adv"&&ADV) ui.playNode=state.adventure.pos||ADV.start;
   render(); window.scrollTo(0,0);

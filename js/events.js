@@ -112,7 +112,11 @@ document.addEventListener("click",ev=>{
     case "undo": undo(id); break;
     case "buy": buy(id); break;
     case "use": useItem(id); break;
-    case "habitForm": habitForm(id); break;
+    case "habitForm": habitForm(id,el.dataset.type); break;
+    case "homeOpen": ui.homeView=el.dataset.v; render(); window.scrollTo(0,0); break;
+    case "homeBack": ui.homeView=null; render(); window.scrollTo(0,0); break;
+    case "charBack": ui.charView=null; render(); window.scrollTo(0,0); break;
+    case "shopBack": ui.shopView=null; ui.grReveal=null; render(); window.scrollTo(0,0); break;
     case "shopForm": shopForm(id); break;
     case "profileForm": profileForm(); break;
     case "close": closeModal(); break;

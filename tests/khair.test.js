@@ -4,6 +4,7 @@ module.exports = async (t) => {
   const app = await t.freshPlayer(t.browser, be, 'kh@b.co', { name: 'Kh', good: ['Walk'], bad: [] });
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
+  await t.sec(p, 'khair');
   t.check(await p.locator('[data-a=khair]').count() === 4, 'the good-deed card has four size buttons');
   const x0 = await ev(() => xpReal()), c0 = await ev(() => coins());
   await p.click('[data-a=khair][data-s=routine]');

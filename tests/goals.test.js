@@ -5,7 +5,7 @@ module.exports = async (t) => {
   const p = app.page, ev = (f, a) => p.evaluate(f, a);
   await ev(() => { window.toast = () => {}; });
   t.check(await ev(() => state.goals.length) === 1 && await ev(() => state.goals[0].title) === 'Learn plumbing', 'the onboarding goal becomes the first goal');
-  t.check(await p.locator('.main [data-a=tab][data-v=goals]').count() >= 1, 'Today shows a direction card linking to goals');
+  t.check(await p.locator('.main [data-a=homeOpen][data-v=goals]').count() === 1, 'Today shows a Goals tile');
   await t.goTab(p, 'goals');
   await p.click('[data-a=goalForm]');
   await p.fill('#gf_t', 'Run 5k'); await p.locator('#gf .achips .opt').first().click();

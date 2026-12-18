@@ -18,17 +18,17 @@ module.exports = async (t) => {
   t.check(/الشروط/.test(await p.textContent('#authmsg')) && be.users['a@b.co'] === undefined, 'sign-up blocked until the box is ticked');
   await t.fillAuth(p, 'a@b.co', 'secret1');
   await t.createChar(p, { name: 'سالم', good: ['مشي', 'قراءة'], bad: ['سكريات'] });
-  await p.locator('.round').nth(0).click(); await t.settle(900);
+  await t.sec(p, 'build'); await p.locator('.round').nth(0).click(); await t.settle(900);
   const row = be.rows['u1'];
   t.check(row && row.data.char && row.data.char.name === 'سالم' && row.data.habits.length === 3 && row.data.log.filter(e => e.type !== 'title').length === 1, 'state saved to the backend (debounced)');
   t.check(row && row.rev >= 1, 'row has a revision number');
-  await p.reload(); await p.waitForSelector('.hab'); t.check((await p.textContent('.who b')) === 'سالم', 'session persists after reload');
+  await p.reload(); await p.waitForSelector('.jt'); t.check((await p.textContent('.who b')) === 'سالم', 'session persists after reload');
   await t.goTab(p, 'settings'); t.check(/a@b\.co/.test(await p.innerText('#app')), 'settings shows the account email');
   await p.click('[data-a=signout]'); await p.waitForSelector('#authf'); t.check(true, 'sign out -> auth screen');
   await t.fillAuth(p, 'a@b.co', 'wrongpass'); await t.settle(250); t.check(/غير صحيحة/.test(await p.textContent('#authmsg')), 'wrong password message');
   await p.click('[data-a=authTab][data-v=signup]'); await t.fillAuth(p, 'a@b.co', 'secret1'); await t.settle(250);
   t.check(/مسجّل قبل كده/.test(await p.textContent('#authmsg')), 'duplicate sign-up message');
-  await p.click('[data-a=authTab][data-v=signin]'); await t.fillAuth(p, 'a@b.co', 'secret1'); await p.waitForSelector('.hab');
+  await p.click('[data-a=authTab][data-v=signin]'); await t.fillAuth(p, 'a@b.co', 'secret1'); await p.waitForSelector('.jt');
   t.check((await p.textContent('.who b')) === 'سالم', 'signing in again restores the data');
   t.noErrors(app, 'device 1: no console/page errors'); await app.ctx.close();
 
@@ -36,18 +36,18 @@ module.exports = async (t) => {
   app = await t.openApp(t.browser, be, { lang: 'en' }); p = app.page;
   await p.waitForSelector('#authf');
   t.check(!AR.test(await p.innerText('#authf')), 'English auth form contains no Arabic');
-  await t.signIn(p, 'a@b.co'); await p.waitForSelector('.hab');
-  t.check((await p.textContent('.who b')) === 'سالم' && (await p.locator('.hab').count()) === 3, 'device 2 loads the same character and habits');
+  await t.signIn(p, 'a@b.co'); await p.waitForSelector('.jt');
+  t.check((await p.textContent('.who b')) === 'سالم' && (await p.evaluate(() => state.habits.length)) === 3, 'device 2 loads the same character and habits');
 
   // --- offline falls back to the local cache with a warning ---
   await p.evaluate(() => { state.log.push({ id: 'zz', ts: 1, date: today(), type: 'done', habitId: state.habits[0].id, attr: 'health', label: 'x', xp: 5, coins: 1 }); save(); });
   await t.settle(900); be.netDown = true;
-  await p.reload(); await p.waitForSelector('.hab'); await t.settle(300);
+  await p.reload(); await p.waitForSelector('.jt'); await t.settle(300);
   t.check(await p.locator('.banner').count() > 0, 'offline: cached data shown with a warning banner');
   be.netDown = false;
 
   // --- reset deletes the backend row ---
-  await p.reload(); await p.waitForSelector('.hab');
+  await p.reload(); await p.waitForSelector('.jt');
   await t.goTab(p, 'settings'); await p.click('[data-a=reset]'); await p.click('#cy');
   await t.toCharForm(p); t.check(!be.rows['u1'], 'reset deletes the backend row');
   await app.ctx.close();
@@ -58,7 +58,7 @@ module.exports = async (t) => {
       localStorage.setItem('saai_v1', JSON.stringify({ version: 2, char: { name: 'قديم', gender: 'm', skin: 0, robe: 0 },
         habits: [{ id: 'h', name: 'مشي', type: 'good', attr: 'health', diff: 'routine', target: 1 }], log: [], shop: [], inventory: [], titles: [], reflections: {} }));
     } } });
-  p = app.page; await t.signUp(p, 'm@b.co'); await p.waitForSelector('.hab');
+  p = app.page; await t.signUp(p, 'm@b.co'); await p.waitForSelector('.jt');
   t.check((await p.textContent('.who b')) === 'قديم', 'legacy local data adopted on first login');
   t.check(await p.evaluate(() => localStorage.getItem('saai_v1')) === null, 'legacy key removed after migration');
   t.check(Object.values(be.rows).some(r => r.data.char && r.data.char.name === 'قديم'), 'legacy data uploaded to the backend');

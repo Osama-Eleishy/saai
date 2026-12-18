@@ -21,7 +21,7 @@ function render(){
   const nav = `<nav class="nav" aria-label="${t("appTitle")}"><div class="brand">${ico("lantern")}<span>${lang==="ar"?"سعي":"Saai"}</span></div>`+
     NAV_ITEMS.map(([k,ic])=>`<button data-a="tab" data-v="${k}" class="${(ui.tab===k||(k==="more"&&inMore))?"on":""}" ${(ui.tab===k)?'aria-current="page"':""}>${ico(ic)}<span>${t("tab_"+k)}</span></button>`).join("")+`</nav>`;
   const view = ({home:vHome,adv:vAdventure,goals:vGoals,more:vMore,report:vReport,shop:vShop,char:vChar,log:vLog,settings:vSettings,referral:vReferral,friends:vFriends,notifs:vNotifs}[ui.tab]||vHome)();
-  h = `<div class="shell">${nav}<main class="main">${h}${ui.tab==="home"?"":`<h1 class="pagetitle">${t("tab_"+ui.tab)}</h1>`}${view}</main></div>`;
+  h = `<div class="shell">${nav}<main class="main">${h}${ui.tab==="home"&&ui.homeView?"":`<h1 class="pagetitle">${t("tab_"+ui.tab)}</h1>`}${view}</main></div>`;
   app.innerHTML=h;
 }
 const attrChip = id => `<span class="chip ac a-${id}">${attrIcon(id)}<span>${attrName(id)}</span></span>`;
@@ -83,14 +83,12 @@ function calHTML(){
 }
 function openCal(){ ui.calM=viewDay().slice(0,7); openModal(calHTML()); }
 function vHome(){
-  const good=state.habits.filter(h=>h.type==="good"&&!h.archived), bad=state.habits.filter(h=>h.type==="bad"&&!h.archived);
-  const nDone=good.filter(x=>todayEntries(x.id,"done").length>=x.target).length+bad.filter(x=>todayEntries(x.id,"resist").length>0).length, nAll=good.length+bad.length;
-  let h=`<div class="row homehead" style="margin:6px 2px 12px"><div class="grow">${dayTitle()}</div><button class="btn gold" data-a="habitForm">${ico("plus")} ${t("h_add")}</button></div>`;
-  h+=dayBar();
-  if(viewDay()===today()) h+=goalsCardHome();
-  if(!state.habits.length) h+=`<div class="card"><p class="muted">${t("h_noHabits")}</p></div>`;
+  const v=ui.homeView, good=state.habits.filter(h=>h.type==="good"&&!h.archived), bad=state.habits.filter(h=>h.type==="bad"&&!h.archived);
+  if(v==="build"){
+    let h=secHead("build",t("h_build"),"good");
+    if(!good.length) h+=`<div class="card"><p class="muted">${t("hub_emptyBuild")}</p></div>`;
   if(good.length){
-    h+=`<div class="card"><h3>${ico("plus")} ${t("h_build")}</h3>`;
+    h+=`<div class="card">`;
     good.forEach(x=>{
       const n=todayEntries(x.id,"done").length, full=n>=x.target, st=streakOf(x), dd=DIFF[x.diff]||DIFF.routine;
       h+=`<div class="hab ${full?"done":""} ${ui.just===x.id?"ignite":""}">
@@ -103,8 +101,13 @@ function vHome(){
     if(good.some(x=>todayEntries(x.id,"done").length>0)) h+=`<p class="muted" style="margin:6px 2px 0;font-size:.85rem">${t("h_undoHint")}</p>`;
     h+=`</div>`;
   }
+    ui.just=null; return h;
+  }
+  if(v==="quit"){
+    let h=secHead("quit",t("h_quit"),"bad");
+    if(!bad.length) h+=`<div class="card"><p class="muted">${t("hub_emptyQuit")}</p></div>`;
   if(bad.length){
-    h+=`<div class="card"><h3>${ico("shield")} ${t("h_quit")}</h3>`;
+    h+=`<div class="card">`;
     bad.forEach(x=>{
       const r=todayEntries(x.id,"resist").length>0, sl=todayEntries(x.id,"slip").length>0, st=streakOf(x);
       h+=`<div class="hab bad ${r?"done":""} ${ui.just===x.id?"ignite":""}">
@@ -117,14 +120,18 @@ function vHome(){
     });
     h+=`<p class="muted">${t("h_slipNote")}</p></div>`;
   }
+    ui.just=null; return h;
+  }
+  if(v==="goals") return secHead("goals",t("tab_goals"))+vGoals();
+  if(v==="khair"){
+    let h=secHead("khair",t("kh_title"));
   { const n=khairToday().length;
     h+=`<div class="card khair"><h3>${ico("service")} ${t("kh_title")}</h3><p class="muted" style="margin-top:0">${t("kh_note")}</p>
       <div class="kgrid" role="group" aria-label="${t("kh_sizeL")}">${Object.keys(DIFF).map(k=>`<button class="btn kbtn d-${k}" data-a="khair" data-s="${k}" ${n>=KHAIR_CAP?"disabled":""}>${diffBars(k)}<b>${t("kh_s_"+k)}</b><small>${DIFF[k].xp} ${t("xp")}</small></button>`).join("")}</div>
       ${n?`<div class="row kfoot"><span class="chip">${ico("check")} <span>${t("kh_today",{n})}</span></span><button class="btn soft sm" data-a="khairUndo">${t("kh_undo")}</button></div>`:""}</div>`; }
-  const w=weakestAttr();
-  if(state.log.length>3&&w) h+=`<div class="card"><h3>${ico("spark")} ${t("h_growth")}</h3><p class="muted">${t("h_growthTxt",{a:`<b style="color:var(--gold2)">${w.icon} ${attrName(w.id)}</b>`,tip:t("tip_"+w.id)})}</p>
-    <div class="acts"><button class="btn gold sm" data-a="addTip" data-id="${w.id}">${t("h_addTip")}</button></div></div>`;
-  ui.just=null; return h;
+    return h;
+  }
+  return vHomeHub();
 }
 function vReport(){
   const d0=today();
@@ -151,9 +158,10 @@ function vReport(){
   return h;
 }
 function vShop(){
-  const view=["adv","world","looks"].includes(ui.shopView)?ui.shopView:"treats";
-  const tabs=viewTabs("shopView",view,[["treats",t("sh_treats")],["adv",t("sh_adv")],["looks",t("lk_tab")],["world",t("wd_tile")]]);
-  return tabs+(view==="adv"?vBoxes():view==="world"?vWorldShop():view==="looks"?vLooksShop():vTreats());
+  const view=["treats","adv","looks","world"].includes(ui.shopView)?ui.shopView:null;
+  if(!view) return vShopHub();
+  const title={treats:t("sh_treats"),adv:t("sh_adv"),looks:t("lk_tab"),world:t("wd_tile")}[view];
+  return hubHead("shopBack",t("tab_shop"),title)+(view==="adv"?vBoxes():view==="world"?vWorldShop():view==="looks"?vLooksShop():vTreats());
 }
 function vTreats(){
   const c=coins();
