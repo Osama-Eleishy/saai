@@ -456,16 +456,43 @@ h3 .ic{width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px;color:va
 .slimhead .secdate .btn{white-space:nowrap;flex:none}.slimhead .secdate{flex-wrap:wrap}
 .slimhead .secdate{justify-content:center}.slimhead .secdate .datehead{flex:none;justify-content:center}
 .addrow{padding:10px}.addrow .btn{width:100%;justify-content:center}
-/* tiles are alive: every shape above the background drifts gently, small dots twinkle (always on, calm) */
-.jt .jart svg>*{transform-box:fill-box;transform-origin:center}
-.jt .jart svg>:nth-child(n+2){animation:jtf 5s ease-in-out infinite}
-.jt .jart svg>:nth-child(2n+3){animation-name:jts;animation-duration:6.5s;animation-delay:-1.3s}
-.jt .jart svg>:nth-child(3n+2){animation-duration:4.2s;animation-delay:-2.1s}
-.jt .jart svg>:nth-child(5n+4){animation-duration:7.4s;animation-delay:-3.4s}
-.jt .jart svg circle[r="2"],.jt .jart svg circle[r="2.5"],.jt .jart svg circle[r="3"],.jt .jart svg circle[r="3.5"],.jt .jart svg circle[r="4"]{animation:jtw 2.6s ease-in-out infinite}
-.jt .jart svg circle[r="36"],.jt .jart svg circle[r="38"],.jt .jart svg circle[r="40"]{animation:jtp 4.5s ease-in-out infinite}
-@keyframes jtf{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-@keyframes jts{0%,100%{transform:rotate(-1.2deg) scale(1)}50%{transform:rotate(1.2deg) scale(1.03)}}
-@keyframes jtw{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes jtp{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.7}}
-@media(prefers-reduced-motion:reduce){.jt .jart svg>*{animation:none!important}}
+/* tiles are alive: each picture has its own calm, endless motion (CSS only; off with reduced motion) */
+.jart svg *{transform-box:fill-box;transform-origin:center}
+.jart .b{animation:jb 3.6s ease-in-out infinite}
+.jart .sw{transform-origin:50% 100%;animation:jsw 4.2s ease-in-out infinite}
+.jart .sg{transform-origin:50% 0;animation:jsg 3.8s ease-in-out infinite}
+.jart .tw{animation:jtw 2.6s ease-in-out infinite}
+.jart .pu{animation:jpu 4.5s ease-in-out infinite}
+.jart .sp{animation:jsp 9s linear infinite}
+.jart .dr{stroke-dasharray:6 5;animation:jdr 2.4s linear infinite}
+.jart .ri{opacity:0;animation:jri 4s ease-in infinite}
+.jart .wv{transform-origin:0 50%;animation:jwv 1.8s ease-in-out infinite}
+.jart .bt{animation:jbt 1.6s ease-in-out infinite}
+.jart .cl1{transform-origin:50% 100%;animation:jcl1 2.4s ease-in-out infinite}
+.jart .cl2{transform-origin:50% 100%;animation:jcl2 2.4s ease-in-out infinite}
+.jart .flip{animation:jfl 3.2s ease-in-out infinite}
+.jart .lid{transform-origin:50% 100%;animation:jlid 3.6s ease-in-out infinite}
+.jart .lid2{transform-origin:50% 100%;animation:jlid2 3.6s ease-in-out infinite}
+.jart .shine{animation:jsh 3.8s ease-in-out infinite}
+.jart .needle{animation:jnd 5s ease-in-out infinite}
+.jart .climb{animation:jcb 7s ease-in-out infinite}
+.jart .d2{animation-delay:-1.3s!important}.jart .d3{animation-delay:-2.4s!important}
+@keyframes jb{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes jsw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes jsg{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes jtw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+@keyframes jpu{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes jsp{to{transform:rotate(360deg)}}
+@keyframes jdr{to{stroke-dashoffset:-22}}
+@keyframes jri{0%{transform:translateY(8px);opacity:0}25%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+@keyframes jwv{0%,100%{transform:scaleX(1) skewY(0)}50%{transform:scaleX(.82) skewY(6deg)}}
+@keyframes jbt{0%,100%{transform:scale(1)}15%{transform:scale(1.09)}30%{transform:scale(1)}45%{transform:scale(1.06)}60%{transform:scale(1)}}
+@keyframes jcl1{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes jcl2{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-5deg)}}
+@keyframes jfl{0%,40%,100%{transform:scaleX(1) translateY(0)}20%{transform:scaleX(.15) translateY(-3px)}60%{transform:scaleX(1) translateY(-3px)}}
+@keyframes jlid{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes jlid2{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg) translateY(-3px)}}
+@keyframes jsh{0%,55%{transform:translateX(-40px);opacity:0}70%{opacity:1}100%{transform:translateX(70px);opacity:0}}
+@keyframes jnd{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(30deg)}}
+@keyframes jcb{0%,10%{transform:translate(0,0)}25%,35%{transform:translate(33px,-16px)}50%,60%{transform:translate(63px,-32px)}75%,88%{transform:translate(95px,-48px)}100%{transform:translate(0,0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.jart svg *{animation:none!important}}

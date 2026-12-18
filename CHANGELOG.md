@@ -1,5 +1,9 @@
 # Changelog
 
+## Each tile picture has its own motion (2026-12-18)
+- Every tile (Habits 4, Character 2, Shop 4, Journey 4) moves in its own way, endlessly and calmly: a climber walks the stairs, the shield check redraws, the flag waves, the heart beats, swords clash, the gift lid lifts, coins flip, the chest glows, the shirt swings, the route flows, trees sway. CSS only; off with reduced motion.
+- How to verify: open the four tile pages; each picture should move differently, none should flicker or jump.
+
 ## Hub polish: section header, growth tip inside Build, living tiles (2026-12-18)
 - Section header is now title + back on row 1 and the date bar centred on row 2; "New habit" is a full-width gold button under the list. The growth tip moved inside "Build". All hub/Journey tile pictures drift gently and twinkle all the time (CSS only, off with reduced motion).
 - How to verify: open Build: tidy header, add button under the habits, growth tip below it (not on the tiles page). Tiles pages: pictures move slowly.
