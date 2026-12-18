@@ -274,3 +274,8 @@ A scene now plays a short sequence: caption with the place's first sentence fade
 How to verify:
 - Open a place with a trial (a side quest): a dark shape appears on the side opposite your hero.
 - Open any place: the first sentence appears over the picture for a few seconds, then fades.
+
+## A scene of its own for every place (2026-12-18)
+Valley: the lit lanterns glow one after another. Spring: ripples and swaying reeds. Library: pages float up from the shelves. Market: swinging lamps and breathing awnings. Hill: drifting clouds and twinkling stars. Workshop: chimney smoke and sparks. Orchard: swaying crowns and a falling fruit. Great place: slowly turning rays. Your hero now stands at the start side so he does not cover the picture.
+How to verify:
+- Open each of the six places and the Great place from the map: each has its own movement; Replay plays it again.

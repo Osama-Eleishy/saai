@@ -383,7 +383,7 @@ html[dir=rtl] .backbtn .ic{transform:scaleX(-1)}
 
 /* story scenes that move (owner, 2026-12-18): your hero walks in, a companion approaches, little particles drift */
 .scene{position:relative;--dir:1}html[dir=rtl] .scene{--dir:-1}
-.scene .actor{position:absolute;bottom:3%;height:76%;aspect-ratio:2/3;inset-inline-start:50%;margin-inline-start:-13%;pointer-events:none}
+.scene .actor{position:absolute;bottom:3%;height:76%;aspect-ratio:2/3;inset-inline-start:26%;margin-inline-start:-11%;pointer-events:none}
 .scene .actor .step{height:100%}.scene .actor svg{height:100%;width:auto;max-height:none;filter:drop-shadow(0 4px 6px #0008)}
 .scene.play .actor{animation:walkin 3.4s cubic-bezier(.3,.6,.4,1) both}.scene.play .actor .step{animation:bob .55s ease-in-out 6}
 @keyframes walkin{from{transform:translateX(calc(var(--dir) * -330%));opacity:0}12%{opacity:1}to{transform:translateX(0);opacity:1}}
@@ -411,3 +411,34 @@ html[dir=rtl] .backbtn .ic{transform:scaleX(-1)}
 .scene .foe-in{opacity:.85}.scene.play .foe-in{animation:foein 3.6s ease-out both}
 @keyframes foein{0%,55%{opacity:0;transform:translateY(8px)}100%{opacity:.85;transform:none}}
 @media(prefers-reduced-motion:reduce){.scene.play .cap,.scene.play .foe-in{animation:none!important}.scene.play .cap{opacity:0}}
+
+/* per-place animations */
+.af *{transform-box:fill-box;transform-origin:center}
+.scene .lanwave{opacity:0;animation:lanw 2.4s ease-in-out both;animation-delay:var(--d)}
+.scene:not(.play) .lanwave{animation:none;opacity:0}
+@keyframes lanw{0%{opacity:0;transform:scale(.6)}40%{opacity:.8;transform:scale(1.15)}100%{opacity:0;transform:scale(1.4)}}
+.scene .ripl{animation:ripx 3.6s ease-out infinite;animation-delay:var(--d);opacity:0}
+@keyframes ripx{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(2.6,2.2)}}
+.scene .reed{transform-origin:50% 100%;animation:reedsw 3s ease-in-out infinite}
+@keyframes reedsw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.scene .page{opacity:0;animation:pgup 6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes pgup{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--x),-60px) rotate(40deg)}}
+.scene .swing{animation:swg 2.8s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes swg{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.scene .awn{animation:awn 3.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes awn{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.5}}
+.scene .cloud{animation:cloudx 40s linear infinite}
+@keyframes cloudx{from{transform:translateX(-30px)}to{transform:translateX(340px)}}
+.scene .star{animation:tw 3s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.scene .smoke{opacity:0;animation:smk 4s ease-out infinite;animation-delay:var(--d)}
+@keyframes smk{0%{opacity:.55;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(14px,-46px) scale(2.2)}}
+.scene .spark{opacity:0;animation:spk 1.8s ease-out infinite;animation-delay:var(--d)}
+@keyframes spk{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),-26px)}}
+.scene .crown{animation:crw 4s ease-in-out infinite;animation-delay:var(--d);stroke:#3a5a3a;stroke-opacity:.3;stroke-width:1}
+@keyframes crw{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.04)}}
+.scene .fruit{opacity:0;animation:frt 7s ease-in infinite;animation-delay:var(--d)}
+@keyframes frt{0%{opacity:0;transform:translateY(0)}6%{opacity:1}30%{opacity:1;transform:translateY(26px)}36%{opacity:0;transform:translateY(26px)}100%{opacity:0}}
+.scene .rays{animation:rot 40s linear infinite;transform-origin:160px 70px;transform-box:view-box}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.af *,.scene .lanwave{animation:none!important}.scene .af .ripl,.scene .af .page,.scene .af .smoke,.scene .af .spark,.scene .af .fruit{opacity:0}}

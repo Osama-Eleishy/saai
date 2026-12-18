@@ -139,6 +139,17 @@ const ART = {
 function heroScene(){
   return `<div class="scene hero" aria-hidden="true"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${ART.valley({lit:false,lanterns:2})}${artSiraj(lang==="ar"?268:52,106,.95)}</svg></div>`;
 }
+/* a short animation of its own for each kind of place (drawn over the picture; CSS only) */
+const ART_FX = {
+  valley:c=>[0,1,2,3,4,5].map(i=>c.lanterns>i?`<circle class="af lanwave" cx="${40+i*44}" cy="${92-(i%2)*6+(i>2?-4:0)-14}" r="20" fill="url(#gl)" style="--d:${(3.4+i*.35).toFixed(2)}s"/>`:"").join(""),
+  spring:c=>`<g class="af">${[0,1,2].map(i=>`<ellipse class="ripl" cx="160" cy="108" rx="30" ry="4" fill="none" stroke="#9fd0c4" stroke-opacity=".55" style="--d:${i*1.2}s"/>`).join("")}<g class="reed"><path d="M226 104v-26M232 106v-20M220 106v-16" stroke="#3f6a54" stroke-width="2" stroke-linecap="round"/></g></g>`,
+  library:c=>`<g class="af">${[0,1,2,3].map(i=>`<rect class="page" x="${130+i*16}" y="96" width="6" height="8" rx="1" fill="#e9dcb8" style="--d:${i*.9}s;--x:${(i%2?1:-1)*(8+i*3)}px"/>`).join("")}<circle class="gl" cx="160" cy="92" r="36" fill="url(#gl)" opacity=".35"/></g>`,
+  market:c=>`<g class="af">${[[110,68],[210,68],[160,62]].map(([x,y],i)=>`<g class="swing" style="transform-origin:${x}px ${y-12}px;--d:${i*.4}s"><circle cx="${x}" cy="${y}" r="3" fill="#f6d38a" opacity=".5"/></g>`).join("")}${[78,160,242].map((x,i)=>`<path class="awn" d="M${x-34} 112 L${x} 76 L${x+34} 112z" fill="none" stroke="#dba84a" stroke-opacity=".35" style="--d:${i*.5}s"/>`).join("")}</g>`,
+  hill:c=>`<g class="af"><g class="cloud"><ellipse cx="60" cy="30" rx="26" ry="6" fill="#4a3f2c" opacity=".55"/><ellipse cx="82" cy="26" rx="16" ry="5" fill="#4a3f2c" opacity=".55"/></g>${[[30,14],[110,20],[210,12],[300,24],[190,34]].map(([x,y],i)=>`<circle class="star" cx="${x}" cy="${y}" r="1.2" fill="#f6e7b8" style="--d:${i*.7}s"/>`).join("")}</g>`,
+  workshop:c=>`<g class="af">${[0,1,2].map(i=>`<circle class="smoke" cx="150" cy="62" r="4" fill="#6a6256" style="--d:${i*1.3}s"/>`).join("")}${[0,1,2,3].map(i=>`<circle class="spark" cx="${236+i*5}" cy="100" r="1.4" fill="#f6b25a" style="--d:${i*.5}s;--x:${(i%2?1:-1)*(8+i*4)}px"/>`).join("")}</g>`,
+  orchard:c=>`<g class="af">${[84,160,236].map((x,i)=>`<circle class="crown" cx="${x}" cy="80" r="${c.lit?24:20}" fill="none" style="--d:${i*.6}s"/><circle class="fruit" cx="${x+4}" cy="${86}" r="2.6" fill="#e8923a" style="--d:${i*1.7+3.4}s"/>`).join("")}</g>`,
+  great:c=>`<g class="af"><g class="rays">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M160 70L${160+Math.cos(i*Math.PI/4)*96} ${70+Math.sin(i*Math.PI/4)*96}" stroke="#f6d38a" stroke-opacity=".12" stroke-width="7"/>`).join("")}</g></g>`
+};
 /* little moving details per kind of place (drawn over the picture, looping softly; off with reduced motion) */
 const SCENE_FX = {valley:"fly",spring:"fly",orchard:"leaf",library:"dust",market:"dust",hill:"ember",workshop:"ember",great:"fly"};
 function sceneFx(art){
@@ -153,9 +164,9 @@ function advScene(node,withHero){
   const sir=(node.art==="valley"||node.art==="great")?"":(ADV.companion&&advHas("companion",ADV.companion.id)?`<g class="siraj-in">${artSiraj(lang==="ar"?36:284,100,.9)}</g>`:"");
   /* a foe waits in the dark on the far side when the place has a trial: a faceless mist that fades in after the hero arrives */
   const foe=node.trial?`<g class="foe-in"><ellipse cx="${lang==="ar"?52:268}" cy="112" rx="30" ry="9" fill="#000" opacity=".35"/><path d="M${lang==="ar"?36:252} 112c-4-26 6-44 16-44s20 18 16 44z" fill="#2a1612" stroke="#c2432f" stroke-width="1.6" stroke-opacity=".7"/></g>`:"";
-  const first=node.art==="valley"&&node.id==="n01"?`<g class="siraj-in">${artSiraj(268,100,.9)}</g>`:"";
-  const sec=node.art==="valley"&&node.id==="n02"?artSiraj(lang==="ar"?280:40,106,.9):"";
-  return `<div class="scene ${ui.playNode===node.id?"play":""}" aria-hidden="${withHero?"false":"true"}"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${body}${first}${sec}${sir}${foe}${sceneFx(node.art)}</svg>${withHero?`<div class="actor" aria-hidden="true"><div class="step">${avatarSVG("me")}</div></div><div class="cap" aria-hidden="true">${esc(advFirst(node.text))}</div><button class="replay" data-a="scenePlay" aria-label="${t("adv_replay")}">${ico("undo")}<span>${t("adv_replay")}</span></button>`:""}</div>`;
+  const first=node.art==="valley"&&node.id==="n01"?`<g class="siraj-in">${artSiraj(lang==="ar"?52:268,100,.9)}</g>`:"";
+  const sec=node.art==="valley"&&node.id==="n02"?artSiraj(lang==="ar"?40:280,106,.9):"";
+  return `<div class="scene ${ui.playNode===node.id?"play":""}" aria-hidden="${withHero?"false":"true"}"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${body}${first}${sec}${sir}${foe}${(ART_FX[node.art]||(()=>""))({lit,lanterns:node.region==="ember"?advEmbers():advLanterns()})}${sceneFx(node.art)}</svg>${withHero?`<div class="actor" aria-hidden="true"><div class="step">${avatarSVG("me")}</div></div><div class="cap" aria-hidden="true">${esc(advFirst(node.text))}</div><button class="replay" data-a="scenePlay" aria-label="${t("adv_replay")}">${ico("undo")}<span>${t("adv_replay")}</span></button>`:""}</div>`;
 }
 const advAttrOfStat = st => Object.keys(STAT_OF_ATTR).find(k=>STAT_OF_ATTR[k]===st);
 const advFirst = o => { const x=advTxt(o); const m=x.split(/(?<=[.!؟?])\s/)[0]; return m||x; };
