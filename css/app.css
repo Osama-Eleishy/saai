@@ -402,3 +402,12 @@ html[dir=rtl] .backbtn .ic{transform:scaleX(-1)}
 .bhead{margin-bottom:10px}.maphint{margin:0 0 4px;font-size:.8rem;line-height:1.6}
 .rmap{margin-top:4px}
 .bhead h3{white-space:nowrap;font-size:1.05rem}.bhead .chip{white-space:nowrap;font-size:.72rem;padding:2px 8px}.bhead .backbtn{font-size:.82rem;padding:6px 10px}
+
+/* beats: caption, lantern lights after the hero arrives, foe appears */
+.scene .cap{position:absolute;inset-inline:0;bottom:0;padding:22px 12px 8px;font-size:.8rem;line-height:1.6;color:#f2e6c8;background:linear-gradient(transparent,#0d0b08ee);opacity:0;pointer-events:none;text-align:center}
+.scene.play .cap{animation:capshow 7s ease both}
+@keyframes capshow{0%{opacity:0;transform:translateY(6px)}10%,78%{opacity:1;transform:none}100%{opacity:0}}
+.scene.play .gl{animation-delay:3.4s}
+.scene .foe-in{opacity:.85}.scene.play .foe-in{animation:foein 3.6s ease-out both}
+@keyframes foein{0%,55%{opacity:0;transform:translateY(8px)}100%{opacity:.85;transform:none}}
+@media(prefers-reduced-motion:reduce){.scene.play .cap,.scene.play .foe-in{animation:none!important}.scene.play .cap{opacity:0}}

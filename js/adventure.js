@@ -150,10 +150,12 @@ function advScene(node,withHero){
   const fn=ART[node.art]; if(!fn) return "";
   const lit=!!(node.reward&&(node.reward.type==="lantern"||node.reward.type==="ember"));
   const body=fn({lit,lanterns:node.region==="ember"?advEmbers():advLanterns()});
-  const sir=(node.art==="valley"||node.art==="great")?"":(ADV.companion&&advHas("companion",ADV.companion.id)?artSiraj(lang==="ar"?36:284,100,.9):"");
+  const sir=(node.art==="valley"||node.art==="great")?"":(ADV.companion&&advHas("companion",ADV.companion.id)?`<g class="siraj-in">${artSiraj(lang==="ar"?36:284,100,.9)}</g>`:"");
+  /* a foe waits in the dark on the far side when the place has a trial: a faceless mist that fades in after the hero arrives */
+  const foe=node.trial?`<g class="foe-in"><ellipse cx="${lang==="ar"?52:268}" cy="112" rx="30" ry="9" fill="#000" opacity=".35"/><path d="M${lang==="ar"?36:252} 112c-4-26 6-44 16-44s20 18 16 44z" fill="#2a1612" stroke="#c2432f" stroke-width="1.6" stroke-opacity=".7"/></g>`:"";
   const first=node.art==="valley"&&node.id==="n01"?`<g class="siraj-in">${artSiraj(268,100,.9)}</g>`:"";
   const sec=node.art==="valley"&&node.id==="n02"?artSiraj(lang==="ar"?280:40,106,.9):"";
-  return `<div class="scene ${ui.playNode===node.id?"play":""}" aria-hidden="${withHero?"false":"true"}"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${body}${first}${sec}${sir}${sceneFx(node.art)}</svg>${withHero?`<div class="actor" aria-hidden="true"><div class="step">${avatarSVG("me")}</div></div><button class="replay" data-a="scenePlay" aria-label="${t("adv_replay")}">${ico("undo")}<span>${t("adv_replay")}</span></button>`:""}</div>`;
+  return `<div class="scene ${ui.playNode===node.id?"play":""}" aria-hidden="${withHero?"false":"true"}"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${body}${first}${sec}${sir}${foe}${sceneFx(node.art)}</svg>${withHero?`<div class="actor" aria-hidden="true"><div class="step">${avatarSVG("me")}</div></div><div class="cap" aria-hidden="true">${esc(advFirst(node.text))}</div><button class="replay" data-a="scenePlay" aria-label="${t("adv_replay")}">${ico("undo")}<span>${t("adv_replay")}</span></button>`:""}</div>`;
 }
 const advAttrOfStat = st => Object.keys(STAT_OF_ATTR).find(k=>STAT_OF_ATTR[k]===st);
 const advFirst = o => { const x=advTxt(o); const m=x.split(/(?<=[.!؟?])\s/)[0]; return m||x; };

@@ -268,3 +268,9 @@ How to verify:
 - Journey home: four tiles, text aligned right in Arabic, no steps card; World map page shows the steps card.
 - Region page: back button on the far left (Arabic), title on the right, scattered points, any main place opens.
 - Open a story place: your hero walks in; tap "شاهد المشهد تاني" to see it again.
+
+## Story scenes, beats (2026-12-18)
+A scene now plays a short sequence: caption with the place's first sentence fades in, your hero walks in, the companion comes in on places where he travels with you, a faceless foe fades in on the far side when the place has a trial, and the lantern or ember glow pulses after you arrive. Replay button; still only CSS; off with reduced motion.
+How to verify:
+- Open a place with a trial (a side quest): a dark shape appears on the side opposite your hero.
+- Open any place: the first sentence appears over the picture for a few seconds, then fades.
