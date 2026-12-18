@@ -114,15 +114,17 @@ function copyText(txt,done){
   try{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); ok(); }catch(e){}
 }
 async function socCodeAction(inputId,msgId,fn,pre,after){
-  const inp=$(inputId), msg=$(msgId); if(!inp||!msg) return;
+  const inp=$(inputId); if(!inp||!$(msgId)) return;
   const code=inp.value.trim(); if(!code){ inp.focus(); return; }
-  msg.textContent=t("au_loading");
+  /* the page can be redrawn while we wait (sync, notifications): always write to the element that is on screen now */
+  const say=txt=>{ const m=$(msgId); if(m) m.textContent=txt; };
+  say(t("au_loading"));
   try{
     const r=await rpc(fn,{p_code:code});
     const key=r==="ok"&&fn==="friend_add"?"added":r;
-    msg.textContent=t(pre+(["ok","added","not_found","self","already","mutual","exists","full","locked"].includes(key)?key:"err"));
-    if(r==="ok"){ inp.value=""; track(fn==="friend_add"?"friend_added":"referral_claimed"); if(after) await after(); }
-  }catch(e){ msg.textContent=t(pre+"err"); }
+    say(t(pre+(["ok","added","not_found","self","already","mutual","exists","full","locked"].includes(key)?key:"err")));
+    if(r==="ok"){ const i2=$(inputId); if(i2) i2.value=""; track(fn==="friend_add"?"friend_added":"referral_claimed"); if(after) await after(); }
+  }catch(e){ say(t(pre+"err")); }
 }
 async function giftClaim(n){
   const g=REF_GIFTS.find(x=>x.n===n); if(!g||soc.count<n||advHas("gift","ref"+n)) return;

@@ -285,3 +285,6 @@ World map and Your world tiles are on the start side (right in Arabic, left in E
 How to verify:
 - Arabic Journey: World map top right, Your world under it; English: both on the left.
 - Open any place: the hero fades in at the edge, never in the middle.
+
+## Fix: friend/invite code message could vanish (2026-12-18)
+If the page was redrawn while a code was being checked, the answer ("doesn't exist", "added"...) was written to an element that was no longer on screen. It is now written to the element currently shown. This was also the likely cause of the unexplained CI smoke failures on the referral step.
