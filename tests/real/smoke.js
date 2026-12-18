@@ -15,12 +15,12 @@ let fails = 0; const check = (ok, m) => { console.log((ok ? '  PASS ' : '  FAIL 
   await page.goto(APP + '?env=dev');
   check(await page.evaluate(() => typeof supabase !== 'undefined' && typeof supabase.createClient === 'function'), 'the real supabase-js library loaded from the CDN');
   await signUp(page, email); await createChar(page, { name: 'CI', good: ['Walk'], bad: ['Sugar'] });
-  await page.locator('.round').nth(0).click(); await settle(2500);
-  await page.reload(); await page.waitForSelector('.hab', { timeout: 15000 });
+  await lib.sec(page, 'build'); await page.locator('.round').nth(0).click(); await settle(2500);
+  await page.reload(); await page.waitForSelector('.jt', { timeout: 15000 });
   check((await page.textContent('.who b')) === 'CI', 'sign-up + character + action survive a reload (cloud save)');
   await lib.goTab(page, 'settings'); await page.click('[data-a=signout]'); await page.waitForSelector('#authf');
   check(await page.locator('[data-a=google]').count() === 1, 'Google button is present on the sign-in screen');
-  await signIn(page, email); await page.waitForSelector('.hab', { timeout: 15000 });
+  await signIn(page, email); await page.waitForSelector('.jt', { timeout: 15000 });
   check(await page.evaluate(() => state.log.length >= 1), 'sign-in again restores the data');
   // friends / invites RPCs against the real dev database (account is deleted right after)
   await lib.goTab(page, 'referral'); await page.waitForSelector('.codebox .code', { timeout: 15000 });
