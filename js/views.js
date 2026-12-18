@@ -74,7 +74,7 @@ function calHTML(){
     const ds=`${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`, fut=ds>td||ds<minDay();
     cells+=`<button class="cd ${ds===td?"today":""} ${ds===sel?"sel":""} ${has.has(ds)?"has":""}" data-a="calPick" data-v="${ds}" ${fut?"disabled":""}>${d.toLocaleString(locale())}</button>`;
   }
-  return `<div class="cal"><h3 style="margin:0 0 10px">${t("dy_pick")}</h3>
+  return `<div class="cal"><h3 style="margin:0 0 10px">${ico("compass")} ${t("dy_pick")}</h3>
     <div class="calhead"><button class="btn icon" data-a="calMonth" data-v="-1" aria-label="${t("cal_pm")}" ${m<=minDay().slice(0,7)?"disabled":""}>${arrL()}</button><b>${first.toLocaleDateString(locale(),{month:"long",year:"numeric"})}</b>
     <button class="btn icon" data-a="calMonth" data-v="1" aria-label="${t("cal_nm")}" ${atCur?"disabled":""}>${arrR()}</button></div>
     <div class="calgrid">${cells}</div>
@@ -90,7 +90,7 @@ function vHome(){
   if(viewDay()===today()) h+=goalsCardHome();
   if(!state.habits.length) h+=`<div class="card"><p class="muted">${t("h_noHabits")}</p></div>`;
   if(good.length){
-    h+=`<div class="card"><h3>${t("h_build")}</h3>`;
+    h+=`<div class="card"><h3>${ico("plus")} ${t("h_build")}</h3>`;
     good.forEach(x=>{
       const n=todayEntries(x.id,"done").length, full=n>=x.target, st=streakOf(x), dd=DIFF[x.diff]||DIFF.routine;
       h+=`<div class="hab ${full?"done":""} ${ui.just===x.id?"ignite":""}">
@@ -104,7 +104,7 @@ function vHome(){
     h+=`</div>`;
   }
   if(bad.length){
-    h+=`<div class="card"><h3>${t("h_quit")}</h3>`;
+    h+=`<div class="card"><h3>${ico("shield")} ${t("h_quit")}</h3>`;
     bad.forEach(x=>{
       const r=todayEntries(x.id,"resist").length>0, sl=todayEntries(x.id,"slip").length>0, st=streakOf(x);
       h+=`<div class="hab bad ${r?"done":""} ${ui.just===x.id?"ignite":""}">
@@ -122,15 +122,15 @@ function vHome(){
       <div class="kgrid" role="group" aria-label="${t("kh_sizeL")}">${Object.keys(DIFF).map(k=>`<button class="btn kbtn d-${k}" data-a="khair" data-s="${k}" ${n>=KHAIR_CAP?"disabled":""}>${diffBars(k)}<b>${t("kh_s_"+k)}</b><small>${DIFF[k].xp} ${t("xp")}</small></button>`).join("")}</div>
       ${n?`<div class="row kfoot"><span class="chip">${ico("check")} <span>${t("kh_today",{n})}</span></span><button class="btn soft sm" data-a="khairUndo">${t("kh_undo")}</button></div>`:""}</div>`; }
   const w=weakestAttr();
-  if(state.log.length>3&&w) h+=`<div class="card"><h3>${t("h_growth")}</h3><p class="muted">${t("h_growthTxt",{a:`<b style="color:var(--gold2)">${w.icon} ${attrName(w.id)}</b>`,tip:t("tip_"+w.id)})}</p>
+  if(state.log.length>3&&w) h+=`<div class="card"><h3>${ico("spark")} ${t("h_growth")}</h3><p class="muted">${t("h_growthTxt",{a:`<b style="color:var(--gold2)">${w.icon} ${attrName(w.id)}</b>`,tip:t("tip_"+w.id)})}</p>
     <div class="acts"><button class="btn gold sm" data-a="addTip" data-id="${w.id}">${t("h_addTip")}</button></div></div>`;
   ui.just=null; return h;
 }
 function vReport(){
   const d0=today();
   const ents=state.log.filter(e=>e.date===d0), xpd=ents.reduce((a,e)=>a+(e.xp||0),0), cd=ents.reduce((a,e)=>a+Math.max(e.coins||0,0),0);
-  let h=`<div class="card"><h3>${t("rp_title",{d:nice(d0)})}</h3><p>${t("rp_gained",{xp:`<b class="plus">${xpd} ${t("xp")}</b>`,c:`<b class="plus">${cd} ${ico("coin")}</b>`})}</p></div>`;
-  h+=`<div class="card"><h3>${t("rp_status")}</h3>`;
+  let h=`<div class="card"><h3>${ico("report")} ${t("rp_title",{d:nice(d0)})}</h3><p>${t("rp_gained",{xp:`<b class="plus">${xpd} ${t("xp")}</b>`,c:`<b class="plus">${cd} ${ico("coin")}</b>`})}</p></div>`;
+  h+=`<div class="card"><h3>${ico("chart")} ${t("rp_status")}</h3>`;
   if(!state.habits.length) h+=`<p class="muted">${t("rp_none")}</p>`;
   state.habits.filter(x=>!x.archived).forEach(x=>{
     let st, cl="off";
@@ -142,10 +142,10 @@ function vReport(){
   });
   h+=`<p class="muted">${t("rp_honest")}</p></div>`;
   const days=[...Array(7)].map((_,i)=>addDays(d0,i-6)), vals=days.map(d=>state.log.filter(e=>e.date===d).reduce((a,e)=>a+(e.xp||0),0)), mx=Math.max(1,...vals);
-  h+=`<div class="card"><h3>${t("rp_week")}</h3><div class="dbars">${days.map((d,i)=>
+  h+=`<div class="card"><h3>${ico("chart")} ${t("rp_week")}</h3><div class="dbars">${days.map((d,i)=>
      `<div><small>${vals[i]}</small><i style="height:${Math.round(vals[i]/mx*80)}%"></i><small>${dateOf(d).toLocaleDateString(locale(),{weekday:"short"})}</small></div>`).join("")}</div></div>`;
   const w=weakestAttr();
-  h+=`<div class="card"><h3>${t("rp_refl")}</h3><textarea id="refl" placeholder="${t("rp_reflPh")}">${esc(state.reflections[d0]||"")}</textarea>
+  h+=`<div class="card"><h3>${ico("spirit")} ${t("rp_refl")}</h3><textarea id="refl" placeholder="${t("rp_reflPh")}">${esc(state.reflections[d0]||"")}</textarea>
     <div class="acts"><button class="btn gold sm" data-a="saveRefl">${t("rp_save")}</button></div>
     ${w?`<p class="muted" style="margin-top:8px">${t("rp_next",{tip:`${w.icon} ${t("tip_"+w.id)}`})}</p>`:""}</div>`;
   return h;
@@ -157,7 +157,7 @@ function vShop(){
 }
 function vTreats(){
   const c=coins();
-  let h=`<div class="card"><div class="row"><h3 class="grow">${t("sh_title")}</h3><span class="coins" aria-label="${t("coinWord")}">${ico("coin")} <b>${c}</b></span><button class="btn gold sm" data-a="shopForm">${t("sh_add")}</button></div>
+  let h=`<div class="card"><div class="row"><h3 class="grow">${ico("bag")} ${t("sh_title")}</h3><span class="coins" aria-label="${t("coinWord")}">${ico("coin")} <b>${c}</b></span><button class="btn gold sm" data-a="shopForm">${t("sh_add")}</button></div>
     <p class="muted">${t("sh_balance")}</p><div class="grid" style="margin-top:10px">`;
   state.shop.forEach(it=>{
     const p=Math.min(100,Math.round(c/it.price*100));
@@ -165,7 +165,7 @@ function vTreats(){
       <div class="pb"><i style="width:${p}%"></i></div><div class="row"><span class="muted grow">${c}/${it.price} ${ico("coin")}</span>
       <button class="btn gold sm" data-a="buy" data-id="${it.id}" ${c<it.price?"disabled":""}>${t("sh_buy")}</button></div></div>`;
   });
-  h+=`</div></div><div class="card"><h3>${t("sh_inv")}</h3>`;
+  h+=`</div></div><div class="card"><h3>${ico("bag")} ${t("sh_inv")}</h3>`;
   if(!state.inventory.length) h+=`<p class="muted">${t("sh_empty")}</p>`;
   state.inventory.slice().reverse().forEach(it=>{
     h+=`<div class="ent ${it.used?"locked":""}"><span>${esc(it.icon||"🎁")}</span><span class="grow">${esc(it.name)} <span class="muted">· ${t("sh_boughtOn",{d:nice(it.bought)})}</span></span>

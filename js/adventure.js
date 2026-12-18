@@ -243,7 +243,7 @@ function questRow({hub,c,q,side}){
 const bhead = (act,label,title,chip="") => `<div class="bhead"><h3>${title}</h3>${chip}<span class="grow"></span><button class="btn sm backbtn" data-a="${act}">${ico("exit")}<span>${label}</span></button></div>`;
 function advStepsCard(){
   const av=advAvail(), ea=advEarned();
-  return `<div class="card"><h3>${t("adv_stepsT")}</h3>
+  return `<div class="card"><h3>${ico("spark")} ${t("adv_stepsT")}</h3>
     <div class="achips2">${ATTRS.map(a=>`<span class="chip ac a-${a.id}">${a.icon}<span>${t("a_"+a.id)}: <b>${av[a.id]}</b></span></span>`).join("")}</div>
     <p class="muted" style="margin-top:8px">${t("adv_todayN",{n:ea.today,max:ADV_MAX_PER_DAY})}</p></div>`;
 }
@@ -319,7 +319,7 @@ function ptModal(hubId,cid){
   openModal(`<div class="tm ptm"><div class="pscene">${advScene(q)}</div><h2>${esc(advTitle(c))}</h2>
     <div class="rw"><span class="chip">${side?t("adv_qSide"):t("adv_qMain")}</span>${a?`<span class="chip ac a-${a}">${attrIcon(a)}<span>${attrName(a)}</span></span>`:""}${done?`<span class="chip qdone">${ico("check")}<span>${t("adv_qDone")}</span></span>`:""}</div>
     <p>${esc(advFirst(q.text))}</p>
-    ${req?`<h3>${t("adv_qNeed")}</h3><div class="rw">${req}</div>`:""}<h3>${t("adv_qGet")}</h3><div class="rw">${rewardChips(rw)}</div>
+    ${req?`<h3>${ico("lock")} ${t("adv_qNeed")}</h3><div class="rw">${req}</div>`:""}<h3>${ico("gift")} ${t("adv_qGet")}</h3><div class="rw">${rewardChips(rw)}</div>
     <div class="acts">${act}<button class="btn" data-a="close">${t("ab_cancel")}</button></div></div>`);
 }
 function vAdventure(){

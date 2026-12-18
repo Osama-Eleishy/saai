@@ -59,8 +59,8 @@ function friendCardModal(f){
   const abl=AB_KINDS.flatMap(k=>((c.ab||{})[k]||[]).map(id=>ABIL&&abItem(k,id)).filter(Boolean).map(x=>({k,x})));
   openModal(`<div class="tm fcard"><div class="fav">${friendAvatar(c)}</div><h2>${esc(f.name||"")}</h2>
     <div class="rw"><span class="chip">${t("fr_lvl",{n:lvl})}</span><span class="chip">${ico("shadow")}<span>${t("fr_cardSh",{n:+c.sh||0})}</span></span></div>
-    <h3>${t("fr_cardGear")}</h3>${gearList.length?`<div class="rw">${gearList.map(it=>`<span class="chip" style="border-color:${TIER_COL[it.tier]||"var(--line)"}">${esc(grName(it))}</span>`).join("")}</div>`:`<p class="muted">${t("fr_noGear")}</p>`}
-    <h3>${t("fr_cardAb")}</h3>${abl.length?`<div class="rw">${abl.map(({k,x})=>`<span class="chip ac a-${x.attr}">${attrIcon(x.attr)}<span>${esc(advTxt(x.name))}</span></span>`).join("")}</div>`:`<p class="muted">${t("fr_noAb")}</p>`}</div>
+    <h3>${ico("shield")} ${t("fr_cardGear")}</h3>${gearList.length?`<div class="rw">${gearList.map(it=>`<span class="chip" style="border-color:${TIER_COL[it.tier]||"var(--line)"}">${esc(grName(it))}</span>`).join("")}</div>`:`<p class="muted">${t("fr_noGear")}</p>`}
+    <h3>${ico("bolt")} ${t("fr_cardAb")}</h3>${abl.length?`<div class="rw">${abl.map(({k,x})=>`<span class="chip ac a-${x.attr}">${attrIcon(x.attr)}<span>${esc(advTxt(x.name))}</span></span>`).join("")}</div>`:`<p class="muted">${t("fr_noAb")}</p>`}</div>
     <div class="acts"><button class="btn gold" data-a="frWorld" data-id="${esc(f.friend_id)}">${t("wd_visit")}</button><button class="btn" data-a="frRemove" data-id="${esc(f.friend_id)}">${t("fr_remove")}</button><button class="btn gold" data-a="close">${t("ab_cancel")}</button></div>`);
 }
 function friendWorldModal(f,room){
@@ -87,13 +87,13 @@ function vReferral(){
   const tab=ui.refTab||"mine", c=soc.count, top=REF_GIFTS[REF_GIFTS.length-1].n, pct=Math.min(100,Math.round(c/top*100));
   let h=`<div class="seg rgseg" role="tablist">${[["mine",t("rf_tabMine")],["enter",t("rf_tabEnter")]].map(([k,l])=>`<button data-a="refTab" data-v="${k}" class="${tab===k?"on":""}" role="tab">${l}</button>`).join("")}</div>`;
   if(tab==="mine"){
-    h+=`<div class="card"><h3>${t("rf_codeT")}</h3><p class="muted" style="margin-top:0">${t("rf_codeNote")}</p>${codeBox()}<div class="acts"><button class="btn gold" data-a="codeShare">${ico("gift")} ${t("rf_share")}</button></div></div>
-    <div class="card"><h3>${t("rf_giftsT")}</h3><p class="muted" style="margin-top:0">${t("rf_giftsNote")}</p>
+    h+=`<div class="card"><h3>${ico("key")} ${t("rf_codeT")}</h3><p class="muted" style="margin-top:0">${t("rf_codeNote")}</p>${codeBox()}<div class="acts"><button class="btn gold" data-a="codeShare">${ico("gift")} ${t("rf_share")}</button></div></div>
+    <div class="card"><h3>${ico("gift")} ${t("rf_giftsT")}</h3><p class="muted" style="margin-top:0">${t("rf_giftsNote")}</p>
       <div class="rfbar" role="progressbar" aria-valuenow="${c}" aria-valuemax="${top}"><i style="width:${pct}%"></i></div><p><b>${t("rf_count",{n:c})}</b></p>
       <div class="rfgifts">${REF_GIFTS.map(g=>{ const got=advHas("gift","ref"+g.n), can=c>=g.n&&!got;
         return `<div class="rfg ${got?"got":can?"can":""}"><span class="rfn">${t("rf_friendsN",{n:g.n})}</span><span class="rft">${giftText(g)}</span>${got?`<span class="chip qdone">${ico("check")}<span>${t("rf_got")}</span></span>`:can?`<button class="btn gold sm" data-a="giftClaim" data-n="${g.n}">${t("rf_claim")}</button>`:`<small class="muted">${t("rf_left",{n:g.n-c})}</small>`}</div>`; }).join("")}</div></div>`;
   } else {
-    h+=`<div class="card"><h3>${t("rf_enterT")}</h3>${soc.claimed?`<p>${ico("check")} ${soc.invitedBy?t("rf_by",{n:esc(soc.invitedBy)}):t("rf_byAnon")}</p>`
+    h+=`<div class="card"><h3>${ico("key")} ${t("rf_enterT")}</h3>${soc.claimed?`<p>${ico("check")} ${soc.invitedBy?t("rf_by",{n:esc(soc.invitedBy)}):t("rf_byAnon")}</p>`
       :`<p class="muted" style="margin-top:0">${t("rf_enterNote")}</p><form id="refForm" class="codeform" autocomplete="off"><input id="refCode" dir="ltr" maxlength="12" placeholder="${t("rf_ph")}" autocapitalize="characters" spellcheck="false"><button class="btn gold" data-a="refSend" type="button">${t("rf_enterBtn")}</button></form>`}<p id="refMsg" class="muted" role="status"></p></div>`;
   }
   return h;
@@ -101,10 +101,10 @@ function vReferral(){
 function vFriends(){
   if(!soc.loaded){ socLoad(); return socWait(); }
   const fl=soc.friends;
-  return `<div class="card"><h3>${t("fr_addT")}</h3><p class="muted" style="margin-top:0">${t("fr_addNote")}</p>
+  return `<div class="card"><h3>${ico("users")} ${t("fr_addT")}</h3><p class="muted" style="margin-top:0">${t("fr_addNote")}</p>
     <form id="frForm" class="codeform" autocomplete="off"><input id="frCode" dir="ltr" maxlength="12" placeholder="${t("rf_ph")}" autocapitalize="characters" spellcheck="false"><button class="btn gold" data-a="frAdd" type="button">${t("fr_add")}</button></form><p id="frMsg" class="muted" role="status"></p></div>
   <div class="card"><h3>${t("fr_listT")} <small class="muted">${fl.length}/${FRIENDS_MAX}</small></h3>${fl.length?`<div class="frlist">${fl.map(f=>`<button class="frrow" data-a="frOpen" data-id="${esc(f.friend_id)}"><span class="fn">${esc(f.name||"—")}</span><small class="muted">${f.card?t("fr_lvl",{n:levelInfo(+f.card.xp||0).lvl}):t("fr_private")}</small></button>`).join("")}</div>`:`<p class="muted">${t("fr_none")}</p>`}</div>
-  <div class="card"><h3>${t("fr_privT")}</h3><p class="muted" style="margin-top:0">${t("fr_privNote")}</p>
+  <div class="card"><h3>${ico("lock")} ${t("fr_privT")}</h3><p class="muted" style="margin-top:0">${t("fr_privNote")}</p>
     <label class="swt"><input type="checkbox" id="frShare" data-a="frShare" ${soc.share?"checked":""}><span>${t("fr_privSw")}</span></label>
     <h4 style="margin:14px 0 4px">${t("fr_myCode")}</h4>${codeBox()}<div class="acts"><button class="btn sm" data-a="codeNew">${t("fr_newCode")}</button></div></div>`;
 }

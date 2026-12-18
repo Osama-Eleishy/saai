@@ -96,10 +96,10 @@ function vBoxes(){
   if(!GEAR){ if(!grLoading){ grLoading=true; loadGear(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
   const g=gold(); let h="";
   const rev=(ui.grReveal||[]).map(u=>state.gear.owned.find(o=>o.uid===u)).filter(Boolean);
-  if(rev.length) h+=`<div class="card greveal"><h3>${t("gr_got")}</h3>${rev.map(o=>grCard(o)).join("")}</div>`;
+  if(rev.length) h+=`<div class="card greveal"><h3>${ico("gift")} ${t("gr_got")}</h3>${rev.map(o=>grCard(o)).join("")}</div>`;
   const pend=state.gear.buys.filter(b=>!b.gift);
-  if(pend.length) h+=`<div class="card gift"><h3>${t("gr_giftT")}</h3><p class="muted">${t("gr_giftNote")}</p><div class="acts"><button class="btn gold" data-a="grGift" data-id="${pend[0].id}">${t("gr_giftBtn")}</button></div></div>`;
-  h+=`<div class="card"><div class="row"><h3 class="grow">${t("gr_boxes")}</h3><span class="coins adv" aria-label="${t("gr_gold")}">${ico("gold")} <b>${g}</b></span></div><p class="muted">${t("gr_goldNote")}</p><div class="grid" style="margin-top:10px">`
+  if(pend.length) h+=`<div class="card gift"><h3>${ico("gift")} ${t("gr_giftT")}</h3><p class="muted">${t("gr_giftNote")}</p><div class="acts"><button class="btn gold" data-a="grGift" data-id="${pend[0].id}">${t("gr_giftBtn")}</button></div></div>`;
+  h+=`<div class="card"><div class="row"><h3 class="grow">${ico("gift")} ${t("gr_boxes")}</h3><span class="coins adv" aria-label="${t("gr_gold")}">${ico("gold")} <b>${g}</b></span></div><p class="muted">${t("gr_goldNote")}</p><div class="grid" style="margin-top:10px">`
     +GEAR.boxes.map(b=>{ const col=TIER_COL[b.tier]||"#b3a88f", idx=GEAR.tierIdx[b.tier], pc=Math.min(100,Math.round(g/b.price*100)), ok=g>=b.price;
       return `<div class="item bx" style="--tc:${col};--gl:${4+idx*5}px"><div class="row"><span class="ic">${chestArt(col)}</span><div class="grow"><b>${t("gr_box",{tier:t("gr_t_"+b.tier)})}</b><div class="muted">${t("gr_guar",{tier:t("gr_t_"+b.tier)})}</div></div></div>
         <div class="pb"><i style="width:${pc}%"></i></div><div class="row"><span class="muted grow">${g}/${b.price} ${ico("gold")}</span><button class="btn ${ok?"gold":""} sm" data-a="grBuy" data-id="${b.id}" ${ok?"":"disabled"}>${t("gr_open")}</button></div>${ok?"":`<div class="muted">${t("gr_need",{n:b.price-g})}</div>`}</div>`; }).join("")
@@ -117,16 +117,16 @@ function slotPicker(sl,idx){
   const eq=state.gear.equipped, cur=(eq[sl]||[]).map(u=>state.gear.owned.find(x=>x.uid===u)).filter(Boolean)[idx];
   const eqSet=new Set(Object.values(eq).flat());
   const bag=state.gear.owned.filter(o=>GEAR.byId[o.item].slot===sl&&!eqSet.has(o.uid)).sort((a,b)=>GEAR.tierIdx[GEAR.byId[b.item].tier]-GEAR.tierIdx[GEAR.byId[a.item].tier]);
-  openModal(`<h2>${t("gr_s_"+sl)}</h2>${cur?`<h3>${t("gr_equipped")}</h3><div class="gslots">${grCard(cur,`<button class="btn sm soft" data-a="grEquip" data-id="${cur.uid}">${t("gr_unequip")}</button>`)}</div>`:""}
-    ${bag.length?`<h3 style="margin-top:12px">${t("gr_bag")}</h3><div class="gslots">${bag.map(o=>grCard(o,`<button class="btn sm gold" data-a="grEquip" data-id="${o.uid}">${t("gr_equip")}</button>`)).join("")}</div>`:`<p class="muted">${t("ch_slotNone")}</p>`}
+  openModal(`<h2>${t("gr_s_"+sl)}</h2>${cur?`<h3>${ico("shield")} ${t("gr_equipped")}</h3><div class="gslots">${grCard(cur,`<button class="btn sm soft" data-a="grEquip" data-id="${cur.uid}">${t("gr_unequip")}</button>`)}</div>`:""}
+    ${bag.length?`<h3 style="margin-top:12px">${ico("bag")} ${t("gr_bag")}</h3><div class="gslots">${bag.map(o=>grCard(o,`<button class="btn sm gold" data-a="grEquip" data-id="${o.uid}">${t("gr_equip")}</button>`)).join("")}</div>`:`<p class="muted">${t("ch_slotNone")}</p>`}
     <div class="acts"><button class="btn" data-a="close">${t("m_cancel")}</button></div>`);
 }
 function vLoadout(){
   if(GEAR_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
   if(!GEAR){ if(!grLoading){ grLoading=true; loadGear(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
   const eq=state.gear.equipped, eqSet=new Set(Object.values(eq).flat());
-  let h=`<div class="card stage"><h3>${t("gr_equipped")}</h3><div class="doll"><div class="dcol">${DOLL_L.map(dollSlot).join("")}</div><div class="av big">${avatarSVG("hero")}</div><div class="dcol">${DOLL_R.map(dollSlot).join("")}</div></div>
+  let h=`<div class="card stage"><h3>${ico("shield")} ${t("gr_equipped")}</h3><div class="doll"><div class="dcol">${DOLL_L.map(dollSlot).join("")}</div><div class="av big">${avatarSVG("hero")}</div><div class="dcol">${DOLL_R.map(dollSlot).join("")}</div></div>
     <p class="muted" style="text-align:center;margin:8px 0 0">${t("ch_dollHint")}</p></div>`;
   const bag=state.gear.owned.filter(o=>!eqSet.has(o.uid)).sort((a,b)=>GEAR.tierIdx[GEAR.byId[b.item].tier]-GEAR.tierIdx[GEAR.byId[a.item].tier]);
-  return h+`<div class="card"><h3>${t("gr_bag")}</h3>${bag.length?`<div class="gslots">${bag.map(o=>grCard(o,`<button class="btn sm" data-a="grEquip" data-id="${o.uid}">${t("gr_equip")}</button>`)).join("")}</div>`:`<p class="muted">${t("gr_bagEmpty")}</p>`}</div>`;
+  return h+`<div class="card"><h3>${ico("bag")} ${t("gr_bag")}</h3>${bag.length?`<div class="gslots">${bag.map(o=>grCard(o,`<button class="btn sm" data-a="grEquip" data-id="${o.uid}">${t("gr_equip")}</button>`)).join("")}</div>`:`<p class="muted">${t("gr_bagEmpty")}</p>`}</div>`;
 }

@@ -442,3 +442,7 @@ html[dir=rtl] .backbtn .ic{transform:scaleX(-1)}
 .scene .rays{animation:rot 40s linear infinite;transform-origin:160px 70px;transform-box:view-box}
 @keyframes rot{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.af *,.scene .lanwave{animation:none!important}.scene .af .ripl,.scene .af .page,.scene .af .smoke,.scene .af .spark,.scene .af .fruit{opacity:0}}
+
+/* small icon beside every card title (owner, 2026-12-18) */
+h3 .ic{width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px;color:var(--gold)}
+.bhead h3 .ic{display:none}

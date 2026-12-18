@@ -64,7 +64,7 @@ function vLooksShop(){
   const cell=it=>{ const has=lookHave(it), ok=threads()>=(it.price||0);
     return `<div class="item"><div class="row"><b class="grow">${t("lk_"+it.id)}</b><span class="chip">${t("lk_slot_"+it.slot)}</span></div>
       <div class="row"><span class="muted grow">${has?(it.lvl?t("lk_byLevel"):t("wd_owned")):it.lvl?t("lk_needLvl",{n:it.lvl}):`${it.price} ${t("lk_threadWord")}`}</span>${has||it.lvl?"":`<button class="btn gold sm" data-a="lkBuy" data-id="${it.id}" ${ok?"":"disabled"}>${t("sh_buy")}</button>`}</div></div>`; };
-  return `<div class="card"><div class="row"><h3 class="grow">${t("lk_shopT")}</h3><span class="coins" aria-label="${t("lk_threadWord")}">${ico("spark")} <b>${threads()}</b></span></div>
+  return `<div class="card"><div class="row"><h3 class="grow">${ico("bag")} ${t("lk_shopT")}</h3><span class="coins" aria-label="${t("lk_threadWord")}">${ico("spark")} <b>${threads()}</b></span></div>
     <p class="muted">${t("lk_shopNote")}</p><div class="grid">${mine.map(cell).join("")}</div></div>`;
 }
 function vWardrobe(){
@@ -72,5 +72,5 @@ function vWardrobe(){
   const rows=LOOK_SLOTS.map(sl=>{ const list=LOOKS.filter(i=>i.slot===sl&&lookGenderOK(i,g)&&lookHave(i)); if(!list.length) return "";
     const cur=lookWorn(sl);
     return `<div class="lkrow"><b>${t("lk_slot_"+sl)}</b><div class="rw">${list.map(i=>`<button class="chip ${cur&&cur.id===i.id?"on":""}" data-a="lkWear" data-id="${i.id}" aria-pressed="${!!(cur&&cur.id===i.id)}">${t("lk_"+i.id)}</button>`).join("")}</div></div>`; }).join("");
-  return `<div class="card"><div class="row"><h3 class="grow">${t("lk_mine")}</h3><button class="btn sm" data-a="lkShop">${t("lk_toShop")}</button></div>${rows||`<p class="muted">${t("lk_none")}</p>`}<p class="muted">${t("lk_note")}</p></div>`;
+  return `<div class="card"><div class="row"><h3 class="grow">${ico("person")} ${t("lk_mine")}</h3><button class="btn sm" data-a="lkShop">${t("lk_toShop")}</button></div>${rows||`<p class="muted">${t("lk_none")}</p>`}<p class="muted">${t("lk_note")}</p></div>`;
 }

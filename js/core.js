@@ -12,6 +12,11 @@ const SUPA_URL = ENVS[ENV].url, SUPA_KEY = ENVS[ENV].key;
 if(ENV==="dev") document.addEventListener("DOMContentLoaded",()=>{ document.title="[DEV] "+document.title; const d=document.createElement("div"); d.textContent="DEV"; d.style.cssText="position:fixed;bottom:6px;left:6px;z-index:99;background:#b45309;color:#fff;font:700 11px sans-serif;padding:2px 7px;border-radius:8px;opacity:.85;pointer-events:none"; document.body.appendChild(d); });
 /* ====================== أيقونات (SVG مضمّنة، نفس الخط والسُمك) ====================== */
 const ICON_PATHS = {
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  tree:'<path d="M12 21v-7"/><circle cx="12" cy="9" r="6"/>',
   shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/>',
   bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   rest:'<path d="M20 14.500A8 8 0 1 1 9.500 4 6.500 6.500 0 0 0 20 14.500z"/>',

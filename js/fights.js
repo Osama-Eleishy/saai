@@ -185,7 +185,7 @@ function vArena(view){
   if(!soc.loaded){ socLoad(); return `<div class="card">${bhead("advHome",t("adv_toHome"),t("adv_tArena"))}${soc.err?`<p class="muted">${t("soc_err")}</p><div class="acts"><button class="btn gold" data-a="socRetry">${t("au_retry")}</button></div>`:`<p class="muted">${t("au_loading")}</p>`}</div>`; }
   const fl=soc.friends;
   return `<div class="card">${bhead("advHome",t("adv_toHome"),t("adv_tArena"))}<p class="muted">${t("du_note")}</p></div>
-    <div class="card"><h3>${t("du_pick")}</h3>${fl.length?`<div class="frlist">${fl.map(f=>`<div class="frrow"><span class="fn">${esc(f.name||"—")}<small class="muted"> · ${f.card?t("fr_lvl",{n:levelInfo(+f.card.xp||0).lvl}):t("fr_private")}</small></span>${f.card?`<button class="btn gold sm" data-a="duelStart" data-id="${esc(f.friend_id)}">${t("du_challenge")}</button>`:""}</div>`).join("")}</div>`:`<p class="muted">${t("du_noFriends")}</p><div class="acts"><button class="btn gold" data-a="tab" data-v="friends">${t("tab_friends")}</button></div>`}</div>
+    <div class="card"><h3>${ico("users")} ${t("du_pick")}</h3>${fl.length?`<div class="frlist">${fl.map(f=>`<div class="frrow"><span class="fn">${esc(f.name||"—")}<small class="muted"> · ${f.card?t("fr_lvl",{n:levelInfo(+f.card.xp||0).lvl}):t("fr_private")}</small></span>${f.card?`<button class="btn gold sm" data-a="duelStart" data-id="${esc(f.friend_id)}">${t("du_challenge")}</button>`:""}</div>`).join("")}</div>`:`<p class="muted">${t("du_noFriends")}</p><div class="acts"><button class="btn gold" data-a="tab" data-v="friends">${t("tab_friends")}</button></div>`}</div>
     <div class="acts"><button class="btn" data-a="duelsOpen">${t("du_histT")}${(state.duels||[]).length?` (${state.duels.length})`:""}</button></div>`;
 }
 function duelModal(x){
@@ -342,7 +342,7 @@ function vRaid(view){
       ${open?`<p class="muted">${w?t("rd_wins",{n:w}):t("rd_noWins")}</p><div class="acts"><button class="btn ${sel?"":"gold"}" data-a="raidBoss" data-id="${b.id}">${sel?t("rd_chosen"):t("rd_choose")}</button></div>`:`<p class="muted">${ico("lock")} ${t("rd_locked",{n:ADV_REGIONS[b.region].lv[0]})}</p>`}</div></div>`; }).join("");
   h+=`<p class="muted" style="text-align:center">${t("rd_more")}</p>`;
   if(bid){
-    h+=`<div class="card"><h3>${t("rd_party")}</h3><p class="muted" style="margin-top:0">${t("rd_partyNote")}</p>${fl.length?`<div class="frlist">${fl.map(f=>{ const on=pick.includes(f.friend_id); return `<button class="frrow ${on?"on":""}" data-a="raidPick" data-id="${esc(f.friend_id)}" aria-pressed="${on}"><span class="fn">${esc(f.name||"—")}<small class="muted"> · ${t("fr_lvl",{n:levelInfo(+f.card.xp||0).lvl})}</small></span><span class="chip ${on?"qdone":""}">${on?t("rd_in"):t("rd_out")}</span></button>`; }).join("")}</div>`:`<p class="muted">${t("du_noFriends")}</p><div class="acts"><button class="btn gold" data-a="tab" data-v="friends">${t("tab_friends")}</button></div>`}
+    h+=`<div class="card"><h3>${ico("users")} ${t("rd_party")}</h3><p class="muted" style="margin-top:0">${t("rd_partyNote")}</p>${fl.length?`<div class="frlist">${fl.map(f=>{ const on=pick.includes(f.friend_id); return `<button class="frrow ${on?"on":""}" data-a="raidPick" data-id="${esc(f.friend_id)}" aria-pressed="${on}"><span class="fn">${esc(f.name||"—")}<small class="muted"> · ${t("fr_lvl",{n:levelInfo(+f.card.xp||0).lvl})}</small></span><span class="chip ${on?"qdone":""}">${on?t("rd_in"):t("rd_out")}</span></button>`; }).join("")}</div>`:`<p class="muted">${t("du_noFriends")}</p><div class="acts"><button class="btn gold" data-a="tab" data-v="friends">${t("tab_friends")}</button></div>`}
       ${left<=0?`<p class="muted">${t("rd_noLeft")}</p>`:""}<div class="acts"><button class="btn gold" ${pick.length>=1&&left>0?"":"disabled"} data-a="raidStart">${t("rd_start",{n:pick.length+1})}</button></div></div>`;
   }
   return h;
@@ -393,15 +393,15 @@ function vMe(){
     <label>${t("c_robe")}</label><div>${ROBE.map((s,i)=>`<button class="sw ${(c.robe??0)===i?"on":""}" style="background:${s}" data-a="setc" data-k="robe" data-v="${i}" aria-label="${t("c_robe")} ${i+1}"></button>`).join("")}</div>
     <div class="acts"><button class="btn sm" data-a="profileForm">${t("c_editProfile")}</button></div><p class="muted" style="margin-top:6px">${t("c_note")}</p></details></div>`;
   h+=vWardrobe();
-  h+=`<div class="card"><h3>${t("c_attrs")}</h3><div class="atiles">`+ATTRS.map(a=>{ const v=attrXp(a.id), lv=1+Math.floor(v/100), r=v%100;
+  h+=`<div class="card"><h3>${ico("chart")} ${t("c_attrs")}</h3><div class="atiles">`+ATTRS.map(a=>{ const v=attrXp(a.id), lv=1+Math.floor(v/100), r=v%100;
     return `<div class="atile a-${a.id}"><div class="ring" style="--p:${r}%"><span>${a.icon}</span></div><b>${attrName(a.id)}</b><small>${t("c_attrLv",{n:lv,x:v})}</small></div>`; }).join("")+`</div></div>`;
   const tier=rankTier(li.lvl), nxt=RANK_AT[tier]; 
-  h+=`<div class="card"><h3>${t("ch_rank")}</h3><div class="hmeta" style="justify-content:flex-start"><span class="rank r${tier}">${lifeTitle(li.lvl)}</span></div>`+(nxt
+  h+=`<div class="card"><h3>${ico("star")} ${t("ch_rank")}</h3><div class="hmeta" style="justify-content:flex-start"><span class="rank r${tier}">${lifeTitle(li.lvl)}</span></div>`+(nxt
     ?`<div class="pb" style="margin:10px 0 4px"><i style="width:${Math.round((li.lvl-RANK_AT[tier-1])/(nxt-RANK_AT[tier-1])*100)}%"></i></div><small class="muted">${t("ch_next",{t:t("lt_"+nxt),l:nxt,k:nxt-li.lvl})}</small>`
     :`<p class="muted">${t("ch_maxRank")}</p>`)+`</div>`;
-  h+=`<div class="card"><h3>${t("c_titles")}</h3><div class="medals">`+TITLES.map(x=>{const e=state.titles.find(y=>y.id===x.id);
+  h+=`<div class="card"><h3>${ico("star")} ${t("c_titles")}</h3><div class="medals">`+TITLES.map(x=>{const e=state.titles.find(y=>y.id===x.id);
      return `<button class="medal ${e?"on":"locked"}" data-a="titleOpen" data-id="${x.id}">${e?ico(x.ic):ico("lock")}<span>${t("ti_"+x.id)}</span></button>`}).join("")+`</div></div>`;
-  h+=`<div class="card"><h3>${t("c_gear")}</h3><div class="medals">`+[3,5,10,20].map(l=>{const on=li.lvl>=l;
+  h+=`<div class="card"><h3>${ico("shield")} ${t("c_gear")}</h3><div class="medals">`+[3,5,10,20].map(l=>{const on=li.lvl>=l;
      return `<div class="medal ${on?"on":"locked"}">${on?lgArt(l):ico("lock")}<span>${t("g_"+l)}</span><small>${t("c_level",{n:l})}</small></div>`}).join("")+`</div><p class="muted" style="margin-top:10px">${t("c_gearNote")}</p></div>`;
   return h+vCards();
 }
@@ -418,12 +418,12 @@ function vLog(){
   return h;
 }
 function vSettings(){
-  return `<div class="card"><h3>${t("st_lang")}</h3>${seg("lang",lang,[["ar","العربية"],["en","English"]]).replace(/data-a="setc"/g,'data-a="setLang"')}</div>
-  <div class="card"><h3>${t("st_account")}</h3><p class="muted">${t("st_signedAs",{e:`<b dir="ltr">${esc(user.email||"")}</b>`})}</p>
+  return `<div class="card"><h3>${ico("globe")} ${t("st_lang")}</h3>${seg("lang",lang,[["ar","العربية"],["en","English"]]).replace(/data-a="setc"/g,'data-a="setLang"')}</div>
+  <div class="card"><h3>${ico("person")} ${t("st_account")}</h3><p class="muted">${t("st_signedAs",{e:`<b dir="ltr">${esc(user.email||"")}</b>`})}</p>
     <p class="muted">${t("st_dataTxt")}</p><div class="acts"><button class="btn" data-a="signout">${t("st_signout")}</button></div></div>
-  <div class="card"><h3>${t("tab_notifs")}</h3><p class="muted" style="margin-top:0">${t("nt_setNote")}</p><label class="swt"><input type="checkbox" data-a="notifOn" ${state.notif.on?"checked":""}><span>${t("nt_setSw")}</span></label></div>
-  <div class="card"><h3>${t("au_legal")}</h3><div class="legalrow">${(()=>{const L=legalLinks();return L.terms+L.privacy;})()}</div></div>
-  <div class="card"><h3>${t("st_danger")}</h3><p class="muted">${t("st_dangerTxt")}</p>
+  <div class="card"><h3>${ico("bell")} ${t("tab_notifs")}</h3><p class="muted" style="margin-top:0">${t("nt_setNote")}</p><label class="swt"><input type="checkbox" data-a="notifOn" ${state.notif.on?"checked":""}><span>${t("nt_setSw")}</span></label></div>
+  <div class="card"><h3>${ico("log")} ${t("au_legal")}</h3><div class="legalrow">${(()=>{const L=legalLinks();return L.terms+L.privacy;})()}</div></div>
+  <div class="card"><h3>${ico("lock")} ${t("st_danger")}</h3><p class="muted">${t("st_dangerTxt")}</p>
     <div class="acts"><button class="btn soft" data-a="reset">${t("st_reset")}</button></div>
     <p class="muted" style="margin-top:14px">${t("st_delAccTxt")}</p>
     <div class="acts"><button class="btn soft" data-a="delAcc">${t("st_delAcc")}</button></div></div>`;

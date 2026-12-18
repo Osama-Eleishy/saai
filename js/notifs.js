@@ -29,7 +29,7 @@ function bellBtn(){
 function vNotifs(){
   if(!state.notif.on) return `<div class="card"><p class="muted">${t("nt_off")}</p><div class="acts"><button class="btn gold" data-a="tab" data-v="settings">${t("tab_settings")}</button></div></div>`;
   const L=notifList(), unread=L.filter(n=>!state.notif.read[n.id]);
-  return `<div class="card"><div class="row"><h3 class="grow" style="margin:0">${t("nt_title")}</h3>${unread.length?`<button class="btn sm" data-a="notifAll">${t("nt_readAll")}</button>`:""}</div>
+  return `<div class="card"><div class="row"><h3 class="grow" style="margin:0">${ico("bell")} ${t("nt_title")}</h3>${unread.length?`<button class="btn sm" data-a="notifAll">${t("nt_readAll")}</button>`:""}</div>
     ${L.length?`<div class="nlist">${L.map(n=>`<button class="nrow ${state.notif.read[n.id]?"":"new"}" data-a="notifGo" data-id="${esc(n.id)}"><span class="ni">${ico(n.ico)}</span><span class="nt">${t(n.key,n.p||{})}</span></button>`).join("")}</div>`:`<p class="muted">${t("nt_none")}</p>`}</div>`;
 }
 function notifGo(id){

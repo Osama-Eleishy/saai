@@ -54,7 +54,7 @@ function vGoals(){
     h+=`<div class="card"><p class="muted">${t("gl_empty")}</p>${state.char&&state.char.quest?`<div class="acts"><button class="btn sm" data-a="goalFromQuest">${t("gl_fromQuest",{q:esc(state.char.quest)})}</button></div>`:""}</div>`;
   }
   h+=open.map(goalCard).join("");
-  if(done.length) h+=`<h3 style="margin:14px 2px 8px">${t("gl_doneT")}</h3>`+done.map(goalCard).join("");
+  if(done.length) h+=`<h3 style="margin:14px 2px 8px">${ico("check")} ${t("gl_doneT")}</h3>`+done.map(goalCard).join("");
   return h;
 }
 /* inline brand calendar for a goal's date (future days), so the form's typed text is never lost */
@@ -97,8 +97,8 @@ function goalForm(id){
 }
 function goalsCardHome(){
   const open=state.goals.filter(g=>!g.done).slice(0,3);
-  if(!open.length) return state.goals.length?"":`<div class="card"><h3>${t("gl_homeT")}</h3><p class="muted">${t("gl_homeEmpty")}</p><div class="acts"><button class="btn sm" data-a="tab" data-v="goals">${t("gl_add")}</button></div></div>`;
-  return `<div class="card"><div class="row"><h3 class="grow">${t("gl_homeT")}</h3><button class="btn sm" data-a="tab" data-v="goals">${t("tab_goals")}</button></div>`+open.map(g=>`<div class="item"><div class="row"><span>${attrIcon(g.attr)}</span><b class="grow">${esc(g.title)}</b><span class="muted">${goalPct(g)}%</span></div>${(g.milestones||[]).length?`<div class="pb"><i style="width:${goalPct(g)}%"></i></div>`:""}</div>`).join("")+`</div>`;
+  if(!open.length) return state.goals.length?"":`<div class="card"><h3>${ico("compass")} ${t("gl_homeT")}</h3><p class="muted">${t("gl_homeEmpty")}</p><div class="acts"><button class="btn sm" data-a="tab" data-v="goals">${t("gl_add")}</button></div></div>`;
+  return `<div class="card"><div class="row"><h3 class="grow">${ico("compass")} ${t("gl_homeT")}</h3><button class="btn sm" data-a="tab" data-v="goals">${t("tab_goals")}</button></div>`+open.map(g=>`<div class="item"><div class="row"><span>${attrIcon(g.attr)}</span><b class="grow">${esc(g.title)}</b><span class="muted">${goalPct(g)}%</span></div>${(g.milestones||[]).length?`<div class="pb"><i style="width:${goalPct(g)}%"></i></div>`:""}</div>`).join("")+`</div>`;
 }
 
 /* ====================== إحصائيات البطل (للمغامرة فقط) ======================
@@ -145,5 +145,5 @@ function vHeroStats(){
   if(!ABIL&&!ABIL_ERR&&!abLoading){ abLoading=true; loadAbil(); }
   if(!GEAR&&!GEAR_ERR&&!grLoading){ grLoading=true; loadGear(); }
   const st=heroStats();
-  return `<div class="card"><h3>${t("hs_title")}</h3><p class="muted">${t("hs_note")}</p><div class="hstats">`+Object.entries(st).map(([k,v])=>`<div class="hs"><span class="ic">${attrIcon(v.attr)}</span><div class="grow"><b>${t("hs_"+k)}</b><small class="muted">${t("a_"+v.attr)}</small></div><b class="gold-t">${v.total}</b>${(v.gear+v.abil)?`<small class="muted">+${v.gear+v.abil}</small>`:""}${v.deb?`<small class="muted">${v.deb}</small>`:""}</div>`).join("")+`</div></div>`;
+  return `<div class="card"><h3>${ico("star")} ${t("hs_title")}</h3><p class="muted">${t("hs_note")}</p><div class="hstats">`+Object.entries(st).map(([k,v])=>`<div class="hs"><span class="ic">${attrIcon(v.attr)}</span><div class="grow"><b>${t("hs_"+k)}</b><small class="muted">${t("a_"+v.attr)}</small></div><b class="gold-t">${v.total}</b>${(v.gear+v.abil)?`<small class="muted">+${v.gear+v.abil}</small>`:""}${v.deb?`<small class="muted">${v.deb}</small>`:""}</div>`).join("")+`</div></div>`;
 }

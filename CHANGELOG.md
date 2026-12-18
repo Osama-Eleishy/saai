@@ -288,3 +288,7 @@ How to verify:
 
 ## Fix: friend/invite code message could vanish (2026-12-18)
 If the page was redrawn while a code was being checked, the answer ("doesn't exist", "added"...) was written to an element that was no longer on screen. It is now written to the element currently shown. This was also the likely cause of the unexplained CI smoke failures on the referral step.
+
+## Small icon beside every card title (2026-12-18)
+Every card heading now has a small gold icon matching its subject (shop, friends, gear, notifications, reports...), like the good-deed card.
+How to verify: open Character, Shop, More, Settings: each card title has a small icon on its start side.

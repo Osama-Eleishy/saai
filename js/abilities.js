@@ -57,7 +57,7 @@ function abDetail(k,id,offer){
   const fx=x.fx?fxText(x):"", ab=state.abilities, L=levelInfo(xpTotal()).lvl;
   let h=`<div class="tm"><div class="big a-${x.attr}" style="color:var(--ac)">${attrIcon(x.attr)}</div><h2>${esc(advTxt(x.name))}</h2>
     <div class="rw"><span class="chip">${k==="buff"?t("ab_buff"):t("ab_"+k)}</span><span class="chip ac a-${x.attr}">${attrIcon(x.attr)}<span>${attrName(x.attr)}</span></span></div>
-    ${x.desc?`<p>${esc(advTxt(x.desc))}</p>`:""}${fx?`<h3>${t("ab_effect")}</h3><p class="afx">${esc(fx)}</p>`:""}</div>`;
+    ${x.desc?`<p>${esc(advTxt(x.desc))}</p>`:""}${fx?`<h3>${ico("bolt")} ${t("ab_effect")}</h3><p class="afx">${esc(fx)}</p>`:""}</div>`;
   if(offer){
     if(ab[k].length<Math.min(AB_MAX[k],abSlots(k,L))) h+=`<div class="acts"><button class="btn gold" data-a="abPick" data-k="${k}" data-id="${id}">${t("ab_choose")}</button></div>`;
     else h+=`<p>${t("ab_replaceQ")}</p><div class="adv-choices">`+ab[k].map(cur=>{ const y=abItem(k,cur); return y?`<button class="btn" data-a="abReplace" data-k="${k}" data-id="${id}" data-r="${cur}" style="text-align:start">${attrIcon(y.attr)} <b>${esc(advTxt(y.name))}</b></button>`:""; }).join("")+`</div>`;
@@ -68,7 +68,7 @@ function vAbilities(){
   if(ABIL_ERR) return "";
   if(!ABIL){ if(!abLoading){ abLoading=true; loadAbil(); } return ""; }
   const ab=state.abilities, L=levelInfo(xpTotal()).lvl;
-  let h=`<div class="card"><h3>${t("ab_title")}</h3><p class="muted">${t("ab_note")}</p>`;
+  let h=`<div class="card"><h3>${ico("bolt")} ${t("ab_title")}</h3><p class="muted">${t("ab_note")}</p>`;
   AB_KINDS.forEach(k=>{
     const empty=Math.max(0,AB_MAX[k]-ab[k].length);
     h+=`<h4 style="margin:14px 0 4px">${t("ab_"+k)} <small class="muted">${t("ab_slots",{n:ab[k].length,m:AB_MAX[k]})}</small></h4><div class="acards">`
@@ -81,7 +81,7 @@ function vAbilities(){
   h+=`</div>`;
   AB_KINDS.forEach(k=>{
     const offer=abOffer(k); if(!offer) return;
-    h+=`<div class="card"><h3>${t("ab_offer",{k:t("ab_"+k)})}</h3><p class="muted">${t("ab_offerHint")}</p><div class="acards">${offer.map(x=>abCard(k,x,true)).join("")}</div>
+    h+=`<div class="card"><h3>${ico("bolt")} ${t("ab_offer",{k:t("ab_"+k)})}</h3><p class="muted">${t("ab_offerHint")}</p><div class="acards">${offer.map(x=>abCard(k,x,true)).join("")}</div>
       <div class="acts"><button class="btn sm" data-a="abSkip" data-k="${k}">${t("ab_skip")}</button></div></div>`;
   });
   return h;
@@ -106,12 +106,12 @@ function shDetail(id){
   const x=state.habits.find(h=>h.id===id); if(!x) return; const i=shInfo(x), free=state.habits.filter(h=>h.type==="bad"&&!h.archived&&!state.shadows.includes(h.id));
   openModal(`<div class="tm"><div class="big a-spirit">${ico("shadow")}</div><h2>${esc(x.name)}</h2><div class="rw"><span class="chip">${t(i.label)}</span>${shLine(x)?`<span class="chip ac a-${x.attr}">${attrIcon(x.attr)}<span>${shLine(x)}</span></span>`:""}</div>
     <div class="pb"><i style="width:${i.strength}%"></i></div><p class="muted">${t("shd_str",{n:i.strength,d:i.days})}</p><p class="muted">${t("shd_debNote")}</p></div>
-    ${free.length?`<h3>${t("shd_swapT")}</h3><div class="adv-choices">${free.map(f=>`<button class="btn" data-a="shSwap" data-id="${id}" data-r="${f.id}" style="text-align:start">${ico("shadow")} ${esc(f.name)}</button>`).join("")}</div>`:""}
+    ${free.length?`<h3>${ico("undo")} ${t("shd_swapT")}</h3><div class="adv-choices">${free.map(f=>`<button class="btn" data-a="shSwap" data-id="${id}" data-r="${f.id}" style="text-align:start">${ico("shadow")} ${esc(f.name)}</button>`).join("")}</div>`:""}
     <div class="acts"><button class="btn" data-a="shDrop" data-id="${id}">${t("shd_drop")}</button><button class="btn" data-a="close">${t("ab_cancel")}</button></div>`);
 }
 function vShadows(){
   const bad=state.habits.filter(h=>h.type==="bad"&&!h.archived), mine=shActiveHabits();
-  let h=`<div class="card"><h3>${t("shd_title")}</h3><p class="muted">${t("shd_note")}</p>`;
+  let h=`<div class="card"><h3>${ico("shadow")} ${t("shd_title")}</h3><p class="muted">${t("shd_note")}</p>`;
   if(!bad.length) return h+`<p class="muted">${t("shd_noBad")}</p></div>`;
   if(!mine.length) h+=`<p class="muted">${t("shd_none")}</p>`;
   const free=bad.filter(x=>!state.shadows.includes(x.id));

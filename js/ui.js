@@ -115,7 +115,7 @@ function showAuth(msg,isErr){
   document.documentElement.dir = lang==="ar"?"rtl":"ltr"; $("app").innerHTML="";
   const up = authMode==="signup", fg = authMode==="forgot";
   openModal(`<div class="authlogo">${LOGO_SVG}${lang==="ar"?`<b>سعي</b>`:`<b class="en">Saa<i>ı</i></b>`}</div><p class="muted" style="text-align:center;margin-top:${lang==="ar"?"14px":"0"}">${t("au_tag")}</p>
-    ${fg?`<h3 style="text-align:center;margin:10px 0 0">${t("au_forgot")}</h3>`:`<div class="seg" style="margin:12px 0 4px"><button data-a="authTab" data-v="signin" class="${up?"":"on"}">${t("au_signin")}</button><button data-a="authTab" data-v="signup" class="${up?"on":""}">${t("au_signup")}</button></div>`}
+    ${fg?`<h3 style="text-align:center;margin:10px 0 0">${ico("key")} ${t("au_forgot")}</h3>`:`<div class="seg" style="margin:12px 0 4px"><button data-a="authTab" data-v="signin" class="${up?"":"on"}">${t("au_signin")}</button><button data-a="authTab" data-v="signup" class="${up?"on":""}">${t("au_signup")}</button></div>`}
     <form id="authf" novalidate>
       <label>${t("au_email")}</label><input name="email" type="email" autocomplete="email" dir="ltr" required>
       ${fg?"":`<label>${t("au_pass")}${up?` <span class="muted">· ${t("au_passHint")}</span>`:""}</label><input name="password" type="password" autocomplete="${up?"new-password":"current-password"}" dir="ltr" required minlength="6">`}

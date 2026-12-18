@@ -92,4 +92,4 @@ async function showCard(kind){
     ui.cardLast={kind,w:cv.width,h:cv.height};
   }catch(e){ openModal(`<h2>${t("cd_err")}</h2><div class="acts"><button class="btn" data-a="close">${t("m_cancel")}</button></div>`); }
 }
-const vCards = () => `<div class="card"><h3>${t("cd_title")}</h3><p class="muted">${t("cd_note")}</p><div class="acts"><button class="btn gold" data-a="card" data-id="life">${t("cd_lifeT")}</button><button class="btn gold" data-a="card" data-id="hero">${t("cd_heroT")}</button></div></div>`;
+const vCards = () => `<div class="card"><h3>${ico("report")} ${t("cd_title")}</h3><p class="muted">${t("cd_note")}</p><div class="acts"><button class="btn gold" data-a="card" data-id="life">${t("cd_lifeT")}</button><button class="btn gold" data-a="card" data-id="hero">${t("cd_heroT")}</button></div></div>`;
