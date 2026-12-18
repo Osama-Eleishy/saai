@@ -198,10 +198,7 @@
             "ar": "أنزل ناحية: مكتبة الرماد",
             "en": "Go down to: The Ash Library"
           },
-          "next": "r2_05",
-          "requires": {
-            "seen": "r2_04"
-          }
+          "next": "r2_05"
         },
         {
           "id": "c_relationships",
@@ -209,10 +206,7 @@
             "ar": "أنزل ناحية: نار المخيّم",
             "en": "Go down to: The Campfire"
           },
-          "next": "r2_07",
-          "requires": {
-            "seen": "r2_06"
-          }
+          "next": "r2_07"
         },
         {
           "id": "c_spirit",
@@ -220,10 +214,7 @@
             "ar": "أنزل ناحية: قمة الصمت",
             "en": "Go down to: The Silent Summit"
           },
-          "next": "r2_09",
-          "requires": {
-            "seen": "r2_08"
-          }
+          "next": "r2_09"
         },
         {
           "id": "c_work",
@@ -231,10 +222,7 @@
             "ar": "أنزل ناحية: المسبك",
             "en": "Go down to: The Foundry"
           },
-          "next": "r2_11",
-          "requires": {
-            "seen": "r2_10"
-          }
+          "next": "r2_11"
         },
         {
           "id": "c_service",
@@ -242,10 +230,7 @@
             "ar": "أنزل ناحية: نار العطاء",
             "en": "Go down to: The Sharing Fire"
           },
-          "next": "r2_13",
-          "requires": {
-            "seen": "r2_12"
-          }
+          "next": "r2_13"
         },
         {
           "id": "c_r2_s1",
@@ -333,7 +318,7 @@
           },
           "next": "r2_15",
           "requires": {
-            "seen": "r2_14"
+            "embers": 6
           },
           "final": true
         }

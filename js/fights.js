@@ -152,34 +152,39 @@ function duelSide(d,side,fx){
   return `<div class="${cls.join(" ")}" key="${fx?fx.n:0}"><div class="fav2">${av}<i class="spark"></i></div><b>${esc(f.name)}</b><small class="muted">${t("fr_lvl",{n:f.lvl})}</small>
     ${bar(f.hp,f.max,"hp")}<small>${t("hs_hp")} ${f.hp}/${f.max}${f.shield?` · ${t("tr_shield",{n:f.shield})}`:""}</small>${bar(f.sta,f.maxSta,"sta")}<small class="muted">${t("hs_sta")} ${f.sta}/${f.maxSta}</small></div>`;
 }
+/* one battle action as a coloured card: icon by kind (strike, heal, shield, rest, haste, ultimate), name, effect, cost */
+const ACT_ICON = {damage:"swords",heal:"health",shield:"shield",restore:"rest",rest:"rest",haste:"bolt"};
+function actCard(act,id,name,a,ok,eff,cost,extra){
+  const k=a.ult?"ult":(a.kind||"damage");
+  return `<button class="act fk-${k}" ${ok?"":"disabled"} data-a="${act}" data-id="${esc(id)}"><span class="ai">${ico(a.ult?"star":ACT_ICON[a.kind]||"swords")}</span><span class="at"><b>${esc(name)}</b><small>${esc(eff)}</small>${extra?`<small class="ax">${extra}</small>`:""}</span>${cost?`<span class="chip ac ac-cost">${cost}</span>`:""}</button>`;
+}
 function vArena(view){
   if(!ABIL&&!ABIL_ERR&&!abLoading){ abLoading=true; loadAbil(); }
   if(!GEAR&&!GEAR_ERR&&!grLoading){ grLoading=true; loadGear(); }
-  const back=`<button class="btn sm" data-a="advHome">${t("adv_toHome")}</button>`;
   if(!ABIL||!GEAR) return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`;
   if(view==="duels"){
     const L=state.duels||[];
-    return `<div class="card"><div class="row"><button class="btn sm" data-a="arenaOpen">${t("du_toArena")}</button><h3 class="grow" style="margin:0">${t("du_histT")}</h3></div>${L.length?`<div class="frlist" style="margin-top:10px">${L.map(x=>`<button class="frrow" data-a="duelOpen" data-id="${esc(x.id)}"><span class="fn">${esc(x.opp||"—")}<small class="muted"> · ${esc(x.date)}</small></span><small class="muted">${t("du_lvls",{a:x.myLvl,b:x.oppLvl})} · ${x.res==="win"?t("du_win"):x.res==="lose"?t("du_lose"):t("du_draw")}</small></button>`).join("")}</div>`:`<p class="muted">${t("du_histNone")}</p>`}</div>`;
+    return `<div class="card">${bhead("arenaOpen",t("du_toArena"),t("du_histT"))}${L.length?`<div class="frlist" style="margin-top:10px">${L.map(x=>`<button class="frrow" data-a="duelOpen" data-id="${esc(x.id)}"><span class="fn">${esc(x.opp||"—")}<small class="muted"> · ${esc(x.date)}</small></span><small class="muted">${t("du_lvls",{a:x.myLvl,b:x.oppLvl})} · ${x.res==="win"?t("du_win"):x.res==="lose"?t("du_lose"):t("du_draw")}</small></button>`).join("")}</div>`:`<p class="muted">${t("du_histNone")}</p>`}</div>`;
   }
   if(view==="duel"&&ui.duel){
     const d=ui.duel, fx=ui.duelFx||null, mine=d.turn==="me"&&!d.done;
     const acts=duelActs(d.me.abil), effLabel=a=>a.kind==="rest"?t("fx_restore",{n:Math.ceil(d.me.maxSta*a.mult)}):a.kind==="haste"?t("fx_haste",{n:Math.round(a.mult*100)}):t("fx_"+a.kind,{n:Math.max(1,Math.round(d.me.st[a.stat].total*a.mult))});
-    let h=`<div class="card duel"><div class="row">${back}<h3 class="grow" style="margin:0">${t("du_title")}</h3><span class="chip">${t("du_round",{n:Math.min(d.round,d.max),m:d.max})}</span></div>
+    let h=`<div class="card duel">${bhead("advHome",t("adv_toHome"),t("du_title"),`<span class="chip">${t("du_round",{n:Math.min(d.round,d.max),m:d.max})}</span>`)}
       <div class="stage">${duelSide(d,"foe",fx)}<span class="vs">${t("du_vs")}</span>${duelSide(d,"me",fx)}</div>`;
     if(d.done){
       h+=`<div class="dres ${d.done}"><b>${d.done==="win"?t("du_winMsg"):d.done==="lose"?t("du_loseMsg"):t("du_drawMsg",{n:d.max})}</b><p class="muted">${t("du_noReward")}</p><div class="acts"><button class="btn gold" data-a="arenaOpen">${t("du_again")}</button><button class="btn" data-a="duelsOpen">${t("du_histT")}</button></div></div>`;
     } else {
       h+=`<p class="muted" role="status">${mine?t("du_yourTurn"):t("du_botTurn",{n:esc(d.foe.name)})}</p><div class="facts">`+acts.map(a=>{ const ok=mine&&duelCan(d.me,a), cd=d.me.cd[a.id]||0, nm=duelActName(a.id);
-        return `<button class="btn ${a.ult?"gold":""}" ${ok?"":"disabled"} data-a="duelAct" data-id="${esc(a.id)}"><b>${esc(nm)}</b><small>${effLabel(a)}${a.cost?" · "+t("tr_cost",{n:a.cost}):""}${cd>0?" · "+t("fx_cd",{n:cd}):""}</small></button>`; }).join("")+`</div>`;
+        return actCard("duelAct",a.id,nm,a,ok,effLabel(a),a.cost?t("tr_cost",{n:a.cost}):"",cd>0?t("fx_cd",{n:cd}):""); }).join("")+`</div>`;
     }
     const lines=d.log.slice(-8).reverse();
     h+=`<div class="dlog">${lines.map(e=>`<div>${duelLine(e,d.me.name,d.foe.name)}</div>`).join("")}</div></div>`;
     return h;
   }
   // arena: pick a friend
-  if(!soc.loaded){ socLoad(); return `<div class="card"><div class="row">${back}<h3 class="grow" style="margin:0">${t("adv_tArena")}</h3></div>${soc.err?`<p class="muted">${t("soc_err")}</p><div class="acts"><button class="btn gold" data-a="socRetry">${t("au_retry")}</button></div>`:`<p class="muted">${t("au_loading")}</p>`}</div>`; }
+  if(!soc.loaded){ socLoad(); return `<div class="card">${bhead("advHome",t("adv_toHome"),t("adv_tArena"))}${soc.err?`<p class="muted">${t("soc_err")}</p><div class="acts"><button class="btn gold" data-a="socRetry">${t("au_retry")}</button></div>`:`<p class="muted">${t("au_loading")}</p>`}</div>`; }
   const fl=soc.friends;
-  return `<div class="card"><div class="row">${back}<h3 class="grow" style="margin:0">${t("adv_tArena")}</h3></div><p class="muted">${t("du_note")}</p></div>
+  return `<div class="card">${bhead("advHome",t("adv_toHome"),t("adv_tArena"))}<p class="muted">${t("du_note")}</p></div>
     <div class="card"><h3>${t("du_pick")}</h3>${fl.length?`<div class="frlist">${fl.map(f=>`<div class="frrow"><span class="fn">${esc(f.name||"—")}<small class="muted"> · ${f.card?t("fr_lvl",{n:levelInfo(+f.card.xp||0).lvl}):t("fr_private")}</small></span>${f.card?`<button class="btn gold sm" data-a="duelStart" data-id="${esc(f.friend_id)}">${t("du_challenge")}</button>`:""}</div>`).join("")}</div>`:`<p class="muted">${t("du_noFriends")}</p><div class="acts"><button class="btn gold" data-a="tab" data-v="friends">${t("tab_friends")}</button></div>`}</div>
     <div class="acts"><button class="btn" data-a="duelsOpen">${t("du_histT")}${(state.duels||[]).length?` (${state.duels.length})`:""}</button></div>`;
 }
@@ -310,28 +315,27 @@ function vRaid(view){
   if(!ABIL&&!ABIL_ERR&&!abLoading){ abLoading=true; loadAbil(); }
   if(!GEAR&&!GEAR_ERR&&!grLoading){ grLoading=true; loadGear(); }
   if(!RAID&&!RAID_ERR&&!raidLoading){ raidLoading=true; loadRaid(); }
-  const back=`<button class="btn sm" data-a="advHome">${t("adv_toHome")}</button>`;
   if(RAID_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
   if(!ABIL||!GEAR||!RAID) return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`;
   if(view==="raidfight"&&ui.raid){
     const r=ui.raid, mine=!r.done&&raidTurn(r)===r.party[0]&&r.party[0].hp>0, me=r.party[0], fx=ui.raidFx||null;
     const acts=duelActs(me.abil), effLabel=a=>a.kind==="rest"?t("fx_restore",{n:Math.ceil(me.maxSta*a.mult)}):a.kind==="haste"?t("fx_haste",{n:Math.round(a.mult*100)}):t("fx_"+a.kind,{n:Math.max(1,Math.round(me.st[a.stat].total*a.mult))})+(a.targets==="all"?" · "+t("fx_all"):"");
-    let h=`<div class="card duel raid"><div class="row">${back}<h3 class="grow" style="margin:0">${esc(r.foe.name)}</h3><span class="chip">${t("du_round",{n:Math.min(r.round,r.max),m:r.max})}</span></div>
+    let h=`<div class="card duel raid">${bhead("advHome",t("adv_toHome"),esc(r.foe.name),`<span class="chip">${t("du_round",{n:Math.min(r.round,r.max),m:r.max})}</span>`)}
       <div class="rstage">${raidSide(r,-1,fx)}<div class="rparty">${r.party.map((_,i)=>raidSide(r,i,fx)).join("")}</div></div>`;
     if(r.done){
       const rw=r.reward, msg=r.done==="win"?t("rd_winMsg"):r.done==="lose"?t("rd_loseMsg"):t("rd_timeMsg");
       h+=`<div class="dres ${r.done}"><b>${msg}</b>${rw?`<p>${rw.first?t("rd_rwFirst",{x:t("gr_t_"+rw.tier)}):rw.tried?t("rd_rwTry",{n:rw.gold}):t("rd_rwGold",{n:rw.gold})}</p>`:""}<p class="muted">${t("rd_noLevel")}</p><div class="acts"><button class="btn gold" data-a="raidOpen">${t("rd_again")}</button></div></div>`;
     } else {
       h+=`<p class="muted" role="status">${mine?t("du_yourTurn"):t("du_botTurn",{n:esc(raidName(r,r.idx>=r.party.length?-1:r.idx))})}</p><div class="facts">`+acts.map(a=>{ const ok=mine&&duelCan(me,a), cd=me.cd[a.id]||0;
-        return `<button class="btn ${a.ult?"gold":""}" ${ok?"":"disabled"} data-a="raidAct" data-id="${esc(a.id)}"><b>${esc(duelActName(a.id))}</b><small>${effLabel(a)}${a.cost?" · "+t("tr_cost",{n:a.cost}):""}${cd>0?" · "+t("fx_cd",{n:cd}):""}</small></button>`; }).join("")+`</div>`;
+        return actCard("raidAct",a.id,duelActName(a.id),a,ok,effLabel(a),a.cost?t("tr_cost",{n:a.cost}):"",cd>0?t("fx_cd",{n:cd}):""); }).join("")+`</div>`;
     }
     h+=`<div class="dlog">${r.log.slice(-8).reverse().map(e=>`<div>${raidLine(r,e)}</div>`).join("")}</div></div>`;
     return h;
   }
   // boss list + party
-  if(!soc.loaded){ socLoad(); return `<div class="card"><div class="row">${back}<h3 class="grow" style="margin:0">${t("adv_tRaid")}</h3></div><p class="muted">${soc.err?t("soc_err"):t("au_loading")}</p></div>`; }
+  if(!soc.loaded){ socLoad(); return `<div class="card">${bhead("advHome",t("adv_toHome"),t("adv_tRaid"))}<p class="muted">${soc.err?t("soc_err"):t("au_loading")}</p></div>`; }
   const R=state.raid, left=raidLeft(), pick=ui.raidPick||[], bid=ui.raidBoss, fl=soc.friends.filter(f=>f.card);
-  let h=`<div class="card"><div class="row">${back}<h3 class="grow" style="margin:0">${t("adv_tRaid")}</h3><span class="chip">${t("rd_today",{n:raidToday(),m:RAID_RULES.DAILY})}</span></div><p class="muted">${t("rd_note")}</p></div>`;
+  let h=`<div class="card">${bhead("advHome",t("adv_toHome"),t("adv_tRaid"),`<span class="chip">${t("rd_today",{n:raidToday(),m:RAID_RULES.DAILY})}</span>`)}<p class="muted">${t("rd_note")}</p></div>`;
   h+=RAID.bosses.map(b=>{ const open=advRegionOpen(b.region), sel=bid===b.id, w=R.wins[b.id]||0;
     return `<div class="card boss ${open?"":"locked"} ${sel?"sel":""}"><div class="bart">${BOSS_ART[b.art]()}</div><div class="binfo"><h3>${esc(advTxt(b.name))} <small class="muted">${t("rd_lv",{n:b.lv})}</small></h3><p class="muted">${esc(advTxt(b.desc))}</p>
       <div class="rw">${b.abilities.concat([b.ultimate]).map(x=>`<span class="chip">${esc(advTxt(x.name))}</span>`).join("")}</div>
@@ -358,7 +362,7 @@ function vFight(f){
   if(f.done==="win") s+=`<p class="plus">${f.kind==="contest"?t("tr_winC"):t("tr_win")}</p><div class="acts"><button class="btn gold" data-a="trialEnd">${t("tr_continue")}</button></div>`;
   else if(f.done==="lose") s+=`<p>${f.kind==="contest"?t("tr_loseC"):t("tr_lose")}</p><div class="acts"><button class="btn gold" data-a="trialStart" data-id="${f.node}">${t("tr_again")}</button><button class="btn" data-a="trialLeave">${t("tr_retreat")}</button></div>`;
   else s+=`<div class="facts">${fightActions(f).map(a=>{ const ok=fightCan(f,a), why=f.cd[a.id]>0?t("tr_cd",{n:f.cd[a.id]}):(h.sta<a.cost?t("tr_noSta"):"");
-      return `<button class="btn ${a.ult?"gold":""}" ${ok?"":"disabled"} data-a="fightAct" data-id="${a.id}"><b>${esc(a.name)}</b><small>${esc(fightEffectLabel(f,a))}${a.cost?` · ${t("tr_cost",{n:a.cost})}`:""}</small>${why?`<small>${why}</small>`:""}</button>`; }).join("")}</div>
+      return actCard("fightAct",a.id,a.name,a,ok,fightEffectLabel(f,a),a.cost?t("tr_cost",{n:a.cost}):"",why); }).join("")}</div>
     <div class="acts"><button class="btn sm" data-a="trialLeave">${t("tr_retreat")}</button></div>`;
   s+=`<div class="flog">${f.log.slice(-4).reverse().map(e=>`<div>${fightLine(e)}</div>`).join("")}</div></div>`;
   return s;

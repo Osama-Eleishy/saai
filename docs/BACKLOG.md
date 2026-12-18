@@ -62,6 +62,7 @@ Order inside each section = order to do. Rank: 10 = first, 1 = last. MoSCoW: M m
 - Fights engine: use actives and ultimates properly (cooldowns, targets; today only the numbers exist); foe variety, multi-wave trials, a companion (Siraj) helping, gear and passive synergies, an optional "practice" mode.
 
 ## 9. Content (rank 3, W until the pilot says go)
+- Story scenes: first version moves (hero walks in, particles, Siraj in the first scene). Next: per-node beats (light a lantern when you earn it, meet a character), short captions, more art per place, richer region map backgrounds. Owner asked to keep building this.
 - Region 3 (levels 11 to 15) and every later region up to 96 to 100: story, places, side quests, contests, art. Add each to `ADV_REGIONS`, give it point layouts in `MAP_GEOM.layout` (keep the generator `geom.py` next to the content; it is not in the repo yet), and an i18n region name. Decide how level bands scale foes, rewards and gear tiers.
 - Bosses 3 to 10 (levels 15, 20 ... 50): 3 abilities and an ultimate each, art, tier and gold.
 - Mystery region (red cell next to 96 to 100): content to be decided with the owner.

@@ -139,12 +139,21 @@ const ART = {
 function heroScene(){
   return `<div class="scene hero" aria-hidden="true"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${ART.valley({lit:false,lanterns:2})}${artSiraj(lang==="ar"?268:52,106,.95)}</svg></div>`;
 }
-function advScene(node){
+/* little moving details per kind of place (drawn over the picture, looping softly; off with reduced motion) */
+const SCENE_FX = {valley:"fly",spring:"fly",orchard:"leaf",library:"dust",market:"dust",hill:"ember",workshop:"ember",great:"fly"};
+function sceneFx(art){
+  const k=SCENE_FX[art]||"fly", cols={fly:"#f6d38a",leaf:"#9ab35a",dust:"#d9c9a0",ember:"#e8923a"};
+  return `<g class="fx fx-${k}" aria-hidden="true">${[0,1,2,3,4,5,6,7].map(n=>`<circle class="pa" r="${k==="leaf"?2.2:1.5}" cx="${30+n*37%260}" cy="${k==="ember"?120:k==="leaf"?10:40+n*9%70}" fill="${cols[k]}" style="--d:${(n*0.7).toFixed(1)}s;--x:${(n%2?1:-1)*(6+n*2)}px"/>`).join("")}</g>`;
+}
+/* withHero: the story view shows YOUR hero (blank face, your own clothes) walking into the scene when you arrive, with a replay button */
+function advScene(node,withHero){
   const fn=ART[node.art]; if(!fn) return "";
   const lit=!!(node.reward&&(node.reward.type==="lantern"||node.reward.type==="ember"));
   const body=fn({lit,lanterns:node.region==="ember"?advEmbers():advLanterns()});
   const sir=(node.art==="valley"||node.art==="great")?"":(ADV.companion&&advHas("companion",ADV.companion.id)?artSiraj(lang==="ar"?36:284,100,.9):"");
-  return `<div class="scene ${ui.playNode===node.id?"play":""}" aria-hidden="true"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${body}${node.art==="valley"&&node.id==="n01"?artSiraj(268,100,.9):""}${node.art==="valley"&&node.id==="n02"?artSiraj(lang==="ar"?280:40,106,.9):""}${sir}</svg></div>`;
+  const first=node.art==="valley"&&node.id==="n01"?`<g class="siraj-in">${artSiraj(268,100,.9)}</g>`:"";
+  const sec=node.art==="valley"&&node.id==="n02"?artSiraj(lang==="ar"?280:40,106,.9):"";
+  return `<div class="scene ${ui.playNode===node.id?"play":""}" aria-hidden="${withHero?"false":"true"}"><svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${ART_BG}${body}${first}${sec}${sir}${sceneFx(node.art)}</svg>${withHero?`<div class="actor" aria-hidden="true"><div class="step">${avatarSVG("me")}</div></div><button class="replay" data-a="scenePlay" aria-label="${t("adv_replay")}">${ico("undo")}<span>${t("adv_replay")}</span></button>`:""}</div>`;
 }
 const advAttrOfStat = st => Object.keys(STAT_OF_ATTR).find(k=>STAT_OF_ATTR[k]===st);
 const advFirst = o => { const x=advTxt(o); const m=x.split(/(?<=[.!؟?])\s/)[0]; return m||x; };
@@ -217,6 +226,37 @@ function questRow({hub,c,q,side}){
       <div class="qline"><span class="qcap">${t("adv_qGet")}</span><div class="qchips">${rewardChips(rw)}</div></div></div>
     ${done&&lore?`<details class="qlore"><summary>${t("adv_qRead")}</summary><p><b>${esc(advTxt(lore.title))}</b><br>${esc(advTxt(lore.text))}</p></details>`:""}</div>`;
 }
+/* header of every Journey sub-page: title (and chip) at the start, a clearly clickable back button at the far end */
+const bhead = (act,label,title,chip="") => `<div class="bhead"><h3>${title}</h3>${chip}<span class="grow"></span><button class="btn sm backbtn" data-a="${act}">${ico("exit")}<span>${label}</span></button></div>`;
+function advStepsCard(){
+  const av=advAvail(), ea=advEarned();
+  return `<div class="card"><h3>${t("adv_stepsT")}</h3>
+    <div class="achips2">${ATTRS.map(a=>`<span class="chip ac a-${a.id}">${a.icon}<span>${t("a_"+a.id)}: <b>${av[a.id]}</b></span></span>`).join("")}</div>
+    <p class="muted" style="margin-top:8px">${t("adv_todayN",{n:ea.today,max:ADV_MAX_PER_DAY})}</p></div>`;
+}
+/* deterministic scatter of the quests inside a region's shape (no order, no route) */
+function rgRand(seed){ let x=(seed*2654435761)>>>0||1; return ()=>{ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; return x/4294967296; }; }
+function shapePoly(d){ const n=(d.match(/-?\d+\.?\d*/g)||[]).map(Number), p=[]; for(let k=0;k+1<n.length;k+=2) p.push([n[k],n[k+1]]); return p.filter((_,k)=>k%2===0||k===0); }
+function inPoly(x,y,P){ let c=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [xi,yi]=P[i],[xj,yj]=P[j]; if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) c=!c; } return c; }
+const rgCache = {};
+function rgLayout(i,nMain,nSide){
+  const key=i+"_"+nMain+"_"+nSide; if(rgCache[key]) return rgCache[key];
+  const P=shapePoly(MAP_GEOM.shapes[i]||""), rnd=rgRand(97+i*31), out={main:[],side:[],deco:[]}, all=[];
+  const xs=P.map(p=>p[0]), ys=P.map(p=>p[1]), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+  const cx=(x0+x1)/2, cy=(y0+y1)/2, ok=(x,y,k)=>inPoly(cx+(x-cx)/0.93,cy+(y-cy)/0.93,P)&&all.every(q=>Math.hypot(q[0]-x,(q[1]-y)*0.8)>k);
+  const place=(n,list,gap)=>{ for(let a=0;a<n;a++){ let g=gap,pt=null; for(let tries=0;tries<400&&!pt;tries++){ const x=x0+rnd()*(x1-x0), y=y0+rnd()*(y1-y0); if(ok(x,y,g)) pt=[+x.toFixed(1),+y.toFixed(1)]; if(tries%100===99) g*=.85; } pt=pt||[cx,cy+a*6]; list.push(pt); all.push(pt); } };
+  place(nMain,out.main,19); place(nSide,out.side,15);
+  const decoKinds=["tree","rock","ruin","hill"]; let tries=0;
+  while(out.deco.length<9&&tries++<300){ const x=x0+rnd()*(x1-x0), y=y0+rnd()*(y1-y0); if(inPoly(x,y,P)&&all.every(q=>Math.hypot(q[0]-x,(q[1]-y)*.8)>11)){ const pt=[+x.toFixed(1),+y.toFixed(1),decoKinds[out.deco.length%4]]; out.deco.push(pt); all.push(pt); } }
+  return rgCache[key]=out;
+}
+const DECO_ART = {
+  tree:(x,y)=>`<g transform="translate(${x} ${y})"><circle r="3.2" cy="-2" fill="#3b4a2a"/><rect x="-.5" y="0" width="1" height="3" fill="#5a4a2a"/></g>`,
+  rock:(x,y)=>`<path transform="translate(${x} ${y})" d="M-3 2l1.5-3.5h3L3 2z" fill="#4a4030"/>`,
+  ruin:(x,y)=>`<g transform="translate(${x} ${y})" fill="#51452c"><rect x="-3" y="-3" width="1.6" height="5"/><rect x="1.4" y="-1.5" width="1.6" height="3.5"/><rect x="-3" y="2" width="6" height=".9"/></g>`,
+  hill:(x,y)=>`<path transform="translate(${x} ${y})" d="M-5 2Q0-5 5 2z" fill="#3a3322"/>`
+};
+function sideDiff(n){ const f=(n.trial&&n.trial.foes)||[]; const pw=f.reduce((a,x)=>a+(x.hp||0)+5*(x.atk||0)+3*(x.def||0),0); return pw<90?1:pw<180?2:3; }
 const bandTxt = i => `\u2066${i*5+1}–${i*5+5}\u2069`;   // digits keep their order inside Arabic text
 /* pictures for the Journey home tiles: plain shapes, no faces */
 const TILE_ART = {
@@ -232,28 +272,25 @@ function vWorldMap(){
   const labels=MAP_GEOM.world.map((c,i)=>{ const s=st(i), pos=`left:${(c.x/3.6).toFixed(1)}%;top:${(c.y/7.8).toFixed(1)}%`;
     if(i===20) return `<div class="wl myst" style="${pos}">${ico("spark")}<b>${t("adv_mystery")}</b></div>`;
     return `<div class="wl ${s} ${i===cur?"cur":""}" style="${pos}">${i===cur?`<span class="here">${t("adv_here")}</span>`:""}${s==="open"?ico("compass"):ico("lock")}<b>${bandTxt(i)}</b>${advRegionHas(i)?`<small>${ADV_REGIONS[i].id==="ember"?t("adv_rg_ember"):t("adv_rg_valley")}</small>`:""}</div>`; }).join("");
-  return `<div class="card"><div class="row"><button class="btn sm" data-a="advHome">${t("adv_toHome")}</button><h3 class="grow" style="margin:0">${t("adv_worldT")}</h3></div><p class="muted">${t("adv_worldNote")}</p><div class="wmap"><svg viewBox="0 0 360 780" xmlns="http://www.w3.org/2000/svg">${paths}</svg>${labels}</div></div>`;
+  return advStepsCard()+`<div class="card">${bhead("advHome",t("adv_toHome"),t("adv_worldT"))}<p class="muted">${t("adv_worldNote")}</p><div class="wmap"><svg viewBox="0 0 360 780" xmlns="http://www.w3.org/2000/svg">${paths}</svg>${labels}</div></div>`;
 }
 function vRegionMap(i){
-  const r=ADV_REGIONS[i], hub=ADV.byId[r.hub], lay=MAP_GEOM.layout[i]||{main:[],side:[]};
+  const r=ADV_REGIONS[i], hub=ADV.byId[r.hub];
   const cs=hub.choices.filter(c=>ADV.byId[c.next]), isSide=c=>!!ADV.byId[c.next].side;
   const mains=cs.filter(c=>!isSide(c)&&!c.final).concat(cs.filter(c=>c.final)), sides=cs.filter(isSide);
-  const at=(arr,k)=>arr[k]||[50,10+k*8];
-  const pts=mains.map((c,k)=>({c,kind:c.final?"final":"main",n:k+1,p:at(lay.main,k)})).concat(sides.map((c,k)=>({c,kind:"side",p:at(lay.side,k)})));
-  const route=pts.filter(x=>x.kind!=="side").map(x=>x.p.join(",")).join(" ");
-  const nDone=mains.filter(c=>!c.final&&advChoiceDone(hub,c)).length, nMain=mains.filter(c=>!c.final).length;
-  const btns=pts.map(({c,kind,n,p})=>{ const q=ADV.byId[c.next], done=advChoiceDone(hub,c), ok=advCan(c), a=q.attr||"", stt=done?"done":ok?"open":"locked";
+  const lay=rgLayout(i,mains.length,sides.length);
+  const pts=mains.map((c,k)=>({c,kind:c.final?"final":"main",p:lay.main[k]})).concat(sides.map((c,k)=>({c,kind:"side",p:lay.side[k]})));
+  const btns=pts.map(({c,kind,p})=>{ const q=ADV.byId[c.next], done=advChoiceDone(hub,c), ok=advCan(c), a=q.attr||"", stt=done?"done":ok?"open":"locked", dz=kind==="side"?"dz"+sideDiff(q):"";
     const ic=done?ico("check"):!ok?ico("lock"):kind==="side"?ico("swords"):kind==="final"?ico("lantern"):attrIcon(a);
-    return `<button class="pt ${kind} ${stt} ${a?"a-"+a:""}" style="left:${p[0]}%;top:${(p[1]/1.3).toFixed(1)}%" data-a="ptOpen" data-n="${hub.id}" data-c="${c.id}" aria-label="${esc(advTitle(c))}"><span class="pi">${ic}</span>${kind==="main"?`<i class="pn">${n}</i>`:""}</button>`; }).join("");
-  const asList=!!ui.rgList;
+    return `<button class="pt ${kind} ${dz} ${stt} ${a?"a-"+a:""}" style="left:${p[0]}%;top:${(p[1]/1.3).toFixed(1)}%" data-a="ptOpen" data-n="${hub.id}" data-c="${c.id}" aria-label="${esc(advTitle(c))}"><span class="pi">${ic}</span></button>`; }).join("");
+  const deco=lay.deco.map(([x,y,k])=>DECO_ART[k](x,y)).join("");
   let body;
-  if(asList){
+  if(ui.rgList){   // test-only hook: the list is no longer offered to players
     const rows=advQuestList().filter(x=>x.hub.id===hub.id), main=rows.filter(x=>!x.side), side=rows.filter(x=>x.side);
     body=`<p class="muted" style="margin-top:0">${t("adv_qNote")}</p><div class="qgrp">${t("adv_qMain")}</div>`+main.map(questRow).join("")+(side.length?`<div class="qgrp">${t("adv_qSide")}</div>`+side.map(questRow).join(""):"");
-  } else body=`<p class="muted" style="margin-top:0">${t("adv_mapNote")}</p><div class="rmap"><svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path class="rshape" d="${MAP_GEOM.shapes[i]}"/><polyline class="rroute" points="${route}"/></svg>${btns}</div>`;
-  return `<div class="card"><div class="row"><button class="btn sm" data-a="mapBack">${t("adv_toWorld")}</button><span class="grow"></span><span class="chip">${t("adv_lvRange",{r:bandTxt(i)})}</span></div>
-    <div class="row" style="margin-top:10px"><h3 class="grow">${r.id==="ember"?t("adv_rg_ember"):t("adv_rg_valley")}</h3><span class="chip">${t("adv_mapProg",{n:nDone,m:nMain})}</span></div>
-    <div class="seg rgseg" role="tablist">${[[0,t("adv_viewMap")],[1,t("adv_viewList")]].map(([k,l])=>`<button data-a="rgView" data-v="${k}" class="${(asList?1:0)===k?"on":""}" role="tab">${l}</button>`).join("")}</div>
+  } else body=`<p class="muted" style="margin-top:0">${t("adv_mapNote")}</p><div class="rmap"><svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path class="rshape" d="${MAP_GEOM.shapes[i]}"/>${deco}</svg>${btns}</div>
+    <div class="dzkey"><span class="dz1"><i></i>${t("adv_dz1")}</span><span class="dz2"><i></i>${t("adv_dz2")}</span><span class="dz3"><i></i>${t("adv_dz3")}</span></div>`;
+  return `<div class="card">${bhead("mapBack",t("adv_toWorld"),r.id==="ember"?t("adv_rg_ember"):t("adv_rg_valley"),`<span class="chip">${t("adv_lvRange",{r:bandTxt(i)})}</span>`)}
     ${body}</div>`;
 }
 function ptModal(hubId,cid){
@@ -269,23 +306,21 @@ function ptModal(hubId,cid){
 function vAdventure(){
   if(ADV_ERR) return `<div class="card"><p class="muted">${t("adv_loadErr")}</p></div>`;
   if(!ADV){ if(!advLoading){ advLoading=true; loadAdv(); } return `<div class="card"><p class="muted">${t("adv_loading")}</p></div>`; }
-  const av=advAvail(), ea=advEarned(), view=ui.advView||"home";
+  const view=ui.advView||"home";
   if(view==="arena"||view==="duel"||view==="duels") return vArena(view);
   if(view==="raid"||view==="raidfight") return vRaid(view);
   if(view==="world") return vWorld();
   const lanternTotal=new Set(ADV.nodes.filter(n=>n.reward&&n.reward.type==="lantern").map(n=>n.reward.id)).size;
-  let h=`<div class="card"><h3>${t("adv_stepsT")}</h3>
-    <div class="achips2">${ATTRS.map(a=>`<span class="chip ac a-${a.id}">${a.icon}<span>${t("a_"+a.id)}: <b>${av[a.id]}</b></span></span>`).join("")}</div>
-    <p class="muted" style="margin-top:8px">${t("adv_todayN",{n:ea.today,max:ADV_MAX_PER_DAY})}</p></div>`;
+  let h="";
   if(view==="home") return h+`<div class="jhome">
     <button class="jt" data-a="advWorld"><span class="jart">${TILE_ART.world()}</span><b>${t("adv_worldT")}</b><small>${t("adv_tWorldD")}</small></button>
     <button class="jt" data-a="arenaOpen"><span class="jart">${TILE_ART.arena()}</span><b>${t("adv_tArena")}</b><small>${t("du_tileD")}</small></button>
     <button class="jt" data-a="worldOpen"><span class="jart">${TILE_ART.garden()}</span><b>${t("wd_tile")}</b><small>${t("wd_tileD")}</small></button>
     <button class="jt" data-a="raidOpen"><span class="jart">${TILE_ART.raid()}</span><b>${t("adv_tRaid")}</b><small>${t("rd_tileD")}</small></button></div>`;
-  if(view==="map") return h+(ui.mapRegion!=null&&advRegionOpen(ui.mapRegion)?vRegionMap(ui.mapRegion):vWorldMap());
+  if(view==="map") return (ui.mapRegion!=null&&advRegionOpen(ui.mapRegion)?vRegionMap(ui.mapRegion):vWorldMap());
   const pos=state.adventure.pos||ADV.start, node=ADV.byId[pos]||ADV.byId[ADV.start];
   if(!state.adventure.pos){ state.adventure.pos=ADV.start; }
-  h+=`<div class="card adv-story">${advScene(node)}<p style="font-size:1.05em;line-height:1.9">${esc(advTxt(node.text))}</p>`;
+  h+=`<div class="card adv-story">${advScene(node,true)}<p style="font-size:1.05em;line-height:1.9">${esc(advTxt(node.text))}</p>`;
   if(node.end||node.endRegion) h+=`<p class="plus" style="margin-top:10px">${node.region==="ember"?t("adv_end2"):t("adv_end")}</p>`;
   const trialPending=node.trial&&!advHas("trial",node.id);
   h+=`<div class="adv-choices">`+(trialPending?(ui.fight&&ui.fight.node===node.id?"":`<button class="btn gold" data-a="trialStart" data-id="${node.id}" style="width:100%">${node.trial.kind==="contest"?t("tr_faceC"):t("tr_face")}</button>`):node.hub?`<button class="btn gold" data-a="advView" data-v="map" style="width:100%">${t("adv_openMap")}</button>`:node.choices.map(c=>{

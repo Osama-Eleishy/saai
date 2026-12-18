@@ -41,6 +41,7 @@ document.addEventListener("click",ev=>{
     case "goalDone": { const g=state.goals.find(x=>x.id===id); if(g&&!g.done) goalFinish(g); break; }
     case "goalWork": goalWork(id); break;
     case "khair": doKhair(el.dataset.s); break;
+    case "scenePlay": ui.playNode=(state.adventure.pos||ADV.start); render(); break;
     case "khairUndo": undoKhair(); break;
     case "goalDel": confirmBox(t("gl_delQ"),()=>{ state.goals=state.goals.filter(x=>x.id!==id); state.tomb.push(id); closeModal(); save(); render(); }); break;
     case "goalFromQuest": state.goals.push({id:uid(),title:state.char.quest,attr:guessAttr(state.char.quest),due:"",milestones:[],habitIds:[],done:null,ts:Date.now()}); save(); render(); break;
@@ -101,7 +102,6 @@ document.addEventListener("click",ev=>{
     case "duelOpen": { const x=(state.duels||[]).find(q=>q.id===id); if(x) duelModal(x); break; }
     case "duelStart": { const f=soc.friends.find(q=>q.friend_id===id); if(!f||!f.card||!ABIL||!GEAR) break; ui.duelFoe=f; ui.duel=duelInit(f.card,f.name); ui.duelFx=null; ui.advView="duel"; render(); window.scrollTo(0,0); break; }
     case "duelAct": { const d=ui.duel; if(!d||!duelAct(d,"me",id)) break; ui.duelFx=duelFx(d); if(d.done) duelSave(d); render(); if(!d.done) duelStep(d); break; }
-    case "rgView": ui.rgList=el.dataset.v==="1"; render(); break;
     case "mapRegion": { const i=+id, r=ADV_REGIONS[i];
       if(!r||!advRegionHas(i)){ toast(t("adv_rgSoon")); break; }
       if(!advRegionOpen(i)){ toast(t("adv_gateLevel",{n:r.lv[0]})); break; }

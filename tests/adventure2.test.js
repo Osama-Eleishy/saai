@@ -6,7 +6,7 @@ module.exports = async (t) => {
   await ev(() => { window.toast = () => {}; });
   await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && GEAR);
   t.check(await p.locator('header.top .coins').count() === 0 && await p.locator('.main [data-a=tab][data-v=gear]').count() === 0, 'no coins in the header and no gear link on the adventure page');
-  t.check(await p.locator('.jhome .jt').count() === 4 && await p.locator('.achips2 .chip.ac').count() === 6, 'journey home tiles and six coloured step chips');
+  t.check(await p.locator('.jhome .jt').count() === 4 && await p.locator('.achips2').count() === 0, 'journey home has four tiles and no steps card (it lives inside the world map)');
   // stuck in a place with no steps: you can always go back, and coming back in is free
   await ev(() => { state.adventure.pos = 'n02'; state.adventure.visited = ['n02', 'n10', 'n11']; state.adventure.spent = []; state.adventure.pos = 'n11'; ui.advView = 'story'; render(); });
   t.check(await p.locator('[data-a=advGo]').first().isDisabled(), 'the place needs a step you do not have');
@@ -23,7 +23,7 @@ module.exports = async (t) => {
   t.check(await p.locator('[data-a=advHub]').count() === 0, 'no back button on the hub itself');
   // the quest list of a region
   await ev(() => { ui.advView = 'map'; ui.mapRegion = 0; ui.rgList = true; render(); });
-  t.check(await p.locator('.qrow').count() === 12 && await p.locator('.qrow [data-a=advQuest]:disabled').count() === 9 && await p.locator('[data-a=advQuest][data-id=n11]').isEnabled(), 'seven main and three side quests; all locked except the place you already paid for');
+  t.check(await p.locator('.qrow').count() === 12 && await p.locator('.qrow [data-a=advQuest]:disabled').count() === 5 && await p.locator('[data-a=advQuest][data-id=n11]').isEnabled(), 'seven main and three side quests; only the five side quests are locked at the start');
   t.check(await p.locator('.qgrp').count() === 2 && await p.locator('.qrow .qdesc').count() === 12, 'main and side groups, each quest has a description');
   const spring = p.locator('.qrow').first();
   t.check(await spring.locator('.rw-gold').count() === 1 && await spring.locator('.rw-lamp').count() === 1 && await spring.locator('.qchips .chip.a-health').count() === 1, 'a main quest shows its steps need and its rewards (gold + lantern)');

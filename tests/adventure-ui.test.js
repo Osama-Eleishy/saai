@@ -5,12 +5,12 @@ module.exports = async (t) => {
   const p = app.page; const ev = f => p.evaluate(f);
   await ev(() => { window.toast = () => {}; });
   await t.goTab(p, 'adv'); await p.waitForFunction(() => typeof ADV !== 'undefined' && ADV && ADV.byId.r2_02 && document.querySelector('.jhome'));
-  t.check(await p.locator('.jhome .jt').count() === 4 && await p.locator('.advseg').count() === 0 && await p.locator('.achips2').count() === 1, 'the Journey opens on a home page: steps on top, then World map / Arena / Raid Boss, no tabs');
-  t.check(await p.evaluate(() => document.querySelector('.achips2').getBoundingClientRect().y < document.querySelector('.jhome').getBoundingClientRect().y), 'the steps card sits above the choices');
+  t.check(await p.locator('.jhome .jt').count() === 4 && await p.locator('.advseg').count() === 0 && await p.locator('.achips2').count() === 0, 'the Journey opens on a home page with four tiles, no tabs and no steps card');
   await p.click('[data-a=advWorld]'); await p.waitForSelector('.wmap'); t.check(await p.locator('.wmap path.wr.open').count() === 1 && await p.locator('.wmap path.wr.locked').count() === 1 && await p.locator('.wmap .wl').count() === 21 && await p.locator('.wmap .wl.myst').count() === 1, 'the Journey opens on the world map: 20 regions, only the first open, Ember Hills locked by level, and a Mystery region');
   await p.locator('.wr').nth(0).dispatchEvent('click'); await p.waitForSelector('.adv-story');
+  t.check(await p.locator('.adv-story .scene .actor svg').count() === 1 && await p.locator('.adv-story .scene .replay').count() === 1, 'the story scene shows your hero and a replay button');
   t.check((await p.locator('.adv-story').textContent()).length > 20, 'Journey tab shows the first story node (content loaded over fetch)');
-  t.check(await p.locator('.adv-story .scene svg').count() === 1 && await ev(() => ADV.nodes.every(n => typeof ART[n.art] === 'function')), 'every story node has an illustration (inline SVG)');
+  t.check(await p.locator('.adv-story .scene > svg').count() === 1 && await ev(() => ADV.nodes.every(n => typeof ART[n.art] === 'function')), 'every story node has an illustration (inline SVG)');
   t.check(await ev(() => ADV.nodes.every(n => !/<(text|image|use|line|polyline)\b/i.test(advScene(n)))), 'illustrations are plain shapes only (no text/images/face-drawing elements)');
   t.check(await p.locator('.adv-story .scene.play').count() === 1, 'opening the Journey plays the 3-second scene animation once');
   await p.emulateMedia({ reducedMotion: 'reduce' }); await ev(() => { ui.playNode = state.adventure.pos || ADV.start; render(); });
@@ -20,8 +20,8 @@ module.exports = async (t) => {
   await p.click('[data-a=advGo]'); await p.waitForSelector('.pt[data-c=c_health]');
   t.check(await p.locator('.rmap').count() === 1 && await p.locator('.rmap .pt.main').count() === 6 && await p.locator('.rmap .pt.side').count() === 5 && await p.locator('.rmap .pt.final').count() === 1, 'arriving at the crossroads shows the region map: six places, five side challenges and the Great place');
   t.check(!(await t.ptLocked(p, 'c_health')), 'the first place is open without any step (moving around is free)');
-  t.check(await t.ptLocked(p, 'c_learning'), 'the next place is locked on the map');
-  await p.click('.pt[data-c=c_learning]'); t.check(/previous|قبله/.test(await p.locator('.ptm').innerText()) && await p.locator('.ptm [data-a=advQuest]').count() === 0, 'its preview says to finish the previous one (no shaming wording) and has no Start button'); await p.click('.ptm [data-a=close]');
+  t.check(!(await t.ptLocked(p, 'c_learning')) && !(await t.ptLocked(p, 'c_service')), 'main places can be entered in any order');
+  await p.click('.pt[data-c=c_s1]'); t.check(await t.ptLocked(p, 'c_s1') && await p.locator('.ptm [data-a=advQuest]').count() === 0 && !/fail|shame|فشل/.test(await p.locator('.ptm').innerText()), 'a locked side quest says what it needs (no shaming wording) and has no Start button'); await p.click('.ptm [data-a=close]');
   t.check(await t.ptLocked(p, 'c_great'), 'the Great place is locked until the six places are finished');
   await p.click('.pt[data-c=c_health]'); t.check(await p.locator('.ptm .pscene svg').count() === 1 && await p.locator('.ptm h2').count() === 1 && await p.locator('.adv-story').count() === 0, 'tapping a point opens a preview (picture, title, what to do, reward) and does not enter yet'); await p.click('.ptm [data-a=advQuest]'); await p.waitForSelector('[data-c=a]');
   t.check(await p.locator('[data-c=a]').isDisabled(), 'the important decision inside a place needs a step of that area');

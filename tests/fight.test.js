@@ -38,7 +38,7 @@ module.exports = async (t) => {
   await ev(() => { state.adventure.pos = 'n02'; state.adventure.visited = ['n02']; render(); });
   await ev(() => { state.log = []; for (let i = 0; i < 20; i++) state.log.push({ id: 'z' + i, ts: i, date: addDays(today(), -i), type: 'done', habitId: 'h', attr: 'health', label: 'x', xp: 40, coins: 1 }); render(); });
   await t.showMap(p); await t.ptEnter(p, 'c_s1'); await p.click('[data-a=trialStart]');
-  t.check(await p.locator('.fight .facts .btn').count() >= 2 && /Strike|ضربة/.test(await p.innerText('.fight')), 'the trial screen shows the hero, the foe and the actions');
+  t.check(await p.locator('.fight .facts .act').count() >= 2 && /Strike|ضربة/.test(await p.innerText('.fight')), 'the trial screen shows the hero, the foe and the actions');
   await p.click('[data-a=trialLeave]');
   t.check(await p.locator('.fight').count() === 0 && await ev(() => !advHas('trial', 's1')), 'stepping back leaves nothing lost and the trial still open');
 };

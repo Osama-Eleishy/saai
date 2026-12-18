@@ -38,8 +38,9 @@ function goalLeft(due){
 }
 function goalCard(g){
   const m=g.milestones||[], pass=g.due&&!g.done&&g.due<today();
-  return `<div class="card goal ${g.done?"gdone":""}"><div class="row"><div class="grow"><b>${esc(g.title)}</b><div class="muted">${attrIcon(g.attr)} ${attrName(g.attr)}</div></div>${g.due&&!g.done&&!pass?`<span class="chip gleft">${goalLeft(g.due)}</span>`:""}
+  return `<div class="card goal ${g.done?"gdone":""}"><div class="row"><b class="grow">${esc(g.title)}</b>
     <button class="btn icon" data-a="goalForm" data-id="${g.id}" aria-label="${t("h_edit")}">${ico("vdots")}</button></div>
+    <div class="glabels"><span class="chip ac a-${g.attr}">${attrIcon(g.attr)}<span>${attrName(g.attr)}</span></span>${g.due&&!g.done&&!pass?`<span class="chip ac a-${g.attr}">${ico("calendar")}<span>${goalLeft(g.due)}</span></span>`:""}</div>
     ${m.length?`<div class="muted">${t("gl_steps",{n:m.filter(x=>x.done).length,m:m.length})}</div><div class="pb"><i style="width:${goalPct(g)}%"></i></div>`:""}
     ${m.map(x=>`<label class="opt ms"><input type="checkbox" data-a="goalMs" data-id="${g.id}" data-m="${x.id}" ${x.done?"checked":""} ${g.done?"disabled":""}><span>${esc(x.text)}</span></label>`).join("")}
     ${pass?`<p class="muted">${t("gl_passed")}</p>`:""}
@@ -78,7 +79,7 @@ function goalForm(id){
   const g=state.goals.find(x=>x.id===id)||{title:"",attr:"work",diff:"moderate",due:"",milestones:[]};
   openModal(`<h2>${id?t("gl_edit"):t("gl_new")}</h2><form id="gf">
     <label for="gf_t">${t("gl_title")}</label><input id="gf_t" name="title" required maxlength="80" value="${esc(g.title)}" placeholder="${t("gl_titlePh")}" autocomplete="off">
-    <div class="fsec"><span class="fl">${t("hf_attr")}</span><div class="achips" role="radiogroup">${ATTRS.map(a=>optRadio("attr",a.id,g.attr===a.id,`${a.icon}<span>${attrName(a.id)}</span>`)).join("")}</div></div>
+    <div class="fsec"><span class="fl">${t("hf_attr")}</span><div class="achips" role="radiogroup">${ATTRS.map(a=>optRadio("attr",a.id,g.attr===a.id,`${a.icon}<span>${attrName(a.id)}</span>`,"cc a-"+a.id)).join("")}</div></div>
     <span class="fl">${t("gl_dueL")}</span><input type="hidden" name="due" value="${esc(g.due||"")}"><button type="button" class="datebtn" id="gf_dbtn">${ico("calendar")} <span></span></button><div id="gf_cal" class="cal" hidden></div>
     <label for="gf_m">${t("gl_ms")}</label><textarea id="gf_m" name="ms" rows="4" placeholder="${t("gl_msPh")}">${esc((g.milestones||[]).map(x=>x.text).join("\n"))}</textarea>
     <div class="fsec"><span class="fl">${t("gl_diff")}</span><div class="dcards" role="radiogroup">${Object.entries(DIFF).map(([k,d])=>optRadio("diff",k,(g.diff||"moderate")===k,`${diffBars(k)}<b>${t("d_"+k)}</b><small>${d.xp} ${t("xp")} · ${d.coins} ${t("coinWord")}</small>`,"cc d-"+k)).join("")}</div></div>

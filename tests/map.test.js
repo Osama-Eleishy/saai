@@ -46,9 +46,12 @@ module.exports = async (t) => {
   // region page: the same quests as points or as a list
   await ev(() => { closeModal(); ui.advView = 'map'; ui.mapRegion = 0; ui.rgList = false; render(); });
   t.check(await p.locator('.rmap .pt').count() === 12 && await p.locator('.pt .pi svg').count() === 12, 'the region shows its quests as points, each with an icon inside its circle');
-  await p.click('[data-a=rgView][data-v="1"]');
-  t.check(await p.locator('.qrow').count() === 12 && await p.locator('.rmap').count() === 0, 'the list view shows the same quests');
-  await p.click('[data-a=rgView][data-v="0"]'); await p.click('[data-a=mapBack]');
+  t.check(await p.locator('[data-a=rgView]').count() === 0 && await p.locator('.rroute').count() === 0 && await p.locator('.pn').count() === 0, 'no list switch, no route line and no numbers on the points');
+  const pos = await p.evaluate(() => [...document.querySelectorAll('.rmap .pt')].map(e => e.style.left + e.style.top));
+  t.check(new Set(pos).size === 12, 'all twelve points have their own place on the map');
+  t.check(await p.locator('.pt.side.dz1, .pt.side.dz2, .pt.side.dz3').count() === 5 && await p.locator('.dzkey').count() === 1, 'side quests are sized and coloured by difficulty, with a key');
+  t.check(await p.locator('.bhead .backbtn[data-a=mapBack]').count() === 1 && await p.locator('.card > .bhead h3').count() === 1, 'the region header has the title, the level chip and a back button');
+  await p.click('[data-a=mapBack]');
   t.check(await p.locator('.wmap').count() === 1, 'back from a region returns to the world map');
   await p.locator('.wr.myst').dispatchEvent('click');
   t.check(await p.locator('.wmap').count() === 1, 'tapping the Mystery region does nothing yet');

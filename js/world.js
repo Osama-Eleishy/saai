@@ -188,11 +188,11 @@ function vRoom(){
 }
 function vWorld(){
   if(!ui.world) ui.world={sel:null,room:null};
-  if(ui.world.room) return `<div class="row" style="margin-bottom:10px"><button class="btn sm" data-a="advHome">${t("adv_toHome")}</button></div>`+vRoom();
+  if(ui.world.room) return ``+vRoom();
   const sel=ui.world.sel;
   const g=worldBox(worldForCard(),worldHouseStage(),avatarSVG("me"),true);
-  return `<div class="row" style="margin-bottom:10px"><button class="btn sm" data-a="advHome">${t("adv_toHome")}</button></div>
-  <div class="card"><h3>${t("wd_title")}</h3><p class="muted">${t("wd_intro")}</p><p class="muted">${t("wd_seedsHave",{n:seeds()})}</p>
+  return `
+  <div class="card">${bhead("advHome",t("adv_toHome"),t("wd_title"))}<p class="muted">${t("wd_intro")}</p><p class="muted">${t("wd_seedsHave",{n:seeds()})}</p>
     ${g}${worldTools(sel)}</div>
   <div class="card"><h3>${t("wd_items")}</h3><div class="witems">${worldPalette(false,sel)}</div><p class="muted">${t("wd_note")}</p></div>`;
 }

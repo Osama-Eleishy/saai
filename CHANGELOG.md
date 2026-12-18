@@ -260,3 +260,11 @@ Clothes and garden/house seed prices were multiplied by 2.5 to match the new equ
 How to verify:
 - Shop > Looks: beanie shows 100 threads, dark wings 750.
 - Shop > World: pond 150 seeds, windmill 550.
+
+## Journey pass 2 (2026-12-18)
+Goals: area chips are coloured like habits; the goal card shows the area and the days left as coloured labels right under the title. Journey: steps card only inside the World map; tiles aligned for RTL; every sub-page has the title at the start and a clearly clickable back button (door icon, gold border) at the far end; region page has no list and no "n of 6". Region map: places are scattered at random (stable per region), no route line, no numbers, small background marks; main places can be done in any order, the Great place opens after all six lanterns/embers; side quests are sized and coloured by difficulty with a key. Battle actions (trial, Arena, Raid) are coloured cards with an icon per kind. Story scenes now move: your own hero walks in, Siraj approaches in the first scene, small particles drift, and a replay button.
+How to verify:
+- Goals page: the area label and "متبقي N يوم" are coloured like the area, near the steps.
+- Journey home: four tiles, text aligned right in Arabic, no steps card; World map page shows the steps card.
+- Region page: back button on the far left (Arabic), title on the right, scattered points, any main place opens.
+- Open a story place: your hero walks in; tap "شاهد المشهد تاني" to see it again.

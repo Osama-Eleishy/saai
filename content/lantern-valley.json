@@ -231,10 +231,7 @@
             "ar": "مكتبة الرمل",
             "en": "The Sand Library"
           },
-          "next": "n05",
-          "requires": {
-            "seen": "n04"
-          }
+          "next": "n05"
         },
         {
           "id": "c_rel",
@@ -242,10 +239,7 @@
             "ar": "سوق القافلة",
             "en": "The Caravan Market"
           },
-          "next": "n07",
-          "requires": {
-            "seen": "n06"
-          }
+          "next": "n07"
         },
         {
           "id": "c_spirit",
@@ -253,10 +247,7 @@
             "ar": "تلّة الهدوء",
             "en": "The Quiet Hill"
           },
-          "next": "n09",
-          "requires": {
-            "seen": "n08"
-          }
+          "next": "n09"
         },
         {
           "id": "c_work",
@@ -264,10 +255,7 @@
             "ar": "ورشة الحدّاد",
             "en": "The Smith's Workshop"
           },
-          "next": "n11",
-          "requires": {
-            "seen": "n10"
-          }
+          "next": "n11"
         },
         {
           "id": "c_service",
@@ -275,10 +263,7 @@
             "ar": "بستان الضيافة",
             "en": "The Orchard of Hospitality"
           },
-          "next": "n13",
-          "requires": {
-            "seen": "n12"
-          }
+          "next": "n13"
         },
         {
           "id": "c_s1",
@@ -353,7 +338,7 @@
           },
           "next": "n15",
           "requires": {
-            "seen": "n14"
+            "lanterns": 6
           },
           "final": true
         }

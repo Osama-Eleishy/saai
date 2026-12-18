@@ -180,3 +180,6 @@ Assumption: a typical active day earns about 25 to 30 coins (4 to 6 habits, some
 - Garden and house (seeds): pond 150; oak 200; cherry 250; pavilion 375; windmill 550; clock 250; aquarium 300; piano 500.
 - Cheap decor bought with treat coins stays at 10 to 20 coins.
 Old prices were multiplied by 2.5 because the wallets used to grow at 1 per 5 XP and now grow at 1 per coin (about 2.5 times faster). Already-bought items keep the price paid.
+
+## Region map and story scenes (2026-12-18)
+Main places have no `requires.seen` any more (any order); the Great place requires 6 lanterns (valley) or 6 embers (ember hills). Point positions come from `rgLayout()` (seeded random inside the region shape, polygon test, minimum gaps) and are not stored; background marks are decoration only. Side difficulty = `sideDiff(node)` from the trial foes (hp + 5 atk + 3 def): under 90 easy, under 180 medium, else hard. The old quest list stays in code only as a test hook (`ui.rgList`); players only get the map. `advScene(node, true)` adds the player's own avatar and a replay button; animations are CSS only and respect reduced motion. Next for scenes: per-node beats (arrive, light a lantern, meet a character) and short captions.
