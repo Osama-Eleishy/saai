@@ -454,3 +454,18 @@ h3 .ic{width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px;color:va
 .slimhead .secdate .datehead{flex:1;margin:0;font-size:1.05rem}.slimhead .secdate .dtitle{font-size:inherit}
 .slimhead .daybar,.slimhead .dyn{margin-top:8px}
 .slimhead .secdate .btn{white-space:nowrap;flex:none}.slimhead .secdate{flex-wrap:wrap}
+.slimhead .secdate{justify-content:center}.slimhead .secdate .datehead{flex:none;justify-content:center}
+.addrow{padding:10px}.addrow .btn{width:100%;justify-content:center}
+/* tiles are alive: every shape above the background drifts gently, small dots twinkle (always on, calm) */
+.jt .jart svg>*{transform-box:fill-box;transform-origin:center}
+.jt .jart svg>:nth-child(n+2){animation:jtf 5s ease-in-out infinite}
+.jt .jart svg>:nth-child(2n+3){animation-name:jts;animation-duration:6.5s;animation-delay:-1.3s}
+.jt .jart svg>:nth-child(3n+2){animation-duration:4.2s;animation-delay:-2.1s}
+.jt .jart svg>:nth-child(5n+4){animation-duration:7.4s;animation-delay:-3.4s}
+.jt .jart svg circle[r="2"],.jt .jart svg circle[r="2.5"],.jt .jart svg circle[r="3"],.jt .jart svg circle[r="3.5"],.jt .jart svg circle[r="4"]{animation:jtw 2.6s ease-in-out infinite}
+.jt .jart svg circle[r="36"],.jt .jart svg circle[r="38"],.jt .jart svg circle[r="40"]{animation:jtp 4.5s ease-in-out infinite}
+@keyframes jtf{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes jts{0%,100%{transform:rotate(-1.2deg) scale(1)}50%{transform:rotate(1.2deg) scale(1.03)}}
+@keyframes jtw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes jtp{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.7}}
+@media(prefers-reduced-motion:reduce){.jt .jart svg>*{animation:none!important}}

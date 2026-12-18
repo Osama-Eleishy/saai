@@ -85,7 +85,7 @@ function openCal(){ ui.calM=viewDay().slice(0,7); openModal(calHTML()); }
 function vHome(){
   const v=ui.homeView, good=state.habits.filter(h=>h.type==="good"&&!h.archived), bad=state.habits.filter(h=>h.type==="bad"&&!h.archived);
   if(v==="build"){
-    let h=secHead("build",t("h_build"),"good");
+    let h=secHead("build",t("h_build"));
     if(!good.length) h+=`<div class="card"><p class="muted">${t("hub_emptyBuild")}</p></div>`;
   if(good.length){
     h+=`<div class="card">`;
@@ -101,10 +101,10 @@ function vHome(){
     if(good.some(x=>todayEntries(x.id,"done").length>0)) h+=`<p class="muted" style="margin:6px 2px 0;font-size:.85rem">${t("h_undoHint")}</p>`;
     h+=`</div>`;
   }
-    ui.just=null; return h;
+    h+=addBtn("good")+growthCard(); ui.just=null; return h;
   }
   if(v==="quit"){
-    let h=secHead("quit",t("h_quit"),"bad");
+    let h=secHead("quit",t("h_quit"));
     if(!bad.length) h+=`<div class="card"><p class="muted">${t("hub_emptyQuit")}</p></div>`;
   if(bad.length){
     h+=`<div class="card">`;
@@ -120,7 +120,7 @@ function vHome(){
     });
     h+=`<p class="muted">${t("h_slipNote")}</p></div>`;
   }
-    ui.just=null; return h;
+    h+=addBtn("bad"); ui.just=null; return h;
   }
   if(v==="goals") return secHead("goals",t("tab_goals"))+vGoals();
   if(v==="khair"){

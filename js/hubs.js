@@ -27,14 +27,19 @@ function vHomeHub(){
     ${hubTile("homeOpen","goals",HUB_ART.goals(),t("tab_goals"),t("hub_goalsD"),open?t("hub_goalsOpen",{n:open}):t("hub_goalsNone"))}
     ${hubTile("homeOpen","khair",HUB_ART.khair(),t("kh_title"),t("hub_khairD"),kh?t("kh_today",{n:kh}):t("hub_khairNone"))}</div>`;
   if(!state.habits.length) h+=`<div class="card"><p class="muted">${t("h_noHabits")}</p><div class="acts"><button class="btn gold" data-a="habitForm">${ico("plus")} ${t("h_add")}</button></div></div>`;
+  return h;
+}
+/* date row shown inside every habits section */
+function growthCard(){
+  let h="";
   const w=weakestAttr();
   if(state.log.length>3&&w) h+=`<div class="card"><h3>${ico("spark")} ${t("h_growth")}</h3><p class="muted">${t("h_growthTxt",{a:`<b style="color:var(--gold2)">${w.icon} ${attrName(w.id)}</b>`,tip:t("tip_"+w.id)})}</p>
     <div class="acts"><button class="btn gold sm" data-a="addTip" data-id="${w.id}">${t("h_addTip")}</button></div></div>`;
   return h;
 }
-/* date row shown inside every habits section */
-function secHead(v,title,addType){
-  return `<div class="card slimhead">${bhead("homeBack",t("tab_home"),title)}<div class="secdate">${dayTitle()}${addType?`<button class="btn gold sm" data-a="habitForm" data-type="${addType}">${ico("plus")} ${t("h_add")}</button>`:""}</div>${dayBar()}</div>`;
+function addBtn(type){ return `<div class="card addrow"><button class="btn gold" data-a="habitForm" data-type="${type}">${ico("plus")} ${t("h_add")}</button></div>`; }
+function secHead(v,title){
+  return `<div class="card slimhead">${bhead("homeBack",t("tab_home"),title)}<div class="secdate">${dayTitle()}</div>${dayBar()}</div>`;
 }
 function vCharHub(){
   const li=levelInfo(xpTotal());

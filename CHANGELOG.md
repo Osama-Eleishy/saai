@@ -1,5 +1,9 @@
 # Changelog
 
+## Hub polish: section header, growth tip inside Build, living tiles (2026-12-18)
+- Section header is now title + back on row 1 and the date bar centred on row 2; "New habit" is a full-width gold button under the list. The growth tip moved inside "Build". All hub/Journey tile pictures drift gently and twinkle all the time (CSS only, off with reduced motion).
+- How to verify: open Build: tidy header, add button under the habits, growth tip below it (not on the tiles page). Tiles pages: pictures move slowly.
+
 ## Hub pages: My habits, Character, Shop open on picture tiles (2026-12-18)
 - My habits shows 4 tiles (build, quit, goals, good deed); Character shows Me / Hero; Shop shows 4 stores. Each tile has a picture, a line and a live stat. Inside a section the title sits at the start with the gold back button at the far end; the date row lives inside the habits sections. New file `js/hubs.js`.
 - How to verify: open My habits: four tiles; tap "Build": the day bar, your good habits and "New habit"; back returns to the tiles. Character: Me / Hero tiles. Shop: four tiles with coins/gold/threads/seeds. Tapping the bottom tab always returns to the tiles.
