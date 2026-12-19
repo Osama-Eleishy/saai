@@ -97,7 +97,7 @@ function shopForm(id){
     closeModal(); save(); render();
   };
 }
-const FAITHS=["islam","christian","jewish","other"];
+const FAITHS=["islam","other"];   // Muslim / non-Muslim only (owner decision 2026-12-19)
 function setFaith(v){
   const before=advTrackId(); state.char.faith=FAITHS.includes(v)?v:"other";
   if(advTrackId()!==before){ advReset(); }

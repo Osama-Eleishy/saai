@@ -1,10 +1,10 @@
 # Changelog
 
 ## Islam track, map 1 "The Foundation", faith choice, guide chat, «المرجع» (2026-12-19)
-- First time the world map opens it asks: Islam (default) / Christianity / Judaism / Other. Change it later in Character → Edit details. Private: not in the friends card.
+- First time the world map opens it asks: Muslim (default) / Non-Muslim. Change it later in Character → Edit details. Private: not in the friends card.
 - New story file `content/path-m1.json` (Islam): 6 main quests in the order of the pillars (testimony, purity, prayer, zakat, fasting, Hajj) + 3 side quests, a new guide (Hadi), intro chat of 5 frames, 3-frame chats in each quest, and a «المرجع» card (Quran ayah and/or sahih hadith with grade, plus a short meaning from Tafsir al-Sa'di / Ibn Kathir / hadith commentary). Other faiths keep the general story. Map 2 and the matching general story come next.
 - Engine: per-track files and regions, per-map guide art and title, chat viewer with replay, lanterns counted per story.
-How to verify: open Journey → World map: a faith picker appears with Islam highlighted. Choose Islam: the intro is a chat (tap Next); finishing it shows the choice; at the square pick "The Two Testimonies" (needs a Learning step): the quest page shows a «المرجع» card with «...» quotes and its source label (English: "Quran 47:19", "Sahih al-Bukhari 8"). Switch to Other in Edit details: the Lantern Valley story returns. Religious content still needs scholar review before the pilot.
+How to verify: open Journey → World map: a picker appears with Muslim highlighted. Choose Muslim: the intro is a chat (tap Next); finishing it shows the choice; at the square pick "The Two Testimonies" (needs a Learning step): the quest page shows a «المرجع» card with «...» quotes and its source label (English: "Quran 47:19", "Sahih al-Bukhari 8"). Switch to Non-Muslim in Edit details: the Lantern Valley story returns. Religious content still needs scholar review before the pilot.
 
 ## All Arabic is now Modern Standard Arabic (2026-12-19)
 Owner decision: no Egyptian colloquial anywhere. Converted all UI strings (`I18N.ar`), the Lantern Valley and Ember Hills story/quest text, abilities, gear names, raid bosses. Legal pages were already MSA. English text and code untouched.
