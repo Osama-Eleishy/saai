@@ -14,7 +14,7 @@
     "choice": {
       "id": "c_ember",
       "label": {
-        "ar": "أكمّل لتلال الجمر",
+        "ar": "أتابع إلى تلال الجمر",
         "en": "Continue to the Ember Hills"
       },
       "next": "r2_01",
@@ -30,37 +30,37 @@
         "en": "Rest on time"
       },
       "text": {
-        "ar": "الراحة مش تأجيل للشغل. هي اللي بتخلّي الشغل يكمّل.",
+        "ar": "الراحة ليست تأجيلًا للعمل، بل هي ما يجعل العمل يستمر.",
         "en": "Rest is not a delay of the work. It is what lets the work continue."
       }
     },
     "l2_learning": {
       "title": {
-        "ar": "صفحة واحدة بتكفي",
+        "ar": "صفحة واحدة تكفي",
         "en": "One page is enough"
       },
       "text": {
-        "ar": "الفهم بيتبني صفحة صفحة، مش مرة واحدة.",
+        "ar": "الفهم يُبنى صفحة بعد صفحة، لا دفعة واحدة.",
         "en": "Understanding is built page by page, not all at once."
       }
     },
     "l2_relationships": {
       "title": {
-        "ar": "دفا مشترك",
+        "ar": "دفء مشترك",
         "en": "Shared warmth"
       },
       "text": {
-        "ar": "النار الصغيرة بتكبر لما تتقسم على حلقة.",
+        "ar": "النار الصغيرة تكبر حين تُقسَّم على حلقة من الناس.",
         "en": "A small fire grows when a circle shares it."
       }
     },
     "l2_spirit": {
       "title": {
-        "ar": "هدوء بيرجّعك",
+        "ar": "هدوء يردّك إليك",
         "en": "Calm that returns you"
       },
       "text": {
-        "ar": "كل مرة تهدا فيها، بترجع لنفسك أسرع.",
+        "ar": "كل مرة تهدأ فيها، تعود إلى نفسك أسرع.",
         "en": "Each time you settle, you return to yourself sooner."
       }
     },
@@ -70,17 +70,17 @@
         "en": "Shape from one step"
       },
       "text": {
-        "ar": "اللي بيخلّص حاجة صغيرة النهاردة بيسهّل باقي الأسبوع.",
+        "ar": "من أنجز شيئًا صغيرًا اليوم، سهّل على نفسه بقية الأسبوع.",
         "en": "Finishing one small thing today makes the rest of the week easier."
       }
     },
     "l2_service": {
       "title": {
-        "ar": "جمرة بتتوزّع",
+        "ar": "جمرة تُوزَّع",
         "en": "An ember that spreads"
       },
       "text": {
-        "ar": "اللي بيدّي جمرة، النار عنده بتفضل موجودة.",
+        "ar": "من يعطي جمرة، تبقى النار عنده موجودة.",
         "en": "One who gives an ember keeps the fire."
       }
     },
@@ -90,17 +90,17 @@
         "en": "The Great Hearth"
       },
       "text": {
-        "ar": "النار الكبيرة اتبنت من جمرات صغيرة اتحافظ عليها. كل يوم عملته كان جمرة.",
+        "ar": "بُنيت النار الكبيرة من جمرات صغيرة حُفظت. وكل يوم عشته كان جمرة.",
         "en": "The great fire was built from small embers kept alive. Every day you showed up was an ember."
       }
     },
     "l2_s1": {
       "title": {
-        "ar": "كوبري الرماد",
+        "ar": "جسر الرماد",
         "en": "The ash bridge"
       },
       "text": {
-        "ar": "اللي بيكمّل خطوة بخطوة بيوصل، حتى لو الطريق طويل.",
+        "ar": "من يمضي خطوة بعد خطوة يصل، ولو طال الطريق.",
         "en": "Those who go step by step arrive, even when the road is long."
       }
     },
@@ -110,7 +110,7 @@
         "en": "Whisper of the cave"
       },
       "text": {
-        "ar": "وسط الأصوات الكتير، بيفضل صوت واحد ثابت. اتعلّم تسمعه.",
+        "ar": "وسط الأصوات الكثيرة يبقى صوت واحد ثابت. تعلّم أن تسمعه.",
         "en": "Among many voices one stays steady. Learn to hear it."
       }
     },
@@ -120,7 +120,7 @@
         "en": "The anvil of patience"
       },
       "text": {
-        "ar": "الإتقان بييجي لمن يكمّل بعد ما التعب يظهر.",
+        "ar": "الإتقان يأتي لمن يواصل بعد أن يظهر التعب.",
         "en": "Mastery comes to those who continue after tiredness appears."
       }
     },
@@ -130,17 +130,17 @@
         "en": "The ruin gate"
       },
       "text": {
-        "ar": "اللي بيعدّي حاجة ورا حاجة، مش بيستعجل ولا بيستسلم.",
+        "ar": "من يجتاز الأمور واحدًا بعد واحد، لا يستعجل ولا يستسلم.",
         "en": "One who passes obstacle after obstacle neither hurries nor gives up."
       }
     },
     "l2_s5": {
       "title": {
-        "ar": "فروسية الود",
+        "ar": "فروسية الودّ",
         "en": "Friendly jousting"
       },
       "text": {
-        "ar": "الفارس الحقيقي بيحترم خصمه قبل المباراة وبعدها.",
+        "ar": "الفارس الحقيقي يحترم خصمه قبل المباراة وبعدها.",
         "en": "A true knight honours the opponent before the match and after it."
       }
     },
@@ -150,7 +150,7 @@
         "en": "Five rounds"
       },
       "text": {
-        "ar": "كل جولة بتعلّمك حاجة. اللي بيكمّل الخمسة بيعرف نفسه أكتر.",
+        "ar": "كل جولة تعلّمك شيئًا. ومن أتمّ الخمس عرف نفسه أكثر.",
         "en": "Every round teaches something. Whoever finishes all five knows themselves better."
       }
     }
@@ -161,14 +161,14 @@
       "region": "ember",
       "art": "hill",
       "text": {
-        "ar": "المنطقة الجاية أعلى من الوادي: تلال هادية فيها رماد دافي. سِراج مشي جنبك وقال: \"الجمرة اللي تفضل دافية تحت الرماد هي اللي بتكمّل بعد أول شرارة.\"",
+        "ar": "المنطقة التالية أعلى من الوادي: تلال هادئة فيها رماد دافئ. يمشي سِراج بجانبك ويقول: «الجمرة التي تبقى دافئة تحت الرماد هي التي تُكمل بعد أول شرارة».",
         "en": "The next region rises above the valley: quiet hills of warm ash. Siraj walked beside you and said: \"The ember that stays warm beneath the ash is the one that carries on after the first spark.\""
       },
       "choices": [
         {
           "id": "c1",
           "label": {
-            "ar": "أطلع التلال",
+            "ar": "أصعد التلال",
             "en": "Climb the hills"
           },
           "next": "r2_02"
@@ -180,14 +180,14 @@
       "region": "ember",
       "art": "hill",
       "text": {
-        "ar": "وصلت مفترق التلال. ست طرق بتنزل بين الرماد، وكل طريق فيه جمرة نايمة مستنية حد يديها هواء. سِراج قال: \"مفيش ترتيب. امشي ناحية اللي حياتك محتاجاها النهاردة.\"",
+        "ar": "تصل إلى مفترق التلال. ستة طرق تنزل بين الرماد، وفي كل طريق جمرة نائمة تنتظر من يمنحها هواءً. يقول سِراج: «لا ترتيب هنا. اتجه نحو ما تحتاجه حياتك اليوم».",
         "en": "You reach the crossroads of the hills. Six paths wind down through the ash, each with a sleeping ember waiting for a breath of air. Siraj said: \"There is no order. Walk toward what your life needs today.\""
       },
       "choices": [
         {
           "id": "c_health",
           "label": {
-            "ar": "أنزل ناحية: موقد الراحة",
+            "ar": "أنزل نحو: موقد الراحة",
             "en": "Go down to: The Resting Hearth"
           },
           "next": "r2_03"
@@ -195,7 +195,7 @@
         {
           "id": "c_learning",
           "label": {
-            "ar": "أنزل ناحية: مكتبة الرماد",
+            "ar": "أنزل نحو: مكتبة الرماد",
             "en": "Go down to: The Ash Library"
           },
           "next": "r2_05"
@@ -203,7 +203,7 @@
         {
           "id": "c_relationships",
           "label": {
-            "ar": "أنزل ناحية: نار المخيّم",
+            "ar": "أنزل نحو: نار المخيّم",
             "en": "Go down to: The Campfire"
           },
           "next": "r2_07"
@@ -211,7 +211,7 @@
         {
           "id": "c_spirit",
           "label": {
-            "ar": "أنزل ناحية: قمة الصمت",
+            "ar": "أنزل نحو: قمة الصمت",
             "en": "Go down to: The Silent Summit"
           },
           "next": "r2_09"
@@ -219,7 +219,7 @@
         {
           "id": "c_work",
           "label": {
-            "ar": "أنزل ناحية: المسبك",
+            "ar": "أنزل نحو: المسبك",
             "en": "Go down to: The Foundry"
           },
           "next": "r2_11"
@@ -227,7 +227,7 @@
         {
           "id": "c_service",
           "label": {
-            "ar": "أنزل ناحية: نار العطاء",
+            "ar": "أنزل نحو: نار العطاء",
             "en": "Go down to: The Sharing Fire"
           },
           "next": "r2_13"
@@ -235,7 +235,7 @@
         {
           "id": "c_r2_s1",
           "label": {
-            "ar": "مهمة جانبية: كوبري الرماد",
+            "ar": "مهمة جانبية: جسر الرماد",
             "en": "Side quest: The Ash Bridge"
           },
           "next": "r2_s1",
@@ -313,7 +313,7 @@
         {
           "id": "c_great",
           "label": {
-            "ar": "أطلع للنار الكبيرة",
+            "ar": "أصعد إلى النار الكبيرة",
             "en": "Climb to the Great Hearth"
           },
           "next": "r2_15",
@@ -331,14 +331,14 @@
       "attr": "health",
       "art": "hill",
       "text": {
-        "ar": "الموقد القديم لسه فيه حرارة، بس محتاج حد يسيب له وقت. الجسم هنا بيتعلم إن الراحة جزء من الشغل.",
+        "ar": "ما زالت في الموقد القديم حرارة، لكنه يحتاج إلى من يمنحه وقتًا. هنا يتعلّم الجسد أن الراحة جزء من العمل.",
         "en": "The old hearth still holds heat, but it needs someone to give it time. Here the body learns that rest is part of the work."
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "ar": "أنام بدري النهاردة",
+            "ar": "أنام باكرًا اليوم",
             "en": "Sleep early tonight"
           },
           "next": "r2_04",
@@ -354,7 +354,7 @@
         {
           "id": "b",
           "label": {
-            "ar": "أمشي على الحافة شوية",
+            "ar": "أمشي قليلًا على الحافة",
             "en": "Walk the ridge for a while"
           },
           "next": "r2_04",
@@ -375,14 +375,14 @@
       "attr": "health",
       "art": "hill",
       "text": {
-        "ar": "الجمرة نورت. الجسم اللي بيرتاح في وقته بيشتغل أحسن بكتير.",
+        "ar": "أضاءت الجمرة. الجسد الذي يرتاح في وقته يعمل أفضل بكثير.",
         "en": "The ember glows. A body that rests on time works far better."
       },
       "choices": [
         {
           "id": "back",
           "label": {
-            "ar": "أرجع للمفترق",
+            "ar": "أعود إلى المفترق",
             "en": "Back to the crossroads"
           },
           "next": "r2_02"
@@ -406,14 +406,14 @@
       "attr": "learning",
       "art": "library",
       "text": {
-        "ar": "رفوف مكتبة قديمة فوق التل، وكتبها متغطية برماد خفيف. كل صفحة بتتقرأ ببطء بتنوّر.",
+        "ar": "رفوف مكتبة قديمة فوق التل، وكتبها مغطاة برماد خفيف. كل صفحة تُقرأ ببطء تُضيء.",
         "en": "Shelves of an old library on the hill, their books dusted with fine ash. Every page read slowly begins to glow."
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "ar": "أقرا صفحة بتركيز",
+            "ar": "أقرأ صفحة بتركيز",
             "en": "Read one page with full attention"
           },
           "next": "r2_06",
@@ -429,7 +429,7 @@
         {
           "id": "b",
           "label": {
-            "ar": "أكتب اللي اتعلمته بإيدي",
+            "ar": "أكتب بيدي ما تعلّمته",
             "en": "Write down what I learned"
           },
           "next": "r2_06",
@@ -450,14 +450,14 @@
       "attr": "learning",
       "art": "library",
       "text": {
-        "ar": "الجمرة نورت. اللي اتفهم ببطء بيثبت أكتر من اللي اتسمع بسرعة.",
+        "ar": "أضاءت الجمرة. ما فُهم ببطء يثبت أكثر مما سُمع بسرعة.",
         "en": "The ember glows. What is understood slowly holds longer than what is heard fast."
       },
       "choices": [
         {
           "id": "back",
           "label": {
-            "ar": "أرجع للمفترق",
+            "ar": "أعود إلى المفترق",
             "en": "Back to the crossroads"
           },
           "next": "r2_02"
@@ -481,14 +481,14 @@
       "attr": "relationships",
       "art": "market",
       "text": {
-        "ar": "حلقة من الحجارة حوالين نار صغيرة. المكان فاضي، بس الحجارة مترتبة كأنها مستنية ناس.",
+        "ar": "حلقة من الحجارة حول نار صغيرة. المكان خالٍ، لكن الحجارة مرتّبة كأنها تنتظر ناسًا.",
         "en": "A ring of stones around a small fire. The place is empty, yet the stones are arranged as if waiting for people."
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "ar": "أبعت رسالة لحد بحبه",
+            "ar": "أرسل رسالة إلى من أحبّ",
             "en": "Send a message to someone I care about"
           },
           "next": "r2_08",
@@ -504,7 +504,7 @@
         {
           "id": "b",
           "label": {
-            "ar": "أقعد مع حد وأسمعه",
+            "ar": "أجلس مع أحدهم وأُنصت إليه",
             "en": "Sit with someone and listen"
           },
           "next": "r2_08",
@@ -525,14 +525,14 @@
       "attr": "relationships",
       "art": "market",
       "text": {
-        "ar": "الجمرة نورت. القرب بيدفّي الاتنين: اللي بيدّي واللي بياخد.",
+        "ar": "أضاءت الجمرة. القرب يدفّئ الاثنين: من يعطي ومن يأخذ.",
         "en": "The ember glows. Closeness warms both: the one who gives and the one who receives."
       },
       "choices": [
         {
           "id": "back",
           "label": {
-            "ar": "أرجع للمفترق",
+            "ar": "أعود إلى المفترق",
             "en": "Back to the crossroads"
           },
           "next": "r2_02"
@@ -556,14 +556,14 @@
       "attr": "spirit",
       "art": "hill",
       "text": {
-        "ar": "آخر التل قمة مفيهاش صوت غير الهوا. هنا الصمت مش فاضي، ده مساحة بترجّع لك نفسك.",
+        "ar": "في آخر التل قمّة لا يُسمع فيها غير الريح. هنا الصمت ليس فراغًا، بل مساحة تردّك إلى نفسك.",
         "en": "At the end of the hill is a summit with no sound but the wind. Here silence is not empty; it is room that gives you back to yourself."
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "ar": "أقعد خمس دقايق بهدوء",
+            "ar": "أجلس خمس دقائق بهدوء",
             "en": "Sit quietly for five minutes"
           },
           "next": "r2_10",
@@ -579,7 +579,7 @@
         {
           "id": "b",
           "label": {
-            "ar": "أفتكر حاجة أنا ممتن ليها",
+            "ar": "أتذكّر ما أنا ممتنّ له",
             "en": "Remember something I am grateful for"
           },
           "next": "r2_10",
@@ -600,14 +600,14 @@
       "attr": "spirit",
       "art": "hill",
       "text": {
-        "ar": "الجمرة نورت. الهدوء مش هروب. ده مكان بنرجع منه أقوى.",
+        "ar": "أضاءت الجمرة. الهدوء ليس هروبًا، بل مكان نعود منه أقوى.",
         "en": "The ember glows. Calm is not escape. It is a place we return from stronger."
       },
       "choices": [
         {
           "id": "back",
           "label": {
-            "ar": "أرجع للمفترق",
+            "ar": "أعود إلى المفترق",
             "en": "Back to the crossroads"
           },
           "next": "r2_02"
@@ -631,14 +631,14 @@
       "attr": "work",
       "art": "workshop",
       "text": {
-        "ar": "مسبك قديم، قوالبه فاضية ومستنية. الشغل هنا بيتحول لشكل لما حد يبدأ بحاجة صغيرة.",
+        "ar": "مسبك قديم، قوالبه فارغة تنتظر. العمل هنا يتحوّل إلى شكل حين يبدأ أحدهم بشيء صغير.",
         "en": "An old foundry with empty moulds waiting. Work here takes shape once someone starts with something small."
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "ar": "أخلّص حاجة واحدة مؤجلة",
+            "ar": "أُنهي أمرًا مؤجَّلًا واحدًا",
             "en": "Finish one postponed thing"
           },
           "next": "r2_12",
@@ -654,7 +654,7 @@
         {
           "id": "b",
           "label": {
-            "ar": "أقسّم مهمة كبيرة لخطوات",
+            "ar": "أقسّم مهمة كبيرة إلى خطوات",
             "en": "Break a big task into steps"
           },
           "next": "r2_12",
@@ -675,14 +675,14 @@
       "attr": "work",
       "art": "workshop",
       "text": {
-        "ar": "الجمرة نورت. الشغل اللي اتقسّم بقى أخف بكتير.",
+        "ar": "أضاءت الجمرة. العمل الذي يُقسَّم يصير أخفّ بكثير.",
         "en": "The ember glows. Work that is divided becomes much lighter."
       },
       "choices": [
         {
           "id": "back",
           "label": {
-            "ar": "أرجع للمفترق",
+            "ar": "أعود إلى المفترق",
             "en": "Back to the crossroads"
           },
           "next": "r2_02"
@@ -706,14 +706,14 @@
       "attr": "service",
       "art": "orchard",
       "text": {
-        "ar": "نار كبيرة في ساحة مفتوحة، وكل اللي عدّى منها خد جمرة معاه. النار مقلّتش، كبرت.",
+        "ar": "نار كبيرة في ساحة مفتوحة، وكل من مرّ بها أخذ جمرة معه. النار لم تقلّ، بل كبرت.",
         "en": "A big fire in an open square, and everyone who passed took an ember with them. The fire did not shrink; it grew."
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "ar": "أساعد حد من غير ما يطلب",
+            "ar": "أساعد أحدهم دون أن يطلب",
             "en": "Help someone without being asked"
           },
           "next": "r2_14",
@@ -729,7 +729,7 @@
         {
           "id": "b",
           "label": {
-            "ar": "أشارك حاجة نافعة مع غيري",
+            "ar": "أشارك غيري أمرًا نافعًا",
             "en": "Share something useful with others"
           },
           "next": "r2_14",
@@ -750,14 +750,14 @@
       "attr": "service",
       "art": "orchard",
       "text": {
-        "ar": "الجمرة نورت. العطاء بيزوّد الدفا بدل ما يقلّله.",
+        "ar": "أضاءت الجمرة. العطاء يزيد الدفء بدل أن يُنقصه.",
         "en": "The ember glows. Giving adds warmth instead of taking it away."
       },
       "choices": [
         {
           "id": "back",
           "label": {
-            "ar": "أرجع للمفترق",
+            "ar": "أعود إلى المفترق",
             "en": "Back to the crossroads"
           },
           "next": "r2_02"
@@ -781,7 +781,7 @@
       "art": "great",
       "end": true,
       "text": {
-        "ar": "الجمرات الست اتجمعت في الموقد الكبير على قمة التل، والنار طلعت هادية وثابتة. سِراج قال: \"الجمرة اللي حافظت عليها هي اللي إنت بتعمله كل يوم، حتى لما محدش شايف. المنطقة دي خلصت. فيه تلال أبعد، بس الأول ارتاح.\"",
+        "ar": "اجتمعت الجمرات الست في الموقد الكبير على قمة التل، وارتفعت النار هادئة ثابتة. قال سِراج: «الجمرة التي حافظت عليها هي ما تفعله كل يوم، حتى حين لا يراك أحد. انتهت هذه المنطقة. هناك تلال أبعد، لكن استرح أولًا».",
         "en": "The six embers gathered in the Great Hearth on the hilltop, and the fire rose calm and steady. Siraj said: \"The ember you kept alive is what you do every day, even when no one sees. This region is complete. There are farther hills, but rest first.\""
       },
       "choices": [],
@@ -808,7 +808,7 @@
       "side": true,
       "art": "hill",
       "text": {
-        "ar": "فيه كوبري طويل فوق وادي رماد، والغربان الرمادية بتحوم عليه. محتاج نَفَس طويل عشان تعدّي.",
+        "ar": "جسر طويل فوق وادي الرماد، والغربان الرمادية تحوم حوله. عبوره يحتاج إلى نَفَس طويل.",
         "en": "A long bridge crosses a valley of ash, with grey crows circling it. It takes long breath to cross."
       },
       "trial": {
@@ -841,7 +841,7 @@
         {
           "id": "back",
           "label": {
-            "ar": "أعدّي الكوبري",
+            "ar": "أعبر الجسر",
             "en": "Cross the bridge"
           },
           "next": "r2_02",
@@ -870,7 +870,7 @@
       "side": true,
       "art": "library",
       "text": {
-        "ar": "كهف فيه همس كتير بيتلخبط، ودخان خفيف بيتحرك بينهم. اللي بيفهم الإشارة الصح بيعرف طريقه.",
+        "ar": "كهف فيه همس كثير مختلط، ودخان خفيف يتحرك بينه. من يفهم الإشارة الصحيحة يعرف طريقه.",
         "en": "A cave full of tangled whispers with faint smoke drifting between them. Those who read the right signal find their way."
       },
       "trial": {
@@ -922,7 +922,7 @@
       "side": true,
       "art": "workshop",
       "text": {
-        "ar": "على القمة سندان قديم، وحارس حجر واقف جنبه. الحارس مش عدو، هو بس بيختبر مين مستعد يشتغل بجد.",
+        "ar": "على القمة سندان قديم، وحارس من حجر يقف بجانبه. الحارس ليس عدوًّا، بل يختبر من هو مستعدّ للعمل بجدّ.",
         "en": "On the summit stands an old anvil with a stone warden beside it. The warden is no enemy; he only tests who is ready to truly work."
       },
       "trial": {
@@ -1006,7 +1006,7 @@
       "side": true,
       "art": "great",
       "text": {
-        "ar": "بوابة أطلال قديمة عليها حارس لابس درع من حجر. لازم تتعامل مع حاجتين: درعه، وبعدها اللي ورا الدرع.",
+        "ar": "بوابة أطلال قديمة يحرسها حارس يلبس درعًا من حجر. عليك أن تتعامل مع أمرين: درعه، ثم ما وراء الدرع.",
         "en": "An old ruin gate guarded by a stone-armoured sentinel. You must deal with two things: the armour, then what stands behind it."
       },
       "trial": {
@@ -1045,7 +1045,7 @@
         {
           "id": "back",
           "label": {
-            "ar": "أعدّي البوابة",
+            "ar": "أجتاز البوابة",
             "en": "Pass the gate"
           },
           "next": "r2_02",
@@ -1074,14 +1074,14 @@
       "side": true,
       "art": "hill",
       "text": {
-        "ar": "على ساحة التلال فارس واقف جنب حصانه ومعاه رمح خشبي. بيعرض مباراة فروسية ودّية مع أول شمس.",
+        "ar": "في ساحة التلال يقف فارس بجانب حصانه ومعه رمح خشبي. يعرض مباراة فروسية ودّية مع أول شمس.",
         "en": "On the hilltop a rider stands by his horse with a wooden lance. He offers a friendly jousting match at first light."
       },
       "choices": [
         {
           "id": "back",
           "label": {
-            "ar": "أحييه وأرجع للتلال",
+            "ar": "أحيّيه وأعود إلى التلال",
             "en": "Salute him and return to the hills"
           },
           "next": "r2_02",
@@ -1128,14 +1128,14 @@
       "side": true,
       "art": "workshop",
       "text": {
-        "ar": "ساحة التحدّي فيها خمس منافسين، واحد ورا التاني. كل واحد بيسلّم عليك قبل الجولة وبعدها، وبعدين يبدأوا.",
+        "ar": "في ساحة التحدّي خمسة منافسين، واحدًا بعد الآخر. كل واحد يسلّم عليك قبل الجولة وبعدها، ثم يبدؤون.",
         "en": "The challenge ring has five rivals, one after the other. Each greets you before the round and after it, then they begin."
       },
       "choices": [
         {
           "id": "back",
           "label": {
-            "ar": "أنهي الجولات وأرجع للتلال",
+            "ar": "أُنهي الجولات وأعود إلى التلال",
             "en": "Finish the rounds and return to the hills"
           },
           "next": "r2_02",

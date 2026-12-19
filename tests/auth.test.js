@@ -27,7 +27,7 @@ module.exports = async (t) => {
   await p.click('[data-a=signout]'); await p.waitForSelector('#authf'); t.check(true, 'sign out -> auth screen');
   await t.fillAuth(p, 'a@b.co', 'wrongpass'); await t.settle(250); t.check(/غير صحيحة/.test(await p.textContent('#authmsg')), 'wrong password message');
   await p.click('[data-a=authTab][data-v=signup]'); await t.fillAuth(p, 'a@b.co', 'secret1'); await t.settle(250);
-  t.check(/مسجّل قبل كده/.test(await p.textContent('#authmsg')), 'duplicate sign-up message');
+  t.check(/مسجّل من قبل/.test(await p.textContent('#authmsg')), 'duplicate sign-up message');
   await p.click('[data-a=authTab][data-v=signin]'); await t.fillAuth(p, 'a@b.co', 'secret1'); await p.waitForSelector('.jt');
   t.check((await p.textContent('.who b')) === 'سالم', 'signing in again restores the data');
   t.noErrors(app, 'device 1: no console/page errors'); await app.ctx.close();

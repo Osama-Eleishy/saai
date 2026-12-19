@@ -1,5 +1,9 @@
 # Changelog
 
+## All Arabic is now Modern Standard Arabic (2026-12-19)
+Owner decision: no Egyptian colloquial anywhere. Converted all UI strings (`I18N.ar`), the Lantern Valley and Ember Hills story/quest text, abilities, gear names, raid bosses. Legal pages were already MSA. English text and code untouched.
+How to verify: switch to Arabic; onboarding, Home, Character, Journey scenes and quest texts read as simple formal Arabic ("أعود إلى المفترق", not "أرجع للمفترق"). No words like "دلوقتي / عايز / كده / النهاردة" remain.
+
 ## Owner round 2026-12-19 (10 screenshots)
 - Me: top row has "Customize" (right) and "My card" with a download icon (left); customizing opens under the character; outfit colour also colours the trousers; the goal line is gone; "Edit details" (name and age) moved to Settings. Clothes: filter chips by kind, 15 at a time with "Show more", level gear merged in as ordinary pieces, no shop button or note. Titles: +23 new titles (counts of habits, resisting, good deeds, goals worked on, streaks, active days, levels, rewards), spacing fixed.
 - Hero: "Hero card" with download icon inside the worn-gear section; worn pieces show picture, name and their stats; the bag has filters and "Show more"; "In the valley" is now "Hero stats", each stat in its attribute colour.

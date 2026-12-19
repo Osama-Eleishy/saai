@@ -26,7 +26,7 @@ Owner: Osama (Arabic/Egyptian speaker; the UI is bilingual ar/en). Live site: Gi
 - Escape all user-provided text with `esc()` before putting it in HTML.
 - Dates are local `YYYY-MM-DD` strings; use the helpers (`today`, `addDays`, `daysBetween`).
 - Database changes must be **additive** and backward compatible with the currently deployed `index.html` (use `apply_migration`; run Supabase advisors after DDL).
-- Keep UI texts in the owner's tone: Egyptian-colloquial Arabic, short and warm.
+- Arabic UI and story texts are Modern Standard Arabic (فصحى), simple, short and warm (owner decision 2026-12-19; replaces the earlier Egyptian-colloquial tone). Technical words may stay in English.
 
 ## Definition of done (every change)
 1. `tests/run-all.sh` passes (auth flows, sync, i18n key parity, avatar face check).

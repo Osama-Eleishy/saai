@@ -1,655 +1,655 @@
 {
- "version": 1,
- "passive": [
-  {
-   "id": "p_steady",
-   "attr": "health",
-   "name": {
-    "ar": "قلب ثابت",
-    "en": "Steady Heart"
-   },
-   "desc": {
-    "ar": "بتهدى أسرع بعد التعب.",
-    "en": "You settle faster after strain."
-   },
-   "fx": {
-    "stat": "hp",
-    "pct": 5
-   }
-  },
-  {
-   "id": "p_wellspring",
-   "attr": "health",
-   "name": {
-    "ar": "نبع الطاقة",
-    "en": "Wellspring"
-   },
-   "desc": {
-    "ar": "بتصحى بنشاط أكتر.",
-    "en": "You wake with more energy."
-   },
-   "fx": {
-    "stat": "sta",
-    "pct": 6
-   }
-  },
-  {
-   "id": "p_curious",
-   "attr": "learning",
-   "name": {
-    "ar": "فضول حي",
-    "en": "Living Curiosity"
-   },
-   "desc": {
-    "ar": "بتلاحظ تفاصيل غيرك بيعدّي عليها.",
-    "en": "You notice what others pass by."
-   },
-   "fx": {
-    "stat": "crit",
-    "pct": 6
-   }
-  },
-  {
-   "id": "p_memory",
-   "attr": "learning",
-   "name": {
-    "ar": "ذاكرة الرمل",
-    "en": "Sand Memory"
-   },
-   "desc": {
-    "ar": "اللي بتتعلمه بيثبت.",
-    "en": "What you learn stays."
-   },
-   "fx": {
-    "stat": "crit",
-    "pct": 5
-   }
-  },
-  {
-   "id": "p_warm",
-   "attr": "relationships",
-   "name": {
-    "ar": "دفا",
-    "en": "Warmth"
-   },
-   "desc": {
-    "ar": "الناس بترتاح لوجودك.",
-    "en": "People feel at ease around you."
-   },
-   "fx": {
-    "stat": "spd",
-    "pct": 6
-   }
-  },
-  {
-   "id": "p_listener",
-   "attr": "relationships",
-   "name": {
-    "ar": "أذن صاغية",
-    "en": "Open Ear"
-   },
-   "desc": {
-    "ar": "بتسمع قبل ما ترد.",
-    "en": "You listen before you answer."
-   },
-   "fx": {
-    "stat": "def",
-    "pct": 5
-   }
-  },
-  {
-   "id": "p_calm",
-   "attr": "spirit",
-   "name": {
-    "ar": "سكينة",
-    "en": "Calm"
-   },
-   "desc": {
-    "ar": "بتحافظ على هدوءك وسط الزحمة.",
-    "en": "You keep your calm in the crowd."
-   },
-   "fx": {
-    "stat": "def",
-    "pct": 6
-   }
-  },
-  {
-   "id": "p_grateful",
-   "attr": "spirit",
-   "name": {
-    "ar": "امتنان",
-    "en": "Gratitude"
-   },
-   "desc": {
-    "ar": "بتشوف النعم الصغيرة.",
-    "en": "You see the small blessings."
-   },
-   "fx": {
-    "stat": "hp",
-    "pct": 4
-   }
-  },
-  {
-   "id": "p_focus",
-   "attr": "work",
-   "name": {
-    "ar": "تركيز",
-    "en": "Focus"
-   },
-   "desc": {
-    "ar": "بتبدأ وتكمّل من غير تشتت.",
-    "en": "You start and finish without drifting."
-   },
-   "fx": {
-    "stat": "atk",
-    "pct": 6
-   }
-  },
-  {
-   "id": "p_patient",
-   "attr": "work",
-   "name": {
-    "ar": "نَفَس طويل",
-    "en": "Long Breath"
-   },
-   "desc": {
-    "ar": "بتكمّل الشغل الطويل بهدوء.",
-    "en": "You carry long work calmly."
-   },
-   "fx": {
-    "stat": "sta",
-    "pct": 5
-   }
-  },
-  {
-   "id": "p_kind",
-   "attr": "service",
-   "name": {
-    "ar": "كرم",
-    "en": "Generosity"
-   },
-   "desc": {
-    "ar": "إيدك مفتوحة بالخير.",
-    "en": "Your hand is open to good."
-   },
-   "fx": {
-    "stat": "sta",
-    "pct": 4
-   }
-  },
-  {
-   "id": "p_reliable",
-   "attr": "service",
-   "name": {
-    "ar": "كلمتك واحدة",
-    "en": "Reliable"
-   },
-   "desc": {
-    "ar": "اللي بتوعد بيه بتعمله.",
-    "en": "You do what you promise."
-   },
-   "fx": {
-    "stat": "def",
-    "pct": 4
-   }
-  }
- ],
- "active": [
-  {
-   "id": "a_stretch",
-   "attr": "health",
-   "name": {
-    "ar": "تمدّد",
-    "en": "Stretch"
-   },
-   "desc": {
-    "ar": "بترجّع الجسم لمرونته.",
-    "en": "Bring your body back to ease."
-   },
-   "fx": {
-    "kind": "heal",
-    "stat": "hp",
-    "mult": 0.25,
-    "cd": 2,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_hydrate",
-   "attr": "health",
-   "name": {
-    "ar": "رشفة ماء",
-    "en": "Sip of Water"
-   },
-   "desc": {
-    "ar": "بترد الروح.",
-    "en": "A small sip that revives you."
-   },
-   "fx": {
-    "kind": "restore",
-    "stat": "sta",
-    "mult": 0.25,
-    "cd": 2,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_walk",
-   "attr": "health",
-   "name": {
-    "ar": "مشية خفيفة",
-    "en": "Light Walk"
-   },
-   "desc": {
-    "ar": "بتفتح الدماغ.",
-    "en": "A short walk that clears the mind."
-   },
-   "fx": {
-    "kind": "haste",
-    "stat": "spd",
-    "mult": 0.2,
-    "cd": 3,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_question",
-   "attr": "learning",
-   "name": {
-    "ar": "السؤال الصح",
-    "en": "The Right Question"
-   },
-   "desc": {
-    "ar": "سؤال واحد يفتح الباب.",
-    "en": "One question that opens the door."
-   },
-   "fx": {
-    "kind": "damage",
-    "stat": "crit",
-    "mult": 1.4,
-    "cd": 2,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_summarize",
-   "attr": "learning",
-   "name": {
-    "ar": "تلخيص",
-    "en": "Summarize"
-   },
-   "desc": {
-    "ar": "بتجمّع اللي فهمته في سطرين.",
-    "en": "Gather what you understood in two lines."
-   },
-   "fx": {
-    "kind": "shield",
-    "stat": "def",
-    "mult": 0.8,
-    "cd": 3,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_checkin",
-   "attr": "relationships",
-   "name": {
-    "ar": "اطمئنان",
-    "en": "Check-in"
-   },
-   "desc": {
-    "ar": "رسالة بسيطة بتفرق.",
-    "en": "A simple message that matters."
-   },
-   "fx": {
-    "kind": "heal",
-    "stat": "hp",
-    "mult": 0.2,
-    "cd": 1,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_thanks",
-   "attr": "relationships",
-   "name": {
-    "ar": "شكر",
-    "en": "Thank You"
-   },
-   "desc": {
-    "ar": "كلمة شكر في وقتها.",
-    "en": "A word of thanks at the right time."
-   },
-   "fx": {
-    "kind": "restore",
-    "stat": "sta",
-    "mult": 0.2,
-    "cd": 1,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_apology",
-   "attr": "relationships",
-   "name": {
-    "ar": "اعتذار صادق",
-    "en": "Honest Apology"
-   },
-   "desc": {
-    "ar": "بتصلّح اللي ينفع يتصلّح.",
-    "en": "Mend what can be mended."
-   },
-   "fx": {
-    "kind": "shield",
-    "stat": "def",
-    "mult": 0.6,
-    "cd": 2,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_breathe",
-   "attr": "spirit",
-   "name": {
-    "ar": "نَفَس عميق",
-    "en": "Deep Breath"
-   },
-   "desc": {
-    "ar": "ثلاث أنفاس بهدوء.",
-    "en": "Three slow breaths."
-   },
-   "fx": {
-    "kind": "restore",
-    "stat": "sta",
-    "mult": 0.3,
-    "cd": 3,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_pause",
-   "attr": "spirit",
-   "name": {
-    "ar": "وقفة",
-    "en": "Pause"
-   },
-   "desc": {
-    "ar": "لحظة قبل ما تردّ أو تقرّر.",
-    "en": "A moment before you answer or decide."
-   },
-   "fx": {
-    "kind": "shield",
-    "stat": "def",
-    "mult": 1.0,
-    "cd": 3,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_first",
-   "attr": "work",
-   "name": {
-    "ar": "أصغر خطوة",
-    "en": "Smallest Step"
-   },
-   "desc": {
-    "ar": "ابدأ بأسهل حتة.",
-    "en": "Begin with the easiest part."
-   },
-   "fx": {
-    "kind": "damage",
-    "stat": "atk",
-    "mult": 1.2,
-    "cd": 1,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_timebox",
-   "attr": "work",
-   "name": {
-    "ar": "وقت محدد",
-    "en": "Timebox"
-   },
-   "desc": {
-    "ar": "٢٥ دقيقة وبس، من غير تشتت.",
-    "en": "Just 25 minutes, no drifting."
-   },
-   "fx": {
-    "kind": "damage",
-    "stat": "atk",
-    "mult": 1.6,
-    "cd": 3,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_help",
-   "attr": "service",
-   "name": {
-    "ar": "إيد مساعدة",
-    "en": "Helping Hand"
-   },
-   "desc": {
-    "ar": "بتشيل مع حد حِمل.",
-    "en": "Share someone's load."
-   },
-   "fx": {
-    "kind": "heal",
-    "stat": "hp",
-    "mult": 0.3,
-    "cd": 3,
-    "targets": 1
-   }
-  },
-  {
-   "id": "a_share",
-   "attr": "service",
-   "name": {
-    "ar": "مشاركة",
-    "en": "Share"
-   },
-   "desc": {
-    "ar": "اللي معاك قسّمه.",
-    "en": "Divide what you have."
-   },
-   "fx": {
-    "kind": "heal",
-    "stat": "hp",
-    "mult": 0.25,
-    "cd": 2,
-    "targets": 1
-   }
-  }
- ],
- "ultimate": [
-  {
-   "id": "u_spring",
-   "attr": "health",
-   "name": {
-    "ar": "ينبوع الحياة",
-    "en": "Spring of Life"
-   },
-   "desc": {
-    "ar": "طاقة كاملة بعد رحلة طويلة.",
-    "en": "Full energy after a long road."
-   },
-   "fx": {
-    "kind": "heal",
-    "stat": "hp",
-    "mult": 0.8,
-    "cd": 6,
-    "targets": "all"
-   }
-  },
-  {
-   "id": "u_library",
-   "attr": "learning",
-   "name": {
-    "ar": "مكتبة كاملة",
-    "en": "Whole Library"
-   },
-   "desc": {
-    "ar": "كل اللي اتعلمته يتجمّع في لحظة.",
-    "en": "Everything you learned gathers in a moment."
-   },
-   "fx": {
-    "kind": "damage",
-    "stat": "crit",
-    "mult": 2.0,
-    "cd": 6,
-    "targets": "all"
-   }
-  },
-  {
-   "id": "u_caravan",
-   "attr": "relationships",
-   "name": {
-    "ar": "قافلة الأصدقاء",
-    "en": "Friends' Caravan"
-   },
-   "desc": {
-    "ar": "ناسك حواليك وقت ما تحتاج.",
-    "en": "Your people around you when needed."
-   },
-   "fx": {
-    "kind": "shield",
-    "stat": "def",
-    "mult": 1.2,
-    "cd": 6,
-    "targets": "all"
-   }
-  },
-  {
-   "id": "u_hill",
-   "attr": "spirit",
-   "name": {
-    "ar": "سكينة التلّة",
-    "en": "Hill Stillness"
-   },
-   "desc": {
-    "ar": "هدوء عميق مهما كانت الدنيا.",
-    "en": "Deep calm whatever the weather."
-   },
-   "fx": {
-    "kind": "shield",
-    "stat": "def",
-    "mult": 1.6,
-    "cd": 6,
-    "targets": "all"
-   }
-  },
-  {
-   "id": "u_forge",
-   "attr": "work",
-   "name": {
-    "ar": "نار الحدّاد",
-    "en": "Smith's Fire"
-   },
-   "desc": {
-    "ar": "عزم بيحوّل الصعب لشغل.",
-    "en": "Resolve that turns hard into work."
-   },
-   "fx": {
-    "kind": "damage",
-    "stat": "atk",
-    "mult": 2.4,
-    "cd": 6,
-    "targets": "all"
-   }
-  },
-  {
-   "id": "u_orchard",
-   "attr": "service",
-   "name": {
-    "ar": "بستان الخير",
-    "en": "Orchard of Good"
-   },
-   "desc": {
-    "ar": "خيرك بيكبر ويوصل لناس كتير.",
-    "en": "Your good grows and reaches many."
-   },
-   "fx": {
-    "kind": "heal",
-    "stat": "hp",
-    "mult": 0.9,
-    "cd": 6,
-    "targets": "all"
-   }
-  }
- ],
- "buffs": [
-  {
-   "id": "b_health",
-   "attr": "health",
-   "name": {
-    "ar": "عافية",
-    "en": "Vigor"
-   },
-   "fx": {
-    "stat": "hp",
-    "pct": 5
-   }
-  },
-  {
-   "id": "b_learning",
-   "attr": "learning",
-   "name": {
-    "ar": "نور العلم",
-    "en": "Light of Learning"
-   },
-   "fx": {
-    "stat": "crit",
-    "pct": 5
-   }
-  },
-  {
-   "id": "b_relationships",
-   "attr": "relationships",
-   "name": {
-    "ar": "قرب",
-    "en": "Closeness"
-   },
-   "fx": {
-    "stat": "spd",
-    "pct": 5
-   }
-  },
-  {
-   "id": "b_spirit",
-   "attr": "spirit",
-   "name": {
-    "ar": "طمأنينة",
-    "en": "Serenity"
-   },
-   "fx": {
-    "stat": "def",
-    "pct": 5
-   }
-  },
-  {
-   "id": "b_work",
-   "attr": "work",
-   "name": {
-    "ar": "عزم",
-    "en": "Resolve"
-   },
-   "fx": {
-    "stat": "atk",
-    "pct": 5
-   }
-  },
-  {
-   "id": "b_service",
-   "attr": "service",
-   "name": {
-    "ar": "أثر الخير",
-    "en": "Trace of Good"
-   },
-   "fx": {
-    "stat": "sta",
-    "pct": 5
-   }
-  }
- ]
+  "version": 1,
+  "passive": [
+    {
+      "id": "p_steady",
+      "attr": "health",
+      "name": {
+        "ar": "قلب ثابت",
+        "en": "Steady Heart"
+      },
+      "desc": {
+        "ar": "تهدأ أسرع بعد التعب.",
+        "en": "You settle faster after strain."
+      },
+      "fx": {
+        "stat": "hp",
+        "pct": 5
+      }
+    },
+    {
+      "id": "p_wellspring",
+      "attr": "health",
+      "name": {
+        "ar": "نبع الطاقة",
+        "en": "Wellspring"
+      },
+      "desc": {
+        "ar": "تستيقظ بنشاط أكبر.",
+        "en": "You wake with more energy."
+      },
+      "fx": {
+        "stat": "sta",
+        "pct": 6
+      }
+    },
+    {
+      "id": "p_curious",
+      "attr": "learning",
+      "name": {
+        "ar": "فضول حي",
+        "en": "Living Curiosity"
+      },
+      "desc": {
+        "ar": "تلاحظ تفاصيل يمرّ بها غيرك.",
+        "en": "You notice what others pass by."
+      },
+      "fx": {
+        "stat": "crit",
+        "pct": 6
+      }
+    },
+    {
+      "id": "p_memory",
+      "attr": "learning",
+      "name": {
+        "ar": "ذاكرة الرمل",
+        "en": "Sand Memory"
+      },
+      "desc": {
+        "ar": "ما تتعلمه يثبت.",
+        "en": "What you learn stays."
+      },
+      "fx": {
+        "stat": "crit",
+        "pct": 5
+      }
+    },
+    {
+      "id": "p_warm",
+      "attr": "relationships",
+      "name": {
+        "ar": "دفء",
+        "en": "Warmth"
+      },
+      "desc": {
+        "ar": "يرتاح الناس لوجودك.",
+        "en": "People feel at ease around you."
+      },
+      "fx": {
+        "stat": "spd",
+        "pct": 6
+      }
+    },
+    {
+      "id": "p_listener",
+      "attr": "relationships",
+      "name": {
+        "ar": "أذن صاغية",
+        "en": "Open Ear"
+      },
+      "desc": {
+        "ar": "تستمع قبل أن تردّ.",
+        "en": "You listen before you answer."
+      },
+      "fx": {
+        "stat": "def",
+        "pct": 5
+      }
+    },
+    {
+      "id": "p_calm",
+      "attr": "spirit",
+      "name": {
+        "ar": "سكينة",
+        "en": "Calm"
+      },
+      "desc": {
+        "ar": "تحافظ على هدوئك وسط الزحام.",
+        "en": "You keep your calm in the crowd."
+      },
+      "fx": {
+        "stat": "def",
+        "pct": 6
+      }
+    },
+    {
+      "id": "p_grateful",
+      "attr": "spirit",
+      "name": {
+        "ar": "امتنان",
+        "en": "Gratitude"
+      },
+      "desc": {
+        "ar": "ترى النِّعَم الصغيرة.",
+        "en": "You see the small blessings."
+      },
+      "fx": {
+        "stat": "hp",
+        "pct": 4
+      }
+    },
+    {
+      "id": "p_focus",
+      "attr": "work",
+      "name": {
+        "ar": "تركيز",
+        "en": "Focus"
+      },
+      "desc": {
+        "ar": "تبدأ وتُكمل دون تشتّت.",
+        "en": "You start and finish without drifting."
+      },
+      "fx": {
+        "stat": "atk",
+        "pct": 6
+      }
+    },
+    {
+      "id": "p_patient",
+      "attr": "work",
+      "name": {
+        "ar": "نَفَس طويل",
+        "en": "Long Breath"
+      },
+      "desc": {
+        "ar": "تُكمل العمل الطويل بهدوء.",
+        "en": "You carry long work calmly."
+      },
+      "fx": {
+        "stat": "sta",
+        "pct": 5
+      }
+    },
+    {
+      "id": "p_kind",
+      "attr": "service",
+      "name": {
+        "ar": "كرم",
+        "en": "Generosity"
+      },
+      "desc": {
+        "ar": "يدك مفتوحة بالخير.",
+        "en": "Your hand is open to good."
+      },
+      "fx": {
+        "stat": "sta",
+        "pct": 4
+      }
+    },
+    {
+      "id": "p_reliable",
+      "attr": "service",
+      "name": {
+        "ar": "كلمتك واحدة",
+        "en": "Reliable"
+      },
+      "desc": {
+        "ar": "ما تعد به تفعله.",
+        "en": "You do what you promise."
+      },
+      "fx": {
+        "stat": "def",
+        "pct": 4
+      }
+    }
+  ],
+  "active": [
+    {
+      "id": "a_stretch",
+      "attr": "health",
+      "name": {
+        "ar": "تمدّد",
+        "en": "Stretch"
+      },
+      "desc": {
+        "ar": "تُعيد إلى الجسد مرونته.",
+        "en": "Bring your body back to ease."
+      },
+      "fx": {
+        "kind": "heal",
+        "stat": "hp",
+        "mult": 0.25,
+        "cd": 2,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_hydrate",
+      "attr": "health",
+      "name": {
+        "ar": "رشفة ماء",
+        "en": "Sip of Water"
+      },
+      "desc": {
+        "ar": "تُنعش الروح.",
+        "en": "A small sip that revives you."
+      },
+      "fx": {
+        "kind": "restore",
+        "stat": "sta",
+        "mult": 0.25,
+        "cd": 2,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_walk",
+      "attr": "health",
+      "name": {
+        "ar": "مشية خفيفة",
+        "en": "Light Walk"
+      },
+      "desc": {
+        "ar": "تفتح الذهن.",
+        "en": "A short walk that clears the mind."
+      },
+      "fx": {
+        "kind": "haste",
+        "stat": "spd",
+        "mult": 0.2,
+        "cd": 3,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_question",
+      "attr": "learning",
+      "name": {
+        "ar": "السؤال الصح",
+        "en": "The Right Question"
+      },
+      "desc": {
+        "ar": "سؤال واحد يفتح الباب.",
+        "en": "One question that opens the door."
+      },
+      "fx": {
+        "kind": "damage",
+        "stat": "crit",
+        "mult": 1.4,
+        "cd": 2,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_summarize",
+      "attr": "learning",
+      "name": {
+        "ar": "تلخيص",
+        "en": "Summarize"
+      },
+      "desc": {
+        "ar": "تجمع ما فهمته في سطرين.",
+        "en": "Gather what you understood in two lines."
+      },
+      "fx": {
+        "kind": "shield",
+        "stat": "def",
+        "mult": 0.8,
+        "cd": 3,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_checkin",
+      "attr": "relationships",
+      "name": {
+        "ar": "اطمئنان",
+        "en": "Check-in"
+      },
+      "desc": {
+        "ar": "رسالة بسيطة تُحدث فرقًا.",
+        "en": "A simple message that matters."
+      },
+      "fx": {
+        "kind": "heal",
+        "stat": "hp",
+        "mult": 0.2,
+        "cd": 1,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_thanks",
+      "attr": "relationships",
+      "name": {
+        "ar": "شكر",
+        "en": "Thank You"
+      },
+      "desc": {
+        "ar": "كلمة شكر في وقتها.",
+        "en": "A word of thanks at the right time."
+      },
+      "fx": {
+        "kind": "restore",
+        "stat": "sta",
+        "mult": 0.2,
+        "cd": 1,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_apology",
+      "attr": "relationships",
+      "name": {
+        "ar": "اعتذار صادق",
+        "en": "Honest Apology"
+      },
+      "desc": {
+        "ar": "تصلح ما يمكن إصلاحه.",
+        "en": "Mend what can be mended."
+      },
+      "fx": {
+        "kind": "shield",
+        "stat": "def",
+        "mult": 0.6,
+        "cd": 2,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_breathe",
+      "attr": "spirit",
+      "name": {
+        "ar": "نَفَس عميق",
+        "en": "Deep Breath"
+      },
+      "desc": {
+        "ar": "ثلاثة أنفاس بهدوء.",
+        "en": "Three slow breaths."
+      },
+      "fx": {
+        "kind": "restore",
+        "stat": "sta",
+        "mult": 0.3,
+        "cd": 3,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_pause",
+      "attr": "spirit",
+      "name": {
+        "ar": "وقفة",
+        "en": "Pause"
+      },
+      "desc": {
+        "ar": "لحظة قبل أن تردّ أو تقرّر.",
+        "en": "A moment before you answer or decide."
+      },
+      "fx": {
+        "kind": "shield",
+        "stat": "def",
+        "mult": 1.0,
+        "cd": 3,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_first",
+      "attr": "work",
+      "name": {
+        "ar": "أصغر خطوة",
+        "en": "Smallest Step"
+      },
+      "desc": {
+        "ar": "ابدأ بأسهل جزء.",
+        "en": "Begin with the easiest part."
+      },
+      "fx": {
+        "kind": "damage",
+        "stat": "atk",
+        "mult": 1.2,
+        "cd": 1,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_timebox",
+      "attr": "work",
+      "name": {
+        "ar": "وقت محدد",
+        "en": "Timebox"
+      },
+      "desc": {
+        "ar": "٢٥ دقيقة فقط، دون تشتّت.",
+        "en": "Just 25 minutes, no drifting."
+      },
+      "fx": {
+        "kind": "damage",
+        "stat": "atk",
+        "mult": 1.6,
+        "cd": 3,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_help",
+      "attr": "service",
+      "name": {
+        "ar": "يد مساعدة",
+        "en": "Helping Hand"
+      },
+      "desc": {
+        "ar": "تشارك أحدهم حِمله.",
+        "en": "Share someone's load."
+      },
+      "fx": {
+        "kind": "heal",
+        "stat": "hp",
+        "mult": 0.3,
+        "cd": 3,
+        "targets": 1
+      }
+    },
+    {
+      "id": "a_share",
+      "attr": "service",
+      "name": {
+        "ar": "مشاركة",
+        "en": "Share"
+      },
+      "desc": {
+        "ar": "قسِّم ما معك.",
+        "en": "Divide what you have."
+      },
+      "fx": {
+        "kind": "heal",
+        "stat": "hp",
+        "mult": 0.25,
+        "cd": 2,
+        "targets": 1
+      }
+    }
+  ],
+  "ultimate": [
+    {
+      "id": "u_spring",
+      "attr": "health",
+      "name": {
+        "ar": "ينبوع الحياة",
+        "en": "Spring of Life"
+      },
+      "desc": {
+        "ar": "طاقة كاملة بعد رحلة طويلة.",
+        "en": "Full energy after a long road."
+      },
+      "fx": {
+        "kind": "heal",
+        "stat": "hp",
+        "mult": 0.8,
+        "cd": 6,
+        "targets": "all"
+      }
+    },
+    {
+      "id": "u_library",
+      "attr": "learning",
+      "name": {
+        "ar": "مكتبة كاملة",
+        "en": "Whole Library"
+      },
+      "desc": {
+        "ar": "كل ما تعلّمته يجتمع في لحظة.",
+        "en": "Everything you learned gathers in a moment."
+      },
+      "fx": {
+        "kind": "damage",
+        "stat": "crit",
+        "mult": 2.0,
+        "cd": 6,
+        "targets": "all"
+      }
+    },
+    {
+      "id": "u_caravan",
+      "attr": "relationships",
+      "name": {
+        "ar": "قافلة الأصدقاء",
+        "en": "Friends' Caravan"
+      },
+      "desc": {
+        "ar": "أحبّاؤك حولك حين تحتاج إليهم.",
+        "en": "Your people around you when needed."
+      },
+      "fx": {
+        "kind": "shield",
+        "stat": "def",
+        "mult": 1.2,
+        "cd": 6,
+        "targets": "all"
+      }
+    },
+    {
+      "id": "u_hill",
+      "attr": "spirit",
+      "name": {
+        "ar": "سكينة التلّة",
+        "en": "Hill Stillness"
+      },
+      "desc": {
+        "ar": "هدوء عميق مهما كانت الدنيا.",
+        "en": "Deep calm whatever the weather."
+      },
+      "fx": {
+        "kind": "shield",
+        "stat": "def",
+        "mult": 1.6,
+        "cd": 6,
+        "targets": "all"
+      }
+    },
+    {
+      "id": "u_forge",
+      "attr": "work",
+      "name": {
+        "ar": "نار الحدّاد",
+        "en": "Smith's Fire"
+      },
+      "desc": {
+        "ar": "عزم يحوّل الصعب إلى عمل.",
+        "en": "Resolve that turns hard into work."
+      },
+      "fx": {
+        "kind": "damage",
+        "stat": "atk",
+        "mult": 2.4,
+        "cd": 6,
+        "targets": "all"
+      }
+    },
+    {
+      "id": "u_orchard",
+      "attr": "service",
+      "name": {
+        "ar": "بستان الخير",
+        "en": "Orchard of Good"
+      },
+      "desc": {
+        "ar": "خيرك يكبر ويصل إلى ناس كثيرين.",
+        "en": "Your good grows and reaches many."
+      },
+      "fx": {
+        "kind": "heal",
+        "stat": "hp",
+        "mult": 0.9,
+        "cd": 6,
+        "targets": "all"
+      }
+    }
+  ],
+  "buffs": [
+    {
+      "id": "b_health",
+      "attr": "health",
+      "name": {
+        "ar": "عافية",
+        "en": "Vigor"
+      },
+      "fx": {
+        "stat": "hp",
+        "pct": 5
+      }
+    },
+    {
+      "id": "b_learning",
+      "attr": "learning",
+      "name": {
+        "ar": "نور العلم",
+        "en": "Light of Learning"
+      },
+      "fx": {
+        "stat": "crit",
+        "pct": 5
+      }
+    },
+    {
+      "id": "b_relationships",
+      "attr": "relationships",
+      "name": {
+        "ar": "قرب",
+        "en": "Closeness"
+      },
+      "fx": {
+        "stat": "spd",
+        "pct": 5
+      }
+    },
+    {
+      "id": "b_spirit",
+      "attr": "spirit",
+      "name": {
+        "ar": "طمأنينة",
+        "en": "Serenity"
+      },
+      "fx": {
+        "stat": "def",
+        "pct": 5
+      }
+    },
+    {
+      "id": "b_work",
+      "attr": "work",
+      "name": {
+        "ar": "عزم",
+        "en": "Resolve"
+      },
+      "fx": {
+        "stat": "atk",
+        "pct": 5
+      }
+    },
+    {
+      "id": "b_service",
+      "attr": "service",
+      "name": {
+        "ar": "أثر الخير",
+        "en": "Trace of Good"
+      },
+      "fx": {
+        "stat": "sta",
+        "pct": 5
+      }
+    }
+  ]
 }

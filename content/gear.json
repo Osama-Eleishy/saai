@@ -1,698 +1,698 @@
 {
- "version": 1,
- "note": "Gear is adventure-only. It never changes XP, coins, level or attributes (hard rule 1). Prices are in adventure gold.",
- "tiers": [
-  {
-   "id": "common",
-   "power": 1,
-   "milestone": false
-  },
-  {
-   "id": "uncommon",
-   "power": 2,
-   "milestone": false
-  },
-  {
-   "id": "rare",
-   "power": 4,
-   "milestone": false
-  },
-  {
-   "id": "epic",
-   "power": 7,
-   "milestone": false
-  },
-  {
-   "id": "legendary",
-   "power": 12,
-   "milestone": false
-  },
-  {
-   "id": "mythic",
-   "power": 20,
-   "milestone": true
-  },
-  {
-   "id": "unique",
-   "power": 35,
-   "milestone": true
-  }
- ],
- "boxes": [
-  {
-   "id": "box_common",
-   "tier": "common",
-   "price": 15
-  },
-  {
-   "id": "box_uncommon",
-   "tier": "uncommon",
-   "price": 50
-  },
-  {
-   "id": "box_rare",
-   "tier": "rare",
-   "price": 100
-  },
-  {
-   "id": "box_epic",
-   "tier": "epic",
-   "price": 175
-  },
-  {
-   "id": "box_legendary",
-   "tier": "legendary",
-   "price": 700
-  }
- ],
- "gift": {
-  "odds": [
-   70,
-   20,
-   7,
-   2.5,
-   0.5
+  "version": 1,
+  "note": "Gear is adventure-only. It never changes XP, coins, level or attributes (hard rule 1). Prices are in adventure gold.",
+  "tiers": [
+    {
+      "id": "common",
+      "power": 1,
+      "milestone": false
+    },
+    {
+      "id": "uncommon",
+      "power": 2,
+      "milestone": false
+    },
+    {
+      "id": "rare",
+      "power": 4,
+      "milestone": false
+    },
+    {
+      "id": "epic",
+      "power": 7,
+      "milestone": false
+    },
+    {
+      "id": "legendary",
+      "power": 12,
+      "milestone": false
+    },
+    {
+      "id": "mythic",
+      "power": 20,
+      "milestone": true
+    },
+    {
+      "id": "unique",
+      "power": 35,
+      "milestone": true
+    }
   ],
-  "pityAfter": 9
- },
- "slots": [
-  {
-   "id": "head",
-   "count": 1
-  },
-  {
-   "id": "body",
-   "count": 1
-  },
-  {
-   "id": "main",
-   "count": 1
-  },
-  {
-   "id": "off",
-   "count": 1
-  },
-  {
-   "id": "legs",
-   "count": 1
-  },
-  {
-   "id": "ring",
-   "count": 2
-  },
-  {
-   "id": "bracelet",
-   "count": 1
-  }
- ],
- "items": [
-  {
-   "id": "head_common_1",
-   "slot": "head",
-   "tier": "common",
-   "ar": "قلنسوة كتان",
-   "en": "Linen hood"
-  },
-  {
-   "id": "head_common_2",
-   "slot": "head",
-   "tier": "common",
-   "ar": "قبعة المسافر",
-   "en": "Wayfarer's cap"
-  },
-  {
-   "id": "head_uncommon_1",
-   "slot": "head",
-   "tier": "uncommon",
-   "ar": "عمامة الفجر",
-   "en": "Dawn wrap"
-  },
-  {
-   "id": "head_uncommon_2",
-   "slot": "head",
-   "tier": "uncommon",
-   "ar": "خوذة الفانوس",
-   "en": "Lantern helm"
-  },
-  {
-   "id": "head_rare_1",
-   "slot": "head",
-   "tier": "rare",
-   "ar": "غطاء النجوم",
-   "en": "Star-cowl"
-  },
-  {
-   "id": "head_rare_2",
-   "slot": "head",
-   "tier": "rare",
-   "ar": "تاج الرماد المضيء",
-   "en": "Crown of kindled ash"
-  },
-  {
-   "id": "head_epic_1",
-   "slot": "head",
-   "tier": "epic",
-   "ar": "حجاب الوادي",
-   "en": "Valley veil"
-  },
-  {
-   "id": "head_epic_2",
-   "slot": "head",
-   "tier": "epic",
-   "ar": "غطاء رأس الحارس",
-   "en": "Warden's cowl"
-  },
-  {
-   "id": "head_legendary_1",
-   "slot": "head",
-   "tier": "legendary",
-   "ar": "قلنسوة الليل الهادئ",
-   "en": "Hood of quiet night"
-  },
-  {
-   "id": "head_legendary_2",
-   "slot": "head",
-   "tier": "legendary",
-   "ar": "إكليل الشعلة الأولى",
-   "en": "Circlet of the first flame"
-  },
-  {
-   "id": "body_common_1",
-   "slot": "body",
-   "tier": "common",
-   "ar": "رداء من الصوف",
-   "en": "Wool robe"
-  },
-  {
-   "id": "body_common_2",
-   "slot": "body",
-   "tier": "common",
-   "ar": "جلباب الطريق",
-   "en": "Road cloak"
-  },
-  {
-   "id": "body_uncommon_1",
-   "slot": "body",
-   "tier": "uncommon",
-   "ar": "عباءة الصبر",
-   "en": "Cloak of patience"
-  },
-  {
-   "id": "body_uncommon_2",
-   "slot": "body",
-   "tier": "uncommon",
-   "ar": "رداء الجمر",
-   "en": "Ember robe"
-  },
-  {
-   "id": "body_rare_1",
-   "slot": "body",
-   "tier": "rare",
-   "ar": "درع الخيوط الذهبية",
-   "en": "Goldthread mantle"
-  },
-  {
-   "id": "body_rare_2",
-   "slot": "body",
-   "tier": "rare",
-   "ar": "عباءة الفجر الطويل",
-   "en": "Mantle of the long dawn"
-  },
-  {
-   "id": "body_epic_1",
-   "slot": "body",
-   "tier": "epic",
-   "ar": "سترة الحارس",
-   "en": "Warden's vest"
-  },
-  {
-   "id": "body_epic_2",
-   "slot": "body",
-   "tier": "epic",
-   "ar": "رداء الماء الساكن",
-   "en": "Still-water robe"
-  },
-  {
-   "id": "body_legendary_1",
-   "slot": "body",
-   "tier": "legendary",
-   "ar": "درع الصبر المنسوج",
-   "en": "Woven-resolve mail"
-  },
-  {
-   "id": "body_legendary_2",
-   "slot": "body",
-   "tier": "legendary",
-   "ar": "كسوة الفوانيس السبعة",
-   "en": "Vestment of seven lanterns"
-  },
-  {
-   "id": "main_common_1",
-   "slot": "main",
-   "tier": "common",
-   "ar": "عصا خشبية",
-   "en": "Wooden staff"
-  },
-  {
-   "id": "main_common_2",
-   "slot": "main",
-   "tier": "common",
-   "ar": "خنجر النحاس",
-   "en": "Copper dagger"
-  },
-  {
-   "id": "main_uncommon_1",
-   "slot": "main",
-   "tier": "uncommon",
-   "ar": "عصا الأمل",
-   "en": "Staff of hope"
-  },
-  {
-   "id": "main_uncommon_2",
-   "slot": "main",
-   "tier": "uncommon",
-   "ar": "سيف الشرارة",
-   "en": "Spark blade"
-  },
-  {
-   "id": "main_rare_1",
-   "slot": "main",
-   "tier": "rare",
-   "ar": "رمح الضوء الهادئ",
-   "en": "Spear of soft light"
-  },
-  {
-   "id": "main_rare_2",
-   "slot": "main",
-   "tier": "rare",
-   "ar": "منجل الحصاد الذهبي",
-   "en": "Golden harvest sickle"
-  },
-  {
-   "id": "main_epic_1",
-   "slot": "main",
-   "tier": "epic",
-   "ar": "مطرقة الحدّاد",
-   "en": "Smith's hammer"
-  },
-  {
-   "id": "main_epic_2",
-   "slot": "main",
-   "tier": "epic",
-   "ar": "قوس الوادي",
-   "en": "Valley bow"
-  },
-  {
-   "id": "main_legendary_1",
-   "slot": "main",
-   "tier": "legendary",
-   "ar": "صولجان الجمر",
-   "en": "Ember scepter"
-  },
-  {
-   "id": "main_legendary_2",
-   "slot": "main",
-   "tier": "legendary",
-   "ar": "سيف الفانوس الأعظم",
-   "en": "Blade of the Great Lantern"
-  },
-  {
-   "id": "off_common_1",
-   "slot": "off",
-   "tier": "common",
-   "ar": "درع خشبي صغير",
-   "en": "Small wooden shield"
-  },
-  {
-   "id": "off_common_2",
-   "slot": "off",
-   "tier": "common",
-   "ar": "كتاب مهترئ",
-   "en": "Worn notebook"
-  },
-  {
-   "id": "off_uncommon_1",
-   "slot": "off",
-   "tier": "uncommon",
-   "ar": "ترس البرونز",
-   "en": "Bronze buckler"
-  },
-  {
-   "id": "off_uncommon_2",
-   "slot": "off",
-   "tier": "uncommon",
-   "ar": "فانوس جيب",
-   "en": "Pocket lantern"
-  },
-  {
-   "id": "off_rare_1",
-   "slot": "off",
-   "tier": "rare",
-   "ar": "ترس الصمود",
-   "en": "Shield of resolve"
-  },
-  {
-   "id": "off_rare_2",
-   "slot": "off",
-   "tier": "rare",
-   "ar": "مرآة الفجر",
-   "en": "Mirror of dawn"
-  },
-  {
-   "id": "off_epic_1",
-   "slot": "off",
-   "tier": "epic",
-   "ar": "كتاب القصص القديمة",
-   "en": "Book of old tales"
-  },
-  {
-   "id": "off_epic_2",
-   "slot": "off",
-   "tier": "epic",
-   "ar": "درع الجمر البارد",
-   "en": "Cold-ember aegis"
-  },
-  {
-   "id": "off_legendary_1",
-   "slot": "off",
-   "tier": "legendary",
-   "ar": "جرس الهدوء",
-   "en": "Bell of calm"
-  },
-  {
-   "id": "off_legendary_2",
-   "slot": "off",
-   "tier": "legendary",
-   "ar": "فانوس الحارس الكبير",
-   "en": "Warden's great lantern"
-  },
-  {
-   "id": "legs_common_1",
-   "slot": "legs",
-   "tier": "common",
-   "ar": "صندل بسيط",
-   "en": "Plain sandals"
-  },
-  {
-   "id": "legs_common_2",
-   "slot": "legs",
-   "tier": "common",
-   "ar": "حذاء الطريق",
-   "en": "Trail boots"
-  },
-  {
-   "id": "legs_uncommon_1",
-   "slot": "legs",
-   "tier": "uncommon",
-   "ar": "خفّ الصبر",
-   "en": "Patient steps"
-  },
-  {
-   "id": "legs_uncommon_2",
-   "slot": "legs",
-   "tier": "uncommon",
-   "ar": "حذاء الشرارة",
-   "en": "Spark treads"
-  },
-  {
-   "id": "legs_rare_1",
-   "slot": "legs",
-   "tier": "rare",
-   "ar": "جزمة عابر الوادي",
-   "en": "Valley-crosser boots"
-  },
-  {
-   "id": "legs_rare_2",
-   "slot": "legs",
-   "tier": "rare",
-   "ar": "خطى النور",
-   "en": "Footfalls of light"
-  },
-  {
-   "id": "legs_epic_1",
-   "slot": "legs",
-   "tier": "epic",
-   "ar": "حذاء الحجر",
-   "en": "Stone-sure boots"
-  },
-  {
-   "id": "legs_epic_2",
-   "slot": "legs",
-   "tier": "epic",
-   "ar": "خفّ الريح",
-   "en": "Windstep slippers"
-  },
-  {
-   "id": "legs_legendary_1",
-   "slot": "legs",
-   "tier": "legendary",
-   "ar": "جزمة السهر الطويل",
-   "en": "Boots of the long watch"
-  },
-  {
-   "id": "legs_legendary_2",
-   "slot": "legs",
-   "tier": "legendary",
-   "ar": "خطوات الفجر الأول",
-   "en": "Steps of first dawn"
-  },
-  {
-   "id": "ring_common_1",
-   "slot": "ring",
-   "tier": "common",
-   "ar": "خاتم نحاس",
-   "en": "Copper ring"
-  },
-  {
-   "id": "ring_common_2",
-   "slot": "ring",
-   "tier": "common",
-   "ar": "خاتم الخيط",
-   "en": "Thread ring"
-  },
-  {
-   "id": "ring_uncommon_1",
-   "slot": "ring",
-   "tier": "uncommon",
-   "ar": "خاتم العزم",
-   "en": "Ring of resolve"
-  },
-  {
-   "id": "ring_uncommon_2",
-   "slot": "ring",
-   "tier": "uncommon",
-   "ar": "خاتم الجمرة",
-   "en": "Cinder ring"
-  },
-  {
-   "id": "ring_rare_1",
-   "slot": "ring",
-   "tier": "rare",
-   "ar": "خاتم الضوء الصغير",
-   "en": "Ring of small light"
-  },
-  {
-   "id": "ring_rare_2",
-   "slot": "ring",
-   "tier": "rare",
-   "ar": "خاتم الذهب الدافئ",
-   "en": "Warm gold ring"
-  },
-  {
-   "id": "ring_epic_1",
-   "slot": "ring",
-   "tier": "epic",
-   "ar": "خاتم العهد",
-   "en": "Ring of promise"
-  },
-  {
-   "id": "ring_epic_2",
-   "slot": "ring",
-   "tier": "epic",
-   "ar": "خاتم الليالي الهادئة",
-   "en": "Ring of quiet nights"
-  },
-  {
-   "id": "ring_legendary_1",
-   "slot": "ring",
-   "tier": "legendary",
-   "ar": "خاتم الشعلة الباقية",
-   "en": "Ring of the lasting flame"
-  },
-  {
-   "id": "ring_legendary_2",
-   "slot": "ring",
-   "tier": "legendary",
-   "ar": "خاتم الفانوس الأول",
-   "en": "Ring of the first lantern"
-  },
-  {
-   "id": "bracelet_common_1",
-   "slot": "bracelet",
-   "tier": "common",
-   "ar": "سوار قماش",
-   "en": "Cloth band"
-  },
-  {
-   "id": "bracelet_common_2",
-   "slot": "bracelet",
-   "tier": "common",
-   "ar": "سوار جلد",
-   "en": "Leather cuff"
-  },
-  {
-   "id": "bracelet_uncommon_1",
-   "slot": "bracelet",
-   "tier": "uncommon",
-   "ar": "سوار المثابرة",
-   "en": "Bracelet of persistence"
-  },
-  {
-   "id": "bracelet_uncommon_2",
-   "slot": "bracelet",
-   "tier": "uncommon",
-   "ar": "سوار الجمر",
-   "en": "Ember bangle"
-  },
-  {
-   "id": "bracelet_rare_1",
-   "slot": "bracelet",
-   "tier": "rare",
-   "ar": "سوار الأيام الثابتة",
-   "en": "Band of steady days"
-  },
-  {
-   "id": "bracelet_rare_2",
-   "slot": "bracelet",
-   "tier": "rare",
-   "ar": "سوار الصبح",
-   "en": "Morning bracelet"
-  },
-  {
-   "id": "bracelet_epic_1",
-   "slot": "bracelet",
-   "tier": "epic",
-   "ar": "سوار الذاكرة",
-   "en": "Memory cuff"
-  },
-  {
-   "id": "bracelet_epic_2",
-   "slot": "bracelet",
-   "tier": "epic",
-   "ar": "سوار الماء الهادئ",
-   "en": "Calm-water bangle"
-  },
-  {
-   "id": "bracelet_legendary_1",
-   "slot": "bracelet",
-   "tier": "legendary",
-   "ar": "سوار الوعد الطويل",
-   "en": "Bracelet of the long vow"
-  },
-  {
-   "id": "bracelet_legendary_2",
-   "slot": "bracelet",
-   "tier": "legendary",
-   "ar": "سوار الفوانيس",
-   "en": "Lantern bracelet"
-  },
-  {
-   "id": "head_mythic_1",
-   "slot": "head",
-   "tier": "mythic",
-   "ar": "تاج الوعد المنوّر",
-   "en": "Crown of the kept promise"
-  },
-  {
-   "id": "body_mythic_1",
-   "slot": "body",
-   "tier": "mythic",
-   "ar": "عباءة الطريق الطويل",
-   "en": "Mantle of the long road"
-  },
-  {
-   "id": "main_mythic_1",
-   "slot": "main",
-   "tier": "mythic",
-   "ar": "سيف الخطوة الثابتة",
-   "en": "Blade of the steady step"
-  },
-  {
-   "id": "off_mythic_1",
-   "slot": "off",
-   "tier": "mythic",
-   "ar": "كتاب الأيام المكتوبة",
-   "en": "Book of written days"
-  },
-  {
-   "id": "legs_mythic_1",
-   "slot": "legs",
-   "tier": "mythic",
-   "ar": "خُفّ المسافة",
-   "en": "Boots of the far miles"
-  },
-  {
-   "id": "ring_mythic_1",
-   "slot": "ring",
-   "tier": "mythic",
-   "ar": "خاتم القلوب القريبة",
-   "en": "Ring of near hearts"
-  },
-  {
-   "id": "bracelet_mythic_1",
-   "slot": "bracelet",
-   "tier": "mythic",
-   "ar": "سوار اليد المعطاءة",
-   "en": "Bracelet of the giving hand"
-  },
-  {
-   "id": "head_unique_1",
-   "slot": "head",
-   "tier": "unique",
-   "ar": "إكليل الفجر الثابت",
-   "en": "Circlet of the unbroken dawn"
-  },
-  {
-   "id": "body_unique_1",
-   "slot": "body",
-   "tier": "unique",
-   "ar": "كسوة الستين يومًا",
-   "en": "Vestment of sixty days"
-  },
-  {
-   "id": "main_unique_1",
-   "slot": "main",
-   "tier": "unique",
-   "ar": "رمح الصبر الطويل",
-   "en": "Spear of long patience"
-  },
-  {
-   "id": "off_unique_1",
-   "slot": "off",
-   "tier": "unique",
-   "ar": "فانوس الإصرار",
-   "en": "Lantern of persistence"
-  },
-  {
-   "id": "legs_unique_1",
-   "slot": "legs",
-   "tier": "unique",
-   "ar": "خطى لا تتوقف",
-   "en": "Steps that do not stop"
-  },
-  {
-   "id": "ring_unique_1",
-   "slot": "ring",
-   "tier": "unique",
-   "ar": "خاتم العهد الباقي",
-   "en": "Ring of the lasting vow"
-  },
-  {
-   "id": "bracelet_unique_1",
-   "slot": "bracelet",
-   "tier": "unique",
-   "ar": "سوار الشعلة الدائمة",
-   "en": "Bracelet of the lasting flame"
-  }
- ]
+  "boxes": [
+    {
+      "id": "box_common",
+      "tier": "common",
+      "price": 15
+    },
+    {
+      "id": "box_uncommon",
+      "tier": "uncommon",
+      "price": 50
+    },
+    {
+      "id": "box_rare",
+      "tier": "rare",
+      "price": 100
+    },
+    {
+      "id": "box_epic",
+      "tier": "epic",
+      "price": 175
+    },
+    {
+      "id": "box_legendary",
+      "tier": "legendary",
+      "price": 700
+    }
+  ],
+  "gift": {
+    "odds": [
+      70,
+      20,
+      7,
+      2.5,
+      0.5
+    ],
+    "pityAfter": 9
+  },
+  "slots": [
+    {
+      "id": "head",
+      "count": 1
+    },
+    {
+      "id": "body",
+      "count": 1
+    },
+    {
+      "id": "main",
+      "count": 1
+    },
+    {
+      "id": "off",
+      "count": 1
+    },
+    {
+      "id": "legs",
+      "count": 1
+    },
+    {
+      "id": "ring",
+      "count": 2
+    },
+    {
+      "id": "bracelet",
+      "count": 1
+    }
+  ],
+  "items": [
+    {
+      "id": "head_common_1",
+      "slot": "head",
+      "tier": "common",
+      "ar": "قلنسوة كتان",
+      "en": "Linen hood"
+    },
+    {
+      "id": "head_common_2",
+      "slot": "head",
+      "tier": "common",
+      "ar": "قبعة المسافر",
+      "en": "Wayfarer's cap"
+    },
+    {
+      "id": "head_uncommon_1",
+      "slot": "head",
+      "tier": "uncommon",
+      "ar": "عمامة الفجر",
+      "en": "Dawn wrap"
+    },
+    {
+      "id": "head_uncommon_2",
+      "slot": "head",
+      "tier": "uncommon",
+      "ar": "خوذة الفانوس",
+      "en": "Lantern helm"
+    },
+    {
+      "id": "head_rare_1",
+      "slot": "head",
+      "tier": "rare",
+      "ar": "غطاء النجوم",
+      "en": "Star-cowl"
+    },
+    {
+      "id": "head_rare_2",
+      "slot": "head",
+      "tier": "rare",
+      "ar": "تاج الرماد المضيء",
+      "en": "Crown of kindled ash"
+    },
+    {
+      "id": "head_epic_1",
+      "slot": "head",
+      "tier": "epic",
+      "ar": "حجاب الوادي",
+      "en": "Valley veil"
+    },
+    {
+      "id": "head_epic_2",
+      "slot": "head",
+      "tier": "epic",
+      "ar": "غطاء رأس الحارس",
+      "en": "Warden's cowl"
+    },
+    {
+      "id": "head_legendary_1",
+      "slot": "head",
+      "tier": "legendary",
+      "ar": "قلنسوة الليل الهادئ",
+      "en": "Hood of quiet night"
+    },
+    {
+      "id": "head_legendary_2",
+      "slot": "head",
+      "tier": "legendary",
+      "ar": "إكليل الشعلة الأولى",
+      "en": "Circlet of the first flame"
+    },
+    {
+      "id": "body_common_1",
+      "slot": "body",
+      "tier": "common",
+      "ar": "رداء من الصوف",
+      "en": "Wool robe"
+    },
+    {
+      "id": "body_common_2",
+      "slot": "body",
+      "tier": "common",
+      "ar": "جلباب الطريق",
+      "en": "Road cloak"
+    },
+    {
+      "id": "body_uncommon_1",
+      "slot": "body",
+      "tier": "uncommon",
+      "ar": "عباءة الصبر",
+      "en": "Cloak of patience"
+    },
+    {
+      "id": "body_uncommon_2",
+      "slot": "body",
+      "tier": "uncommon",
+      "ar": "رداء الجمر",
+      "en": "Ember robe"
+    },
+    {
+      "id": "body_rare_1",
+      "slot": "body",
+      "tier": "rare",
+      "ar": "درع الخيوط الذهبية",
+      "en": "Goldthread mantle"
+    },
+    {
+      "id": "body_rare_2",
+      "slot": "body",
+      "tier": "rare",
+      "ar": "عباءة الفجر الطويل",
+      "en": "Mantle of the long dawn"
+    },
+    {
+      "id": "body_epic_1",
+      "slot": "body",
+      "tier": "epic",
+      "ar": "سترة الحارس",
+      "en": "Warden's vest"
+    },
+    {
+      "id": "body_epic_2",
+      "slot": "body",
+      "tier": "epic",
+      "ar": "رداء الماء الساكن",
+      "en": "Still-water robe"
+    },
+    {
+      "id": "body_legendary_1",
+      "slot": "body",
+      "tier": "legendary",
+      "ar": "درع الصبر المنسوج",
+      "en": "Woven-resolve mail"
+    },
+    {
+      "id": "body_legendary_2",
+      "slot": "body",
+      "tier": "legendary",
+      "ar": "كسوة الفوانيس السبعة",
+      "en": "Vestment of seven lanterns"
+    },
+    {
+      "id": "main_common_1",
+      "slot": "main",
+      "tier": "common",
+      "ar": "عصا خشبية",
+      "en": "Wooden staff"
+    },
+    {
+      "id": "main_common_2",
+      "slot": "main",
+      "tier": "common",
+      "ar": "خنجر النحاس",
+      "en": "Copper dagger"
+    },
+    {
+      "id": "main_uncommon_1",
+      "slot": "main",
+      "tier": "uncommon",
+      "ar": "عصا الأمل",
+      "en": "Staff of hope"
+    },
+    {
+      "id": "main_uncommon_2",
+      "slot": "main",
+      "tier": "uncommon",
+      "ar": "سيف الشرارة",
+      "en": "Spark blade"
+    },
+    {
+      "id": "main_rare_1",
+      "slot": "main",
+      "tier": "rare",
+      "ar": "رمح الضوء الهادئ",
+      "en": "Spear of soft light"
+    },
+    {
+      "id": "main_rare_2",
+      "slot": "main",
+      "tier": "rare",
+      "ar": "منجل الحصاد الذهبي",
+      "en": "Golden harvest sickle"
+    },
+    {
+      "id": "main_epic_1",
+      "slot": "main",
+      "tier": "epic",
+      "ar": "مطرقة الحدّاد",
+      "en": "Smith's hammer"
+    },
+    {
+      "id": "main_epic_2",
+      "slot": "main",
+      "tier": "epic",
+      "ar": "قوس الوادي",
+      "en": "Valley bow"
+    },
+    {
+      "id": "main_legendary_1",
+      "slot": "main",
+      "tier": "legendary",
+      "ar": "صولجان الجمر",
+      "en": "Ember scepter"
+    },
+    {
+      "id": "main_legendary_2",
+      "slot": "main",
+      "tier": "legendary",
+      "ar": "سيف الفانوس الأعظم",
+      "en": "Blade of the Great Lantern"
+    },
+    {
+      "id": "off_common_1",
+      "slot": "off",
+      "tier": "common",
+      "ar": "درع خشبي صغير",
+      "en": "Small wooden shield"
+    },
+    {
+      "id": "off_common_2",
+      "slot": "off",
+      "tier": "common",
+      "ar": "كتاب مهترئ",
+      "en": "Worn notebook"
+    },
+    {
+      "id": "off_uncommon_1",
+      "slot": "off",
+      "tier": "uncommon",
+      "ar": "ترس البرونز",
+      "en": "Bronze buckler"
+    },
+    {
+      "id": "off_uncommon_2",
+      "slot": "off",
+      "tier": "uncommon",
+      "ar": "فانوس جيب",
+      "en": "Pocket lantern"
+    },
+    {
+      "id": "off_rare_1",
+      "slot": "off",
+      "tier": "rare",
+      "ar": "ترس الصمود",
+      "en": "Shield of resolve"
+    },
+    {
+      "id": "off_rare_2",
+      "slot": "off",
+      "tier": "rare",
+      "ar": "مرآة الفجر",
+      "en": "Mirror of dawn"
+    },
+    {
+      "id": "off_epic_1",
+      "slot": "off",
+      "tier": "epic",
+      "ar": "كتاب القصص القديمة",
+      "en": "Book of old tales"
+    },
+    {
+      "id": "off_epic_2",
+      "slot": "off",
+      "tier": "epic",
+      "ar": "درع الجمر البارد",
+      "en": "Cold-ember aegis"
+    },
+    {
+      "id": "off_legendary_1",
+      "slot": "off",
+      "tier": "legendary",
+      "ar": "جرس الهدوء",
+      "en": "Bell of calm"
+    },
+    {
+      "id": "off_legendary_2",
+      "slot": "off",
+      "tier": "legendary",
+      "ar": "فانوس الحارس الكبير",
+      "en": "Warden's great lantern"
+    },
+    {
+      "id": "legs_common_1",
+      "slot": "legs",
+      "tier": "common",
+      "ar": "صندل بسيط",
+      "en": "Plain sandals"
+    },
+    {
+      "id": "legs_common_2",
+      "slot": "legs",
+      "tier": "common",
+      "ar": "حذاء الطريق",
+      "en": "Trail boots"
+    },
+    {
+      "id": "legs_uncommon_1",
+      "slot": "legs",
+      "tier": "uncommon",
+      "ar": "خفّ الصبر",
+      "en": "Patient steps"
+    },
+    {
+      "id": "legs_uncommon_2",
+      "slot": "legs",
+      "tier": "uncommon",
+      "ar": "حذاء الشرارة",
+      "en": "Spark treads"
+    },
+    {
+      "id": "legs_rare_1",
+      "slot": "legs",
+      "tier": "rare",
+      "ar": "حذاء عابر الوادي",
+      "en": "Valley-crosser boots"
+    },
+    {
+      "id": "legs_rare_2",
+      "slot": "legs",
+      "tier": "rare",
+      "ar": "خطى النور",
+      "en": "Footfalls of light"
+    },
+    {
+      "id": "legs_epic_1",
+      "slot": "legs",
+      "tier": "epic",
+      "ar": "حذاء الحجر",
+      "en": "Stone-sure boots"
+    },
+    {
+      "id": "legs_epic_2",
+      "slot": "legs",
+      "tier": "epic",
+      "ar": "خفّ الريح",
+      "en": "Windstep slippers"
+    },
+    {
+      "id": "legs_legendary_1",
+      "slot": "legs",
+      "tier": "legendary",
+      "ar": "حذاء السهر الطويل",
+      "en": "Boots of the long watch"
+    },
+    {
+      "id": "legs_legendary_2",
+      "slot": "legs",
+      "tier": "legendary",
+      "ar": "خطوات الفجر الأول",
+      "en": "Steps of first dawn"
+    },
+    {
+      "id": "ring_common_1",
+      "slot": "ring",
+      "tier": "common",
+      "ar": "خاتم نحاس",
+      "en": "Copper ring"
+    },
+    {
+      "id": "ring_common_2",
+      "slot": "ring",
+      "tier": "common",
+      "ar": "خاتم الخيط",
+      "en": "Thread ring"
+    },
+    {
+      "id": "ring_uncommon_1",
+      "slot": "ring",
+      "tier": "uncommon",
+      "ar": "خاتم العزم",
+      "en": "Ring of resolve"
+    },
+    {
+      "id": "ring_uncommon_2",
+      "slot": "ring",
+      "tier": "uncommon",
+      "ar": "خاتم الجمرة",
+      "en": "Cinder ring"
+    },
+    {
+      "id": "ring_rare_1",
+      "slot": "ring",
+      "tier": "rare",
+      "ar": "خاتم الضوء الصغير",
+      "en": "Ring of small light"
+    },
+    {
+      "id": "ring_rare_2",
+      "slot": "ring",
+      "tier": "rare",
+      "ar": "خاتم الذهب الدافئ",
+      "en": "Warm gold ring"
+    },
+    {
+      "id": "ring_epic_1",
+      "slot": "ring",
+      "tier": "epic",
+      "ar": "خاتم العهد",
+      "en": "Ring of promise"
+    },
+    {
+      "id": "ring_epic_2",
+      "slot": "ring",
+      "tier": "epic",
+      "ar": "خاتم الليالي الهادئة",
+      "en": "Ring of quiet nights"
+    },
+    {
+      "id": "ring_legendary_1",
+      "slot": "ring",
+      "tier": "legendary",
+      "ar": "خاتم الشعلة الباقية",
+      "en": "Ring of the lasting flame"
+    },
+    {
+      "id": "ring_legendary_2",
+      "slot": "ring",
+      "tier": "legendary",
+      "ar": "خاتم الفانوس الأول",
+      "en": "Ring of the first lantern"
+    },
+    {
+      "id": "bracelet_common_1",
+      "slot": "bracelet",
+      "tier": "common",
+      "ar": "سوار قماش",
+      "en": "Cloth band"
+    },
+    {
+      "id": "bracelet_common_2",
+      "slot": "bracelet",
+      "tier": "common",
+      "ar": "سوار جلد",
+      "en": "Leather cuff"
+    },
+    {
+      "id": "bracelet_uncommon_1",
+      "slot": "bracelet",
+      "tier": "uncommon",
+      "ar": "سوار المثابرة",
+      "en": "Bracelet of persistence"
+    },
+    {
+      "id": "bracelet_uncommon_2",
+      "slot": "bracelet",
+      "tier": "uncommon",
+      "ar": "سوار الجمر",
+      "en": "Ember bangle"
+    },
+    {
+      "id": "bracelet_rare_1",
+      "slot": "bracelet",
+      "tier": "rare",
+      "ar": "سوار الأيام الثابتة",
+      "en": "Band of steady days"
+    },
+    {
+      "id": "bracelet_rare_2",
+      "slot": "bracelet",
+      "tier": "rare",
+      "ar": "سوار الصبح",
+      "en": "Morning bracelet"
+    },
+    {
+      "id": "bracelet_epic_1",
+      "slot": "bracelet",
+      "tier": "epic",
+      "ar": "سوار الذاكرة",
+      "en": "Memory cuff"
+    },
+    {
+      "id": "bracelet_epic_2",
+      "slot": "bracelet",
+      "tier": "epic",
+      "ar": "سوار الماء الهادئ",
+      "en": "Calm-water bangle"
+    },
+    {
+      "id": "bracelet_legendary_1",
+      "slot": "bracelet",
+      "tier": "legendary",
+      "ar": "سوار الوعد الطويل",
+      "en": "Bracelet of the long vow"
+    },
+    {
+      "id": "bracelet_legendary_2",
+      "slot": "bracelet",
+      "tier": "legendary",
+      "ar": "سوار الفوانيس",
+      "en": "Lantern bracelet"
+    },
+    {
+      "id": "head_mythic_1",
+      "slot": "head",
+      "tier": "mythic",
+      "ar": "تاج الوعد المنوّر",
+      "en": "Crown of the kept promise"
+    },
+    {
+      "id": "body_mythic_1",
+      "slot": "body",
+      "tier": "mythic",
+      "ar": "عباءة الطريق الطويل",
+      "en": "Mantle of the long road"
+    },
+    {
+      "id": "main_mythic_1",
+      "slot": "main",
+      "tier": "mythic",
+      "ar": "سيف الخطوة الثابتة",
+      "en": "Blade of the steady step"
+    },
+    {
+      "id": "off_mythic_1",
+      "slot": "off",
+      "tier": "mythic",
+      "ar": "كتاب الأيام المكتوبة",
+      "en": "Book of written days"
+    },
+    {
+      "id": "legs_mythic_1",
+      "slot": "legs",
+      "tier": "mythic",
+      "ar": "خُفّ المسافة",
+      "en": "Boots of the far miles"
+    },
+    {
+      "id": "ring_mythic_1",
+      "slot": "ring",
+      "tier": "mythic",
+      "ar": "خاتم القلوب القريبة",
+      "en": "Ring of near hearts"
+    },
+    {
+      "id": "bracelet_mythic_1",
+      "slot": "bracelet",
+      "tier": "mythic",
+      "ar": "سوار اليد المعطاءة",
+      "en": "Bracelet of the giving hand"
+    },
+    {
+      "id": "head_unique_1",
+      "slot": "head",
+      "tier": "unique",
+      "ar": "إكليل الفجر الثابت",
+      "en": "Circlet of the unbroken dawn"
+    },
+    {
+      "id": "body_unique_1",
+      "slot": "body",
+      "tier": "unique",
+      "ar": "كسوة الستين يومًا",
+      "en": "Vestment of sixty days"
+    },
+    {
+      "id": "main_unique_1",
+      "slot": "main",
+      "tier": "unique",
+      "ar": "رمح الصبر الطويل",
+      "en": "Spear of long patience"
+    },
+    {
+      "id": "off_unique_1",
+      "slot": "off",
+      "tier": "unique",
+      "ar": "فانوس الإصرار",
+      "en": "Lantern of persistence"
+    },
+    {
+      "id": "legs_unique_1",
+      "slot": "legs",
+      "tier": "unique",
+      "ar": "خطى لا تتوقف",
+      "en": "Steps that do not stop"
+    },
+    {
+      "id": "ring_unique_1",
+      "slot": "ring",
+      "tier": "unique",
+      "ar": "خاتم العهد الباقي",
+      "en": "Ring of the lasting vow"
+    },
+    {
+      "id": "bracelet_unique_1",
+      "slot": "bracelet",
+      "tier": "unique",
+      "ar": "سوار الشعلة الدائمة",
+      "en": "Bracelet of the lasting flame"
+    }
+  ]
 }
