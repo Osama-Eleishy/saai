@@ -50,7 +50,7 @@ module.exports = async (t) => {
   await t.goTab(p, 'adv');
   t.check(await p.locator('.main [data-a=tab][data-v=gear]').count() === 0 && await p.locator('nav [data-a=tab][data-v=more]').count() === 1, 'Journey has no gear link; boxes live in the shop, equipment in Character');
   await t.goTab(p, 'hero');
-  t.check(await p.locator('.dgrid .dslot').count() === 8 && await p.locator('.stage .av').count() === 1, 'Character > Hero shows the paper-doll with eight slots under the avatar');
+  t.check(await p.locator('.doll .dslot').count() === 8 && await p.locator('.stage .av').count() === 1, 'Character > Hero shows the paper-doll with eight slots under the avatar');
   await ev(() => { state.gear.owned = [{ uid: 'dd1', item: 'ring_common_1', lvl: 1, ts: 1 }]; state.gear.equipped = {}; render(); });
   await p.locator('.dslot[data-v=ring]').first().click();
   t.check(await p.locator('.modal [data-a=grEquip]').count() === 1, 'tapping a slot lists the pieces that fit it');

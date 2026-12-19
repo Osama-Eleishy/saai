@@ -538,11 +538,6 @@ h3 .ic{width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px;color:va
 .stagebar .cardbtn,.cardbtn.inl{position:static}
 .heroh{align-items:center;gap:8px}.heroh h3{margin:0}
 .stage .av.big{width:170px}
-.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;text-align:start}
-.dgrid .dslot{flex-direction:row;justify-content:flex-start;gap:10px;min-height:64px;padding:8px 10px;text-align:start}
-.dgrid .dslot .dart{flex:none;display:grid;place-items:center;width:40px;height:40px;background:#0003;border-radius:10px}.dgrid .dslot .dart svg{width:30px;height:30px}
-.dgrid .dslot .dtx{display:flex;flex-direction:column;gap:2px;min-width:0}.dgrid .dslot .dtx b{font-size:.84rem;line-height:1.25}
-.dgrid .dslot .dst{font-size:.72rem;color:var(--gold2);line-height:1.3}
 .hs{border-color:color-mix(in srgb,var(--ac,var(--line)) 55%,var(--line))}.hs .ic{color:var(--ac)}.hs .gold-t{color:var(--ac)}
 .lkitem .lkth,.item .lkth{flex:none}.item .row .lkth{width:44px;height:44px;background:var(--card2);border-radius:10px;padding:2px}
 .secbody .fltbar{margin-top:12px}

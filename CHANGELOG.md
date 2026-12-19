@@ -1,5 +1,10 @@
 # Changelog
 
+## Shop "Your world" tile and gear around the hero (2026-12-19)
+- The "Your world" tile in the Shop now uses the same gold line style as the other three tiles (house with two trees, gold on dark).
+- Hero page: equipped gear is back around the hero (four slots each side) showing only the picture and the name, no stats inside the slots. Stats stay in the slot popup and the hero stats card.
+How to verify: Shop shows four tiles in one gold style. Character → Hero shows the hero in the middle with gear slots on both sides, names only, usable at 390px.
+
 ## Islam track, map 1 "The Foundation", faith choice, guide chat, «المرجع» (2026-12-19)
 - First time the world map opens it asks: Muslim (default) / Non-Muslim. Change it later in Character → Edit details. Private: not in the friends card.
 - New story file `content/path-m1.json` (Islam): 6 main quests in the order of the pillars (testimony, purity, prayer, zakat, fasting, Hajj) + 3 side quests, a new guide (Hadi), intro chat of 5 frames, 3-frame chats in each quest, and a «المرجع» card (Quran ayah and/or sahih hadith with grade, plus a short meaning from Tafsir al-Sa'di / Ibn Kathir / hadith commentary). Other faiths keep the general story. Map 2 and the matching general story come next.
