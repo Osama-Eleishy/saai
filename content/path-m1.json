@@ -1,0 +1,1354 @@
+{
+  "id": "path-m1",
+  "version": 1,
+  "track": "islam",
+  "title": {
+    "ar": "الأساس",
+    "en": "The Foundation"
+  },
+  "companion": {
+    "id": "hadi",
+    "look": "staff",
+    "name": {
+      "ar": "هادي",
+      "en": "Hadi"
+    }
+  },
+  "start": "m1_01",
+  "refs": {
+    "shahada": {
+      "items": [
+        {
+          "kind": "quran",
+          "surah": 47,
+          "ayah": 19,
+          "surahName": "محمد",
+          "text": "فَٱعْلَمْ أَنَّهُۥ لَآ إِلَٰهَ إِلَّا ٱللَّهُ"
+        },
+        {
+          "kind": "quran",
+          "surah": 112,
+          "ayah": 1,
+          "surahName": "الإخلاص",
+          "text": "قُلْ هُوَ ٱللَّهُ أَحَدٌ"
+        },
+        {
+          "kind": "hadith",
+          "collection": "صحيح البخاري",
+          "number": 8,
+          "book": "كتاب الإيمان",
+          "text": "بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ",
+          "grade": "صحيح"
+        }
+      ],
+      "meaning": {
+        "ar": "الشهادتان أول أركان الإسلام، وهما ركن واحد لا تنفك إحداهما عن الأخرى: إقرار بأن الله وحده المستحق للعبادة، وإيمان برسالة محمد ﷺ واتباع له. ومعنى «أحد» في سورة الإخلاص أن الله منفرد بالكمال لا نظير له. (من شرح الحديث وتفسير السعدي)",
+        "en": "The two testimonies are the first pillar of Islam, and they are one pillar: neither stands without the other. They affirm that Allah alone deserves worship, and belief in the message of Muhammad ﷺ and following him. \"Ahad\" in Surat al-Ikhlas means Allah is unique in perfection, with no equal. (From the hadith commentary and Tafsir al-Sa'di)"
+      }
+    },
+    "tahara": {
+      "items": [
+        {
+          "kind": "quran",
+          "surah": 5,
+          "ayah": 6,
+          "surahName": "المائدة",
+          "text": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا قُمْتُمْ إِلَى ٱلصَّلَوٰةِ فَٱغْسِلُوا۟ وُجُوهَكُمْ"
+        },
+        {
+          "kind": "hadith",
+          "collection": "صحيح البخاري",
+          "number": 135,
+          "book": "كتاب الوضوء",
+          "text": "لاَ تُقْبَلُ صَلاَةُ مَنْ أَحْدَثَ حَتَّى يَتَوَضَّأَ",
+          "grade": "صحيح"
+        }
+      ],
+      "meaning": {
+        "ar": "الطهارة شرط لصحة الصلاة، فمن أراد الصلاة وجب عليه الوضوء: غسل الوجه، وغسل اليدين إلى المرفقين، ومسح الرأس، وغسل الرجلين إلى الكعبين، والترتيب بين هذه الأعضاء الأربعة واجب. (تفسير السعدي)",
+        "en": "Purity is a condition for the prayer to be valid. Whoever wants to pray must make wudu: wash the face, wash the hands to the elbows, wipe the head, and wash the feet to the ankles, in that order. (Tafsir al-Sa'di)"
+      }
+    },
+    "salah": {
+      "items": [
+        {
+          "kind": "quran",
+          "surah": 2,
+          "ayah": 43,
+          "surahName": "البقرة",
+          "text": "وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَٱرْكَعُوا۟ مَعَ ٱلرَّٰكِعِينَ"
+        },
+        {
+          "kind": "hadith",
+          "collection": "صحيح البخاري",
+          "number": 631,
+          "book": "كتاب الأذان",
+          "text": "وَصَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي",
+          "grade": "صحيح"
+        },
+        {
+          "kind": "hadith",
+          "collection": "صحيح البخاري",
+          "number": 1395,
+          "book": "كتاب الزكاة",
+          "text": "أَنَّ اللَّهَ قَدِ افْتَرَضَ عَلَيْهِمْ خَمْسَ صَلَوَاتٍ فِي كُلِّ يَوْمٍ وَلَيْلَةٍ",
+          "grade": "صحيح"
+        }
+      ],
+      "meaning": {
+        "ar": "الصلوات خمس في اليوم والليلة، وتُؤدّى كما علّمها النبي ﷺ بفعله. وإقامة الصلاة تكون بالجوارح والقلب معًا، وفي «اركعوا مع الراكعين» إشارة إلى صلاة الجماعة. (حديث معاذ، وتفسير السعدي)",
+        "en": "There are five prayers every day and night, prayed as the Prophet ﷺ taught them by his own practice. Establishing the prayer means with the body and the heart together, and \"bow with those who bow\" points to praying in congregation. (Hadith of Mu'adh and Tafsir al-Sa'di)"
+      }
+    },
+    "zakat": {
+      "items": [
+        {
+          "kind": "quran",
+          "surah": 2,
+          "ayah": 43,
+          "surahName": "البقرة",
+          "text": "وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ"
+        },
+        {
+          "kind": "hadith",
+          "collection": "صحيح البخاري",
+          "number": 1395,
+          "book": "كتاب الزكاة",
+          "text": "تُؤْخَذُ مِنْ أَغْنِيَائِهِمْ وَتُرَدُّ عَلَى فُقَرَائِهِمْ",
+          "grade": "صحيح"
+        }
+      ],
+      "meaning": {
+        "ar": "الزكاة فريضة تؤخذ من الأغنياء وتُرد على فقرائهم. وتُذكر بعد الشهادة والصلاة في حديث معاذ، فالدعوة تتدرج. ونُهي عن أخذ كرائم الأموال، فلا يُطلب من الناس أفضل ما يملكون. وأحكامها التفصيلية يُسأل عنها أهل العلم. (حديث معاذ)",
+        "en": "Zakat is an obligation taken from the wealthy and returned to the poor. In the hadith of Mu'adh it comes after the testimony and the prayer, so the call is gradual. It forbids taking people's best wealth. Its detailed rulings are asked of people of knowledge. (Hadith of Mu'adh)"
+      }
+    },
+    "sawm": {
+      "items": [
+        {
+          "kind": "quran",
+          "surah": 2,
+          "ayah": 183,
+          "surahName": "البقرة",
+          "text": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُتِبَ عَلَيْكُمُ ٱلصِّيَامُ"
+        },
+        {
+          "kind": "hadith",
+          "collection": "صحيح البخاري",
+          "number": 1894,
+          "book": "كتاب الصوم",
+          "text": "الصِّيَامُ جُنَّةٌ، فَلاَ يَرْفُثْ وَلاَ يَجْهَلْ",
+          "grade": "صحيح"
+        },
+        {
+          "kind": "hadith",
+          "collection": "صحيح مسلم",
+          "number": 1151,
+          "book": "كتاب الصيام",
+          "text": "الصِّيَامُ جُنَّةٌ",
+          "grade": "صحيح"
+        }
+      ],
+      "meaning": {
+        "ar": "فرض الله الصيام كما فرضه على الأمم السابقة، وحكمته التقوى: امتثال أمر الله، وتدريب النفس على مراقبة الله، وشعور الغني بجوع الفقير. والصيام جُنّة، فلا يفحش الصائم في القول ولا يجهل، وإن شاتمه أحد قال: إني صائم. (تفسير السعدي وحديث البخاري)",
+        "en": "Allah prescribed fasting as He did for earlier nations, and its purpose is taqwa: obeying Allah, training the self to be aware that He watches, and the rich feeling the hunger of the poor. Fasting is a shield: the one fasting avoids foul or foolish speech, and if someone insults him he says \"I am fasting.\" (Tafsir al-Sa'di and a hadith in Bukhari)"
+      }
+    },
+    "hajj": {
+      "items": [
+        {
+          "kind": "quran",
+          "surah": 3,
+          "ayah": 97,
+          "surahName": "آل عمران",
+          "text": "وَلِلَّهِ عَلَى ٱلنَّاسِ حِجُّ ٱلْبَيْتِ مَنِ ٱسْتَطَاعَ إِلَيْهِ سَبِيلًا"
+        },
+        {
+          "kind": "hadith",
+          "collection": "صحيح البخاري",
+          "number": 1521,
+          "book": "كتاب الحج",
+          "text": "مَنْ حَجَّ لِلَّهِ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ",
+          "grade": "صحيح"
+        },
+        {
+          "kind": "hadith",
+          "collection": "صحيح مسلم",
+          "number": 1350,
+          "book": "كتاب الحج",
+          "text": "مَنْ حَجَّ لِلَّهِ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ",
+          "grade": "صحيح"
+        }
+      ],
+      "meaning": {
+        "ar": "الحج فرض مرة واحدة في العمر على المكلف المستطيع. وذكر ابن كثير في معنى الاستطاعة الزاد والراحلة، وذكر أقوالًا أخرى كالصحة. ونُهي الحاج عن الرفث والفسوق، أي الفحش من القول والمعصية. (تفسير ابن كثير، وشرح الحديث)",
+        "en": "Hajj is required once in a lifetime of the one who is able. Ibn Kathir mentions provision and transport as the meaning of ability, and other views such as health. The pilgrim avoids rafath and fusuq, meaning foul speech and disobedience. (Tafsir Ibn Kathir and the hadith commentary)"
+      }
+    }
+  },
+  "lore": {
+    "l_m1_shahada_a": {
+      "title": {
+        "ar": "كلمة واحدة",
+        "en": "One Word"
+      },
+      "text": {
+        "ar": "التوحيد أن يُفرَد الله وحده بالعبادة. وهو الأحد المنفرد بالكمال، ولا نظير له.",
+        "en": "Tawhid is to single out Allah alone for worship. He is the One, unique in perfection, with no equal."
+      }
+    },
+    "l_m1_shahada_b": {
+      "title": {
+        "ar": "سؤال صادق",
+        "en": "An Honest Question"
+      },
+      "text": {
+        "ar": "من سأل عمّا لا يفهم أزال الغموض من أصل الطريق، ومن فهم الأصل سهل عليه ما بعده.",
+        "en": "Whoever asks about what he does not understand clears the confusion from the root of the road, and what follows becomes easier."
+      }
+    },
+    "l_m1_tahara_a": {
+      "title": {
+        "ar": "ترتيب يعين",
+        "en": "An Order That Helps"
+      },
+      "text": {
+        "ar": "يكون الوضوء بالترتيب الذي في الآية: الوجه، ثم اليدان إلى المرفقين، ثم مسح الرأس، ثم الرجلان إلى الكعبين.",
+        "en": "Wudu follows the order in the verse: the face, then the hands to the elbows, then wiping the head, then the feet to the ankles."
+      }
+    },
+    "l_m1_tahara_b": {
+      "title": {
+        "ar": "نظافة تهيّئ",
+        "en": "Cleanliness That Prepares"
+      },
+      "text": {
+        "ar": "الاستعداد للصلاة يبدأ من جسد نظيف ومكان مرتب.",
+        "en": "Preparing for the prayer starts with a clean body and an orderly place."
+      }
+    },
+    "l_m1_salah_a": {
+      "title": {
+        "ar": "وقت يُحفظ",
+        "en": "A Time Kept"
+      },
+      "text": {
+        "ar": "الصلوات خمس في اليوم والليلة، والمحافظة عليها تنظّم اليوم.",
+        "en": "The prayers are five each day and night, and keeping them gives the day its order."
+      }
+    },
+    "l_m1_salah_b": {
+      "title": {
+        "ar": "نتعلمها كما عُلّمت",
+        "en": "Learned as Taught"
+      },
+      "text": {
+        "ar": "الصلاة عبادة نأخذها كما علّمها النبي ﷺ بفعله، فنتعلم صفتها من أهل العلم.",
+        "en": "The prayer is worship we take as the Prophet ﷺ taught it by his practice, so we learn its form from people of knowledge."
+      }
+    },
+    "l_m1_zakat_a": {
+      "title": {
+        "ar": "عطاء يصل",
+        "en": "Giving That Reaches"
+      },
+      "text": {
+        "ar": "الزكاة تؤخذ من الأغنياء وتُرد على فقرائهم، فيصل المال إلى من يحتاجه.",
+        "en": "Zakat is taken from the wealthy and returned to their poor, so wealth reaches those who need it."
+      }
+    },
+    "l_m1_zakat_b": {
+      "title": {
+        "ar": "عطاء لا يقتصر على المال",
+        "en": "Giving Beyond Money"
+      },
+      "text": {
+        "ar": "من تعلّم العطاء مبكرًا هيّأ قلبه لأداء الزكاة حين تجب عليه.",
+        "en": "Whoever learns to give early prepares his heart to pay zakat when it becomes due on him."
+      }
+    },
+    "l_m1_sawm_a": {
+      "title": {
+        "ar": "صبر على المؤجَّل",
+        "en": "Patience With What Was Postponed"
+      },
+      "text": {
+        "ar": "الصبر على إنجاز ما نكره تأجيله من صور ضبط النفس التي يربّي عليها الصيام.",
+        "en": "Patience in finishing what we keep putting off is one form of the self-control that fasting trains."
+      }
+    },
+    "l_m1_sawm_b": {
+      "title": {
+        "ar": "ضبط اللسان",
+        "en": "Guarding the Tongue"
+      },
+      "text": {
+        "ar": "الصيام جُنّة، فلا يفحش الصائم في القول ولا يجهل، وإن شاتمه أحد قال: إني صائم.",
+        "en": "Fasting is a shield: the one fasting does not use foul speech or act foolishly, and if someone insults him he says: I am fasting."
+      }
+    },
+    "l_m1_hajj_a": {
+      "title": {
+        "ar": "نية لا تُلزم قبل القدرة",
+        "en": "An Intention Without Burden"
+      },
+      "text": {
+        "ar": "الحج فرض مرة واحدة لمن استطاع، ومن لم يستطع لا يُلزَم به الآن.",
+        "en": "Hajj is required once for whoever is able, and whoever is not able is not charged with it now."
+      }
+    },
+    "l_m1_hajj_b": {
+      "title": {
+        "ar": "رفقة الطريق",
+        "en": "Companions of the Road"
+      },
+      "text": {
+        "ar": "الطرق الطويلة تحتاج رفقة طيبة، وصلة الناس تبدأ بسؤال صادق.",
+        "en": "Long roads need good companions, and ties with people begin with a sincere question."
+      }
+    },
+    "l_m1_s1": {
+      "title": {
+        "ar": "على طريق صاف",
+        "en": "A Clear Road"
+      },
+      "text": {
+        "ar": "من أزال عن الطريق ما يعيق المارة خفّف عن الناس، وهذا من حسن الخلق.",
+        "en": "Whoever clears what hinders passers-by eases things for people, and this is good character."
+      }
+    },
+    "l_m1_s2": {
+      "title": {
+        "ar": "إصغاء",
+        "en": "Listening"
+      },
+      "text": {
+        "ar": "الإصغاء الهادئ يوصل إلى الفهم الصحيح.",
+        "en": "Calm listening leads to correct understanding."
+      }
+    },
+    "l_m1_s3": {
+      "title": {
+        "ar": "يد ثابتة",
+        "en": "A Steady Hand"
+      },
+      "text": {
+        "ar": "الإتقان يأتي من العمل الثابت على مهل.",
+        "en": "Mastery comes from steady work done patiently."
+      }
+    },
+    "l_m1_end": {
+      "title": {
+        "ar": "الأساس",
+        "en": "The Foundation"
+      },
+      "text": {
+        "ar": "ستة فوانيس أضاءت: كلمة تُفهم، وطهارة تُعدّ، وصلاة تُحفظ، وعطاء يُتعلَّم، وصبر يُدرَّب، ونية تُحمل. وهكذا يقوم الأساس.",
+        "en": "Six lanterns are lit: a word understood, purity prepared, a prayer kept, giving learned, patience trained and an intention carried. This is how the foundation stands."
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "m1_01",
+      "art": "valley",
+      "text": {
+        "ar": "تصل مع الفجر إلى قرية صغيرة عند أول الطريق. يخرج إليك رجل هادئ يحمل عصًا، ويلقي عليك السلام.",
+        "en": "You reach a small village at the start of the road with the dawn. A calm man carrying a staff comes out and greets you with peace."
+      },
+      "dialog": [
+        {
+          "w": "g",
+          "t": {
+            "ar": "السلام عليكم يا مسافر. يبدو أنك وصلت اليوم.",
+            "en": "Peace be upon you, traveller. You seem to have arrived today."
+          }
+        },
+        {
+          "w": "h",
+          "t": {
+            "ar": "وعليكم السلام. أبدأ طريقًا جديدًا، ولا أعرف من أين أبدأ.",
+            "en": "And peace upon you. I am starting a new road, and I do not know where to begin."
+          }
+        },
+        {
+          "w": "g",
+          "t": {
+            "ar": "كل بيت يحتاج إلى أساس. وأساس هذا الطريق أركان معروفة، نمشي إليها واحدًا بعد واحد.",
+            "en": "Every house needs a foundation. The foundation of this road is a set of known pillars, and we will walk to them one by one."
+          }
+        },
+        {
+          "w": "h",
+          "t": {
+            "ar": "وكيف أعرفها؟",
+            "en": "And how will I come to know them?"
+          }
+        },
+        {
+          "w": "g",
+          "t": {
+            "ar": "اسمي هادي. سأريك في كل مكان أمرًا من أمور الدين، وأضع لك دليله في «المرجع». ولا تستعجل: كل خطوة حقيقية تفعلها في حياتك تفتح لك بابًا هنا.",
+            "en": "My name is Hadi. In each place I will show you one matter of the faith, and I will put its evidence in the reference section. Do not rush: every real step you take in your life opens a door here."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "ar": "أتبع هادي إلى الساحة",
+            "en": "Follow Hadi to the square"
+          },
+          "next": "m1_02"
+        }
+      ]
+    },
+    {
+      "id": "m1_02",
+      "art": "valley",
+      "hub": true,
+      "reward": {
+        "type": "companion",
+        "id": "hadi"
+      },
+      "text": {
+        "ar": "في وسط القرية ساحة تتفرع منها ستة طرق. عند كل طريق مكان يعلّمك أمرًا من أساس الدين. يقول هادي: «نمضي بالترتيب، فكل مكان يمهّد لما بعده».",
+        "en": "In the middle of the village is a square with six roads leading from it. At the end of each is a place that teaches one part of the foundation. Hadi says: \"We go in order, for each place prepares the next.\""
+      },
+      "choices": [
+        {
+          "id": "c_shahada",
+          "label": {
+            "ar": "الشهادتان",
+            "en": "The Two Testimonies"
+          },
+          "next": "m1_03"
+        },
+        {
+          "id": "c_tahara",
+          "label": {
+            "ar": "الطهارة",
+            "en": "Purity"
+          },
+          "next": "m1_05",
+          "requires": {
+            "seen": "m1_04"
+          }
+        },
+        {
+          "id": "c_salah",
+          "label": {
+            "ar": "الصلاة",
+            "en": "The Prayer"
+          },
+          "next": "m1_07",
+          "requires": {
+            "seen": "m1_06"
+          }
+        },
+        {
+          "id": "c_zakat",
+          "label": {
+            "ar": "الزكاة",
+            "en": "Zakat"
+          },
+          "next": "m1_09",
+          "requires": {
+            "seen": "m1_08"
+          }
+        },
+        {
+          "id": "c_sawm",
+          "label": {
+            "ar": "الصيام",
+            "en": "Fasting"
+          },
+          "next": "m1_11",
+          "requires": {
+            "seen": "m1_10"
+          }
+        },
+        {
+          "id": "c_hajj",
+          "label": {
+            "ar": "الحج",
+            "en": "Hajj"
+          },
+          "next": "m1_13",
+          "requires": {
+            "seen": "m1_12"
+          }
+        },
+        {
+          "id": "c_s1",
+          "label": {
+            "ar": "مهمة جانبية: على طريق صاف",
+            "en": "Side quest: A Clear Road"
+          },
+          "next": "m1_s1",
+          "requires": {
+            "stat": {
+              "hp": 65
+            }
+          }
+        },
+        {
+          "id": "c_s2",
+          "label": {
+            "ar": "مهمة جانبية: إصغاء",
+            "en": "Side quest: Listening"
+          },
+          "next": "m1_s2",
+          "requires": {
+            "stat": {
+              "crit": 12
+            }
+          }
+        },
+        {
+          "id": "c_s3",
+          "label": {
+            "ar": "مهمة جانبية: يد ثابتة",
+            "en": "Side quest: A Steady Hand"
+          },
+          "next": "m1_s3",
+          "requires": {
+            "stat": {
+              "atk": 18
+            }
+          }
+        },
+        {
+          "id": "c_great",
+          "label": {
+            "ar": "الفانوس الكبير",
+            "en": "The Great Lantern"
+          },
+          "next": "m1_15",
+          "requires": {
+            "lanterns": 6
+          },
+          "final": true
+        }
+      ]
+    },
+    {
+      "id": "m1_03",
+      "attr": "learning",
+      "art": "library",
+      "text": {
+        "ar": "في أول القرية بيت صغير فيه رفوف، وعلى بابه لوحة بخط واضح. يقول هادي: «كل بناء يحتاج إلى حجر أول، وهذا هو الحجر الأول».",
+        "en": "At the edge of the village is a small house with shelves, and a board with clear writing hangs on its door. Hadi says: \"Every building needs a first stone, and this is the first stone.\""
+      },
+      "dialog": [
+        {
+          "w": "g",
+          "t": {
+            "ar": "أول ما يُعرف في هذا الطريق: أن لا إله إلا الله، وأن محمدًا رسول الله.",
+            "en": "The first thing to know on this road: that there is no god but Allah, and that Muhammad is the Messenger of Allah."
+          }
+        },
+        {
+          "w": "h",
+          "t": {
+            "ar": "أعرف الكلمة، لكن هل أفهم معناها؟",
+            "en": "I know the words, but do I understand their meaning?"
+          }
+        },
+        {
+          "w": "g",
+          "t": {
+            "ar": "معناها أن يكون الله وحده هو المعبود، وأن يُتَّبع رسوله. وهما ركن واحد لا تنفصل إحداهما عن الأخرى. اقرأ عنهما بهدوء، ثم اجعل لهما أثرًا في يومك.",
+            "en": "Its meaning is that Allah alone is worshipped and that His Messenger is followed. They are one pillar, and neither stands without the other. Read about them calmly, then give them a place in your day."
+          }
+        }
+      ],
+      "ref": [
+        "shahada"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "label": {
+            "ar": "أقرأ عن معنى الشهادتين وأكتب ما فهمته",
+            "en": "Read about the meaning of the two testimonies and write what I understood"
+          },
+          "next": "m1_04",
+          "cost": {
+            "steps": 1,
+            "attr": "learning"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_shahada_a"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ar": "أسأل من أثق بعلمه عمّا لم أفهمه",
+            "en": "Ask someone whose knowledge I trust about what I did not understand"
+          },
+          "next": "m1_04",
+          "cost": {
+            "steps": 1,
+            "attr": "learning"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_shahada_b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_04",
+      "attr": "learning",
+      "art": "library",
+      "text": {
+        "ar": "فُتح باب الفهم. يهز هادي رأسه برضا: «ابدأ بالأصل يسهل عليك الفرع».",
+        "en": "The door of understanding is open. Hadi nods with approval: \"Start from the root and the branches become easy.\""
+      },
+      "ref": [
+        "shahada"
+      ],
+      "reward": {
+        "type": "lantern",
+        "id": "shahada"
+      },
+      "bonus": [
+        {
+          "type": "gold",
+          "id": "b_m1_04",
+          "amt": 5
+        }
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "ar": "أعود إلى الساحة",
+            "en": "Return to the square"
+          },
+          "next": "m1_02"
+        }
+      ]
+    },
+    {
+      "id": "m1_05",
+      "attr": "health",
+      "art": "spring",
+      "text": {
+        "ar": "عند عين صغيرة ماء صافٍ يجري بهدوء. يقول هادي: «قبل الصلاة طهارة، وهنا نتعلم كيف نتهيأ لها».",
+        "en": "By a small spring clear water runs gently. Hadi says: \"Before the prayer comes purity, and here we learn how to prepare for it.\""
+      },
+      "dialog": [
+        {
+          "w": "g",
+          "t": {
+            "ar": "الصلاة لا تصح بغير طهارة. وقد بيّنت الآية أعضاء الوضوء: الوجه، واليدان إلى المرفقين، ومسح الرأس، والرجلان إلى الكعبين.",
+            "en": "The prayer is not valid without purity. The verse names the parts of wudu: the face, the hands to the elbows, wiping the head, and the feet to the ankles."
+          }
+        },
+        {
+          "w": "h",
+          "t": {
+            "ar": "فالطهارة شرط للصلاة، وليست شيئًا منفصلًا عنها؟",
+            "en": "So purity is a condition of the prayer, not something separate from it?"
+          }
+        },
+        {
+          "w": "g",
+          "t": {
+            "ar": "نعم. وهي مرتبة بين هذه الأعضاء الأربعة. ومن اعتاد النظافة والترتيب في جسده وبيته سهل عليه هذا الباب.",
+            "en": "Yes. And there is an order among these four parts. Whoever is used to cleanliness and order in his body and home finds this easy."
+          }
+        }
+      ],
+      "ref": [
+        "tahara"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "label": {
+            "ar": "أتعلم خطوات الوضوء وأطبقها مرتبةً",
+            "en": "Learn the steps of wudu and practise them in order"
+          },
+          "next": "m1_06",
+          "cost": {
+            "steps": 1,
+            "attr": "health"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_tahara_a"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ar": "أنظّف مكانًا في بيتي أو ما حولي",
+            "en": "Clean a place in my home or around me"
+          },
+          "next": "m1_06",
+          "cost": {
+            "steps": 1,
+            "attr": "health"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_tahara_b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_06",
+      "attr": "health",
+      "art": "spring",
+      "text": {
+        "ar": "صفا الماء، وأضاء فانوس العين. يقول هادي: «ما كان نظيفًا سهل عليه الخشوع».",
+        "en": "The water is clear, and the spring's lantern is lit. Hadi says: \"What is clean makes calm focus easier.\""
+      },
+      "ref": [
+        "tahara"
+      ],
+      "reward": {
+        "type": "lantern",
+        "id": "tahara"
+      },
+      "bonus": [
+        {
+          "type": "gold",
+          "id": "b_m1_06",
+          "amt": 5
+        }
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "ar": "أعود إلى الساحة",
+            "en": "Return to the square"
+          },
+          "next": "m1_02"
+        }
+      ]
+    },
+    {
+      "id": "m1_07",
+      "attr": "spirit",
+      "art": "hill",
+      "text": {
+        "ar": "على ربوة مرتفعة مكان مستوٍ يُصلّى فيه. يقف هادي ساكنًا ويقول: «الصلاة وقت يُحفظ، وقلب يحضر».",
+        "en": "On a high ridge is a level place for prayer. Hadi stands still and says: \"The prayer is a time that is kept, and a heart that is present.\""
+      },
+      "dialog": [
+        {
+          "w": "g",
+          "t": {
+            "ar": "الصلوات خمس في اليوم والليلة، وهي موصولة بيومك كله.",
+            "en": "The prayers are five in every day and night, and they are woven through your whole day."
+          }
+        },
+        {
+          "w": "h",
+          "t": {
+            "ar": "وكيف أتعلم أداءها كما ينبغي؟",
+            "en": "And how do I learn to pray as it should be done?"
+          }
+        },
+        {
+          "w": "g",
+          "t": {
+            "ar": "بالتعلّم ممن علّمها، وبالمحافظة على وقتها. وقد جاء الأمر بالركوع مع الراكعين، ففي الجماعة معنى كريم. وأهم ما فيها أن يحضر القلب مع الجسد.",
+            "en": "By learning from those who taught it, and by keeping its time. The verse says to bow with those who bow, so congregation has a noble meaning. And what matters most is that the heart is present with the body."
+          }
+        }
+      ],
+      "ref": [
+        "salah"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "label": {
+            "ar": "أحافظ على صلاة في وقتها اليوم",
+            "en": "Keep a prayer at its time today"
+          },
+          "next": "m1_08",
+          "cost": {
+            "steps": 1,
+            "attr": "spirit"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_salah_a"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ar": "أتعلم صفة الصلاة وأراجعها",
+            "en": "Learn how the prayer is performed and review it"
+          },
+          "next": "m1_08",
+          "cost": {
+            "steps": 1,
+            "attr": "spirit"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_salah_b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_08",
+      "attr": "spirit",
+      "art": "hill",
+      "text": {
+        "ar": "أضاءت الربوة بنور هادئ. يقول هادي: «اجعلها أول ما تقصده في يومك».",
+        "en": "The ridge is lit with a calm light. Hadi says: \"Make it the first thing you turn to in your day.\""
+      },
+      "ref": [
+        "salah"
+      ],
+      "reward": {
+        "type": "lantern",
+        "id": "salah"
+      },
+      "bonus": [
+        {
+          "type": "gold",
+          "id": "b_m1_08",
+          "amt": 5
+        }
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "ar": "أعود إلى الساحة",
+            "en": "Return to the square"
+          },
+          "next": "m1_02"
+        }
+      ]
+    },
+    {
+      "id": "m1_09",
+      "attr": "service",
+      "art": "market",
+      "text": {
+        "ar": "في سوق القرية تاجر يعطي بعض ماله لمحتاج بهدوء. يقول هادي: «العطاء في هذا الدين فريضة، وهو أيضًا خُلق».",
+        "en": "In the village market a trader quietly gives some of his money to someone in need. Hadi says: \"Giving in this faith is an obligation, and also a character.\""
+      },
+      "dialog": [
+        {
+          "w": "g",
+          "t": {
+            "ar": "الزكاة ركن بعد الشهادة والصلاة، وهي فريضة تؤخذ من الأغنياء وتُرد على فقرائهم.",
+            "en": "Zakat is a pillar after the testimony and the prayer. It is an obligation taken from the wealthy and returned to their poor."
+          }
+        },
+        {
+          "w": "h",
+          "t": {
+            "ar": "وأنا لا أملك الكثير. ماذا أفعل الآن؟",
+            "en": "I do not own much. What do I do now?"
+          }
+        },
+        {
+          "w": "g",
+          "t": {
+            "ar": "للزكاة شروط وأحكام يُسأل عنها أهل العلم، فاسأل عن حالك. وتعلّم من الآن أن تعطي ما تقدر عليه ولو كان قليلًا، فالقلب يتعلم العطاء بالعادة.",
+            "en": "Zakat has conditions and rulings that people of knowledge are asked about, so ask about your situation. And learn from now to give what you can, even if it is little, for the heart learns giving through habit."
+          }
+        }
+      ],
+      "ref": [
+        "zakat"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "label": {
+            "ar": "أتصدق بشيء من مالي لمحتاج",
+            "en": "Give something of my money to someone in need"
+          },
+          "next": "m1_10",
+          "cost": {
+            "steps": 1,
+            "attr": "service"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_zakat_a"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ar": "أساعد أحدًا بوقتي أو جهدي",
+            "en": "Help someone with my time or effort"
+          },
+          "next": "m1_10",
+          "cost": {
+            "steps": 1,
+            "attr": "service"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_zakat_b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_10",
+      "attr": "service",
+      "art": "market",
+      "text": {
+        "ar": "أضاء فانوس السوق بنور كريم. يقول هادي: «اسأل عن أحكام الزكاة حين يحين وقتها».",
+        "en": "The market's lantern glows with a generous light. Hadi says: \"Ask about the rulings of zakat when its time comes.\""
+      },
+      "ref": [
+        "zakat"
+      ],
+      "reward": {
+        "type": "lantern",
+        "id": "zakat"
+      },
+      "bonus": [
+        {
+          "type": "gold",
+          "id": "b_m1_10",
+          "amt": 5
+        }
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "ar": "أعود إلى الساحة",
+            "en": "Return to the square"
+          },
+          "next": "m1_02"
+        }
+      ]
+    },
+    {
+      "id": "m1_11",
+      "attr": "work",
+      "art": "orchard",
+      "text": {
+        "ar": "في البستان وقت العصر ثمار ناضجة، وصاحبها يتركها حتى المغرب. يقول هادي: «الصيام تدريب على أن تملك نفسك».",
+        "en": "In the orchard in the late afternoon the fruit is ripe, and its owner leaves it until sunset. Hadi says: \"Fasting is training in mastering yourself.\""
+      },
+      "dialog": [
+        {
+          "w": "g",
+          "t": {
+            "ar": "فرض الله الصيام كما فرضه على من قبلكم، وحكمته التقوى.",
+            "en": "Allah prescribed fasting as He prescribed it on those before you, and its purpose is taqwa."
+          }
+        },
+        {
+          "w": "h",
+          "t": {
+            "ar": "وكيف يصنع الصيام التقوى؟",
+            "en": "And how does fasting create taqwa?"
+          }
+        },
+        {
+          "w": "g",
+          "t": {
+            "ar": "يعلّم النفس أن تترك ما تشتهيه وهي قادرة عليه، لأنها تعلم أن الله يراها، ويشعر الغني بجوع الفقير. والصائم لا يفحش القول ولا يجهل، وإن شاتمه أحد قال: إني صائم.",
+            "en": "It teaches the self to leave what it desires while able to have it, because it knows Allah sees it, and it lets the rich feel the hunger of the poor. The one fasting does not use foul speech or act foolishly, and if someone insults him he says: I am fasting."
+          }
+        }
+      ],
+      "ref": [
+        "sawm"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "label": {
+            "ar": "أنجز عملًا مؤجلًا بصبر",
+            "en": "Finish a postponed task with patience"
+          },
+          "next": "m1_12",
+          "cost": {
+            "steps": 1,
+            "attr": "work"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_sawm_a"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ar": "أمتنع اليوم عن اللغو والكلام الجارح",
+            "en": "Avoid idle and hurtful talk today"
+          },
+          "next": "m1_12",
+          "cost": {
+            "steps": 1,
+            "attr": "work"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_sawm_b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_12",
+      "attr": "work",
+      "art": "orchard",
+      "text": {
+        "ar": "أضاء البستان بنور هادئ. يقول هادي: «من ملك لسانه وعمله ملك طريقه».",
+        "en": "The orchard glows with a quiet light. Hadi says: \"Whoever masters his tongue and his work masters his road.\""
+      },
+      "ref": [
+        "sawm"
+      ],
+      "reward": {
+        "type": "lantern",
+        "id": "sawm"
+      },
+      "bonus": [
+        {
+          "type": "gold",
+          "id": "b_m1_12",
+          "amt": 5
+        }
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "ar": "أعود إلى الساحة",
+            "en": "Return to the square"
+          },
+          "next": "m1_02"
+        }
+      ]
+    },
+    {
+      "id": "m1_13",
+      "attr": "relationships",
+      "art": "valley",
+      "text": {
+        "ar": "عند طرف القرية طريق طويل تقف عنده قافلة صغيرة. يقول هادي: «هذا آخر الأركان، وهو لمن استطاع إليه سبيلًا».",
+        "en": "At the edge of the village a long road begins, and a small caravan waits there. Hadi says: \"This is the last pillar, and it is for whoever is able to find a way to it.\""
+      },
+      "dialog": [
+        {
+          "w": "g",
+          "t": {
+            "ar": "الحج إلى بيت الله فرض على المستطيع مرة واحدة في العمر.",
+            "en": "Hajj to the House of Allah is required once in a lifetime of the one who is able."
+          }
+        },
+        {
+          "w": "h",
+          "t": {
+            "ar": "وما معنى الاستطاعة؟",
+            "en": "And what does ability mean?"
+          }
+        },
+        {
+          "w": "g",
+          "t": {
+            "ar": "ذكر العلماء في معناها الزاد والراحلة، وذكروا الصحة أيضًا. فمن لم يستطع اليوم لم يُكلَّف به اليوم، لكن له أن يتعلم وينوي ويستعد مع أهله.",
+            "en": "The scholars mention provision and transport in its meaning, and also health. Whoever is not able today is not charged with it today, but he may learn, intend and prepare with his family."
+          }
+        }
+      ],
+      "ref": [
+        "hajj"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "label": {
+            "ar": "أتحدث مع أهلي أو أصدقائي عن الحج وكيف نستعد له",
+            "en": "Talk with my family or friends about Hajj and how we would prepare"
+          },
+          "next": "m1_14",
+          "cost": {
+            "steps": 1,
+            "attr": "relationships"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_hajj_a"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ar": "أتصل بقريب أو صديق وأسأل عن حاله",
+            "en": "Call a relative or friend and ask how he is"
+          },
+          "next": "m1_14",
+          "cost": {
+            "steps": 1,
+            "attr": "relationships"
+          },
+          "reward": {
+            "type": "lore",
+            "id": "l_m1_hajj_b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_14",
+      "attr": "relationships",
+      "art": "valley",
+      "text": {
+        "ar": "اجتمعت القافلة، وأضاء فانوس الطريق. يقول هادي: «بقي أن تجمع ما تعلمت».",
+        "en": "The caravan is gathered, and the road's lantern is lit. Hadi says: \"What remains is to gather what you have learned.\""
+      },
+      "ref": [
+        "hajj"
+      ],
+      "reward": {
+        "type": "lantern",
+        "id": "hajj"
+      },
+      "bonus": [
+        {
+          "type": "gold",
+          "id": "b_m1_14",
+          "amt": 5
+        }
+      ],
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "ar": "أعود إلى الساحة",
+            "en": "Return to the square"
+          },
+          "next": "m1_02"
+        }
+      ]
+    },
+    {
+      "id": "m1_s1",
+      "side": true,
+      "art": "spring",
+      "text": {
+        "ar": "على طريق القرية حجارة وأشواك تعثّر المارّة. تنحني وتزيلها واحدة واحدة حتى يصفو الطريق.",
+        "en": "On the village road, stones and thorns trip the passers-by. You bend and clear them one by one until the road is clear."
+      },
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "ar": "أعود إلى الساحة",
+            "en": "Return to the square"
+          },
+          "next": "m1_02",
+          "rewards": [
+            {
+              "type": "gold",
+              "id": "m1_s1",
+              "amt": 15
+            },
+            {
+              "type": "gear",
+              "id": "m1_s1",
+              "tier": "common"
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "type": "lore",
+        "id": "l_m1_s1"
+      },
+      "trial": {
+        "foes": [
+          {
+            "id": "fog",
+            "name": {
+              "ar": "أشواك الطريق",
+              "en": "Road thorns"
+            },
+            "hp": 40,
+            "atk": 6,
+            "def": 2,
+            "spd": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "m1_s2",
+      "side": true,
+      "art": "library",
+      "text": {
+        "ar": "ضاع حرف من لوحة القرية، وبقي صدى كلمات قديمة يتردد في المكان. تقف وتصغي حتى تعرف الكلمة الصحيحة.",
+        "en": "A letter is missing from the village board, and the echo of old words fills the place. You stand and listen until you know the right word."
+      },
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "ar": "أعود إلى الساحة",
+            "en": "Return to the square"
+          },
+          "next": "m1_02",
+          "rewards": [
+            {
+              "type": "gold",
+              "id": "m1_s2",
+              "amt": 20
+            },
+            {
+              "type": "gear",
+              "id": "m1_s2",
+              "tier": "uncommon"
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "type": "lore",
+        "id": "l_m1_s2"
+      },
+      "trial": {
+        "foes": [
+          {
+            "id": "e1",
+            "name": {
+              "ar": "صدى مختلط",
+              "en": "Muddled echo"
+            },
+            "hp": 30,
+            "atk": 5,
+            "def": 1,
+            "spd": 8
+          },
+          {
+            "id": "e2",
+            "name": {
+              "ar": "صدى مختلط",
+              "en": "Muddled echo"
+            },
+            "hp": 30,
+            "atk": 5,
+            "def": 1,
+            "spd": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "m1_s3",
+      "side": true,
+      "art": "workshop",
+      "text": {
+        "ar": "عند باب دار لوح خشبي مكسور يحتاج إلى يد ثابتة. تعمل عليه حتى يعود صالحًا.",
+        "en": "At the door of a house is a broken wooden board that needs a steady hand. You work on it until it is sound again."
+      },
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "ar": "أعود إلى الساحة",
+            "en": "Return to the square"
+          },
+          "next": "m1_02",
+          "rewards": [
+            {
+              "type": "gold",
+              "id": "m1_s3",
+              "amt": 25
+            },
+            {
+              "type": "gear",
+              "id": "m1_s3",
+              "tier": "uncommon"
+            }
+          ]
+        }
+      ],
+      "reward": {
+        "type": "lore",
+        "id": "l_m1_s3"
+      },
+      "trial": {
+        "foes": [
+          {
+            "id": "iron",
+            "name": {
+              "ar": "لوح مكسور",
+              "en": "Broken board"
+            },
+            "hp": 80,
+            "atk": 9,
+            "def": 8,
+            "spd": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "m1_15",
+      "art": "great",
+      "end": true,
+      "reward": {
+        "type": "lore",
+        "id": "l_m1_end"
+      },
+      "bonus": [
+        {
+          "type": "gold",
+          "id": "b_m1_15",
+          "amt": 20
+        }
+      ],
+      "text": {
+        "ar": "اجتمعت الفوانيس الستة، وأضاء الفانوس الكبير في ساحة القرية. يقف هادي بجانبك ويبتسم.",
+        "en": "The six lanterns are together, and the great lantern glows in the village square. Hadi stands beside you and smiles."
+      },
+      "dialog": [
+        {
+          "w": "g",
+          "t": {
+            "ar": "ستة فوانيس أضاءت: كلمة تُفهم، وطهارة تُعدّ، وصلاة تُحفظ، وعطاء يُتعلَّم، وصبر يُدرَّب، ونية تُحمل.",
+            "en": "Six lanterns are lit: a word understood, purity prepared, a prayer kept, giving learned, patience trained and an intention carried."
+          }
+        },
+        {
+          "w": "h",
+          "t": {
+            "ar": "وماذا بعد الأساس؟",
+            "en": "And what comes after the foundation?"
+          }
+        },
+        {
+          "w": "g",
+          "t": {
+            "ar": "بعد الإسلام يأتي الإيمان، وبعده الإحسان. تنتظرك خريطة جديدة، وفيها من يعلّمك أصول الإيمان.",
+            "en": "After Islam comes faith, and after faith comes excellence. A new map awaits you, and someone there will teach you the roots of faith."
+          }
+        }
+      ],
+      "choices": []
+    }
+  ]
+}

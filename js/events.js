@@ -94,7 +94,12 @@ document.addEventListener("click",ev=>{
     case "houseOpen": ui.world=ui.world||{sel:null}; ui.world.room="0_0"; ui.world.sel=null; render(); window.scrollTo(0,0); break;
     case "houseExit": ui.world.room=null; ui.world.sel=null; render(); window.scrollTo(0,0); break;
     case "roomGo": ui.world.room=el.dataset.r; ui.world.sel=null; render(); break;
-    case "advWorld": ui.advView="map"; ui.mapRegion=null; render(); break;
+    case "advWorld": if(!state.char.faith){ faithModal(); break; } ui.advView="map"; ui.mapRegion=null; render(); break;
+    case "faithPick": ui.faithPick=el.dataset.v; faithModal(); break;
+    case "faithGo": setFaith(ui.faithPick||"islam"); closeModal(); ui.advView="map"; ui.mapRegion=null; save(); render(); break;
+    case "dlgNext": if(ui.dlg){ ui.dlg.i++; render(); } break;
+    case "dlgPlay": ui.dlg={id:el.dataset.id,i:0}; render(); break;
+    case "dlgDone": if(!advHas("dlg",el.dataset.id)){ state.adventure.items.push({type:"dlg",id:el.dataset.id,ts:Date.now()}); save(); } ui.dlg=null; render(); window.scrollTo(0,0); break;
     case "advSoon": toast(t("adv_soon")); break;
     case "raidOpen": ui.advView="raid"; ui.raid=null; ui.raidFx=null; socLoad(); render(); window.scrollTo(0,0); break;
     case "raidBoss": ui.raidBoss=id; ui.raidPick=ui.raidPick||[]; render(); break;

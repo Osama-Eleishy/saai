@@ -54,7 +54,9 @@ const ICON_PATHS = {
   flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',
   shadow:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/>',
   lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>',
-  lantern:'<path d="M9.5 4h5M10.5 4v2M13.5 4v2"/><rect x="7" y="6" width="10" height="12" rx="3.5"/><path d="M12 9v6M9.5 20.5h5"/>'
+  lantern:'<path d="M9.5 4h5M10.5 4v2M13.5 4v2"/><rect x="7" y="6" width="10" height="12" rx="3.5"/><path d="M12 9v6M9.5 20.5h5"/>',
+  book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+  chat:'<path d="M5 5h14v10h-8l-4 4v-4H5z"/>'
 };
 const ico = (n,cls="") => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[n]||""}</svg>`;
 const ATTRS = ["health","learning","relationships","spirit","work","service"].map(id=>({id,icon:ico(id)}));

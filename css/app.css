@@ -549,3 +549,19 @@ h3 .ic{width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px;color:va
 .medals-note{margin:16px 0 14px !important}
 .gtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gtop .gtitle{font-size:1.05rem}.gtop .chip{margin:0;white-space:nowrap}.gtop .grow{flex:1 1 8px}
 .gtop{align-items:flex-start;flex-wrap:nowrap}.gtop .gl{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.gtop .gr{flex:none;display:flex;align-items:center;gap:4px}
+
+/* story conversation, reference card, faith picker */
+.dlg{display:flex;flex-direction:column;gap:10px;margin:4px 0 6px}
+.dlg-b{max-width:88%;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card2,#1b1710)}
+.dlg-b b{display:block;font-size:.78rem;color:var(--gold2);margin-bottom:2px}
+.dlg-b p{margin:0;line-height:1.9;font-size:1.02em}
+.dlg-b.g{align-self:flex-start;border-start-start-radius:4px}
+.dlg-b.h{align-self:flex-end;border-start-end-radius:4px;background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.dlg-b.new{animation:dlgin .35s ease-out both}
+@keyframes dlgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.dlg-b.new{animation:none}}
+.refc blockquote{margin:8px 0;padding:10px 14px;border-inline-start:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 7%,transparent);border-radius:8px;font-size:1.08em;line-height:2;font-family:"Amiri Quran","Scheherazade New","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",inherit}
+.refc cite{display:block;margin-top:4px;font-size:.78rem;font-style:normal;color:var(--gold2)}
+.refc p{line-height:1.9}
+.faith{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.faith+p+.acts .btn{width:100%}

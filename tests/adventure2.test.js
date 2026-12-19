@@ -16,7 +16,7 @@ module.exports = async (t) => {
   await t.ptEnter(p, 'c_work');
   t.check(await ev(() => state.adventure.pos === 'n11' && state.adventure.spent.length === 0), 'free re-entry spends no step');
   t.check(await p.locator('[data-a=advHub]').count() >= 1, 'the back button shows inside a place');
-  await ev(() => { state.adventure.pos = 'n02'; ui.advView = 'home'; ui.mapRegion = null; render(); }); await p.click('[data-a=advWorld]');
+  await ev(() => { state.char.faith = 'other'; state.adventure.pos = 'n02'; ui.advView = 'home'; ui.mapRegion = null; render(); }); await p.click('[data-a=advWorld]');
   t.check(await p.locator('.wmap').count() === 1 && await p.locator('[data-a=advHome]').count() === 1, 'World map opens from the home tile and has a way back');
   await ev(() => { state.adventure.pos = 'n11'; ui.advView = 'story'; render(); }); await p.locator('[data-a=advHub]').first().click(); await t.ptEnter(p, 'c_work'); await ev(() => { state.adventure.pos = 'n02'; ui.advView = 'story'; render(); });
   await ev(() => { state.adventure.pos = 'n02'; ui.advView = 'story'; render(); });

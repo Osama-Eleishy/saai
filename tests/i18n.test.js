@@ -22,7 +22,7 @@ module.exports = async (t) => {
   const used = new Set(); for(const m of src.matchAll(/\bt\(\s*["']([A-Za-z0-9_]+)["']\s*[,)]/g)) used.add(m[1]);
   const missing = [...used].filter(k => !(k in d.ar));
   t.check(missing.length === 0, `all ${used.size} statically used keys exist` + (missing.length ? ': ' + missing.join(',') : ''));
-  const unused = ak.filter(k => !used.has(k) && !/^(lk_|wi_|wd_room_|kh_s_|a_|tip_|d_|lt_|ti_|td_|g_|s_|tab_|rs_|nt_(welcome|nudge|steps|gift|goal)$|gr_(s|t)_|tr_log_|fx_(damage|heal|shield|restore|haste|all|one)$|ab_(passive|active|ultimate)$|hs_(hp|def|atk|crit|spd|sta)$|shd_(strong|fading|weak)$)/.test(k));
+  const unused = ak.filter(k => !used.has(k) && !/^(lk_|fa_(islam|christian|jewish|other)$|wi_|wd_room_|kh_s_|a_|tip_|d_|lt_|ti_|td_|g_|s_|tab_|rs_|nt_(welcome|nudge|steps|gift|goal)$|gr_(s|t)_|tr_log_|fx_(damage|heal|shield|restore|haste|all|one)$|ab_(passive|active|ultimate)$|hs_(hp|def|atk|crit|spd|sta)$|shd_(strong|fading|weak)$)/.test(k));
   t.check(unused.length === 0, 'no dead translation keys' + (unused.length ? ': ' + unused.join(',') : ''));
 
   // a key defined twice in the same language silently overrides the first one — catch it

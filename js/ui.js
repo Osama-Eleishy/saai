@@ -97,12 +97,27 @@ function shopForm(id){
     closeModal(); save(); render();
   };
 }
+const FAITHS=["islam","christian","jewish","other"];
+function setFaith(v){
+  const before=advTrackId(); state.char.faith=FAITHS.includes(v)?v:"other";
+  if(advTrackId()!==before){ advReset(); }
+}
+/* asked once, the first time the world map opens; Islam is the default, and it can be changed any time in the profile */
+function faithModal(){
+  const cur=ui.faithPick||"islam"; ui.faithPick=cur;
+  openModal(`<h2>${t("fa_title")}</h2><p class="muted">${t("fa_body")}</p>
+    <div class="faith">${FAITHS.map(f=>`<button class="btn ${f===cur?"gold":""}" data-a="faithPick" data-v="${f}" aria-pressed="${f===cur}">${t("fa_"+f)}</button>`).join("")}</div>
+    <p class="muted">${cur==="islam"?t("fa_noteIslam"):t("fa_noteOther")}</p>
+    <div class="acts"><button class="btn gold" data-a="faithGo">${t("fa_go")}</button></div>`);
+}
 function profileForm(){
   const c=state.char;
   openModal(`<h2>${t("pf_title")}</h2><form id="pf"><label for="pf_name">${t("hf_name")}</label><input id="pf_name" name="name" required maxlength="30" value="${esc(c.name)}" autocomplete="off">
-    <label>${t("ob_age")}</label><input name="age" type="number" value="${esc(c.age)}"><div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div></form>`);
+    <label>${t("ob_age")}</label><input name="age" type="number" value="${esc(c.age)}">
+    <label for="pf_faith">${t("fa_label")}</label><select id="pf_faith" name="faith">${FAITHS.map(f=>`<option value="${f}" ${(c.faith||"islam")===f?"selected":""}>${t("fa_"+f)}</option>`).join("")}</select><small class="muted">${t("fa_priv")}</small>
+    <div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div></form>`);
   $("pf").onsubmit=ev=>{ ev.preventDefault(); const f=new FormData(ev.target);
-    Object.assign(state.char,{name:String(f.get("name")).trim(),age:String(f.get("age")||"")}); closeModal(); save(); render(); };
+    Object.assign(state.char,{name:String(f.get("name")).trim(),age:String(f.get("age")||"")}); if(state.char.faith||f.get("faith")!=="islam") setFaith(String(f.get("faith"))); closeModal(); save(); render(); };
 }
 
 /* ====================== الحساب ====================== */

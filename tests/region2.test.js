@@ -14,7 +14,7 @@ module.exports = async (t) => {
     o.endReach = seen.has('r2_15'); o.noTrialOnPath = [...seen].every(id => !ADV.byId[id].trial);
     // ember gate
     state.adventure.visited = []; const gate = ADV.byId.r2_02.choices.find(c => c.id === 'c_great'); o.gateClosed = !advCan(gate);
-    state.adventure.items = [1, 2, 3, 4, 5, 6].map(i => ({ type: 'ember', id: 'e' + i })); o.gateOpen = advCan(gate);
+    state.adventure.items = ADV.nodes.filter(n => n.reward && n.reward.type === 'ember').map(n => ({ type: 'ember', id: n.reward.id })); o.gateOpen = advCan(gate);
     // traits
     const mk = (foes) => { ui.fightN = 0; const f = fightInit({ id: 'x', trial: { foes } }); f.st = { hp: { total: 80 }, def: { total: 10 }, atk: { total: 20 }, crit: { total: 0 }, spd: { total: 10 }, sta: { total: 10 } }; f.hero.hp = f.hero.max = 80; return f; };
     let f = mk([{ id: 'w', name: { ar: 'و', en: 'w' }, hp: 50, atk: 1, def: 0, spd: 1, ward: 25 }]); fightAct(f, 'strike'); o.ward = f.foes[0].ward < 25 && f.log.some(e => e.k === 'ward');

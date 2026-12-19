@@ -93,3 +93,9 @@ Order inside each section = order to do. Rank: 10 = first, 1 = last. MoSCoW: M m
 - Answer the First Meeting Questions in a short project brief: is it a personal tool, a community, or a business; the "why".
 - Business model (tokens, plans, entitlements designed server-side so the model can change without rewrites): later.
 - Brand: black and gold mood is in place. Clarify the "Expedition cert 3" reference if it matters (we take only the general mood, never any game's logo, art, fonts or characters).
+
+## 14. Story tracks follow-ups (2026-12-19)
+- Map 2 (Islam): 12 main + 4 side, new guide; then bring the general story to 6/12 mains with the same events.
+- Check Quranic script (Uthmani marks) renders on real iOS/Android devices; fallback font stack is set but untested there.
+- Scholar review of every «المرجع» text and meaning before the pilot; re-verify hadith grades from printed sources.
+- Per-frame illustrations for chats (frames currently reuse the scene art with the guide).
