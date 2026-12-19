@@ -21,6 +21,8 @@ module.exports = async (t) => {
   });
   t.check(r.mains === 6 && r.sides === 3, 'map 1 of the Islam track has 6 main quests and 3 side quests');
   t.check(r.refsOk && r.gradeOk, 'every quest reference has text, a meaning in both languages, and only sahih/hasan hadith');
+  const full = await ev(() => Object.values(ADV.refs).every(r => r.items.every(i => i.kind === 'quran' ? i.text.length > 15 : (i.complete && i.narrator && /«/.test(i.text) && /»\s*(قَالَ.*)?\.?$/.test(i.text)))));
+  t.check(full, 'every reference is a complete ayah or complete hadith with its narrator');
   t.check(r.noLiveClaims && r.bothLangs, 'story text never claims acceptance/rejection, and has ar+en everywhere');
   await ev(() => { state.adventure.pos = 'm1_01'; ui.advView = 'story'; ui.dlg = null; render(); });
   await p.waitForSelector('.dlg');

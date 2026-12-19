@@ -43,3 +43,9 @@ The fetch tool summarises pages through a small model: a human must check these 
 
 ## Still to do
 - Fiqh points a new Muslim needs, with scholarly sources (shahada wording, prayer basics, zakat nisab, Hajj conditions) before any task text mentions them.
+
+## Rule (owner, 2026-12-19): references are always COMPLETE
+Show the whole ayah and the whole hadith (matn, with narrator), never a clause. Source data for map 2 onward (fetch with curl from Bash once the hosts are allowed):
+- Quran: `https://api.alquran.cloud/v1/ayah/{s}:{a}/quran-uthmani` cross-checked against `quran-simple` (compare consonant skeletons). Strip the basmala that the API prepends to 112:1 style first ayat.
+- Hadith: `https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ara-bukhari.json` (Bukhari number = `hadithnumber`), `ara-muslim.json` (Muslim number = `arabicnumber`, e.g. 1151.04 is 1151d), cross-checked against `ara-bukhari1.json` / `ara-muslim1.json`. sunnah.com and api.quran.com are blocked here.
+- WebFetch cannot quote more than ~125 characters, so never use it to copy a full text.

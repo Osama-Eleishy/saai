@@ -233,8 +233,8 @@ function advDlg(node){
 }
 function refLabel(r){
   if(r.kind==="quran") return lang==="ar"?`${t("ref_surah",{s:r.surahName,n:r.ayah})}`:`Quran ${r.surah}:${r.ayah} (${SURAH_EN[r.surah]||""})`;
-  const g=lang==="ar"?r.grade:(GRADE_EN[r.grade]||r.grade);
-  return lang==="ar"?`${r.collection} (${r.number}) · ${g}`:`${COLL_EN[r.collection]||r.collection} ${r.number} · ${g}`;
+  const g=lang==="ar"?r.grade:(GRADE_EN[r.grade]||r.grade), nar=r.narrator?` · ${t("ref_by",{n:r.narrator[lang]||r.narrator.ar})}`:"";
+  return lang==="ar"?`${r.collection} (${r.number}) · ${g}${nar}`:`${COLL_EN[r.collection]||r.collection} ${r.number} · ${g}${nar}`;
 }
 function advRefs(node){
   const ks=(node.ref||[]).filter(k=>ADV.refs&&ADV.refs[k]); if(!ks.length) return "";

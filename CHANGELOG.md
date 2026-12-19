@@ -1,5 +1,11 @@
 # Changelog
 
+## Complete ayat and ahadith in «المرجع», map 1 (2026-12-19)
+- Every reference in map 1 is now the full ayah (Quran text from alquran.cloud, cross-checked with a second edition) and the full hadith (Bukhari and Muslim with tashkeel from the fawazahmed0 hadith dataset, cross-checked with its second edition), with book, number, grade and narrator ("رواه أبو هريرة").
+- Fixed: the Muslim 1350 Hajj hadith had wording that was not the text of that number; it now shows the exact wording («من أتى هذا البيت فلم يرفث ولم يفسق...»). Muslim 1151 now shows the full hadith, not three words.
+- Sura al-Ikhlas shows all four ayat; the zakat/prayer hadith of Mu'adh and the prayer hadith of Malik ibn al-Huwayrith are complete.
+How to verify: open any pillar quest: the reference card quotes the whole ayah between «» and the whole hadith, each with source, grade and narrator. Test: every ref is complete with a narrator.
+
 ## Shop "Your world" tile and gear around the hero (2026-12-19)
 - The "Your world" tile in the Shop now uses the same gold line style as the other three tiles (house with two trees, gold on dark).
 - Hero page: equipped gear is back around the hero (four slots each side) showing only the picture and the name, no stats inside the slots. Stats stay in the slot popup and the hero stats card.
