@@ -60,12 +60,13 @@ function lookLayers(part,f){
   return order.map(sl=>{ const it=lookWorn(sl); return it&&LK_ART[it.id]?`<g class="lk lk-${it.id}">${LK_ART[it.id](f)}</g>`:""; }).join("");
 }
 function vLooksShop(){
-  const g=state.char.gender, mine=LOOKS.filter(i=>lookGenderOK(i,g)), own=new Set(looksOwned().map(b=>b.id));
+  const g=state.char.gender, flt=fltOf("ls"), allm=LOOKS.filter(i=>lookGenderOK(i,g)), slots=LOOK_SLOTS.filter(sl=>allm.some(i=>i.slot===sl));
+  const mine=allm.filter(i=>flt==="all"||i.slot===flt).sort((a,b)=>(b.price||b.lvl*60||0)-(a.price||a.lvl*60||0)), pg=pageList("ls",mine);
   const cell=it=>{ const has=lookHave(it), ok=threads()>=(it.price||0);
-    return `<div class="item"><div class="row"><b class="grow">${t("lk_"+it.id)}</b><span class="chip">${t("lk_slot_"+it.slot)}</span></div>
+    return `<div class="item"><div class="row">${lookThumb(it)}<b class="grow">${t("lk_"+it.id)}</b><span class="chip">${t("lk_slot_"+it.slot)}</span></div>
       <div class="row"><span class="muted grow">${has?(it.lvl?t("lk_byLevel"):t("wd_owned")):it.lvl?t("lk_needLvl",{n:it.lvl}):`${it.price} ${t("lk_threadWord")}`}</span>${has||it.lvl?"":`<button class="btn gold sm" data-a="lkBuy" data-id="${it.id}" ${ok?"":"disabled"}>${t("sh_buy")}</button>`}</div></div>`; };
   return `<div class="card"><div class="row"><h3 class="grow">${ico("bag")} ${t("lk_shopT")}</h3><span class="coins" aria-label="${t("lk_threadWord")}">${ico("spark")} <b>${threads()}</b></span></div>
-    <p class="muted">${t("lk_shopNote")}</p><div class="grid">${mine.map(cell).join("")}</div></div>`;
+    <p class="muted shopnote">${t("lk_shopNote")}</p>${fltBar("ls",slots.map(sl=>[sl,t("lk_slot_"+sl)]))}<div class="grid">${pg.items.map(cell).join("")}</div>${pg.btn}</div>`;
 }
 const LK_VB = {head:"46 8 108 60",face:"62 48 76 34",neck:"64 88 72 56",outfit:"36 94 128 196",back:"0 56 200 164",hand:"104 66 96 176",feet:"56 242 88 52"};
 /* a small picture of the piece, drawn from the same art that goes on the avatar (so you see it before you wear it) */
@@ -79,10 +80,13 @@ function vWardrobe(){
   const owned=LOOKS.filter(i=>lookGenderOK(i,g)&&lookHave(i)), worn=LOOK_SLOTS.map(sl=>lookWorn(sl)).filter(Boolean);
   const head=`<button class="secbtn ${open?"open":""}" data-a="meSec" data-id="clothes" aria-expanded="${open}"><span class="sbi">${ico("person")}</span><span class="sbt"><b>${t("lk_mine")}</b><small>${t("me_clothesN",{n:owned.length+[3,5,10,20].filter(l=>lvl>=l).length})}</small></span><span class="sbw">${worn.slice(0,3).map(lookThumb).join("")}</span><span class="sbc" aria-hidden="true"></span></button>`;
   if(!open) return `<div class="card secc">${head}</div>`;
-  const rows=LOOK_SLOTS.map(sl=>{ const list=LOOKS.filter(i=>i.slot===sl&&lookGenderOK(i,g)&&lookHave(i)); if(!list.length) return "";
-    const cur=lookWorn(sl);
-    return `<div class="lkrow"><b>${t("lk_slot_"+sl)}</b><div class="lkgrid">${list.map(i=>`<button class="lkitem ${cur&&cur.id===i.id?"on":""}" data-a="lkWear" data-id="${i.id}" aria-pressed="${!!(cur&&cur.id===i.id)}">${lookThumb(i)}<span>${t("lk_"+i.id)}</span></button>`).join("")}</div></div>`; }).join("");
-  const gear=`<div class="lkrow"><b>${t("c_gear")}</b><div class="lkgrid">`+[3,5,10,20].map(l=>{const on=lvl>=l;
-    return `<div class="lkitem gear ${on?"on":"locked"}">${on?lgArt(l):ico("lock")}<span>${t("g_"+l)}</span><small>${t("c_level",{n:l})}</small></div>`}).join("")+`</div><p class="muted" style="margin:8px 0 0">${t("c_gearNote")}</p></div>`;
-  return `<div class="card secc">${head}<div class="secbody">${rows||`<p class="muted">${t("lk_none")}</p>`}${gear}<div class="acts"><button class="btn sm" data-a="lkShop">${t("lk_toShop")}</button></div><p class="muted">${t("lk_note")}</p></div></div>`;
+  const flt=fltOf("wd"), gearList=[3,5,10,20].filter(l=>lvl>=l);
+  const slots=LOOK_SLOTS.filter(sl=>owned.some(i=>i.slot===sl));
+  let list=owned.filter(i=>flt==="all"||i.slot===flt).sort((a,b)=>(b.price||b.lvl*60||0)-(a.price||a.lvl*60||0));
+  const pg=pageList("wd",list), gears=(flt==="all"||flt==="gear")?gearList:[];
+  const cell=i=>{ const cur=lookWorn(i.slot); return `<button class="lkitem ${cur&&cur.id===i.id?"on":""}" data-a="lkWear" data-id="${i.id}" aria-pressed="${!!(cur&&cur.id===i.id)}">${lookThumb(i)}<span>${t("lk_"+i.id)}</span></button>`; };
+  const gcell=l=>`<div class="lkitem gear on">${lgArt(l)}<span>${t("g_"+l)}</span><small>${t("c_level",{n:l})}</small></div>`;
+  const opts=slots.map(sl=>[sl,t("lk_slot_"+sl)]).concat(gearList.length?[["gear",t("lk_gearChip")]]:[]);
+  const body=(flt==="gear"?"":pg.items.map(cell).join(""))+gears.map(gcell).join("");
+  return `<div class="card secc">${head}<div class="secbody">${fltBar("wd",opts)}${body?`<div class="lkgrid">${body}</div>`:`<p class="muted">${t("lk_none")}</p>`}${flt==="gear"?"":pg.btn}</div></div>`;
 }

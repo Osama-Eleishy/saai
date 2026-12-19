@@ -178,7 +178,7 @@ Every coin earned by a good habit, a goal check-in or finish, a good deed or res
 Assumption: a typical active day earns about 25 to 30 coins (4 to 6 habits, sometimes a goal check-in or a good deed), and every coin counts in every wallet (see Currency parity). Targets: a small piece or item is 3 to 5 days of play, a medium one 6 to 12 days, a big prize 3 to 4 weeks. Adventure boxes stay as they were (15 / 50 / 100 / 175 / 700 gold: common half a day, legendary about 4 weeks).
 - Clothes (threads): beanie, flower pin 100; straw hat, ribbon, round glasses 125; curly hair, bag, boots 150; umbrella 175; vest 200; tiara, dress 300; dark wings 750.
 - Garden and house (seeds): pond 150; oak 200; cherry 250; pavilion 375; windmill 550; clock 250; aquarium 300; piano 500.
-- Cheap decor bought with treat coins stays at 10 to 20 coins.
+- Owner decision 2026-12-19: ALL garden and house decor is paid in seeds only (cheap items 25 to 50 seeds); treat coins are never spent in the garden shop.
 Old prices were multiplied by 2.5 because the wallets used to grow at 1 per 5 XP and now grow at 1 per coin (about 2.5 times faster). Already-bought items keep the price paid.
 
 ## Region map and story scenes (2026-12-18)

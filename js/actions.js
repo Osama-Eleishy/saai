@@ -83,6 +83,9 @@ function useItem(id){
 /* ألقاب الحياة (دائمة) */
 const xpReal = () => state.log.reduce((a,e)=>a+(e.type==="title"?0:(e.xp||0)),0);   // titles never count toward the tests that unlock titles
 const realAttr = id => state.log.some(e=>e.attr===id&&e.xp>0&&e.type!=="title");
+const nT = type => state.log.filter(e=>e.type===type&&(e.xp>0||e.coins>0||type==="buy")).length;
+const goalsWorked = () => state.goals.filter(g=>g.done&&state.log.some(e=>e.goalId===g.id&&e.type==="goal"));
+const nDays = () => new Set(state.log.filter(e=>e.type==="done"||e.type==="resist").map(e=>e.date)).size;
 const TITLES = [
   {id:"first",ic:"spark",rw:[["work",20]],test:()=>state.log.some(e=>e.type!=="title"&&e.xp>0)},
   {id:"streak7",ic:"flame",rw:[["health",40]],test:()=>state.habits.some(h=>streakOf(h)>=7)},
@@ -90,7 +93,30 @@ const TITLES = [
   {id:"lvl10",ic:"compass",rw:[["work",80]],test:()=>levelInfo(xpReal()).lvl>=10},
   {id:"recover",ic:"undo",rw:[["spirit",40]],test:()=>state.log.some(e=>e.type==="recovery"||e.rec)},
   {id:"reward",ic:"coin",rw:[["relationships",20]],test:()=>state.log.some(e=>e.type==="buy")},
-  {id:"balance",ic:"sun",rw:ATTRS.map(a=>[a.id,15]),test:()=>ATTRS.every(a=>realAttr(a.id))}
+  {id:"balance",ic:"sun",rw:ATTRS.map(a=>[a.id,15]),test:()=>ATTRS.every(a=>realAttr(a.id))},
+  {id:"done10",ic:"check",rw:[["work",15]],test:()=>nT("done")>=10},
+  {id:"done50",ic:"check",rw:[["work",30]],test:()=>nT("done")>=50},
+  {id:"done200",ic:"check",rw:[["work",60]],test:()=>nT("done")>=200},
+  {id:"done500",ic:"star",rw:[["work",100]],test:()=>nT("done")>=500},
+  {id:"resist5",ic:"shield",rw:[["spirit",20]],test:()=>nT("resist")>=5},
+  {id:"resist25",ic:"shield",rw:[["spirit",40]],test:()=>nT("resist")>=25},
+  {id:"resist100",ic:"shield",rw:[["spirit",80]],test:()=>nT("resist")>=100},
+  {id:"khair3",ic:"health",rw:[["service",20]],test:()=>nT("khair")>=3},
+  {id:"khair20",ic:"health",rw:[["service",40]],test:()=>nT("khair")>=20},
+  {id:"khair60",ic:"health",rw:[["service",80]],test:()=>nT("khair")>=60},
+  {id:"goal1",ic:"compass",rw:[["work",30]],test:()=>goalsWorked().length>=1},
+  {id:"goal5",ic:"compass",rw:[["work",80]],test:()=>goalsWorked().length>=5},
+  {id:"streak3",ic:"flame",rw:[["health",15]],test:()=>state.habits.some(h=>streakOf(h)>=3)},
+  {id:"streak14",ic:"flame",rw:[["health",50]],test:()=>state.habits.some(h=>streakOf(h)>=14)},
+  {id:"streak30",ic:"flame",rw:[["health",90]],test:()=>state.habits.some(h=>streakOf(h)>=30)},
+  {id:"days7",ic:"sun",rw:[["spirit",20]],test:()=>nDays()>=7},
+  {id:"days30",ic:"sun",rw:[["spirit",50]],test:()=>nDays()>=30},
+  {id:"days100",ic:"sun",rw:[["spirit",100]],test:()=>nDays()>=100},
+  {id:"lvl3",ic:"person",rw:[["learning",20]],test:()=>levelInfo(xpReal()).lvl>=3},
+  {id:"lvl15",ic:"compass",rw:[["work",100]],test:()=>levelInfo(xpReal()).lvl>=15},
+  {id:"lvl20",ic:"star",rw:[["learning",120]],test:()=>levelInfo(xpReal()).lvl>=20},
+  {id:"habits5",ic:"routine",rw:[["learning",20]],test:()=>state.habits.filter(h=>!h.archived).length>=5},
+  {id:"buy5",ic:"coin",rw:[["relationships",30]],test:()=>nT("buy")>=5}
 ];
 /* a title gives a small one-time XP gift in the attribute(s) it names; the entry id is fixed so two devices never double it */
 function grantTitle(x,date){

@@ -40,14 +40,14 @@ module.exports = async (t) => {
   await ev(() => { worldPlace(6, 6, 'pond'); worldPlace(6, 5, 'pond'); });
   t.check(await ev(() => worldCells()['6,6'].k === 'pond' && worldCells()['6,5'].k === 'pond'), 'a bought item can be placed any number of times');
   await ev(() => state.log.push({ id: 'cc1', type: 'done', habitId: 'x', attr: 'work', label: 'x', xp: 0, coins: 100, date: today(), ts: Date.now() }));
-  const C1 = await ev(() => coins()); await ev(() => worldBuy('tulip'));
-  t.check(await ev(() => coins()) === C1 - 15 && await ev(() => state.log.some(e => e.type === 'wbuy' && e.coins === -15 && e.xp === 0)), 'coin items cost normal coins and are logged as a purchase with no XP');
+  const C1 = await ev(() => seeds()), K1 = await ev(() => coins()); await ev(() => worldBuy('tulip'));
+  t.check(await ev(() => seeds()) === C1 - 40 && await ev(() => coins()) === K1 && await ev(() => !state.log.some(e => e.type === 'wbuy')), 'every garden item is paid in seeds only: coins are never touched');
   t.check(await ev(() => mergeStates({ world: { cells: {}, bought: [{ id: 'oak' }] } }, { world: { cells: {}, bought: [{ id: 'pond' }] } }).world.bought.length) === 2, 'two devices merge their bought items');
   await t.goTab(p, 'shop'); await p.click('[data-a=shopView][data-v=world]'); await p.waitForSelector('[data-a=wbuy]');
   t.check(await p.locator('[data-a=wbuy]').count() >= 5 && /تقدر|Owned|عندك/.test(await p.textContent('.main')), 'the Shop has a garden tab listing items to buy and what you own');
   // inside the house: rooms, arrows, exit, furniture
   await t.goTab(p, 'adv'); await ev(() => { ui.advView = 'home'; render(); }); await p.click('[data-a=worldOpen]'); await p.waitForSelector('.whouse');
-  await ev(() => { state.log = state.log.filter(e => e.id !== 'big'); render(); });
+  await ev(() => { state.log = state.log.filter(e => e.id !== 'big' && e.type !== 'title'); state.titles = []; render(); });
   await p.click('.whouse'); await p.waitForSelector('.wroom');
   t.check(await p.locator('.wroom .wc').count() === 36 - 1 && await p.locator('.warrow-exit').count() === 1 && await p.locator('[data-a=roomGo]').count() === 1, 'tapping the house opens a 6x6 room; a hut has two rooms (one arrow right, and the exit arrow)');
   t.check(await p.locator('.witem').count() === 16 && await p.locator('.witem:not([disabled])').count() >= 2, 'the room palette lists house furniture only; a beginner can use rug and plant pot');

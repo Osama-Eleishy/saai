@@ -33,6 +33,9 @@ const ICON_PATHS = {
   vdots:'<circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/>',
   report:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
   log:'<path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h4"/>',
+  download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  palette:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.4-2-.6-1 0-2.2 1.3-2.2H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="11" r="1"/>',
+  filter:'<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',
   settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
   health:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   learning:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
@@ -66,6 +69,8 @@ const KEYWORDS = [
   ["relationships", /أهل|اهل|صديق|اتصال|زيارة|والد|ولاد|زوج|family|friend|call|visit|parent|spouse|kids/i],
   ["service", /صدقة|مساعد|تطوع|معروف|خدمة|charity|help|volunteer|kind|donat/i]
 ];
+/* a darker shade of a #rrggbb colour (the trousers follow the outfit colour) */
+const shadeHex = (h,f) => "#"+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*f).toString(16).padStart(2,"0")).join("");
 const SKIN = ["#f1c9a0","#d9a577","#b07a52","#7d5238"];
 const ROBE = ["#3f6f8f","#5a7d4e","#8a4f6a","#6b5b95","#9a6b3a","#2f4858","#7a8794"];
 const DEFAULT_SHOP = [["coffee",25,"☕"],["game",40,"🎮"],["meal",80,"🍔"],["outing",150,"🌳"],["gift",500,"🎁"]];

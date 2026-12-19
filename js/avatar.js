@@ -58,7 +58,7 @@ function gearLayer(f,skin){
 function avatarSVG(mode){
   const hero=mode==="hero";
   const c=state.char||{}, lvl=levelInfo(xpTotal()).lvl;
-  const skin=SKIN[c.skin??0]||SKIN[0], robe=ROBE[c.robe??0]||ROBE[0];
+  const skin=SKIN[c.skin??0]||SKIN[0], robe=ROBE[c.robe??0]||ROBE[0], pants=shadeHex(robe,.62);
   const dark = "#00000030", gold="#e8b04a", hair="#2d2420";
   const f = c.gender==="f";
   let s = `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${t('c_aria')}"><defs><linearGradient id="avsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>`;
@@ -80,7 +80,7 @@ function avatarSVG(mode){
     s+=`<path d="M68 96 L50 190 L66 196 L78 128 Z" fill="${robe}"/><path d="M132 96 L150 190 L134 196 L122 128 Z" fill="${robe}"/>`;
     s+=`<path d="M68 96 L50 190 L66 196 L78 128 Z" fill="${dark}"/><path d="M132 96 L150 190 L134 196 L122 128 Z" fill="${dark}"/>`;
     s+=`<circle cx="57" cy="196" r="8" fill="${skin}"/><circle cx="143" cy="196" r="8" fill="${skin}"/>`;
-    s+=`<rect x="76" y="188" width="21" height="82" rx="6" fill="#4b5563"/><rect x="103" y="188" width="21" height="82" rx="6" fill="#4b5563"/>`;
+    s+=`<rect x="76" y="188" width="21" height="82" rx="6" fill="${pants}"/><rect x="103" y="188" width="21" height="82" rx="6" fill="${pants}"/>`;
     s+=`<rect x="72" y="266" width="28" height="12" rx="5" fill="#2b2b2b"/><rect x="100" y="266" width="28" height="12" rx="5" fill="#2b2b2b"/>`;
     s+=`<rect x="90" y="78" width="20" height="22" rx="8" fill="${skin}"/>`;
     /* hair is part of the head shape: a full cap behind and above the head, never a band across the face */

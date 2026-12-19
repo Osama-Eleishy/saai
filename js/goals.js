@@ -38,9 +38,8 @@ function goalLeft(due){
 }
 function goalCard(g){
   const m=g.milestones||[], pass=g.due&&!g.done&&g.due<today();
-  return `<div class="card goal ${g.done?"gdone":""}"><div class="row"><b class="grow">${esc(g.title)}</b>
-    <button class="btn icon" data-a="goalForm" data-id="${g.id}" aria-label="${t("h_edit")}">${ico("vdots")}</button></div>
-    <div class="glabels"><span class="chip ac a-${g.attr}">${attrIcon(g.attr)}<span>${attrName(g.attr)}</span></span>${g.due&&!g.done&&!pass?`<span class="chip ac a-${g.attr}">${ico("calendar")}<span>${goalLeft(g.due)}</span></span>`:""}</div>
+  return `<div class="card goal ${g.done?"gdone":""}"><div class="gtop"><div class="gl"><b class="gtitle">${esc(g.title)}</b><span class="chip ac a-${g.attr}">${attrIcon(g.attr)}<span>${attrName(g.attr)}</span></span></div><div class="gr">${g.due&&!g.done&&!pass?`<span class="chip ac a-${g.attr}">${ico("calendar")}<span>${goalLeft(g.due)}</span></span>`:""}
+    <button class="btn icon" data-a="goalForm" data-id="${g.id}" aria-label="${t("h_edit")}">${ico("vdots")}</button></div></div>
     ${m.length?`<div class="muted">${t("gl_steps",{n:m.filter(x=>x.done).length,m:m.length})}</div><div class="pb"><i style="width:${goalPct(g)}%"></i></div>`:""}
     ${m.map(x=>`<label class="opt ms"><input type="checkbox" data-a="goalMs" data-id="${g.id}" data-m="${x.id}" ${x.done?"checked":""} ${g.done?"disabled":""}><span>${esc(x.text)}</span></label>`).join("")}
     ${pass?`<p class="muted">${t("gl_passed")}</p>`:""}
@@ -145,5 +144,5 @@ function vHeroStats(){
   if(!ABIL&&!ABIL_ERR&&!abLoading){ abLoading=true; loadAbil(); }
   if(!GEAR&&!GEAR_ERR&&!grLoading){ grLoading=true; loadGear(); }
   const st=heroStats();
-  return `<div class="card"><h3>${ico("star")} ${t("hs_title")}</h3><p class="muted">${t("hs_note")}</p><div class="hstats">`+Object.entries(st).map(([k,v])=>`<div class="hs"><span class="ic">${attrIcon(v.attr)}</span><div class="grow"><b>${t("hs_"+k)}</b><small class="muted">${t("a_"+v.attr)}</small></div><b class="gold-t">${v.total}</b>${(v.gear+v.abil)?`<small class="muted">+${v.gear+v.abil}</small>`:""}${v.deb?`<small class="muted">${v.deb}</small>`:""}</div>`).join("")+`</div></div>`;
+  return `<div class="card"><h3>${ico("star")} ${t("hs_title")}</h3><p class="muted">${t("hs_note")}</p><div class="hstats">`+Object.entries(st).map(([k,v])=>`<div class="hs a-${v.attr}"><span class="ic">${attrIcon(v.attr)}</span><div class="grow"><b>${t("hs_"+k)}</b><small class="muted">${t("a_"+v.attr)}</small></div><b class="gold-t">${v.total}</b>${(v.gear+v.abil)?`<small class="muted">+${v.gear+v.abil}</small>`:""}${v.deb?`<small class="muted">${v.deb}</small>`:""}</div>`).join("")+`</div></div>`;
 }

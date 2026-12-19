@@ -525,3 +525,27 @@ h3 .ic{width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px;color:va
 @keyframes jin{0%{transform:translateX(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(26px);opacity:0}}
 @keyframes jin2{0%{transform:translateX(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(-26px);opacity:0}}
 @keyframes jgl{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:translateY(44px);opacity:0}}
+
+/* reward form + shop spacing (owner 2026-12-19) */
+#sf .stepper{justify-content:center}#sf .fhint{text-align:center}
+.emojis{scrollbar-width:none}.emojis::-webkit-scrollbar{display:none}
+.shopnote{margin-bottom:14px}
+.fltbar{display:flex;align-items:center;gap:8px;margin:6px 0 12px}.fltbar .fli{color:var(--gold);display:grid;place-items:center;flex:none}.fltbar .fli svg{width:18px;height:18px}
+.fchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:none;padding:5px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:inherit;font:inherit;font-size:.84rem;cursor:pointer}
+.fchip.on{border-color:var(--gold);color:var(--gold2);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.stagebar{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.stagebar .cardbtn,.cardbtn.inl{position:static}
+.heroh{align-items:center;gap:8px}.heroh h3{margin:0}
+.stage .av.big{width:170px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;text-align:start}
+.dgrid .dslot{flex-direction:row;justify-content:flex-start;gap:10px;min-height:64px;padding:8px 10px;text-align:start}
+.dgrid .dslot .dart{flex:none;display:grid;place-items:center;width:40px;height:40px;background:#0003;border-radius:10px}.dgrid .dslot .dart svg{width:30px;height:30px}
+.dgrid .dslot .dtx{display:flex;flex-direction:column;gap:2px;min-width:0}.dgrid .dslot .dtx b{font-size:.84rem;line-height:1.25}
+.dgrid .dslot .dst{font-size:.72rem;color:var(--gold2);line-height:1.3}
+.hs{border-color:color-mix(in srgb,var(--ac,var(--line)) 55%,var(--line))}.hs .ic{color:var(--ac)}.hs .gold-t{color:var(--ac)}
+.lkitem .lkth,.item .lkth{flex:none}.item .row .lkth{width:44px;height:44px;background:var(--card2);border-radius:10px;padding:2px}
+.secbody .fltbar{margin-top:12px}
+.medals-note{margin:16px 0 14px !important}
+.gtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gtop .gtitle{font-size:1.05rem}.gtop .chip{margin:0;white-space:nowrap}.gtop .grow{flex:1 1 8px}
+.gtop{align-items:flex-start;flex-wrap:nowrap}.gtop .gl{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.gtop .gr{flex:none;display:flex;align-items:center;gap:4px}

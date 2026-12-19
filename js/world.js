@@ -14,13 +14,13 @@ const WORLD_ITEMS = [
   {id:"workbench",area:"work",need:2},{id:"shed",area:"work",need:4},
   {id:"well",area:"service",need:2},{id:"fountain",area:"service",need:4},
   /* shop items: bought once (with normal coins or with seeds), then placeable without limit */
-  {id:"tulip",plant:true,cur:"coins",price:15},{id:"hedge",plant:true,cur:"coins",price:20},{id:"fence",cur:"coins",price:15},{id:"rocks",cur:"coins",price:10},
+  {id:"tulip",plant:true,cur:"seeds",price:40},{id:"hedge",plant:true,cur:"seeds",price:50},{id:"fence",cur:"seeds",price:40},{id:"rocks",cur:"seeds",price:25},
   /* inside the house (in:"home"): same rules, placed in rooms */
   {id:"rug",in:"home",area:null,need:1},{id:"plantpot",in:"home",area:null,need:1},
   {id:"bed",in:"home",area:"health",need:2},{id:"bookshelf",in:"home",area:"learning",need:2},{id:"sofa",in:"home",area:"relationships",need:2},
   {id:"desk",in:"home",area:"work",need:2},{id:"lamp",in:"home",area:"spirit",need:2},{id:"counter",in:"home",area:"service",need:2},
   {id:"dining",in:"home",area:"relationships",need:4},{id:"painting",in:"home",area:"learning",need:4},{id:"fireplace",in:"home",area:"spirit",need:4},
-  {id:"curtains",in:"home",cur:"coins",price:20},{id:"cushion",in:"home",cur:"coins",price:10},
+  {id:"curtains",in:"home",cur:"seeds",price:50},{id:"cushion",in:"home",cur:"seeds",price:25},
   {id:"clock",in:"home",cur:"seeds",price:250},{id:"aquarium",in:"home",cur:"seeds",price:300},{id:"piano",in:"home",cur:"seeds",price:500},
   {id:"pond",cur:"seeds",price:150},{id:"oak",plant:true,cur:"seeds",price:200},{id:"cherry",plant:true,cur:"seeds",price:250},
   {id:"pavilion",cur:"seeds",price:375},{id:"windmill",cur:"seeds",price:550}
@@ -201,7 +201,7 @@ function vWorldShop(){
   const cell=it=>{ const has=own.has(it.id), ok=it.cur==="seeds"?seeds()>=it.price:coins()>=it.price;
     return `<div class="item"><div class="row"><svg viewBox="0 0 48 48" style="width:48px;height:48px" aria-hidden="true">${W_ART[it.id](2)}</svg><b class="grow">${t("wi_"+it.id)}</b></div>
       <div class="row"><span class="muted grow">${has?t("wd_owned"):`${it.price} ${it.cur==="seeds"?t("wd_seedWord"):t("coinWord")}`}</span>${has?"":`<button class="btn gold sm" data-a="wbuy" data-id="${it.id}" ${ok?"":"disabled"}>${t("sh_buy")}</button>`}</div></div>`; };
-  return `<div class="card"><div class="row"><h3 class="grow">${ico("bag")} ${t("wd_shopT")}</h3><span class="coins" aria-label="${t("wd_seedWord")}">${ico("service")} <b>${seeds()}</b></span><span class="coins" aria-label="${t("coinWord")}">${ico("coin")} <b>${coins()}</b></span></div>
-    <p class="muted">${t("wd_shopNote")}</p>
+  return `<div class="card"><div class="row"><h3 class="grow">${ico("bag")} ${t("wd_shopT")}</h3><span class="coins" aria-label="${t("wd_seedWord")}">${ico("service")} <b>${seeds()}</b></span></div>
+    <p class="muted shopnote">${t("wd_shopNote")}</p>
     ${[["garden",t("wd_forGarden")],["home",t("wd_forHome")]].map(([w,l])=>`<h4 style="margin-top:14px">${l}</h4><div class="grid">${items.filter(i=>(i.in==="home")===(w==="home")).map(cell).join("")}</div>`).join("")}</div>`;
 }

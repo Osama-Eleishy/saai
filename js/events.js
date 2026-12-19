@@ -8,7 +8,6 @@ document.addEventListener("change",ev=>{
   const gm=ev.target&&ev.target.dataset&&ev.target.dataset.a==="goalMs"?ev.target:null;
   if(gm){ const g=state.goals.find(x=>x.id===gm.dataset.id), m=g&&g.milestones.find(x=>x.id===gm.dataset.m); if(m){ m.done=gm.checked; save(); render(); } return; }
 });
-document.addEventListener("toggle",e=>{ if(e.target.classList&&e.target.classList.contains("custom")) ui.custOpen=e.target.open; },true);   // keep "Customize look" open while choosing
 document.addEventListener("click",ev=>{
   const el=ev.target.closest("[data-a]"); if(!el) return;
   const a=el.dataset.a, id=el.dataset.id;
@@ -53,6 +52,9 @@ document.addEventListener("click",ev=>{
     case "grBuy": grBuy(id); break;
     case "grGift": grGift(id); break;
     case "grEquip": closeModal(); grEquip(id); break;
+    case "flt": ui.flt=ui.flt||{}; ui.more=ui.more||{}; ui.flt[el.dataset.k]=el.dataset.v; ui.more[el.dataset.k]=0; render(); break;
+    case "moreBtn": ui.more=ui.more||{}; ui.more[el.dataset.k]=((ui.more[el.dataset.k])||15)+15; render(); break;
+    case "custToggle": ui.custOpen=!ui.custOpen; render(); break;
     case "meSec": ui.meSec=ui.meSec===id?null:id; render(); break;
     case "titleEq": state.char.title=state.char.title===id?"":id; closeModal(); save(); render(); break;
     case "titleOpen": titleModal(el.dataset.id); break;

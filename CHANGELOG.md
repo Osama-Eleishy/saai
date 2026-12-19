@@ -1,5 +1,13 @@
 # Changelog
 
+## Owner round 2026-12-19 (10 screenshots)
+- Me: top row has "Customize" (right) and "My card" with a download icon (left); customizing opens under the character; outfit colour also colours the trousers; the goal line is gone; "Edit details" (name and age) moved to Settings. Clothes: filter chips by kind, 15 at a time with "Show more", level gear merged in as ordinary pieces, no shop button or note. Titles: +23 new titles (counts of habits, resisting, good deeds, goals worked on, streaks, active days, levels, rewards), spacing fixed.
+- Hero: "Hero card" with download icon inside the worn-gear section; worn pieces show picture, name and their stats; the bag has filters and "Show more"; "In the valley" is now "Hero stats", each stat in its attribute colour.
+- Shop: clothes shop has filters, pictures and more spacing. Garden shop: everything costs seeds only (coins are never spent there), coin pill removed. Reward form: price centred, no preview row, no scrollbar on the icons.
+- Goals: area chip beside the title, days-left chip and the menu at the far end; button now "I made progress on this goal today" (ar: "سعيت على الهدف ده النهارده").
+- Tile art: clothes tile is gold now.
+- How to verify: Me > Customize (colour changes trousers), clothes filters, a title > Wear; Hero card inside the worn section; garden items buy with seeds only (coins unchanged).
+
 ## Owner round 2026-12-18 (Me page, habit form, map, scenes, tile art)
 - Habit form: opened from a section (Build/Quit) or when editing, the type is fixed by the section (no type chooser), title says "New habit to build / to quit".
 - Region map: no "you are here" label and no easy/medium/hard key (the colours stay). Story scenes start by themselves when you enter a quest; the replay button is an icon only.

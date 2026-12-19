@@ -23,7 +23,7 @@ module.exports = async (t) => {
   await ev(() => closeModal());
   await ev(() => shopForm());
   await p.fill('#sf_name', 'Coffee'); await p.locator('#sf [data-e="☕"]').click(); await p.locator('#sf [data-p="10"]').click();
-  t.check(await p.textContent('#sf_pe') === '☕' && await p.textContent('#sf_pn') === 'Coffee' && await p.textContent('#sf_pp') === '60', 'shop preview follows name, icon, price');
+  t.check(await p.inputValue('#sf_icon') === '☕' && await p.inputValue('#sf_price') === '60' && await p.locator('.fprev').count() === 0, 'icon and price follow the taps; there is no preview row');
   await p.click('#sf button[type=submit]');
   t.check(await ev(() => state.shop.some(x => x.name === 'Coffee' && x.icon === '☕' && x.price === 60)), 'shop item saved from the new form');
 };

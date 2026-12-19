@@ -78,10 +78,9 @@ function shopForm(id){
       <p class="fhint">${t("sf_priceTip")}</p></div>
     <div class="fsec"><label for="sf_icon" style="margin-top:0">${t("sf_icon")}</label><input id="sf_icon" name="icon" maxlength="4" value="${esc(it.icon)}" style="width:90px;text-align:center;font-size:1.3rem">
       <div class="emojis">${EM.map(e=>`<button type="button" data-e="${e}" aria-label="${e}">${e}</button>`).join("")}</div></div>
-    <div class="fprev"><span class="em" id="sf_pe">${esc(it.icon)}</span><span id="sf_pn">${esc(id?shopName(it):"…")}</span><b style="margin-inline-start:auto" id="sf_pp">${it.price}</b></div>
     <div class="factions"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button>
     ${id?`<button class="btn soft sm fdel" type="button" data-a="delShop" data-id="${id}">${t("sf_del")}</button>`:""}</div></form>`);
-  const F=$("sf"), prev=()=>{ $("sf_pe").textContent=F.elements.icon.value||"🎁"; $("sf_pn").textContent=F.elements.name.value||"…"; $("sf_pp").textContent=F.elements.price.value||"0"; };
+  const F=$("sf"), prev=()=>{};
   F.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ const i=$("sf_price"); i.value=Math.min(100000,Math.max(1,(+i.value||0)+(+b.dataset.p))); prev(); });
   F.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{ F.elements.icon.value=b.dataset.e; prev(); });
   F.addEventListener("input",prev);
@@ -100,10 +99,10 @@ function shopForm(id){
 }
 function profileForm(){
   const c=state.char;
-  openModal(`<h2>${t("pf_title")}</h2><form id="pf"><label for="pf_name">${t("hf_name")}</label><input id="pf_name" name="name" required maxlength="30" value="${esc(c.name)}" autocomplete="off"><label>${t("pf_goal")}</label><input name="quest" value="${esc(c.quest)}">
+  openModal(`<h2>${t("pf_title")}</h2><form id="pf"><label for="pf_name">${t("hf_name")}</label><input id="pf_name" name="name" required maxlength="30" value="${esc(c.name)}" autocomplete="off">
     <label>${t("ob_age")}</label><input name="age" type="number" value="${esc(c.age)}"><div class="acts"><button class="btn gold" type="submit">${t("hf_save")}</button><button class="btn" type="button" data-a="close">${t("m_cancel")}</button></div></form>`);
   $("pf").onsubmit=ev=>{ ev.preventDefault(); const f=new FormData(ev.target);
-    Object.assign(state.char,{name:String(f.get("name")).trim(),quest:String(f.get("quest")).trim(),age:String(f.get("age")||"")}); closeModal(); save(); render(); };
+    Object.assign(state.char,{name:String(f.get("name")).trim(),age:String(f.get("age")||"")}); closeModal(); save(); render(); };
 }
 
 /* ====================== الحساب ====================== */

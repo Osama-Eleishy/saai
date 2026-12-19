@@ -8,12 +8,12 @@ module.exports = async (t) => {
   t.check(await p.locator('.jt').count() === 2 && await p.locator('.stage .av').count() === 0, 'Character opens on two tiles: Me and Hero');
   await t.sec(p, 'me');
   t.check(await p.locator('.stage .av').count() === 1 && await p.locator('.backbtn').count() === 1, 'Me opens with the hero stage and a back button');
-  t.check(await p.locator('.atile').count() === 6 && await p.locator('.secbtn').count() === 2 && await p.locator('.medal').count() === 0 && await p.locator('.cardbtn').count() === 1, 'six area tiles; clothes and titles sit behind two tiles; the life card button is on top');
-  t.check(await p.locator('.doll').count() === 0 && await p.locator('.hstats').count() === 0, 'game stuff (equipment, stats) is not on the Me tab');
+  t.check(await p.locator('.atile').count() === 6 && await p.locator('.secbtn').count() === 2 && await p.locator('.medal').count() === 0 && await p.locator('.cardbtn').count() === 2, 'six area tiles; clothes and titles sit behind two tiles; the life card button is on top');
+  t.check(await p.locator('.dgrid').count() === 0 && await p.locator('.hstats').count() === 0, 'game stuff (equipment, stats) is not on the Me tab');
   t.check(await p.locator('[data-k=cover]').count() === 0, 'there is no head-covering yes/no option any more');
   const cov = await ev(() => ['m', 'f'].map(g => { state.char.gender = g; state.char.cover = false; return /M100 28 C66 28/.test(avatarSVG()); }));
   t.check(cov[0] === false && cov[1] === true, 'female avatar always wears the head covering, male never');
-  await p.click('[data-a=charBack]'); await p.click('[data-a=charView][data-v=hero]'); await p.waitForSelector('.doll .dslot'); await p.waitForSelector('.hstats');
+  await p.click('[data-a=charBack]'); await p.click('[data-a=charView][data-v=hero]'); await p.waitForSelector('.dgrid .dslot'); await p.waitForSelector('.hstats');
   t.check(await p.locator('.atile').count() === 0 && await p.locator('.hstats').count() === 1, 'Hero tab holds equipment, hero stats, abilities and shadows');
   await t.goTab(p, 'more');
   t.check(await p.locator('.morelist [data-v=gear]').count() === 0, 'gear is no longer under More');
@@ -43,14 +43,16 @@ module.exports = async (t) => {
   t.check(await p.locator('.modal .tm .big svg').count() === 1 && await p.locator('.modal .tm .rw .chip').count() === 1, 'a locked title still explains what it takes and what it gives');
   await p.click('.modal [data-a=close]');
   // --- customize stays open while choosing
-  await p.evaluate(() => { document.querySelector('details.custom').open = true; });
-  await p.click('[data-k=skin][data-v="2"]');
-  t.check(await ev(() => document.querySelector('details.custom').open), 'Customize look stays open after picking an option');
-  t.check(await p.locator('details.custom summary').evaluate(e => getComputedStyle(e, '::marker').content !== 'normal' || getComputedStyle(e).listStyleType === 'none'), 'no arrow marker on Customize look');
+  await p.click('[data-a=custToggle]'); await p.click('[data-k=skin][data-v="2"]');
+  t.check(await p.locator('.stage .custom').count() === 1 && await ev(() => state.char.skin) === 2, 'Customize look opens under the character and stays open after picking an option');
+  await ev(() => { state.char.gender = 'm'; render(); });
+  const pantsBefore = await ev(() => avatarSVG('me').match(/y="188" width="21" height="82" rx="6" fill="(#[0-9a-f]{6})"/)[1]);
+  await p.click('[data-k=robe][data-v="1"]');
+  t.check(await ev(() => avatarSVG('me').match(/y="188" width="21" height="82" rx="6" fill="(#[0-9a-f]{6})"/)[1]) !== pantsBefore, 'the outfit colour also changes the trousers');
   // --- avatar: no band across the male face; hero avatar shows equipped adventure gear
   const male = await ev(() => { state.char.gender = 'm'; return avatarSVG(); });
   t.check(!/C121 50 112 44/.test(male.replace(/\s+/g, ' ')) || /<ellipse cx="100" cy="66"/.test(male), 'male hair is part of the head shape');
-  await t.sec(p, 'hero'); await p.waitForSelector('.doll .dslot');
+  await t.sec(p, 'hero'); await p.waitForSelector('.dgrid .dslot');
   const base = await ev(() => avatarSVG('hero').length);
   const geared = await ev(async () => { const it = GEAR.items.find(x => x.slot === 'main'); state.gear.owned.push({ uid: 'tm1', item: it.id, lvl: 1 }); state.gear.equipped.main = ['tm1']; return avatarSVG('hero').length; });
   t.check(geared > base, 'an equipped piece is drawn on the hero avatar');
